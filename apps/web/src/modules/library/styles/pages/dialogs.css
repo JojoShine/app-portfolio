@@ -20,13 +20,3 @@ dialog.lib-dialog { position: fixed; inset: 0; box-sizing: border-box; width: ca
 .lib-dialog button.lib-dialog-secondary { border: 1px solid #b5a38b70; background: transparent; color: #7c6750; }
 .lib-dialog button:disabled { cursor: wait; opacity: .5; }
 .lib-dialog button:focus-visible { outline: 2px solid #ad573f; outline-offset: 3px; }
-@media (max-width: 380px) {
-  .lib-reservations { padding-right: 16px; padding-left: 16px; }
-  .lib-reservation-footer { margin-right: -16px; margin-left: -16px; padding-right: 34px; padding-left: 34px; gap: 18px; }
-  .lib-reservation-masthead { margin-right: -16px; margin-left: -16px; padding-left: 23px; }
-  .lib-reservation-masthead p { font-size: 12px; letter-spacing: .22em; }
-  .lib-reservations .lib-reservation-list article { gap: 15px; }
-  .lib-reservations .lib-reservation-list h2 { font-size: 20px; }
-  .lib-reservations .lib-reservation-list .lib-pickup-deadline { font-size: 13px; padding-right: 4px; padding-left: 4px; }
-  .lib-reservations .lib-reservation-list button { padding: 0 8px; font-size: 12px; }
-}

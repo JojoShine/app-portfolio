@@ -5,7 +5,7 @@ import useSessionStore from '../../../shared/auth/sessionStore';
 import { useLibraryLoans } from '../hooks/useReaderData';
 import { renewLoan } from '../services/library.service';
 import AssetImage from '../components/AssetImage';
-import { BottomNav, PageState } from '../components/LibraryLayout';
+import { BottomNav, LibraryBrand, PageState } from '../components/LibraryLayout';
 import { daysUntil, formatLibraryDate } from '../utils/format';
 import serviceSketch from '../assets/service-library-sketch.png';
 import seatIcon from '../assets/service-seat-icon.png';
@@ -27,8 +27,7 @@ export default function ServicesPage() {
   return <main className="lib-page lib-services">
     <header className="lib-service-head">
       <img className="lib-service-sketch" src={serviceSketch} alt="" aria-hidden="true" />
-      <i className="lib-service-brand-mark" aria-hidden="true" />
-      <span>书香海安<small>HAIAN<br />LIBRARY</small></span>
+      <LibraryBrand />
       <aside>阅读让城市更美好</aside>
       <p className="lib-service-sketch-note">书卷常在<br />城市常新</p>
       <h1>借阅服务</h1>

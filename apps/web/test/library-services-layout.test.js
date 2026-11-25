@@ -11,11 +11,10 @@ const login = readFileSync(new URL('../src/modules/library/pages/LoginPage.jsx',
 test('服务页顶部使用独立建筑线稿并保留可编辑标题层', () => {
   assert.match(services, /service-library-sketch\.png/);
   assert.match(services, /className="lib-service-sketch"/);
-  assert.match(services, /className="lib-service-brand-mark"/);
+  assert.match(services, /<LibraryBrand \/>/);
   assert.match(css, /\.lib-service-sketch\s*\{[^}]*object-fit:\s*contain[^}]*opacity:/s);
   assert.match(css, /\.lib-services > \.lib-service-head\s*\{[^}]*max-width:\s*none[^}]*background-image:\s*none/s);
-  assert.match(css, /\.lib-service-brand-mark::after\s*\{[^}]*bottom:\s*5px[^}]*left:\s*10px[^}]*width:\s*7px/s);
-  assert.match(css, /\.lib-service-head h1\s*\{[^}]*margin:\s*14px 0 2px -32px[^}]*font-size:\s*42px/s);
+  assert.match(css, /\.lib-service-head h1\s*\{[^}]*margin:\s*var\(--mobile-space-16\) 0 var\(--mobile-space-4\)[^}]*font-size:\s*42px/s);
 });
 
 test('服务页借阅与预约区域按设计稿形成连续分隔式页面', () => {

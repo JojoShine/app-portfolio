@@ -13,6 +13,7 @@ test('生产环境资源遵循应用 API 前缀，不改写外部或已加前缀
   assert.equal(typeof module.resolveApiResourceUrl, 'function');
   for (const [input, expected] of [
     ['/api/quiz/assets/city', '/app-portfolio/api/quiz/assets/city'],
+    ['/api/quiz/assets/city?v=20261026-webp', '/app-portfolio/api/quiz/assets/city?v=20261026-webp'],
     ['/api/green-points/assets/cup', '/app-portfolio/api/green-points/assets/cup'],
     ['/app-portfolio/api/quiz/assets/city', '/app-portfolio/api/quiz/assets/city'],
     ['https://example.com/cup.png', 'https://example.com/cup.png'],

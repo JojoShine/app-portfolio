@@ -39,7 +39,7 @@ const CatalogPage = () => {
       setLoading(true);
       setError(null);
       const [applications, categories] = await Promise.all([appService.list(), categoryService.list()]);
-      setCatalog({ applications, categories });
+      setCatalog({ applications, categories: categories.filter((category) => applications.some((application) => application.categoryId === category.id)) });
     } catch (requestError) {
       setError(requestError);
     } finally {

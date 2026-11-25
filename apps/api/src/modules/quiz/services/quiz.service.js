@@ -2,7 +2,8 @@ const db = require('../../../config/database');
 const storage = require('../../../config/oss');
 const { ValidationError, NotFoundError, ConflictError } = require('../../../common/utils/error');
 
-const assetUrl = (id) => `/api/quiz/assets/${encodeURIComponent(id)}`;
+// 压缩版本使用新URL，避免继续命中浏览器中缓存一天的旧图片。
+const assetUrl = (id) => `/api/quiz/assets/${encodeURIComponent(id)}?v=20261026-webp`;
 const fail = (message) => { throw new ValidationError(message); };
 const includes = {
   questions: { orderBy: { position: 'asc' } },
@@ -10,10 +11,16 @@ const includes = {
   rankingEntries: true,
 };
 
-const syncTimeouts = (userId, now) => db.quizAttempt.updateMany({
-  where: { userId, status: 'active', deadline: { lte: now } },
-  data: { status: 'completed', finishedAt: now, reason: 'timeout' },
-});
+// 超时结束于每次答题自己的截止时间，同时纠正旧版延迟结算写入的异常时间。
+const syncTimeouts = (userId, now) => db.$executeRaw`
+  UPDATE quiz_attempts
+  SET status = 'completed', finished_at = deadline, reason = 'timeout'
+  WHERE user_id = ${userId}
+    AND (
+      (status = 'active' AND deadline <= ${now})
+      OR (status = 'completed' AND reason = 'timeout' AND finished_at > deadline)
+    )
+`;
 
 const score = (attempt, count) => Math.round(attempt.answers.filter((answer) => answer.correct).length * 100 / count);
 
@@ -62,6 +69,7 @@ const presentActivity = (activity, userId) => {
     end: activity.endsAt.getTime(),
     imageUrl: assetUrl(activity.imageAssetId),
     thumbnailUrl: assetUrl(activity.thumbnailAssetId),
+    recordThumbnailUrl: assetUrl(['city-home-integrated', 'science-home-approved', 'culture-home-approved', 'safety-home-approved'].includes(activity.thumbnailAssetId) ? `${activity.type}-mine-approved` : activity.thumbnailAssetId),
     attempt: attemptView,
     ranking: rows,
     questions: activity.questions.map((question) => {

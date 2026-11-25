@@ -5,8 +5,11 @@ import { useLibraryReadingSummary } from '../hooks/useReaderData';
 import { addReadingCheckIn } from '../services/library.service';
 import AssetImage from '../components/AssetImage';
 import LibraryDialog from '../components/LibraryDialog';
-import { PersonalPageHeader, PageState } from '../components/LibraryLayout';
+import { PageHeader, PageState } from '../components/LibraryLayout';
 
+import readingSpine from '../assets/reading-spine-approved.webp';
+
+const readingYear = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Shanghai' }).format(new Date());
 const recordDate = (value) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit' }).format(new Date(value)).split('/').reverse().join('.');
 
 export default function ReadingPlanPage() {
@@ -27,17 +30,20 @@ export default function ReadingPlanPage() {
   };
   const progress = Math.min(100, Math.max(0, Number(data?.progress) || 0));
   const records = data?.checkIns || [];
-  return <main className="lib-page lib-personal-subpage lib-reading">
-    <PersonalPageHeader title="阅读计划" />
+  return <main className="lib-page lib-reading">
+    <section className="lib-reading-hero">
+      <PageHeader title="阅读计划" action={<span className="lib-reading-brand"><b>书香海安</b><small>阅读让生活更美好</small></span>} />
+      <header className="lib-reading-masthead"><h2><em>{readingYear}</em> 海安共读计划</h2><p>在书中遇见更好的自己</p></header>
+    </section>
     <PageState {...query} onRetry={query.reload} />
     {data && <>
       <section className="lib-goal">
         <div><h2>今年读完 <em>{data.annualGoal}</em> 本</h2><p>已读 <strong>{data.finished}</strong> 本</p></div>
-        <div className="lib-bookshelf" role="img" aria-label={`年度目标 ${data.annualGoal} 本，已读 ${data.finished} 本`} style={{ gridTemplateColumns: `repeat(${Math.max(1, data.annualGoal)}, minmax(0, 1fr))` }}>{Array.from({ length: Math.max(0, data.annualGoal) }, (_, index) => <i key={index} className={index < data.finished ? 'is-read' : ''} />)}</div>
+        <div className="lib-bookshelf" role="img" aria-label={`年度目标 ${data.annualGoal} 本，已读 ${data.finished} 本`} style={{ gridTemplateColumns: `repeat(${Math.max(1, data.annualGoal)}, minmax(0, 1fr))` }}>{Array.from({ length: Math.max(0, data.annualGoal) }, (_, index) => <img key={index} src={readingSpine} alt="" aria-hidden="true" className={index < data.finished ? 'is-read' : 'is-unread'} />)}</div>
         <footer><span>连续阅读 <b>{data.streak}</b> 天</span><span>本月 <b>{data.monthly}</b> 本</span><span>今年剩余 <b>{Math.max(0, data.annualGoal - data.finished)}</b> 本</span></footer>
       </section>
       {data.current && <section className="lib-current-book">
-        <AssetImage remote={data.current.coverUrl} fallback="humanWorld" alt={`${data.current.title}封面`} />
+        <AssetImage remote={data.current.coverUrl} alt={`${data.current.title}封面`} />
         <div><h2>{data.current.title}</h2><p>{data.current.author} 著</p><blockquote>{data.current.description}</blockquote>
           <div className="lib-reading-progress"><progress value={progress} max="100" aria-label="当前书籍阅读进度" /><span>已读 <b>{progress}%</b></span></div>
           <button onClick={() => setDialog('checkin')}>今日打卡 <small>记录阅读时光</small></button>

@@ -4,7 +4,7 @@ import QRCode from 'qrcode';
 import { BellOutline, CalendarOutline, ContentOutline, DownOutline, FileOutline, HeartOutline, HistogramOutline, RightOutline, TeamOutline, UserOutline } from 'antd-mobile-icons';
 import useSessionStore from '../../../shared/auth/sessionStore';
 import { useLibraryProfile } from '../hooks/useReaderData';
-import { BottomNav, PageState } from '../components/LibraryLayout';
+import { BottomNav, LibraryBrand, PageState } from '../components/LibraryLayout';
 import LibraryDialog from '../components/LibraryDialog';
 import profileHeader from '../assets/profile-header.png';
 import profileReaderCard from '../assets/profile-reader-card.png';
@@ -48,9 +48,9 @@ export default function ProfilePage() {
       .catch(() => { if (active) setReaderCodeError('借阅码生成失败，请向工作人员出示读者证号。'); });
     return () => { active = false; };
   }, [readerCodeOpen, profile?.cardNumber]);
-  if (!hasReaderSession) return <main className="lib-page lib-profile"><header className="lib-profile-brand"><h1>书香海安</h1><p>登录后绑定读者证，使用借阅与预约服务</p></header><section className="lib-guest"><UserOutline /><h2>游客模式</h2><p>馆藏和活动可以直接浏览，办理业务时需要登录。</p><button onClick={() => navigate('/library/login')}>登录并绑定读者证</button></section><BottomNav /></main>;
+  if (!hasReaderSession) return <main className="lib-page lib-profile"><header className="lib-profile-brand"><LibraryBrand /><p>登录后绑定读者证，使用借阅与预约服务</p></header><section className="lib-guest"><UserOutline /><h2>游客模式</h2><p>馆藏和活动可以直接浏览，办理业务时需要登录。</p><button onClick={() => navigate('/library/login')}>登录并绑定读者证</button></section><BottomNav /></main>;
   return <main className="lib-page lib-profile" style={profileArtwork}>
-    <header className="lib-profile-brand"><h1>书香海安</h1><p>阅读，让江海更美好</p></header>
+    <header className="lib-profile-brand"><LibraryBrand /><p>阅读，让江海更美好</p></header>
     <PageState {...query} onRetry={query.reload} />
     {profile && <>
       <section className="lib-reader-card">

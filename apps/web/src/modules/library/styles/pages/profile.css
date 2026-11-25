@@ -12,11 +12,11 @@
   max-width: none;
   min-height: 112px;
   margin: 0 -14px;
-  padding: 31px 20px 18px;
+  padding: var(--mobile-space-16) var(--mobile-page-gutter);
   background: #f5f1e9 var(--profile-header-art, none) center bottom / 100% 100% no-repeat;
 }
 .lib-profile-brand h1 { font-size: 30px; line-height: 1.2; letter-spacing: .08em; }
-.lib-profile-brand p { margin: 7px 0 0; font-size: 12px; letter-spacing: .16em; }
+.lib-profile-brand > p { margin: var(--mobile-space-8) 0 0; font-family: var(--lib-font-sans); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); letter-spacing: normal; }
 .lib-profile-brand button { top: 23px; right: 17px; display: grid; gap: 2px; place-items: center; }
 .lib-profile-brand button svg { width: 22px; height: 22px; }
 .lib-profile-brand button small { font-size: 11px; }

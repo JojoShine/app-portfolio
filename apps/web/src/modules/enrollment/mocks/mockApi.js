@@ -47,6 +47,11 @@ const schools = schoolRows.map(([id, stage, category, name, address, scopeSummar
     dates: '8月1日—12月31日',
     registration: { startsAt: '2026-08-01T00:30:00.000Z', endsAt: '2026-12-31T10:00:00.000Z' },
     formRules: {
+      prefillFields: {
+        '201': ['guardianIsHouseholdHead', 'guardianIsPropertyOwner'], '202': ['guardianIsHouseholdHead'], '203': [],
+        '204': ['guardianIsHouseholdHead', 'guardianIsPropertyOwner'], '205': ['guardianIsHouseholdHead'], '206': [],
+        '207': ['guardianIsHouseholdHead', 'guardianIsPropertyOwner'], '208': ['guardianIsHouseholdHead'], '209': [],
+      }[id],
       verificationTypes,
       verificationItems: verificationTypes.map((type) => ({
         type,

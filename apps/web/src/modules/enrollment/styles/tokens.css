@@ -1,4 +1,6 @@
 .enrollment-app {
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
   --enroll-primary: #1767e8;
   --enroll-deep: #0f4fc2;
   --enroll-pale: #edf5ff;

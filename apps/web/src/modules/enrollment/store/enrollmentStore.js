@@ -13,6 +13,7 @@ if (typeof window !== 'undefined') {
 const useEnrollmentStore = create((set, get) => ({
   flow: { ...DEFAULT_FLOW },
   selectedSchool: null,
+  prefillSession: null,
   draft: createEmptyDraft(),
   originalDraft: createEmptyDraft(),
   application: null,
@@ -118,16 +119,15 @@ const useEnrollmentStore = create((set, get) => ({
         usage: property.usage || '',
         area: property.buildingArea ? String(property.buildingArea) : String(property.area || ''),
       }));
-      const property = draft.property.records[0];
-      draft.property.selectedPropertyId = property.id;
-      draft.property.ownerName = property.ownerName;
-      draft.property.ownerDocument = property.ownerDocument;
-      draft.property.relation = property.relation;
-      draft.property.certificateNumber = property.certificateNumber;
-      draft.property.address = property.address;
-      draft.property.usage = property.usage;
-      draft.property.area = property.area;
-      applyDepartmentFields('property', Object.fromEntries(Object.entries(property).filter(([key]) => key !== 'id')));
+      const property = draft.property.records.find((item) => item.id === serverData.property?.selectedPropertyId)
+        || (draft.property.records.length === 1 ? draft.property.records[0] : null);
+      if (property) {
+        draft.property.selectedPropertyId = property.id;
+        Object.entries(property).forEach(([key, value]) => {
+          if (key !== 'id' && !Object.hasOwn(serverData.property || {}, key)) draft.property[key] = value;
+        });
+        applyDepartmentFields('property', Object.fromEntries(Object.entries(property).filter(([key]) => key !== 'id')));
+      }
     }
     const social = verifiedData('social_security')?.records?.[0];
     if (social) {
@@ -247,6 +247,7 @@ const useEnrollmentStore = create((set, get) => ({
   })),
 
   resetDraft: () => set({
+    prefillSession: null,
     flow: { ...DEFAULT_FLOW },
     selectedSchool: null,
     draft: createEmptyDraft(),

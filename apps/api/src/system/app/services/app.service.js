@@ -5,6 +5,8 @@ const APP_INCLUDE = Object.freeze({
   category: { select: { id: true, name: true } },
 });
 
+const retiredPaths = ['/snap-report', '/talent', '/community-discussion', '/recruitment', '/transit-arrival', '/city-parking'];
+
 const toAppView = (record) => {
   if (!record || !Object.prototype.hasOwnProperty.call(record, 'category')) return record;
   const { category, ...app } = record;
@@ -13,6 +15,7 @@ const toAppView = (record) => {
 
 const getAllApps = async () => {
   const apps = await database.app.findMany({
+    where: { status: 'active', path: { notIn: retiredPaths } },
     include: APP_INCLUDE,
     orderBy: { sort: 'asc' },
   });
@@ -21,7 +24,7 @@ const getAllApps = async () => {
 
 const getAppsByCategory = async (categoryId) => {
   const apps = await database.app.findMany({
-    where: { categoryId },
+    where: { categoryId, status: 'active', path: { notIn: retiredPaths } },
     include: APP_INCLUDE,
     orderBy: { sort: 'asc' },
   });
@@ -33,7 +36,7 @@ const getAppDetail = async (appId) => {
     where: { id: appId },
     include: APP_INCLUDE,
   });
-  return toAppView(app);
+  return app && !retiredPaths.includes(app.path) ? toAppView(app) : null;
 };
 
 const createApp = (appData) => database.app.create({ data: appData });

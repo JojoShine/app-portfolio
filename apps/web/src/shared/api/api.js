@@ -41,12 +41,23 @@ api.interceptors.response.use(
   },
   async (error) => {
     if (error.response?.status === 401) {
-      useSessionStore.getState().clearSession();
+      const store = useSessionStore.getState();
       const config = error.config;
-      if (appConfig.publicDemo && config && !config.demoRetried && !config.url?.startsWith('/auth/')) {
-        config.demoRetried = true;
-        await ensurePublicDemoSession();
-        return api(config);
+      const canRetry = config && !config.sessionRetried && !config.demoRetried;
+      const failedAuthorization = config?.headers?.Authorization;
+      if (failedAuthorization && store.accessToken && failedAuthorization !== `Bearer ${store.accessToken}`) {
+        // 较早请求的401不能清掉并发请求刚恢复的新会话。
+        if (canRetry) { config.sessionRetried = true; return api(config); }
+      } else {
+        const user = store.user;
+        store.clearSession();
+        if (canRetry && !config.url?.startsWith('/auth/')
+          && (appConfig.publicDemo || (import.meta.env.DEV && appConfig.useMockApi))) {
+          config.sessionRetried = true;
+          if (appConfig.publicDemo) await ensurePublicDemoSession();
+          else await ensureDevelopmentSession(user);
+          return api(config);
+        }
       }
     }
     const payload = error.response?.data;
@@ -80,4 +91,20 @@ export const ensurePublicDemoSession = async () => {
       .finally(() => { demoSessionRequest = null; });
   }
   return demoSessionRequest;
+};
+
+let developmentSessionRequest;
+const ensureDevelopmentSession = (user) => {
+  if (!developmentSessionRequest) {
+    developmentSessionRequest = api.post('/auth/development-token', {
+      userId: user?.id || 'test-parent-001',
+      displayName: user?.displayName || '测试家长',
+      roles: user?.roles || ['parent'],
+      schoolIds: user?.schoolIds || [],
+    }, { networkOnly: true }).then((session) => {
+      useSessionStore.getState().setAccessToken(session.accessToken);
+      if (user) useSessionStore.getState().setUser(user);
+    }).finally(() => { developmentSessionRequest = null; });
+  }
+  return developmentSessionRequest;
 };

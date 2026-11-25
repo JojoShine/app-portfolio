@@ -19,9 +19,14 @@ function isolatedDatabase() {
         return row;
       },
       findMany: async ({where} = {}) => [...tables.get(model).values()].filter(row => Object.entries(where || {}).every(([key,value]) => row[key] === value)), upsert: async ({ where, update, create }) => {
-      assert.deepEqual(update, {}, `${model} 不应覆盖已有数据`);
       const table = tables.get(model);
       const key = JSON.stringify(where);
+      if (Object.keys(update).length) {
+        const allowed = { quizActivity: ['imageAssetId', 'thumbnailAssetId'], greenPointsAsset: ['objectKey', 'mimeType'], greenPointsProduct: ['name', 'imageAssetId', 'spec', 'description', 'usage'], greenPointsActivity: ['title', 'description', 'imageAssetId'] };
+        assert.ok(allowed[model]);
+        assert.ok(Object.keys(update).every((field) => allowed[model].includes(field)));
+        if (table.has(key)) Object.assign(table.get(key), structuredClone(update));
+      } else assert.deepEqual(update, {}, `${model} 不应覆盖已有数据`);
       if (!table.has(key)) table.set(key, structuredClone(create));
       return table.get(key);
     } };
@@ -85,21 +90,21 @@ for (const module of selectModules()) {
     if (module === 'enrollment') assert.equal(tables.get('enrollmentDepartmentRecord').size, 5);
     if (module === 'green-points') {
       assert.equal(tables.get('greenPointsProduct').size, 16);
-      assert.equal(tables.get('greenPointsAsset').size, 6);
-      assert.equal(uploads.length, 12);
+      assert.equal(tables.get('greenPointsAsset').size, 16);
+      assert.equal(uploads.length, 32);
       assert.deepEqual(uploads.slice(0, 2), [
-        { objectKey: 'green-points/cup.png', filename: 'cup.png', mimeType: 'image/png' },
-        { objectKey: 'green-points/bag.png', filename: 'bag.png', mimeType: 'image/png' },
+        { objectKey: 'green-points/cup-hero-approved.webp', filename: 'cup-hero-approved.webp', mimeType: 'image/webp' },
+        { objectKey: 'green-points/bag-approved.webp', filename: 'bag-approved.webp', mimeType: 'image/webp' },
       ]);
     }
     if (module === 'quiz') {
       assert.equal(tables.get('quizActivity').size, 4);
       assert.equal(tables.get('quizQuestion').size, 65);
-      assert.equal(tables.get('quizAsset').size, 6);
-      assert.equal(uploads.length, 12);
+      assert.equal(tables.get('quizAsset').size, 18);
+      assert.equal(uploads.length, 36);
       assert.deepEqual(uploads.slice(0, 2), [
-        { objectKey: 'quiz/city.png', filename: 'city.png', mimeType: 'image/png' },
-        { objectKey: 'quiz/topics.png', filename: 'topics.png', mimeType: 'image/png' },
+        { objectKey: 'quiz/city-sky.webp', filename: 'city-sky.webp', mimeType: 'image/webp' },
+        { objectKey: 'quiz/science-sky.webp', filename: 'science-sky.webp', mimeType: 'image/webp' },
       ]);
     }
     if (module === 'library') {
@@ -118,3 +123,61 @@ for (const module of selectModules()) {
     }
   });
 }
+
+test('答题插画升级只替换旧版默认图，保留自定义图片和活动内容', async () => {
+  const { database, tables } = isolatedDatabase();
+  const { store } = isolatedAssetStore();
+  await runSeeds(database, ['quiz'], { assetStore: store });
+  const activities = tables.get('quizActivity');
+  const city = activities.get(JSON.stringify({ id: 'city' }));
+  Object.assign(city, { imageAssetId: 'banner-city', thumbnailAssetId: 'city', title: '保留活动标题' });
+  const science = activities.get(JSON.stringify({ id: 'science' }));
+  Object.assign(science, { imageAssetId: 'user-poster', thumbnailAssetId: 'user-thumbnail' });
+  await runSeeds(database, ['quiz'], { assetStore: store });
+  assert.equal(city.imageAssetId, 'city-detail-approved');
+  assert.equal(city.thumbnailAssetId, 'city-home-integrated');
+  assert.equal(city.title, '保留活动标题');
+  assert.equal(science.imageAssetId, 'user-poster');
+  assert.equal(science.thumbnailAssetId, 'user-thumbnail');
+  Object.assign(city, { imageAssetId: 'city-approved', thumbnailAssetId: 'city-approved' });
+  await runSeeds(database, ['quiz'], { assetStore: store });
+  assert.equal(city.imageAssetId, 'city-detail-approved');
+  Object.assign(city, { imageAssetId: 'city-detail-sky' });
+  await runSeeds(database, ['quiz'], { assetStore: store });
+  assert.equal(city.imageAssetId, 'city-detail-approved');
+  assert.equal(city.thumbnailAssetId, 'city-home-integrated');
+  Object.assign(city, { thumbnailAssetId: 'city-home-approved' });
+  await runSeeds(database, ['quiz'], { assetStore: store });
+  assert.equal(city.thumbnailAssetId, 'city-home-integrated');
+  Object.assign(science, { imageAssetId: 'science-sky', thumbnailAssetId: 'science-sky' });
+  await runSeeds(database, ['quiz'], { assetStore: store });
+  assert.equal(science.imageAssetId, 'science-detail-approved');
+  assert.equal(science.thumbnailAssetId, 'science-home-approved');
+  for (const type of ['culture', 'safety']) {
+    const activity = activities.get(JSON.stringify({ id: type }));
+    Object.assign(activity, { imageAssetId: `${type}-sky` });
+  }
+  await runSeeds(database, ['quiz'], { assetStore: store });
+  for (const type of ['culture', 'safety']) {
+    assert.equal(activities.get(JSON.stringify({ id: type })).imageAssetId, `${type}-detail-approved`);
+  }
+});
+
+ test('商城升级同步旧版默认图片，保留实际库存与价格', async () => {
+  const { database, tables } = isolatedDatabase();
+  await runSeeds(database, ['green-points'], { assetStore: isolatedAssetStore().store });
+  const cup = tables.get('greenPointsAsset').get(JSON.stringify({ id: 'cup' }));
+  const product = tables.get('greenPointsProduct').get(JSON.stringify({ id: 'cup-set' }));
+  const activity = tables.get('greenPointsActivity').get(JSON.stringify({ id: 'bonus' }));
+  Object.assign(cup, { objectKey: 'green-points/cup.png', mimeType: 'image/png' });
+  Object.assign(product, { imageAssetId: 'cup', stock: 1, price: 999 });
+  Object.assign(activity, { imageAssetId: 'park', bonus: 42 });
+  await runSeeds(database, ['green-points'], { assetStore: isolatedAssetStore().store });
+  assert.equal(cup.objectKey, 'green-points/cup-hero-approved.webp');
+  assert.equal(cup.mimeType, 'image/webp');
+  assert.equal(product.imageAssetId, 'cup-set');
+  assert.equal(product.stock, 1);
+  assert.equal(product.price, 999);
+  assert.equal(activity.imageAssetId, 'activity-checkin');
+  assert.equal(activity.bonus, 42);
+});

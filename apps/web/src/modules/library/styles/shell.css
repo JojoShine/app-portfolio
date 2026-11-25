@@ -30,3 +30,10 @@
 .lib-error { padding: 36px 20px; text-align: center; }
 .lib-error p { color: #923d34; }
 .lib-error button { padding: 0 20px; color: var(--lib-red); border: 1px solid var(--lib-red); border-radius: 10px; }
+
+/* One brand signature for the five primary tabs. */
+.library-app .lib-page .lib-brand { position: relative; z-index: 2; display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: center; gap: var(--mobile-space-12); min-width: min(100%,10rem); color: var(--lib-ink); }
+.library-app .lib-page .lib-brand-mark { display: block; width: 14px; height: 40px; background: var(--lib-red); border-right: 3px solid var(--lib-paper); box-shadow: 5px 0 var(--lib-red); }
+.library-app .lib-page .lib-brand-copy { display: block; min-width: 0; }
+.library-app .lib-page .lib-brand strong { display: block; margin: 0; font-family: var(--lib-font-serif); font-size: var(--mobile-font-hero); line-height: var(--mobile-leading-hero); font-weight: 600; letter-spacing: normal; overflow-wrap: anywhere; }
+.library-app .lib-page .lib-brand small { display: block; margin: 0; color: var(--lib-ink); font-family: var(--lib-font-sans); font-size: var(--mobile-font-caption); line-height: var(--mobile-leading-caption); font-weight: 400; letter-spacing: .12em; overflow-wrap: anywhere; }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Arrow, Header, Icon, ProductArt, Rules, Tabs, Empty } from '../components/UI';
-import { useMallContext, dateText, shortDate, statuses } from '../components/MallContext';
+import { Arrow, Header, Icon, Tabs, Empty } from '../components/UI';
+import { useMallContext, dateText } from '../components/MallContext';
+import homeBanner from '../assets/home-editorial-approved.webp';
 import { checkIn } from '../services/account.service';
 import { checkInSummary } from '../utils/rules';
 export function CheckInPage() {
@@ -35,9 +36,10 @@ export function CheckInPage() {
 <Header title="每日签到" />
 <div className="gp-check-hero">
 <div>
-<span>可用积分</span>
-<strong>{data.balance.toLocaleString()}</strong>
+<span>我的可用积分</span>
+<strong>{data.balance.toLocaleString()} <small>积分</small></strong>
 </div>
+<Link to="/green-points/points"><Icon name="record" />积分明细<Arrow /></Link>
 </div>
 </div>
 <div className="gp-content">
@@ -50,22 +52,22 @@ export function CheckInPage() {
             const done = i < position;
             const active = !signed && i === position;
             return <div key={i} className={active ? 'today' : done ? 'done' : ''}>
-<span>第{i + 1}天</span>
 <Icon name={done ? 'check' : active ? 'calendar' : 'gift'} />
-<strong>{active ? '今日未签' : '+10'}</strong>{i === 6 && <b>额外+30</b>}<small>{shortDate(Date.now() + (i - position + (signed ? 1 : 0)) * 86400000)}</small>
+<span>第{i + 1}天</span>
+<strong>{active ? <>今日<span className="gp-day-reward">未签</span></> : <>{i === 6 && '额外'}<span className="gp-day-reward">{i === 6 ? '+30积分' : '+10积分'}</span></>}</strong>
 </div>;
           })}</div>
 <button className={`gp-button${signed ? ' gp-signed' : ''}`} disabled={signed || busy} onClick={handle}>{busy ? '领取中…' : signed ? '今日已签到' : '立即签到'}</button>
-<p className="gp-footnote">{signed ? '今日奖励已到账，明天再来吧' : `基础10积分 + 活动加赠${bonus}积分，今日共${reward}积分`}</p>{message && <p role="status" className="gp-feedback">{message}</p>}</section>{bonus > 0 && <Link className="gp-bonus" to="/green-points/activities/bonus">
+<p className="gp-footnote">{signed ? '今日奖励已到账，明天再来吧' : `基础10积分 + 活动加赠${bonus}积分，今日共${reward}积分`}</p>{message && <p role="status" className="gp-feedback">{message}</p>}{bonus > 0 && <Link className="gp-bonus" to="/green-points/activities/bonus">
 <Icon name="gift" />
 <div>
 <h3>签到加赠进行中</h3>
 <span>今日签到额外 +{bonus}积分</span>
 </div>
 <span>查看活动<Arrow /></span>
-</Link>}<section className="gp-panel">
+</Link>}</section><section className="gp-panel">
 <h2>签到规则</h2>
-<Rules items={['每日签到获得10积分', '每连续7天额外奖励30积分', '漏签后重新累计，不支持补签', '活动加赠与日常奖励叠加']} />
+<div className="gp-check-rules">{[['calendar','每日签到','获得10积分'],['gift','连续7天','额外获得30积分'],['clock','漏签后','重新累计天数'],['help','不支持补签','请按时签到']].map(([icon,title,detail])=><div key={title}><Icon name={icon} /><b>{title}</b><span>{detail}</span></div>)}</div>
 </section>
 <section className="gp-panel">
 <div className="gp-section-heading">
@@ -90,17 +92,17 @@ export function PointsPage() {
 <div className="gp-content">
 <section className="gp-balance">
 <div>
-<span>可用积分</span>
-<strong>{data.balance.toLocaleString()}</strong>
+<span>我的可用积分</span>
+<strong>{data.balance.toLocaleString()} <small>积分</small></strong>
 </div>
-<Icon />
+<Icon name="record" />
 </section>
 <Tabs items={['全部', '收入', '支出']} value={filter} onChange={f => {
         setFilter(f);
         setLimit(20);
       }} />
 <section className="gp-panel">{records.slice(0, limit).map(r => <div className="gp-ledger" key={r.id}>
-<div>{r.orderId ? <Link to={`/green-points/orders/${r.orderId}`}>{r.title}<Arrow /></Link> : <h3>{r.title}</h3>}<small>{dateText(r.time)}</small>
+<span className="gp-ledger-icon"><Icon name={r.orderId ? 'bag' : r.title.startsWith('每日签到') ? 'calendar' : 'gift'} /></span><div>{r.orderId ? <Link to={`/green-points/orders/${r.orderId}`}>{r.title}<Arrow /></Link> : <h3>{r.title}</h3>}<small>{dateText(r.time)}</small>
 </div>
 <strong className={r.amount < 0 ? 'debit' : ''}>{r.amount > 0 ? '+' : ''}{r.amount}</strong>
 </div>)}{!records.length && <Empty text="暂无积分记录" />}</section>{records.length > limit && <button className="gp-button gp-outline" onClick={() => setLimit(limit + 20)}>加载更多</button>}<p className="gp-footnote">绿色行为奖励由城市服务记录同步展示</p>
@@ -111,7 +113,6 @@ export function MePage() {
   const { data } = useMallContext();
   const { signed } = checkInSummary(data);
   const pendingCount = data.orders.filter(o => ['pending', 'shipping', 'available'].includes(o.status)).length;
-  const recentOrder = data.orders.reduce((latest, order) => !latest || order.time > latest.time ? order : latest, null);
   return <>
     <Header title="我的" />
     <div className="gp-content gp-me-page">
@@ -121,26 +122,29 @@ export function MePage() {
         <Link className="gp-me-checkin" to="/green-points/check-in"><Icon name={signed ? 'check' : 'calendar'} />{signed ? '已签到' : '去签到'}</Link>
       </section>
       <section className="gp-me-wallet" aria-label="我的资产">
-        <Link className="gp-me-points" to="/green-points/points"><div><span>我的可用积分</span><strong>{data.balance.toLocaleString()}<small>积分</small></strong><p>积攒生活的小美好</p></div><span>积分明细<Arrow /></span></Link>
+        <Link className="gp-me-points" to="/green-points/points"><div><span>我的可用积分</span><strong>{data.balance.toLocaleString()}<small>积分</small></strong></div><span>积分明细<Arrow /></span></Link>
         <div className="gp-member-stats">{[['我的券包', data.wallet.filter(c => !c.usedBy && c.expiresAt > Date.now()).length, 'coupons?tab=wallet'], ['我的收藏', data.favorites.length, 'collection'], ['浏览足迹', data.history.length, 'collection?type=history']].map(([label, count, path]) => <Link key={label} to={`/green-points/${path}`}><strong>{count}</strong><span>{label}</span></Link>)}</div>
       </section>
       <section className="gp-panel gp-me-orders">
         <div className="gp-section-heading"><h2>我的兑换</h2><Link to="/green-points/orders">全部订单<Arrow /></Link></div>
         <div className="gp-order-shortcuts">{[['待提货', 'pending', 'gift'], ['待收货', 'shipping', 'building'], ['待使用', 'available', 'ticket'], ['已完成', 'completed', 'check']].map(([label, status, icon]) => <Link key={status} to={`/green-points/orders?status=${label}`}><span className="gp-me-order-icon"><Icon name={icon} /><b>{data.orders.filter(o => o.status === status).length}</b></span><span>{label}</span></Link>)}</div>
         <Link className="gp-me-reminder" to="/green-points/orders"><Icon name="clock" /><span>{pendingCount ? `有 ${pendingCount} 笔兑换待领取、收货或使用` : '好物兑换后，可在这里查看进度'}</span><Arrow /></Link>
-        {recentOrder && <Link className="gp-me-recent" to={`/green-points/orders/${recentOrder.id}`}><ProductArt product={recentOrder.product} className="gp-me-recent-art" /><div><small>最近兑换 · {shortDate(recentOrder.time)}</small><h3>{recentOrder.product.name}</h3><span>{recentOrder.total} 积分 · {statuses[recentOrder.status]}</span></div><Arrow /></Link>}
       </section>
       <section className="gp-panel gp-me-services"><div className="gp-section-heading"><h2>我的服务</h2><span>兑换前后，都有照应</span></div><div className="gp-me-service-grid">{[['pin', '收货地址', '管理配送信息', 'addresses'], ['tag', '领券中心', '兑换好物更划算', 'coupons'], ['support', '客服与售后', '问题反馈与记录', 'support'], ['calendar', '每日签到', signed ? '今日已签到' : '积攒每日小奖励', 'check-in'], ['record', '积分明细', '查看积分收支', 'points'], ['leaf', '规则与帮助', '了解兑换与使用', 'help']].map(([icon, label, detail, path]) => <Link key={path} to={`/green-points/${path}`}><span className="gp-me-service-icon"><Icon name={icon} /></span><div><b>{label}</b><small>{detail}</small></div><Arrow /></Link>)}</div></section>
-      <p className="gp-footnote gp-me-signature"><Icon name="leaf" />青禾好物 · 让每一分都有好去处</p>
+      <Link className="gp-editorial-banner gp-me-banner" to="/green-points/products"><img src={homeBanner} alt="" /><div><h2>青禾好物</h2><p>让每一分都有好去处</p></div></Link>
     </div>
   </>;
 }
 export function HelpPage() {
   return <>
 <Header title="规则与帮助" />
-<div className="gp-content">{[['积分与签到', ['积分只能用于兑换，不涉及现金', '每天签到获得10积分，连续7天额外30积分', '漏签重新累计，不支持补签；活动加赠可叠加']], ['配送到家', ['实物可选择免运费配送或定点自提', '配送订单可在7天内模拟完成收货，逾期关闭退还实扣积分', '当前为演示体验，不会发出真实包裹']], ['抵扣券与售后', ['每笔订单限用一张抵扣券，满足门槛后扣减所需积分', '取消实物订单退回实扣积分及抵扣券，券有效期不延长', '可从订单详情提交售后问题，反馈会保存到服务端']], ['实物兑换与自提', ['每件商品绑定固定提货点，请提前查看开放时间', '兑换后7天内到店出示提货码或二维码', '提货前可取消，逾期自动关闭并退还积分']], ['虚拟权益使用', ['兑换后即发放演示兑换码，30天内有效', '使用前请核对适用范围，每码限用一次', '发放后不可取消，过期不退积分']], ['演示体验', ['可模拟完成提货或使用虚拟权益', '签到、积分及订单记录均保存在服务端', '再次进入应用仍可继续查看历史记录']]].map(([title, items]) => <section className="gp-panel" key={title}>
-<h2>{title}</h2>
-<Rules items={items} />
-</section>)}</div>
+<div className="gp-content"><section className="gp-help-intro"><Icon name="help" /><div><h2>兑换前，先了解这些</h2><p>帮助你更好地使用青禾 · 积分商城</p></div></section>{[
+  ['积分与签到', 'calendar', '积分仅用于兑换，不涉及现金；每日签到可获得10积分，连续7天额外获得30积分；漏签后将重新累计。'],
+  ['配送到家', 'building', '实物支持免运费配送或定点自提；当前为演示体验，不发出真实包裹。配送订单7天内可模拟收货，逾期关闭退还实扣积分。'],
+  ['抵扣券与售后', 'ticket', '每笔订单限用一张抵扣券；取消实物订单将退回实扣积分及已使用的券，券的有效期不延长。'],
+  ['实物兑换与自提', 'bag', '实物商品绑定固定提货点；7天内凭提货码领取；在提货前可取消订单，逾期自动退还积分。'],
+  ['虚拟权益使用', 'ticket', '虚拟权益自发放之日起30天内有效；每个兑换码仅限使用一次；发放后不可取消，过期不退积分。'],
+  ['演示体验', 'record', '当前为演示体验，签到、积分及订单记录可继续查看，便于体验完整功能流程。'],
+].map(([title, icon, content], index) => <section className="gp-help-section" key={title}><h2><span>{index + 1}</span>{title}</h2><div><Icon name={icon} /><p>{content}</p></div></section>)}<Link className="gp-order-support" to="/green-points/support"><Icon name="support" />联系客服 / 申请售后<Arrow /></Link></div>
 </>;
 }

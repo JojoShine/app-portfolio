@@ -17,12 +17,20 @@ for (const name of ['library', 'green-points', 'quiz']) {
     }
     assert.ok(uploads.length > 0);
     const records = new Map();
-    const database = new Proxy({}, { get: (_, model) => ({ upsert: async ({create}) => {
+    const database = new Proxy({}, { get: (_, model) => ({ findUnique: async () => null, upsert: async ({create}) => {
       if (!records.has(model)) records.set(model, []);
       records.get(model).push(create);
       return create;
     } }) });
     await require(`../prisma/seed/${name}`).seedData(database);
+    if (name === 'green-points') {
+      const catalog = records.get('greenPointsProduct');
+      const byId = new Map(catalog.map(row => [row.id, row]));
+      // 不同商品不得再共用旧的杯子/通用绿券图片。
+      assert.notEqual(byId.get('cup').imageAssetId, byId.get('cup-set').imageAssetId);
+      assert.notEqual(byId.get('coffee').imageAssetId, byId.get('tea').imageAssetId);
+      assert.notEqual(byId.get('tea').imageAssetId, byId.get('bakery').imageAssetId);
+    }
     if (name === 'library') {
       for (const model of ['libraryBranch','libraryBook','libraryEvent']) {
         for (const row of records.get(model)) assert.ok(uploads.includes(row.imagePath || row.coverPath), `${model} 的图片未初始化`);

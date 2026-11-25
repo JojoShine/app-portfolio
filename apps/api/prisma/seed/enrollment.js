@@ -90,7 +90,19 @@ async function seedEnrollment(prisma) {
         },
       ],
     };
-    const formRules = { verificationTypes, materialItems, ...(verificationTypes.includes('parents_no_property') ? { parentsNoPropertyRequiredWhenGrandparentProperty: true } : {}) };
+    // Demo display rules are explicit per school, independent of queried data sources.
+    const prefillFields = {
+      '201': ['guardianIsHouseholdHead', 'guardianIsPropertyOwner'],
+      '202': ['guardianIsHouseholdHead'],
+      '203': [],
+      '204': ['guardianIsHouseholdHead', 'guardianIsPropertyOwner'],
+      '205': ['guardianIsHouseholdHead'],
+      '206': [],
+      '207': ['guardianIsHouseholdHead', 'guardianIsPropertyOwner'],
+      '208': ['guardianIsHouseholdHead'],
+      '209': [],
+    }[suffix];
+    const formRules = { verificationTypes, materialItems, prefillFields, ...(verificationTypes.includes('parents_no_property') ? { parentsNoPropertyRequiredWhenGrandparentProperty: true } : {}) };
     const data = { seasonId: season.id, stage, category, name, address, scopeSummary, policyTitle, policyVersion: '2026-v1', policyContent, formRules, active: true, sort: 1 };
     await prisma.enrollmentSchool.upsert({ where: { id }, update: {}, create: { id, ...data } });
   }

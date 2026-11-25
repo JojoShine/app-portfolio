@@ -41,7 +41,7 @@ export function SupportForm({ orders, initialOrderId, onSubmit }) {
         <span className="gp-support-count">{description.length} / 500</span>
       </label>
       <Button block color="primary" type="submit" loading={busy} disabled={busy || description.trim().length < 10}>提交反馈</Button>
-      <p className="gp-support-demo"><Icon name="shield" />演示反馈仅保存在当前浏览器，不发送至真实客服。</p>
+      <p className="gp-support-demo">演示反馈，不会联系真实客服。</p>
     </form>
     <Popup visible={Boolean(field)} position="bottom" closeOnMaskClick showCloseButton destroyOnClose onClose={() => setField(null)} bodyClassName="gp-filter-sheet gp-support-sheet" getContainer={() => document.querySelector('.gp-app')}>
       {field && <section role="dialog" aria-modal="true" aria-label={field === 'kind' ? '选择问题类型' : '选择关联订单'}>

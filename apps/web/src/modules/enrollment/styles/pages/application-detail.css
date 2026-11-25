@@ -1,36 +1,36 @@
-.detail-status { position: relative; display: flex; min-height: 142px; align-items: center; gap: 18px; overflow: hidden; padding: 22px; color: var(--enroll-success); background: #edf9f3; border: 1px solid #bce1cf; border-radius: var(--enroll-radius-14); }
+.detail-status { position: relative; display: flex; min-height: 142px; align-items: center; gap: var(--mobile-space-16); overflow: hidden; padding: var(--mobile-space-20); color: var(--enroll-success); background: #edf9f3; border: 1px solid #bce1cf; border-radius: var(--enroll-radius-14); }
 .detail-status > svg { flex: 0 0 auto; font-size: 54px; }
-.detail-status h1 { margin: 0; font-size: 24px; }
-.detail-status p { margin: 6px 0; color: #536b61; }
-.detail-status strong { color: #ef7a1c; font-size: 14px; }
-.detail-status > span { position: absolute; top: 14px; right: 14px; font-size: 12px; }
+.detail-status h1 { margin: 0; font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); }
+.detail-status p { margin: var(--mobile-space-4) 0; color: #536b61; }
+.detail-status strong { color: #ef7a1c; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.detail-status > span { position: absolute; top: 14px; right: 14px; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .detail-status--warning { color: var(--enroll-warning); background: #fff8ea; border-color: #efd7aa; }
 .detail-status--danger { color: var(--enroll-danger); background: #fff3f3; border-color: #efc8c8; }
 .detail-status--draft,
 .detail-status--reviewing { color: #3474c9; background: #f1f6fc; border-color: #cfdded; }
 .application-detail-page .detail-status.detail-status--draft h1 {
-  font-size: 16px;
-  line-height: 22px;
+  font-size: var(--mobile-font-page);
+  line-height: var(--mobile-leading-page);
 }
 .application-detail-page .detail-status--draft p { color: #62728a; }
 .detail-link-list { overflow: hidden; background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: 13px; }
-.detail-link-list button { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 10px; padding: 0 14px; background: none; border: 0; border-bottom: 1px solid var(--enroll-line); }
+.detail-link-list button { display: flex; width: 100%; min-height: 52px; align-items: center; gap: var(--mobile-space-8); padding: 0 var(--mobile-space-12); background: none; border: 0; border-bottom: 1px solid var(--enroll-line); }
 .detail-link-list button:last-child { border-bottom: 0; }
 .detail-link-list button > svg { color: var(--enroll-primary); }
 .detail-link-list button span { display: flex; margin-left: auto; align-items: center; color: var(--enroll-primary); }
-.review-record-list { display: grid; gap: 8px; padding: 8px; background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: 13px; }
-.review-record { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px; background: #f8f9fc; border-radius: 9px; }
+.review-record-list { display: grid; gap: var(--mobile-space-8); padding: var(--mobile-space-8); background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: 13px; }
+.review-record { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--mobile-space-12); padding: var(--mobile-space-12); background: #f8f9fc; border-radius: 9px; }
 .review-record strong,
 .review-record small { display: block; }
-.review-record small { margin-top: 4px; color: var(--enroll-muted); }
-.review-record time { color: var(--enroll-muted); font-size: 12px; white-space: nowrap; }
+.review-record small { margin-top: var(--mobile-space-4); color: var(--enroll-muted); }
+.review-record time { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); white-space: nowrap; }
 .review-record--warning strong { color: var(--enroll-warning); }
 .review-record--primary strong { color: var(--enroll-primary); }
 .review-record--success strong { color: var(--enroll-success); }
 
-.application-detail-page .enrollment-content { padding: 15px 16px 27px; }
-.detail-status { min-height: 121px; padding: 17px 16px; border-radius: 9px; }
-.detail-status h1 { font-size: 23px; }
+.application-detail-page .enrollment-content { padding: var(--mobile-space-16) var(--mobile-space-16) var(--mobile-space-24); }
+.detail-status { min-height: 121px; padding: var(--mobile-space-16) var(--mobile-space-16); border-radius: 9px; }
+.detail-status h1 { font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); }
 .detail-link-list button { min-height: 50px; }
 
 .application-detail-page .detail-status::after {
@@ -46,8 +46,8 @@
 .application-detail-page .detail-status > * { position: relative; z-index: 1; }
 .application-detail-page .detail-status {
   min-height: 94px;
-  padding: 13px 15px;
-  gap: 12px;
+  padding: var(--mobile-space-12) var(--mobile-space-16);
+  gap: var(--mobile-space-12);
 }
 .application-detail-page .detail-status > svg { font-size: 42px; }
 .application-detail-page .detail-status__stamp {
@@ -75,112 +75,115 @@
 .application-detail-page .detail-status__stamp b {
   position: relative;
   z-index: 1;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 20px;
+  font-size: var(--mobile-font-body);
+  font-weight: var(--mobile-weight-bold);
+  line-height: var(--mobile-leading-body);
   letter-spacing: 1px;
 }
 .application-detail-page .detail-status__stamp i {
   position: relative;
   z-index: 1;
-  margin-top: 1px;
-  font-size: 8px;
+  margin-top: var(--mobile-space-2);
+  font-size: var(--mobile-font-caption);
+  line-height: var(--mobile-leading-caption);
   font-style: normal;
-  font-weight: 600;
+  font-weight: var(--mobile-weight-semibold);
   letter-spacing: 1px;
 }
 .application-detail-page .detail-status h1 {
-  font-size: 21px;
-  line-height: 28px;
+  font-size: var(--mobile-font-page);
+  line-height: var(--mobile-leading-page);
 }
 .application-detail-page .detail-status p {
-  margin-top: 3px;
-  font-size: 13px;
-  line-height: 19px;
+  margin-top: var(--mobile-space-2);
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .application-detail-page .detail-status strong {
   display: block;
-  margin-top: 2px;
-  font-size: 13px;
-  line-height: 18px;
+  margin-top: var(--mobile-space-2);
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 
 .application-detail-page .enrollment-content {
-  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  padding: var(--mobile-space-16) var(--mobile-space-16) calc(var(--mobile-space-32) + env(safe-area-inset-bottom));
 }
 .application-detail-page .detail-status h1 {
-  font-size: 23px;
-  line-height: 31px;
+  font-size: var(--mobile-font-page);
+  line-height: var(--mobile-leading-page);
 }
 .application-detail-page .detail-status p {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 21px;
+  margin: var(--mobile-space-4) 0 0;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .application-detail-page .student-application-card {
   min-height: 122px;
-  margin-top: 12px;
+  margin-top: var(--mobile-space-12);
   border-radius: var(--enroll-radius-12);
 }
 .application-detail-page .student-application-card .adm-card-body {
   width: 100%;
-  padding: 15px 16px;
+  padding: var(--mobile-space-16) var(--mobile-space-16);
 }
 .application-detail-page .student-application-card h2 {
-  margin: 0 0 5px;
+  margin: 0 0 var(--mobile-space-4);
   color: #0d1931;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 27px;
+  font-size: var(--mobile-font-section);
+  font-weight: var(--mobile-weight-bold);
+  line-height: var(--mobile-leading-section);
 }
 .application-detail-page .student-application-card p {
-  margin: 2px 0;
+  margin: var(--mobile-space-2) 0;
   color: #586983;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .application-detail-page .student-application-card small {
   display: block;
-  margin-top: 5px;
+  margin-top: var(--mobile-space-4);
   overflow: hidden;
   color: #65748d;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.application-detail-page .enrollment-section-title { margin: 23px 0 13px; }
-.application-detail-page .enrollment-section-title h2 { font-size: 18px; }
+.application-detail-page .enrollment-section-title { margin: var(--mobile-space-24) 0 var(--mobile-space-12); }
+.application-detail-page .enrollment-section-title h2 { font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); }
 .application-detail-page .detail-link-list button {
   min-height: 52px;
-  padding: 0 15px;
-  font-size: 15px;
+  padding: 0 var(--mobile-space-16);
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
 }
-.application-detail-page .detail-link-list button span { font-size: 13px; }
+.application-detail-page .detail-link-list button span { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 .application-detail-page .review-summary-card { min-height: 62px; }
 .application-detail-page .review-summary-card .adm-card-body {
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 9px;
-  padding: 15px;
+  gap: var(--mobile-space-8);
+  padding: var(--mobile-space-16);
 }
-.application-detail-page .review-summary-card strong { font-size: 15px; }
+.application-detail-page .review-summary-card strong { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .application-detail-page .review-summary-card span {
   min-width: 0;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   text-align: right;
 }
-.application-detail-page .review-summary-card + .compact-notice { margin-top: 14px; }
+.application-detail-page .review-summary-card + .compact-notice { margin-top: var(--mobile-space-12); }
 .application-detail-actions {
   display: grid;
-  gap: 12px;
-  margin-top: 20px;
+  gap: var(--mobile-space-12);
+  margin-top: var(--mobile-space-20);
 }
 .application-detail-actions .adm-button {
   min-height: 48px;
-  font-size: 16px;
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
   border-radius: 9px;
 }
 .application-detail-actions .delete-application-btn {
@@ -204,7 +207,7 @@
 }
 .application-detail-page .detail-status > * { position: relative; z-index: 1; }
 
-.detail-status { min-height: 138px; padding: 20px; border-radius: var(--enroll-radius-12); }
+.detail-status { min-height: 138px; padding: var(--mobile-space-20); border-radius: var(--enroll-radius-12); }
 .detail-link-list,
 .review-record-list { border-radius: 11px; }
 .application-detail-page .detail-status::after {
@@ -218,3 +221,20 @@
   mask-image: linear-gradient(to right, transparent, #000 42%);
 }
 .application-detail-page .detail-status > * { position: relative; z-index: 1; }
+.application-detail-page.edit-page--paper::before { display: none; }
+.application-detail-page.edit-page--paper .enrollment-content { padding: var(--mobile-space-16) var(--mobile-space-20) var(--mobile-space-24); }
+.application-detail-page.edit-page--paper .detail-status { min-height: 110px; color: #527d70; background: #eef4e9; border-color: #d6e2d5; }
+.application-detail-page.edit-page--paper .detail-status::after { display: none; }
+.application-detail-page.edit-page--paper .detail-status h1 { font: 700 var(--mobile-font-page)/var(--mobile-leading-page) "Songti SC", "STSong", "SimSun", serif; }
+.application-detail-page.edit-page--paper .detail-status--danger { color: #a65c56; background: #faf0ec; }
+.application-detail-page.edit-page--paper .detail-status--warning { color: #a87838; background: #f9f4e9; }
+.application-detail-page.edit-page--paper .detail-status__stamp { transform: none; border-width: 1px; }
+.application-detail-page.edit-page--paper .detail-status__stamp::before { display: none; }
+.application-detail-page.edit-page--paper .student-application-card { border-color: #dce5df; box-shadow: none; }
+.application-detail-page.edit-page--paper .student-application-card__avatar { color: #527d70; background: #edf3e9; box-shadow: none; border-radius: 10px; }
+.application-detail-page.edit-page--paper .student-application-card small { white-space: normal; overflow-wrap: anywhere; }
+.application-detail-page.edit-page--paper .review-summary-card { border: 1px solid #dce5df; border-radius: 9px; }
+.application-detail-page.edit-page--paper .review-summary-card .adm-card-body { display: grid; grid-template-columns: 22px minmax(0, 1fr); color: #527d70; }
+.application-detail-page.edit-page--paper .review-summary-card span { grid-column: 2; text-align: left; color: #708493; }
+.application-detail-page.edit-page--paper .offline-arrangement p { display: flex; flex-direction: column; gap: var(--mobile-space-4); }
+.application-detail-page.edit-page--paper .application-detail-actions .delete-application-btn { color: #94736b; border-color: #d9c9c1; }

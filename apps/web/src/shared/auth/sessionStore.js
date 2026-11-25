@@ -27,13 +27,9 @@ const writeSession = (session) => {
 };
 
 const initialSession = readSession();
-const defaultMockSession = import.meta.env.VITE_USE_MOCK_API !== 'false'
-  ? { accessToken: 'mock-parent-access-token', user: null }
-  : null;
 const hostAccessToken = readHostAccessToken();
 const resolvedInitialSession = initialSession
-  || (hostAccessToken ? { accessToken: hostAccessToken, user: null } : null)
-  || defaultMockSession;
+  || (hostAccessToken ? { accessToken: hostAccessToken, user: null } : null);
 
 const useSessionStore = create((set, get) => ({
   accessToken: resolvedInitialSession?.accessToken || null,

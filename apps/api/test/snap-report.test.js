@@ -21,7 +21,18 @@ test('随手拍允许不含城市名的手填地址，拒绝空地址、重复�
   assert.equal(validation.analysisResult({ severity: '不知道', category: '未知' }).severity, '');
 });
 
-test('真实上传、识别适配、幂等提交、跨用户隔离及记录刷新', async (t) => {
+test('随手拍下架后不再暴露上报、上传、识别与位置接口', async (t) => {
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/api/snap-report`;
+  for (const [method, path] of [['GET', '/reports'], ['POST', '/reports'], ['POST', '/photos'], ['POST', '/analyses'], ['GET', '/locations/search']]) {
+    const response = await fetch(`${base}${path}`, { method });
+    assert.equal(response.status, 404, `${method} ${path} 应已下架`);
+  }
+});
+
+test('真实上传、识别适配、幂等提交、跨用户隔离及记录刷新', { skip: '随手拍已下架，保留原功能测试供恢复时使用' }, async (t) => {
   require('../test-support/storage')(t);
   const server = app.listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));

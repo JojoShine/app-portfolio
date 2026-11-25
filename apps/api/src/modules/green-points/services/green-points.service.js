@@ -5,7 +5,7 @@ const { ValidationError, NotFoundError, ConflictError } = require('../../../comm
 
 const DAY = 86400000;
 const dayKey = (time) => new Date(time + 8 * 3600000).toISOString().slice(0, 10);
-const assetUrl = (id) => `/api/green-points/assets/${encodeURIComponent(id)}`;
+const assetUrl = (id, version) => `/api/green-points/assets/${encodeURIComponent(id)}${version ? `?v=${version.getTime()}` : ''}`;
 const fail = (message) => { throw new ValidationError(message); };
 
 const initialState = (now, settings) => ({
@@ -19,20 +19,22 @@ const initialState = (now, settings) => ({
 });
 
 const catalog = async (client = db) => {
-  const [products, coupons, activities, config] = await Promise.all([
+  const [products, coupons, activities, config, assets] = await Promise.all([
     client.greenPointsProduct.findMany({ where: { active: true }, orderBy: { sort: 'asc' } }),
     client.greenPointsCoupon.findMany({ where: { active: true }, orderBy: { sort: 'asc' } }),
     client.greenPointsActivity.findMany({ where: { active: true }, orderBy: { sort: 'asc' } }),
     client.greenPointsConfig.findUnique({ where: { id: 'default' } }),
+    client.greenPointsAsset.findMany({ select: { id: true, updatedAt: true } }),
   ]);
+  const imageVersions = new Map(assets.map(asset => [asset.id, asset.updatedAt]));
   if (!config) throw new ConflictError('积分商城尚未初始化');
   return {
     settings: config.settings,
-    products: products.map(({ createdAt, updatedAt, ...product }) => ({ ...product, image: product.imageAssetId, imageUrl: assetUrl(product.imageAssetId) })),
+    products: products.map(({ createdAt, updatedAt, ...product }) => ({ ...product, image: product.imageAssetId, imageUrl: assetUrl(product.imageAssetId, imageVersions.get(product.imageAssetId)) })),
     coupons: coupons.map(({ createdAt, updatedAt, ...coupon }) => coupon),
     activities: activities.map(({ startsAt, endsAt, createdAt, updatedAt, ...activity }) => ({
       ...activity, start: startsAt.getTime(), end: endsAt.getTime(),
-      image: activity.imageAssetId, imageUrl: assetUrl(activity.imageAssetId),
+      image: activity.imageAssetId, imageUrl: assetUrl(activity.imageAssetId, imageVersions.get(activity.imageAssetId)),
     })),
   };
 };
@@ -47,6 +49,11 @@ const present = (account, state, data) => ({
   ...state,
   balance: account.balance,
   products: data.products,
+  // 订单保留成交时的名称、价格和规格，只同步当前商品图片。
+  orders: state.orders.map(order => {
+    const product = data.products.find(item => item.id === order.product.id);
+    return product ? { ...order, product: { ...order.product, image: product.image, imageUrl: product.imageUrl } } : order;
+  }),
   coupons: data.coupons,
   activities: data.activities,
   categories: data.settings.categories,

@@ -18,6 +18,7 @@ import {
   DownOutline,
   ExclamationCircleOutline,
   FileOutline,
+  LeftOutline,
   PictureOutline,
   UpOutline,
   UserCircleOutline,
@@ -29,17 +30,19 @@ import { fileCapability } from '../../../shared/capabilities';
 import {
   CompactNotice,
   FixedActionBar,
-  GovHero,
-  SectionTitle,
   SourceTag,
   SummaryRows,
   TimelineCluster,
 } from '../components';
 import { useMaterialFiles } from '../hooks/useMaterialFiles';
+import { StudentEditForm } from '../components/StudentEditForm';
+import { FamilyEditForm } from '../components/FamilyEditForm';
+import { PropertyEditForm } from '../components/PropertyEditForm';
 
 const StudentPhoto = () => {
   const { files, error } = useMaterialFiles('student_photo');
-  return files[0] ? <img src={files[0].url} alt="学生证件照" /> : <span>{error || '尚未上传证件照'}</span>;
+  const hasPhoto = useEnrollmentStore((state) => state.serverMaterials.some((item) => item.itemCode === 'student_photo'));
+  return files[0] ? <img src={files[0].url} alt="学生证件照" /> : <span>{error || (hasPhoto ? '正在加载证件照…' : '尚未上传证件照')}</span>;
 };
 
 const studentRows = (student) => [
@@ -101,109 +104,112 @@ const materialRows = (materials) => [
 export const ApplicationOverviewPage = () => {
   const navigate = useNavigate();
   const flow = useEnrollmentStore((state) => state.flow);
-  const selectedSchool = useEnrollmentStore((state) => state.selectedSchool);
+  const school = useEnrollmentStore((state) => state.selectedSchool);
   const draft = useEnrollmentStore((state) => state.draft);
+  const materials = useEnrollmentStore((state) => state.serverMaterials);
   const savedAt = useEnrollmentStore((state) => state.savedAt);
-  const [expanded, setExpanded] = useState({ student: true });
-  const school = selectedSchool;
+  const [expanded, setExpanded] = useState({});
   const stage = getStage(flow.stageId);
-  const propertyComplete = draft.property.hasProperty === false
+  const uploadedCodes = new Set(materials.map((item) => item.itemCode));
+  const photoUploaded = uploadedCodes.has('student_photo');
+  const studentReady = Boolean(draft.student.name && draft.student.documentNumber && photoUploaded);
+  const guardianReady = Boolean(draft.family.guardianName && draft.family.guardianDocument && draft.family.guardianPhone);
+  const propertyNeedsSelection = draft.property.hasProperty !== false
+    && draft.property.records.length > 1 && !draft.property.selectedPropertyId;
+  const propertyReady = draft.property.hasProperty === false
     ? Boolean(draft.property.residenceAddress)
-    : Boolean(draft.property.area);
-  const materialComplete = Boolean(
-    draft.materials.studentPhoto
-    && draft.materials.householdBook
-    && (draft.property.hasProperty === false || draft.materials.propertyProof)
-    && (flow.stageId !== 'middle' || draft.materials.studentRegistrationProof)
-  );
+    : Boolean(draft.property.address && draft.property.area);
+  const requiredCodes = (school?.formRules?.materialItems || [
+    'student_photo', 'household_book', 'guardian_id',
+    ...(draft.property.hasProperty !== false ? ['property_certificate'] : []),
+    ...(flow.stageId === 'middle' ? ['student_registration'] : []),
+  ]).filter((code) => {
+    if (code === 'property_certificate') return draft.property.hasProperty !== false;
+    if (code === 'parents_no_property_proof') return Boolean(draft.materials.noPropertyEnabled);
+    if (code === 'social_security_proof') return Boolean(draft.materials.socialEnabled);
+    if (code === 'business_license') return Boolean(draft.materials.businessEnabled);
+    return true;
+  });
+  const materialReady = requiredCodes.every((code) => uploadedCodes.has(code));
+  const householdFromDepartment = ['householdLocation', 'residenceAddress']
+    .some((field) => draft.student._departmentFields.includes(field));
 
-  if (!school) {
-    return <Navigate to="/enrollment/applications" replace />;
-  }
+  if (!school) return <Navigate to="/enrollment/applications" replace />;
 
-  const toggle = (key) => setExpanded((value) => ({ ...value, [key]: !value[key] }));
+  const toggle = (key, number) => {
+    const opening = !expanded[key];
+    setExpanded((current) => ({ ...current, [key]: !current[key] }));
+    if (opening) requestAnimationFrame(() => {
+      document.getElementById(`timeline-group-${number}`)?.scrollIntoView({
+        block: 'start',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    });
+  };
   const edit = (key) => navigate(`/enrollment/edit/${key}`);
+  const propertySummary = propertyNeedsSelection
+    ? `已获取 ${draft.property.records.length} 套房产，请选择报名使用房产`
+    : draft.property.hasProperty === false
+      ? '家庭无房产，请核对居住信息'
+      : propertyReady ? '报名房产信息已填写，请核对' : '房产或居住信息待补充';
 
-  return (
-    <div className="enrollment-page enrollment-page--with-actions application-overview-page">
-      <main className="enrollment-content">
-        <section className="application-overview-head">
-          <div className="application-context">{draft.student.name.slice(0, 1)}*{draft.student.name.slice(-1)} <span>·</span> {school.name} <span>·</span> {stage.name}</div>
-          <p className="autosave-line"><CheckCircleFill /> 共享数据已带入 <span>·</span> 已自动保存 {savedAt}</p>
-        </section>
-
-        <div className="information-timeline">
-          <TimelineCluster
-            number={1}
-            title="学生信息"
-            status="已完成"
-            statusTone="success"
-            expanded={Boolean(expanded.student)}
-            onToggle={() => toggle('student')}
-            onEdit={() => edit('student')}
-            summary={`${draft.student.name} · ${draft.student.householdLocation}`}
-          >
-            <div className="timeline-photo-row"><span>学生照片</span><StudentPhoto /></div>
-            <SummaryRows rows={studentRows(draft.student)} />
-            <div className="source-tags">{draft.student.modifiedReason ? <SourceTag type="modified" /> : <SourceTag type="department" />}</div>
-          </TimelineCluster>
-
-          <TimelineCluster
-            number={2}
-            title="家庭及户籍信息"
-            status="已完成"
-            statusTone="success"
-            expanded={Boolean(expanded.family)}
-            onToggle={() => toggle('family')}
-            onEdit={() => edit('family')}
-            summary={`监护人${draft.family.guardianName}（${draft.family.guardianRelation}） · 户主${draft.family.householdHeadName}（${draft.family.householdHeadRelation}）`}
-          >
-            <SummaryRows rows={familyRows(draft.family)} />
-            <div className="source-tags">{draft.family.modifiedReason ? <SourceTag type="modified" /> : <SourceTag type="department" />}</div>
-          </TimelineCluster>
-
-          <TimelineCluster
-            number={3}
-            title="房产及居住信息"
-            status={propertyComplete ? '已完成' : '待补充'}
-            statusTone={propertyComplete ? 'success' : 'warning'}
-            expanded={Boolean(expanded.property)}
-            onToggle={() => toggle('property')}
-            onEdit={() => edit('property')}
-            summary={draft.property.hasProperty === false ? `无房产 · ${draft.property.residenceAddress || '居住地址待补充'}` : `权利人${draft.property.ownerName} · ${draft.property.area ? `建筑面积${draft.property.area}㎡` : '建筑面积待补充'}`}
-          >
-            <SummaryRows rows={propertyRows(draft.property)} />
-            <div className="source-tags">{draft.property.modifiedReason ? <SourceTag type="modified" /> : <SourceTag type="department" />}</div>
-          </TimelineCluster>
-
-          <TimelineCluster
-            number={4}
-            title="材料上传"
-            status={materialComplete ? '已完成' : '待补充'}
-            statusTone={materialComplete ? 'success' : 'warning'}
-            expanded={Boolean(expanded.materials)}
-            onToggle={() => toggle('materials')}
-            onEdit={() => edit('materials')}
-            summary={`已上传${Object.values(draft.materials).filter((value) => value === true).length}项 · ${materialComplete ? '材料齐全' : '仍有材料待补充'}`}
-          >
-            <SummaryRows rows={materialRows(draft.materials)} />
-            <div className="source-tags">{draft.materials.modifiedReason ? <SourceTag type="modified" /> : <SourceTag type="manual" />}</div>
-          </TimelineCluster>
-        </div>
-      </main>
-      <FixedActionBar secondary={<Button fill="outline" size="large" onClick={() => navigate('/enrollment')}>暂存退出</Button>}>
-        <Button block color="primary" size="large" onClick={() => navigate('/enrollment/review')}>预览并提交</Button>
-      </FixedActionBar>
-    </div>
-  );
+  return <div className="enrollment-page application-overview-page">
+    <header className="timeline-nav"><button type="button" onClick={() => navigate('/enrollment') }><LeftOutline />返回</button><strong>报名信息</strong><span /></header>
+    <p className="timeline-context">{school.name} · {stage.shortName}</p>
+    <section className="timeline-hero">
+      <h1>核对信息，安心报名</h1>
+      <p>请逐项核对，未获取的信息可手动补充。</p>
+      <span className="timeline-saved"><FileOutline />草稿已保存{savedAt && <small> · {savedAt}</small>}</span>
+    </section>
+    <main className="enrollment-content">
+      <div className="information-timeline">
+        <TimelineCluster number={1} title="学生信息" status={studentReady ? '待核对' : '待补充'} statusTone={studentReady ? 'default' : 'warning'}
+          expanded={Boolean(expanded.student)} onToggle={() => toggle('student', 1)} onEdit={() => edit('student')} actionLabel="核对信息"
+          summary={`${draft.student.name ? `${draft.student.name.slice(0, 1)}*${draft.student.name.slice(-1)}` : '学生信息待补充'} · ${photoUploaded ? '证件照已上传' : '证件照待上传'}`}>
+          <div className="timeline-photo-row"><StudentPhoto /></div>
+          <SummaryRows rows={[{ label: '学生姓名', value: draft.student.name || '待补充' }, { label: '身份证号', value: maskDocument(draft.student.documentNumber) || '待补充' }]} />
+          <p className="timeline-source-note">姓名与证件号由家长填写</p>
+          <div className="timeline-data-section"><SummaryRows rows={[
+            { label: '户籍所在地', value: draft.student.householdLocation || '待补充' },
+            { label: '当前居住地址', value: draft.student.residenceAddress || '待补充' },
+            ...(draft.student.previousSchool ? [{ label: '原就读学校', value: draft.student.previousSchool }] : []),
+            ...(draft.student.studentRecordNumber ? [{ label: '学籍号', value: draft.student.studentRecordNumber }] : []),
+          ]} /><p className="timeline-source-note">{draft.student.modifiedReason ? '共享信息已修改，请核对' : householdFromDepartment ? '已获取的户籍信息来自共享数据' : '未获取共享信息，请手动补充'}</p></div>
+        </TimelineCluster>
+        <TimelineCluster number={2} title="家庭及户籍信息" status={guardianReady ? '待核对' : '待补充'} statusTone={guardianReady ? 'default' : 'warning'}
+          expanded={Boolean(expanded.family)} onToggle={() => toggle('family', 2)} onEdit={() => edit('family')} actionLabel="核对信息"
+          summary={<>{guardianReady ? '监护人信息已填写' : '监护人信息待补充'}{draft.family.siblingEnabled && <><br />长幼随学：已填写在校生信息</>}</>}>
+          <SummaryRows rows={familyRows(draft.family).map((row) => ({
+            ...row,
+            value: row.label === '当前监护人' ? `${draft.family.guardianName || '待补充'}${draft.family.guardianRelation ? `（${draft.family.guardianRelation}）` : ''}` : /证件号码/.test(row.label) ? maskDocument(row.value) || '待补充' : row.value || '待补充',
+          }))} />
+          {draft.family.siblingEnabled && <div className="timeline-data-section"><h3>长幼随学</h3><SummaryRows rows={[
+            { label: '在校生姓名', value: draft.family.siblingName || '待补充' },
+            { label: '在校生身份证号', value: maskDocument(draft.family.siblingDocument) || '待补充' },
+          ]} /></div>}
+          {draft.family.modifiedReason && <p className="timeline-source-note">共享信息已修改，请核对</p>}
+        </TimelineCluster>
+        <TimelineCluster number={3} title="房产及居住信息" status={propertyNeedsSelection ? '待选择' : propertyReady ? '待核对' : '待补充'} statusTone={propertyNeedsSelection || !propertyReady ? 'warning' : 'default'}
+          expanded={Boolean(expanded.property)} onToggle={() => toggle('property', 3)} onEdit={() => edit('property')} actionLabel={propertyNeedsSelection ? '选择房产' : propertyReady ? '核对信息' : '补充信息'} summary={propertySummary}>
+          {propertyNeedsSelection ? <p className="timeline-pending-note">{propertySummary}。</p> : <SummaryRows rows={propertyRows(draft.property).map((row) => ({ ...row, value: row.value || '待补充' }))} />}
+          {draft.property.modifiedReason && <p className="timeline-source-note">共享信息已修改，请核对</p>}
+        </TimelineCluster>
+        <TimelineCluster number={4} title="材料上传" status={materialReady ? '待核对' : '待补充'} statusTone={materialReady ? 'default' : 'warning'}
+          expanded={Boolean(expanded.materials)} onToggle={() => toggle('materials', 4)} onEdit={() => edit('materials')} actionLabel={materialReady ? '核对材料' : '补充材料'}
+          summary={materialReady ? '所需材料已上传，请核对' : photoUploaded ? '证件照已上传，其他材料待补充' : `已上传 ${uploadedCodes.size} 项，所需材料待补充`}>
+          <SummaryRows rows={materialRows(draft.materials)} />
+        </TimelineCluster>
+      </div>
+    </main>
+    <footer className="timeline-actions"><button type="button" onClick={() => navigate('/enrollment')}>暂存退出</button><button type="button" onClick={() => navigate('/enrollment/review')}>预览报名信息</button></footer>
+  </div>;
 };
 
 const Field = ({ label, required = false, source = '', children, hint = '' }) => (
   <label className="edit-field" data-required={required ? 'true' : 'false'}>
-    <span className="edit-field__label">{label}</span>
-    <div className={`edit-field__control${source ? ' edit-field__control--sourced' : ''}`}>
+    <span className="edit-field__label">{label}{required && <em aria-hidden="true">*</em>}{source === 'department' && <SourceTag type={source} />}</span>
+    <div className="edit-field__control">
       {children}
-      {source && <SourceTag type={source} />}
     </div>
     {hint && <small>{hint}</small>}
   </label>
@@ -217,17 +223,18 @@ Field.propTypes = {
   hint: PropTypes.string,
 };
 
-const PickerControl = ({ options, value = '', onChange }) => {
+const PickerControl = ({ options, value = '', onChange, id, label, popupClassName = 'student-edit-picker' }) => {
   const selectedIndex = Math.max(0, options.findIndex((option) => Object.is(option.value, value)));
   const pickerOptions = options.map((option, index) => ({ label: option.label, value: String(index) }));
   return (
     <Picker
+      popupClassName={popupClassName}
       columns={[pickerOptions]}
       value={[String(selectedIndex)]}
       onConfirm={(next) => onChange(options[Number(next[0])]?.value)}
     >
       {(items, actions) => (
-        <button type="button" className="edit-picker-control" onClick={actions.open}>
+        <button type="button" id={id} aria-label={label} className="edit-picker-control" onClick={actions.open}>
           <span>{items[0]?.label || options[selectedIndex]?.label}</span><DownOutline />
         </button>
       )}
@@ -239,6 +246,9 @@ PickerControl.propTypes = {
   options: PropTypes.arrayOf(PropTypes.shape({ label: PropTypes.node.isRequired, value: PropTypes.any })).isRequired,
   value: PropTypes.any,
   onChange: PropTypes.func.isRequired,
+  id: PropTypes.string,
+  label: PropTypes.string,
+  popupClassName: PropTypes.string,
 };
 
 const readFileAsDataUrl = (file) => new Promise((resolve, reject) => {
@@ -311,36 +321,6 @@ ImageMaterial.propTypes = {
   description: PropTypes.string,
 };
 
-const StudentPhotoField = ({ value = false, onChange, onUpload }) => {
-  const upload = async (file) => {
-    if (!file) return;
-    try {
-      await onUpload(file, 'student_photo');
-      onChange(true);
-    } catch (error) {
-      Toast.show({ content: error.message || '证件照上传失败，请重试' });
-    }
-  };
-  return (
-    <section className="student-photo-field" data-uploaded={value ? 'true' : 'false'}>
-      <span className="edit-field__label">学生证件照</span>
-      <div className="student-photo-uploader">
-        <div className="student-photo-placeholder"><StudentPhoto /><small>近期正面免冠照，建议纯色背景</small></div>
-        <div className="student-photo-actions">
-          <label className="photo-action"><CameraOutline />拍照<input type="file" accept="image/*" capture="user" onChange={(event) => upload(event.target.files?.[0])} /></label>
-          <label className="photo-action"><PictureOutline />从相册选择<input type="file" accept="image/*" onChange={(event) => upload(event.target.files?.[0])} /></label>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-StudentPhotoField.propTypes = {
-  value: PropTypes.bool,
-  onChange: PropTypes.func.isRequired,
-  onUpload: PropTypes.func.isRequired,
-};
-
 export const ClusterEditPage = () => {
   const navigate = useNavigate();
   const { cluster } = useParams();
@@ -356,6 +336,8 @@ export const ClusterEditPage = () => {
   const initialData = draft[cluster] || draft.student;
   const [values, setValues] = useState(() => JSON.parse(JSON.stringify(initialData)));
   const [saving, setSaving] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const serverMaterials = useEnrollmentStore((state) => state.serverMaterials);
   const departmentFields = initialData._departmentFields || [];
   const originalCluster = originalDraft[cluster] || originalDraft.student;
   const propertySwitched = cluster === 'property' && values.selectedPropertyId !== originalCluster.selectedPropertyId;
@@ -376,7 +358,9 @@ export const ClusterEditPage = () => {
     usage: values.usage,
     area: values.area,
   }] : []);
-  const selectedPropertyId = values.selectedPropertyId || propertyRecords[0]?.id;
+  const paperEditor = ['student', 'family', 'property', 'materials'].includes(cluster);
+  const editorTitle = { student: '学生信息', family: '家庭及户籍信息', property: '房产及居住信息', materials: '材料上传' }[cluster];
+  const editorHeading = { student: '核对学生信息', family: '核对家庭与户籍', property: '核对房产与居住', materials: '上传报名材料' }[cluster];
 
   if (!school) {
     return <Navigate to="/enrollment/applications" replace />;
@@ -429,7 +413,8 @@ export const ClusterEditPage = () => {
       return;
     }
     if (mode === 'family') {
-      const property = propertyRecords[0];
+      const property = propertyRecords.find((item) => item.id === values.selectedPropertyId)
+        || (propertyRecords.length === 1 ? propertyRecords[0] : null);
       setFields({
         propertyMode: mode,
         hasProperty: true,
@@ -477,6 +462,38 @@ export const ClusterEditPage = () => {
     const result = await enrollmentService.removeMaterial(serverApplicationId, materialId);
     useEnrollmentStore.getState().removeServerMaterial(materialId);
     syncServerApplication({ id: serverApplicationId, version: result.version });
+  };
+
+  const updatePhotoStatus = () => {
+    const uploaded = useEnrollmentStore.getState().serverMaterials.some((item) => item.itemCode === 'student_photo');
+    setField('photoName', uploaded ? '已上传' : '');
+    updateCluster('materials', { studentPhoto: uploaded });
+  };
+
+  const uploadStudentPhoto = async (file) => {
+    if (photoBusy) return;
+    setPhotoBusy(true);
+    try {
+      await uploadMaterial(file, 'student_photo');
+      updatePhotoStatus();
+    } catch (error) {
+      Toast.show({ content: error.message || '证件照上传失败，请重试' });
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
+
+  const removeStudentPhoto = async () => {
+    if (photoBusy) return;
+    setPhotoBusy(true);
+    try {
+      for (const photo of serverMaterials.filter((item) => item.itemCode === 'student_photo')) await removeMaterial(photo.id);
+    } catch (error) {
+      Toast.show({ content: error.message || '证件照删除失败，请重试' });
+    } finally {
+      updatePhotoStatus();
+      setPhotoBusy(false);
+    }
   };
 
   const save = async () => {
@@ -537,140 +554,42 @@ export const ClusterEditPage = () => {
   };
 
   return (
-    <div className={`enrollment-page enrollment-page--with-actions edit-page edit-page--${cluster}`}>
-      <div className="edit-page__meta">
+    <div className={`enrollment-page enrollment-page--with-actions edit-page edit-page--${cluster}${paperEditor ? ' edit-page--paper' : ''}`}>
+      {paperEditor ? <>
+        <header className="student-edit-nav"><button type="button" onClick={() => navigate('/enrollment/overview')}><LeftOutline />返回</button><strong>{editorTitle}</strong><span /></header>
+        <p className="student-edit-context">{school.name} · {stage.shortName}</p>
+        <section className="student-edit-heading"><h1>{editorHeading}</h1><p>{cluster === 'materials' ? '请上传清晰完整的材料，便于学校核验。' : '请核对基本信息，补充未获取的内容。'}</p></section>
+      </> : <div className="edit-page__meta">
         <span>{draft.student.name.slice(0, 1)}*{draft.student.name.slice(-1)} <i>·</i> {school.name} <i>·</i> {stage.name}</span>
         <em><CheckCircleFill /> {savedAt ? `本次编辑 ${savedAt}` : '已加载报名信息'}</em>
-      </div>
+      </div>}
       <main className="enrollment-content">
-        <CompactNotice type="info">共享数据已自动带入，请核对并补充</CompactNotice>
+        {!paperEditor && <CompactNotice type="info">共享数据已自动带入，请核对并补充</CompactNotice>}
 
         {cluster === 'student' && (
-          <div className="edit-form">
-            <Field label="学生姓名" required source={departmentFields.includes('name') ? 'department' : 'manual'}><Input value={values.name} onChange={(value) => setField('name', value)} /></Field>
-            <Field label="证件类型" required source={departmentFields.includes('documentType') ? 'department' : 'manual'}>
-              <PickerControl
+          <StudentEditForm values={values} originalValues={originalCluster} departmentFields={departmentFields}
+            stageId={flow.stageId} hasModifications={hasDepartmentModifications} onChange={setField}
+            photos={serverMaterials.filter((item) => item.itemCode === 'student_photo')} photoBusy={photoBusy}
+            onPhotoUpload={uploadStudentPhoto} onPhotoRemove={removeStudentPhoto}
+            documentTypeControl={<PickerControl id="student-documentType" label="证件类型" popupClassName="student-edit-picker"
                 options={[{ label: '居民身份证', value: '居民身份证' }, { label: '其他证件', value: '其他证件' }]}
                 value={values.documentType}
                 onChange={(value) => setField('documentType', value)}
-              />
-            </Field>
-            <Field label="证件号码" required source={departmentFields.includes('documentNumber') ? 'department' : 'manual'}><Input value={values.documentNumber} onChange={(value) => setField('documentNumber', value)} /></Field>
-            <StudentPhotoField
-              value={Boolean(values.photoName || draft.materials.studentPhoto)}
-              onChange={(value) => {
-                setField('photoName', value ? '已上传' : '');
-                updateCluster('materials', { studentPhoto: value });
-              }}
-              onUpload={uploadMaterial}
-            />
-            <Field label="户籍所在地" required source={departmentFields.includes('householdLocation') ? 'department' : 'manual'}><Input value={values.householdLocation} onChange={(value) => setField('householdLocation', value)} /></Field>
-            <Field label="当前居住地址" required source={hasDepartmentModifications ? 'modified' : departmentFields.includes('residenceAddress') ? 'department' : 'manual'}>
-              <TextArea autoSize={{ minRows: 2, maxRows: 4 }} value={values.residenceAddress} onChange={(value) => setField('residenceAddress', value)} />
-              {hasDepartmentModifications && <Input className="modified-reason" value={values.modifiedReason} onChange={(value) => setField('modifiedReason', value)} placeholder="请输入修改原因" />}
-            </Field>
-            {flow.stageId !== 'kindergarten' && (
-              <Field label={flow.stageId === 'middle' ? '原小学' : '原幼儿园（选填）'} required={flow.stageId === 'middle'} source="manual">
-                <Input value={values.previousSchool} onChange={(value) => setField('previousSchool', value)} />
-              </Field>
-            )}
-            {flow.stageId === 'middle' && (
-              <Field label="学籍号" required source="manual">
-                <Input value={values.studentRecordNumber} onChange={(value) => setField('studentRecordNumber', value)} placeholder="请输入学生学籍号" />
-              </Field>
-            )}
-          </div>
+              />} />
         )}
 
         {cluster === 'family' && (
-          <div className="edit-form">
-            <SectionTitle>监护人信息</SectionTitle>
-            <Field label="监护人姓名" required source={departmentFields.includes('guardianName') ? 'department' : 'manual'}><Input value={values.guardianName} onChange={(value) => setField('guardianName', value)} /></Field>
-            <Field label="与学生关系" required><PickerControl options={['父亲', '母亲', '其他法定监护人'].map((item) => ({ label: item, value: item }))} value={values.guardianRelation} onChange={(value) => setField('guardianRelation', value)} /></Field>
-            <Field label="证件号码" required source={departmentFields.includes('guardianDocument') ? 'department' : 'manual'}><Input value={values.guardianDocument} onChange={(value) => setField('guardianDocument', value)} /></Field>
-            <Field label="联系电话" required source="manual"><Input type="tel" value={values.guardianPhone} onChange={(value) => setField('guardianPhone', value)} /></Field>
-            <SectionTitle>户籍信息</SectionTitle>
-            <Checkbox className="guardian-household-check" checked={Boolean(values.guardianIsHouseholdHead)} onChange={setGuardianAsHouseholdHead}>监护人即户主</Checkbox>
-            <Field label="户主姓名" required source={departmentFields.includes('householdHeadName') ? 'department' : 'manual'}><Input value={values.householdHeadName} onChange={(value) => setField('householdHeadName', value)} /></Field>
-            <Field label="户主证件号码" required source={departmentFields.includes('householdHeadDocument') ? 'department' : 'manual'}><Input value={values.householdHeadDocument} onChange={(value) => setField('householdHeadDocument', value)} /></Field>
-            <Field label="户主联系电话" required source="manual"><Input type="tel" value={values.householdHeadPhone} onChange={(value) => setField('householdHeadPhone', value)} /></Field>
-            <Field label="户主与学生关系" required><PickerControl options={['父亲', '母亲', '祖父母', '其他'].map((item) => ({ label: item, value: item }))} value={values.householdHeadRelation} onChange={(value) => setField('householdHeadRelation', value)} /></Field>
-            <Field label="户籍地址" required source={departmentFields.includes('householdAddress') ? 'department' : 'manual'}><TextArea autoSize={{ minRows: 2, maxRows: 4 }} value={values.householdAddress} onChange={(value) => setField('householdAddress', value)} /></Field>
-            {hasDepartmentModifications && (
-            <Field label="部门数据修改原因" hint="修改共享户籍或监护人关键数据时填写">
-              <Input value={values.modifiedReason} onChange={(value) => setField('modifiedReason', value)} placeholder="例如：部门数据未及时更新" />
-            </Field>
-            )}
-          </div>
+          <FamilyEditForm values={values} originalValues={originalCluster} departmentFields={departmentFields}
+            hasModifications={hasDepartmentModifications} onChange={setField} onHouseholdHeadChange={setGuardianAsHouseholdHead}
+            guardianRelationControl={<PickerControl id="family-guardianRelation" label="与学生关系" popupClassName="student-edit-picker" options={['父亲', '母亲', '其他法定监护人'].map((item) => ({ label: item, value: item }))} value={values.guardianRelation} onChange={(value) => setField('guardianRelation', value)} />}
+            householdRelationControl={<PickerControl id="family-householdHeadRelation" label="户主与学生关系" popupClassName="student-edit-picker" options={['父亲', '母亲', '祖父母', '其他'].map((item) => ({ label: item, value: item }))} value={values.householdHeadRelation} onChange={(value) => setField('householdHeadRelation', value)} />} />
         )}
 
         {cluster === 'property' && (
-          <div className="edit-form">
-            <Field label="报名依据" required>
-              <PickerControl
-                options={[
-                  { label: '家庭房产', value: 'family' },
-                  { label: '特殊房产', value: 'special' },
-                  { label: '家庭无房产', value: 'none' },
-                ]}
-                value={values.propertyMode || (values.hasProperty === false ? 'none' : 'family')}
-                onChange={setPropertyMode}
-              />
-            </Field>
-            {values.hasProperty !== false && (
-              <>
-                <Field label="产权人" required source={departmentFields.includes('ownerName') ? 'department' : 'manual'}><Input value={values.ownerName} onChange={(value) => setField('ownerName', value)} /></Field>
-                <Field label="产权人身份证号" required source={departmentFields.includes('ownerDocument') ? 'department' : 'manual'}><Input value={values.ownerDocument} onChange={(value) => setField('ownerDocument', value)} /></Field>
-                <Field label="产权人与学生关系" required source={departmentFields.includes('relation') ? 'department' : 'manual'}>
-                  <PickerControl
-                    options={['父亲', '母亲', '祖父', '祖母', '外祖父', '外祖母', '其他'].map((item) => ({ label: item, value: item }))}
-                    value={values.relation}
-                    onChange={(value) => setField('relation', value)}
-                  />
-                </Field>
-              </>
-            )}
-            <Field label="当前居住地址" required source="manual"><TextArea autoSize={{ minRows: 2, maxRows: 4 }} value={values.residenceAddress} onChange={(value) => setField('residenceAddress', value)} /></Field>
-            {values.hasProperty !== false && values.propertyMode !== 'special' && (
-              <section className="property-choice-section">
-                <SectionTitle>选择报名房产</SectionTitle>
-                <div className="property-choice-list">
-                  {propertyRecords.map((property) => (
-                    <Checkbox
-                      key={property.id}
-                      className={`property-choice-card ${selectedPropertyId === property.id ? 'is-selected' : ''}`}
-                      checked={selectedPropertyId === property.id}
-                      onChange={(checked) => checked && selectProperty(property)}
-                    >
-                      <div className="property-choice-card__head">
-                        <strong>{property.address}</strong>
-                        <SourceTag type={departmentFields.length ? 'department' : 'manual'} />
-                      </div>
-                      <div className="property-choice-card__rows">
-                        <span>产权证号<strong>{property.certificateNumber}</strong></span>
-                        <span>房产用途<strong>{property.usage}</strong></span>
-                        <span>建筑面积<strong>{property.area} ㎡</strong></span>
-                      </div>
-                    </Checkbox>
-                  ))}
-                </div>
-              </section>
-            )}
-            {values.propertyMode === 'special' && (
-              <section className="special-property-fields">
-                <SectionTitle>填写特殊房产信息</SectionTitle>
-                <Field label="产权证号" required source="manual"><Input value={values.certificateNumber} onChange={(value) => setField('certificateNumber', value)} /></Field>
-                <Field label="房产地址" required source="manual"><TextArea autoSize={{ minRows: 2, maxRows: 4 }} value={values.address} onChange={(value) => setField('address', value)} /></Field>
-                <Field label="房产用途" required source="manual"><PickerControl options={[{ label: '住宅', value: '住宅' }, { label: '其他', value: '其他' }]} value={values.usage} onChange={(value) => setField('usage', value)} /></Field>
-                <Field label="建筑面积" required source="manual"><Input type="number" value={values.area} onChange={(value) => setField('area', value)} placeholder="请输入建筑面积（㎡）" /></Field>
-              </section>
-            )}
-            {hasDepartmentModifications && (
-            <Field label="部门数据修改原因" hint="修改共享房产关键数据时填写">
-              <Input value={values.modifiedReason} onChange={(value) => setField('modifiedReason', value)} placeholder="例如：产权信息已变更" />
-            </Field>
-            )}
-          </div>
+          <PropertyEditForm values={values} originalValues={originalCluster} departmentFields={departmentFields}
+            hasModifications={hasDepartmentModifications} records={propertyRecords} onChange={setField} onModeChange={setPropertyMode} onSelect={selectProperty}
+            relationControl={<PickerControl id="property-relation" label="产权人与学生关系" popupClassName="student-edit-picker" options={['父亲', '母亲', '祖父', '祖母', '外祖父', '外祖母', '其他'].map((item) => ({ label: item, value: item }))} value={values.relation} onChange={(value) => setField('relation', value)} />}
+            usageControl={<PickerControl id="property-usage" label="房产用途" popupClassName="student-edit-picker" options={[{ label: '住宅', value: '住宅' }, { label: '其他', value: '其他' }]} value={values.usage} onChange={(value) => setField('usage', value)} />} />
         )}
 
         {cluster === 'materials' && (
@@ -725,7 +644,7 @@ export const ClusterEditPage = () => {
               </div>}
             </section>
             {hasDepartmentModifications && (
-            <Field label="部门数据修改原因" hint="修改条件性共享数据时填写">
+            <Field label="修改原因" required hint="修改了共享信息，请说明原因。">
               <Input value={values.modifiedReason} onChange={(value) => setField('modifiedReason', value)} placeholder="例如：部门数据与实际情况不一致" />
             </Field>
             )}
@@ -735,8 +654,8 @@ export const ClusterEditPage = () => {
       </main>
       <FixedActionBar>
         <div className="save-action">
-          <span><CheckCircleFill /> 已自动保存 {savedAt}</span>
-          <Button color="primary" size="large" loading={saving} onClick={save}>保存并返回</Button>
+          {!paperEditor && <span><CheckCircleFill /> 已自动保存 {savedAt}</span>}
+          <Button color="primary" size="large" loading={saving} disabled={cluster === 'student' && photoBusy} onClick={save}>保存并返回</Button>
         </div>
       </FixedActionBar>
     </div>
@@ -829,9 +748,11 @@ export const ReviewSubmitPage = () => {
   };
 
   return (
-    <div className="enrollment-page review-page">
+    <div className="enrollment-page review-page edit-page--paper">
+      <header className="student-edit-nav"><button type="button" onClick={() => readOnly ? navigate(-1) : navigate('/enrollment/overview')}><LeftOutline />返回</button><strong>{readOnly ? '报名信息' : '报名信息预览'}</strong><span /></header>
+      <p className="student-edit-context">{school.name} · {stage.shortName}</p>
+      <section className="student-edit-heading"><h1>{readOnly ? '查看报名信息' : '核对后，安心提交'}</h1><p>{year}年{stage.name} · {category.name}</p></section>
       <main className="enrollment-content">
-        <GovHero title={`${draft.student.name} · ${school.name}`} subtitle={`${year}年${stage.name} · ${category.name}`} compact visual="summary" />
 
         <div className="review-sections">
           <ReviewSection title="学生信息" expanded={expanded.student} onToggle={() => toggle('student')}>
@@ -848,7 +769,7 @@ export const ReviewSubmitPage = () => {
 
           <ReviewSection title="家庭及户籍信息" expanded={expanded.family} onToggle={() => toggle('family')}>
             <div className="review-person-group">
-              <h3><UserCircleOutline /> 户主（{draft.family.householdHeadRelation || '父亲'}）</h3>
+              <h3><UserCircleOutline /> 户主{draft.family.householdHeadRelation && `（${draft.family.householdHeadRelation}）`}</h3>
               <SummaryRows rows={[
                 { label: '姓名', value: draft.family.householdHeadName },
                 { label: '证件号码', value: maskDocument(draft.family.householdHeadDocument) },
@@ -857,7 +778,7 @@ export const ReviewSubmitPage = () => {
               ]} />
             </div>
             <div className="review-person-group review-person-group--guardian">
-              <h3><UserCircleOutline /> 监护人（{draft.family.guardianRelation || '母亲'}）</h3>
+              <h3><UserCircleOutline /> 监护人{draft.family.guardianRelation && `（${draft.family.guardianRelation}）`}</h3>
               <SummaryRows rows={[
                 { label: '姓名', value: draft.family.guardianName },
                 { label: '证件号码', value: maskDocument(draft.family.guardianDocument) },
@@ -869,16 +790,14 @@ export const ReviewSubmitPage = () => {
           </ReviewSection>
 
           <ReviewSection title="房产及居住信息" expanded={expanded.property} onToggle={() => toggle('property')}>
-            <SummaryRows rows={propertyRows(draft.property)} />
+            <SummaryRows rows={propertyRows(draft.property).map((row) => row.label === '权利人证件号码' ? { ...row, value: maskDocument(row.value) } : row)} />
             {draft.property.modifiedReason && <p className="modified-note"><SourceTag type="modified" /> 修改原因：{draft.property.modifiedReason}</p>}
           </ReviewSection>
 
           <ReviewSection title="材料上传" expanded={expanded.materials} onToggle={() => toggle('materials')}>
             <SummaryRows rows={materialRows(draft.materials)} />
             {uploadedMaterialNames.length > 0 && (
-              <div className="material-thumbnails">
-                {uploadedMaterialNames.map((name) => <div key={name}><PictureOutline /><span>{name}</span></div>)}
-              </div>
+              <p className="review-uploaded-note">已上传：{uploadedMaterialNames.join('、')}</p>
             )}
             {draft.materials.modifiedReason && <p className="modified-note"><SourceTag type="modified" /> 修改原因：{draft.materials.modifiedReason}</p>}
           </ReviewSection>
@@ -908,14 +827,16 @@ export const SubmitSuccessPage = () => {
   const navigate = useNavigate();
   const application = useEnrollmentStore((state) => state.application);
   return (
-    <div className="enrollment-page success-page">
+    <div className="enrollment-page success-page edit-page--paper">
+      <header className="student-edit-nav"><button type="button" onClick={() => navigate('/enrollment')}><LeftOutline />首页</button><strong>报名结果</strong><span /></header>
       <main className="enrollment-content">
-        <div className="success-mark"><CheckCircleFill /></div>
+        <div className="success-mark" aria-hidden="true"><CheckCircleFill /></div>
         <h1>报名已提交</h1>
-        <p>报名信息已进入学校审核，请在“我的报名”查看最新状态。</p>
+        <p>报名信息已提交至学校。<br />可在“我的报名”查看审核进度。</p>
         {application ? (
           <>
             <div className="success-receipt">
+              <h2>报名回执</h2>
               <SummaryRows rows={[
                 { label: '报名编号', value: application.applicationNumber || application.id },
                 { label: '学生', value: application.studentName },
@@ -923,10 +844,13 @@ export const SubmitSuccessPage = () => {
                 { label: '当前状态', value: application.status },
               ]} />
             </div>
-            <Button block color="primary" size="large" onClick={() => navigate(`/enrollment/applications/${application.id}`)}>查看报名详情</Button>
           </>
-        ) : <CompactNotice type="info">可在“我的报名”中查看刚刚提交的记录。</CompactNotice>}
-        <Button block fill="none" onClick={() => navigate('/enrollment')}>返回招生报名首页</Button>
+        ) : <div className="success-receipt success-receipt--empty"><h2>查看报名回执</h2><p>请前往“我的报名”查看具体记录与审核状态。</p></div>}
+        <section className="success-reminder"><h2>接下来，请留意审核进度</h2><p>如学校要求补充材料，请按提示及时完善。<br />初审通过不代表最终录取，结果以统一发布为准。</p></section>
+        <div className="success-actions">
+          <Button block color="primary" size="large" onClick={() => navigate(application ? `/enrollment/applications/${application.id}` : '/enrollment/applications')}>{application ? '查看报名详情' : '查看我的报名'}</Button>
+          <Button block fill="none" onClick={() => navigate('/enrollment')}>返回招生报名首页</Button>
+        </div>
       </main>
     </div>
   );

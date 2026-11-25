@@ -20,6 +20,7 @@ import {
   ExclamationCircleOutline,
   FileOutline,
   LocationOutline,
+  LeftOutline,
   RightOutline,
   UserCircleOutline,
 } from 'antd-mobile-icons';
@@ -31,7 +32,6 @@ import useEnrollmentStore from '../store/enrollmentStore';
 import enrollmentService from '../services';
 import {
   CompactNotice,
-  GovHero,
   SectionTitle,
   ServiceHero,
   StatusTag,
@@ -89,6 +89,7 @@ export const ApplicationListPage = () => {
   const [stageId, setStageId] = useState('all');
   const [loadError, setLoadError] = useState('');
   const [deletingId, setDeletingId] = useState('');
+  const [loading, setLoading] = useState(true);
   const applications = useMemo(() => source.filter((application) => (
     (studentName === 'all' || application.studentName === studentName)
     && (stageId === 'all' || application.stage === stageId)
@@ -100,9 +101,11 @@ export const ApplicationListPage = () => {
 
   useEffect(() => {
     setLoadError('');
+    setLoading(true);
     enrollmentService.listApplications()
       .then(setSource)
-      .catch((error) => setLoadError(error.message || '报名记录加载失败'));
+      .catch((error) => setLoadError(error.message || '报名记录加载失败'))
+      .finally(() => setLoading(false));
   }, [fallbackApplication]);
 
   const deleteDraft = async (event, application) => {
@@ -127,12 +130,15 @@ export const ApplicationListPage = () => {
   };
 
   return (
-    <div className="enrollment-page">
+    <div className="enrollment-page application-list-shell edit-page--paper">
+      <header className="student-edit-nav"><button type="button" onClick={() => navigate('/enrollment')}><LeftOutline />返回</button><strong>我的报名</strong><span /></header>
+      <section className="student-edit-heading"><p>{year}年 · 招生报名</p><h1>每一步，都有记录</h1><p>查看报名信息，及时关注审核进度。</p></section>
       <main className="enrollment-content application-list-page">
         <section className="application-filter-panel">
-          <strong><CalendarOutline /> {year}年招生</strong>
+          <strong><CalendarOutline /> 报名记录{!loading && <span>共 {applications.length} 条</span>}</strong>
           <div className="application-filter-controls">
             <Picker
+              popupClassName="student-edit-picker"
               columns={[studentOptions]}
               value={[studentName]}
               onConfirm={(value) => setStudentName(value[0])}
@@ -145,6 +151,7 @@ export const ApplicationListPage = () => {
               )}
             </Picker>
             <Picker
+              popupClassName="student-edit-picker"
               columns={[[{ label: '全部学段', value: 'all' }, ...STAGES.map((stage) => ({ label: stage.shortName, value: stage.id }))]]}
               value={[stageId]}
               onConfirm={(value) => setStageId(value[0])}
@@ -157,10 +164,11 @@ export const ApplicationListPage = () => {
               )}
             </Picker>
           </div>
-          <p>默认展示当前招生年度报名</p>
+          <p>可按学生和学段筛选报名记录</p>
         </section>
         {loadError && <CompactNotice type="warning">{loadError}</CompactNotice>}
-        {!loadError && applications.length === 0 && <CompactNotice type="info">暂无报名记录</CompactNotice>}
+        {loading && <p className="application-list-empty" role="status">正在加载报名记录…</p>}
+        {!loading && !loadError && applications.length === 0 && <div className="application-list-empty"><FileOutline /><strong>{source.length ? '暂无符合筛选条件的记录' : '暂无报名记录'}</strong><p>{source.length ? '试试其他学生或学段。' : '完成报名后，可在这里查看进度。'}</p></div>}
         <div className="application-list">
           {applications.map((application) => (
             <Card key={application.id} className={`application-list-card application-list-card--${applicationStatusClass[application.status] || 'draft'}`} onClick={() => navigate(`/enrollment/applications/${application.id}`)}>
@@ -220,7 +228,7 @@ export const ApplicationDetailPage = () => {
 
   if (!application) {
     return (
-      <div className="enrollment-page application-detail-page">
+      <div className="enrollment-page edit-page--paper application-detail-page">
         <main className="enrollment-content"><CompactNotice type={loadError ? 'warning' : 'info'}>{loadError || '正在加载报名详情…'}</CompactNotice></main>
       </div>
     );
@@ -267,7 +275,8 @@ export const ApplicationDetailPage = () => {
   };
 
   return (
-    <div className="enrollment-page application-detail-page">
+    <div className="enrollment-page edit-page--paper application-detail-page">
+      <header className="student-edit-nav"><button type="button" onClick={() => navigate('/enrollment/applications')}><LeftOutline />返回</button><strong>报名详情</strong><span /></header>
       <main className="enrollment-content">
         <section className={`detail-status detail-status--${detailStatusTone}`}>
           <div className="detail-status__stamp" aria-hidden="true">
@@ -343,7 +352,7 @@ export const SchedulePage = () => {
   }, [stageId]);
 
   return (
-    <div className="enrollment-page service-page schedule-page">
+    <div className="enrollment-page edit-page--paper service-page schedule-page">
       <ServiceHero title="报名时间" subtitle="查看各学段报名开始与截止时间" />
       <main className="enrollment-content">
         <Tabs className="service-tabs schedule-stage-tabs" activeKey={stageId} onChange={setStageId}>
@@ -397,7 +406,7 @@ export const PoliciesPage = () => {
   }, []);
 
   return (
-    <div className="enrollment-page service-page policy-document-page">
+    <div className="enrollment-page edit-page--paper service-page policy-document-page">
       <ServiceHero title="招生政策" subtitle="查看本年度招生报名政策说明" />
       <main className="enrollment-content">
         {loadError && <CompactNotice type="warning">{loadError}</CompactNotice>}
@@ -441,7 +450,7 @@ export const FaqPage = () => {
     !query.trim() || `${item.title}${item.content?.answer || ''}`.includes(query.trim())
   ));
   return (
-    <div className="enrollment-page service-page content-page faq-page">
+    <div className="enrollment-page edit-page--paper service-page content-page faq-page">
       <ServiceHero title="常见问答" subtitle="查看招生报名常见问题解答" />
       <div className="sticky-search faq-search"><SearchBar value={query} onChange={setQuery} placeholder="搜索报名问题" /></div>
       <main className="enrollment-content">
@@ -513,7 +522,7 @@ export const DistrictLookupPage = () => {
   };
 
   return (
-    <div className="enrollment-page service-page content-page district-lookup-page">
+    <div className="enrollment-page edit-page--paper service-page content-page district-lookup-page">
       <ServiceHero title="查询学区范围" subtitle="通过区域地图或房屋地址查询" />
       <main className="enrollment-content">
         <Tabs className="service-tabs district-query-tabs" activeKey={mode} onChange={changeMode}>
@@ -563,7 +572,7 @@ export const DistrictLookupPage = () => {
             {!searchError && (result?.schools || []).length === 0 && <CompactNotice type="info">暂未查到匹配学校。</CompactNotice>}
           </div>
         )}
-        <CompactNotice type="warning">{result?.notice || '查询结果仅供参考，请以当年招生政策和学校审核为准。'}</CompactNotice>
+        <CompactNotice type="info">{result?.notice || '查询结果仅供参考，请以当年招生政策和学校审核为准。'}</CompactNotice>
       </main>
     </div>
   );
@@ -601,7 +610,7 @@ export const PropertyDegreeLookupPage = () => {
   };
 
   return (
-    <div className="enrollment-page service-page content-page property-degree-page">
+    <div className="enrollment-page edit-page--paper service-page content-page property-degree-page">
       <ServiceHero title="房产学位查询" subtitle="查询房产对应学位占用情况" />
       <main className="enrollment-content">
         <Tabs className="service-tabs property-degree-tabs" activeKey={mode} onChange={changeMode}>
@@ -629,7 +638,7 @@ export const PropertyDegreeLookupPage = () => {
             </Card>
           </div>
         )}
-        <CompactNotice type="warning">{result?.notice || '查询结果仅供参考，最终以教育主管部门核验结果为准。'}</CompactNotice>
+        <CompactNotice type="info">{result?.notice || '查询结果仅供参考，最终以教育主管部门核验结果为准。'}</CompactNotice>
       </main>
     </div>
   );
@@ -653,7 +662,7 @@ export const GuidePage = () => {
   const guide = guides[0];
   const steps = guide?.content?.steps || [];
   return (
-    <div className="enrollment-page service-page content-page guide-page">
+    <div className="enrollment-page edit-page--paper service-page content-page guide-page">
       <ServiceHero title="招生报名操作指南" subtitle="查看不同学段的报名操作流程" />
       <main className="enrollment-content">
         <Tabs className="service-tabs guide-stage-tabs" activeKey={stageId} onChange={setStageId}>
@@ -764,8 +773,8 @@ export const PublicQueryPage = () => {
   const arrangement = resultData?.offlineArrangement;
 
   return (
-    <div className="enrollment-page public-query-page">
-      <GovHero title={finalQuery ? '录取结果查询' : '初审公示查询'} subtitle={`${year}年招生报名`} visual="public" />
+    <div className="enrollment-page edit-page--paper public-query-page">
+      <ServiceHero title={finalQuery ? '录取结果查询' : '初审公示查询'} subtitle={`${year}年招生报名`} />
       <main className="enrollment-content">
         <Card className="public-query-card">
           <SectionTitle>请输入学生信息</SectionTitle>
@@ -799,13 +808,13 @@ export const PublicQueryPage = () => {
                 <div className="public-result-state"><CheckCircleFill /><h2>{resultData?.result}</h2><p>初审通过不代表最终录取</p></div>
                 <div className="offline-arrangement">
                   {arrangement?.status === 'pending' ? (
-                    <p><CalendarOutline /><strong>线下审核</strong>{arrangement.message || '安排待公布'}</p>
+                    <p><CalendarOutline /><strong>线下审核</strong><span>{arrangement.message || '安排待公布'}</span></p>
                   ) : (
                     <>
-                      <p><CalendarOutline /><strong>审核时间</strong>{formatDateRange(arrangement?.startsAt, arrangement?.endsAt)}</p>
-                      <p><LocationOutline /><strong>审核地点</strong>{arrangement?.location || '待公布'}</p>
-                      {arrangement?.materials && <p><FileOutline /><strong>携带材料</strong>{formatList(arrangement.materials)}</p>}
-                      {arrangement?.notes && <p><ExclamationCircleOutline /><strong>注意事项</strong>{arrangement.notes}</p>}
+                      <p><CalendarOutline /><strong>审核时间</strong><span>{formatDateRange(arrangement?.startsAt, arrangement?.endsAt)}</span></p>
+                      <p><LocationOutline /><strong>审核地点</strong><span>{arrangement?.location || '待公布'}</span></p>
+                      {arrangement?.materials && <p><FileOutline /><strong>携带材料</strong><span>{formatList(arrangement.materials)}</span></p>}
+                      {arrangement?.notes && <p><ExclamationCircleOutline /><strong>注意事项</strong><span>{arrangement.notes}</span></p>}
                     </>
                   )}
                 </div>

@@ -1,7 +1,19 @@
-.success-page { text-align: center; }
-.success-mark { display: grid; width: 86px; height: 86px; margin: 45px auto 18px; color: var(--enroll-success); font-size: 58px; background: #e9f8f1; border-radius: 50%; place-items: center; }
-.success-page h1 { margin: 0 0 10px; font-size: 25px; }
-.success-page main > p { color: var(--enroll-muted); line-height: 24px; }
-.success-receipt { margin: 24px 0; padding: 10px 16px; text-align: left; background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: 13px; }
-.success-page .adm-button + .adm-button { margin-top: 12px; }
-.success-page main > .adm-button { margin-top: 20px; }
+.success-page.edit-page--paper { padding-bottom: env(safe-area-inset-bottom); text-align: center; }
+.success-page .enrollment-content { padding: 0 var(--mobile-space-20) var(--mobile-space-24); }
+.success-mark { display: grid; width: 76px; height: 76px; margin: var(--mobile-space-48) auto var(--mobile-space-20); color: var(--enroll-primary); font-size: var(--mobile-font-display); line-height: var(--mobile-leading-display); background: #eaf1eb; border: 1px solid #d9e6db; border-radius: 50%; place-items: center; }
+.success-page h1 { margin: 0 0 var(--mobile-space-12); color: var(--enroll-text); font: 700 var(--mobile-font-page)/var(--mobile-leading-page) "Songti SC", "STSong", "SimSun", serif; }
+.success-page main > p { margin: 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.success-receipt { margin: var(--mobile-space-32) 0 var(--mobile-space-20); padding: var(--mobile-space-16) var(--mobile-space-16); text-align: left; background: rgb(255 255 255 / 70%); border: 1px solid #dce5df; border-radius: 10px; }
+.success-receipt h2 { margin: 0 0 var(--mobile-space-8); color: var(--enroll-text); font: 700 var(--mobile-font-section)/var(--mobile-leading-section) "Songti SC", "STSong", "SimSun", serif; }
+.success-receipt .summary-row { display: grid; grid-template-columns: fit-content(5.5rem) minmax(0, 1fr); align-items: baseline; gap: var(--mobile-space-12); min-height: 0; padding: var(--mobile-space-16) 0; }
+.success-receipt .summary-row span { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.success-receipt .summary-row strong { color: var(--enroll-text); font-size: var(--mobile-font-secondary); font-weight: var(--mobile-weight-medium); line-height: var(--mobile-leading-secondary); text-align: right; overflow-wrap: anywhere; }
+.success-receipt--empty p { margin: var(--mobile-space-8) 0 0; color: var(--enroll-muted); font-size: var(--mobile-font-caption); line-height: var(--mobile-leading-caption); }
+.success-reminder { text-align: left; padding: 0 var(--mobile-space-2); }
+.success-reminder h2 { margin: 0 0 var(--mobile-space-8); color: #526f68; font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); font-weight: var(--mobile-weight-semibold); }
+.success-reminder p { margin: 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.success-actions { display: grid; gap: var(--mobile-space-8); margin-top: var(--mobile-space-24); }
+.success-actions .adm-button { min-height: 46px; border-radius: 8px; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
+.success-actions .adm-button-primary { --color: #145558; --border-color: #145558; color: white; }
+.success-actions .adm-button-fill-none { color: #52746e; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
+@media (max-width: 359px) { .success-page .enrollment-content { padding-inline: var(--mobile-space-16); } }

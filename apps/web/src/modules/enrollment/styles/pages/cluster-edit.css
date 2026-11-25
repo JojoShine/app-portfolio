@@ -1,38 +1,38 @@
-.edit-page__meta { display: flex; min-height: 58px; padding: 12px 16px; align-items: center; justify-content: space-between; gap: 12px; color: var(--enroll-muted); font-size: 13px; background: #f8faff; }
-.edit-page__meta i { margin: 0 5px; font-style: normal; }
-.edit-page__meta em { display: flex; align-items: center; gap: 5px; color: var(--enroll-success); font-style: normal; white-space: nowrap; }
-.edit-form { display: grid; gap: 18px; }
-.edit-field { display: grid; gap: 8px; }
-.edit-field__label { display: flex; align-items: center; gap: 7px; color: #536179; font-size: 14px; }
+.edit-page__meta { display: flex; min-height: 58px; padding: var(--mobile-space-12) var(--mobile-space-16); align-items: center; justify-content: space-between; gap: var(--mobile-space-12); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); background: #f8faff; }
+.edit-page__meta i { margin: 0 var(--mobile-space-4); font-style: normal; }
+.edit-page__meta em { display: flex; align-items: center; gap: var(--mobile-space-4); color: var(--enroll-success); font-style: normal; white-space: nowrap; }
+.edit-form { display: grid; gap: var(--mobile-space-16); }
+.edit-field { display: grid; gap: var(--mobile-space-8); }
+.edit-field__label { display: flex; align-items: center; gap: var(--mobile-space-8); color: #536179; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .edit-field__label em,
 .material-upload-card em { color: var(--enroll-danger); font-style: normal; }
 .edit-field > .adm-input,
 .edit-field > .adm-text-area,
-.modified-reason { min-height: 50px; padding: 12px 13px; background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-10); }
+.modified-reason { min-height: 50px; padding: var(--mobile-space-12) var(--mobile-space-12); background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-10); }
 .edit-field > .adm-text-area { min-height: 75px; }
-.edit-field > small { color: var(--enroll-muted); font-size: 12px; line-height: 18px; }
+.edit-field > small { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .edit-field .adm-selector { --border-radius: 9px; }
 .modified-reason { color: #bd5e1c; border-color: #efae79 !important; }
-.student-photo-uploader { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-12); }
-.student-photo-placeholder { display: grid; grid-row: 1 / 3; min-height: 156px; align-content: center; justify-items: center; gap: 8px; color: var(--enroll-muted); background: var(--enroll-background); border-radius: 9px; }
+.student-photo-uploader { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mobile-space-8); padding: var(--mobile-space-12); background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-12); }
+.student-photo-placeholder { display: grid; grid-row: 1 / 3; min-height: 156px; align-content: center; justify-items: center; gap: var(--mobile-space-8); color: var(--enroll-muted); background: var(--enroll-background); border-radius: 9px; }
 .student-photo-placeholder svg { color: var(--enroll-primary); font-size: 62px; }
-.photo-action { display: flex; min-height: 58px; align-items: center; justify-content: center; gap: 7px; color: var(--enroll-primary); background: var(--enroll-surface); border: 1px solid var(--enroll-primary); border-radius: 9px; }
+.photo-action { display: flex; min-height: 58px; align-items: center; justify-content: center; gap: var(--mobile-space-8); color: var(--enroll-primary); background: var(--enroll-surface); border: 1px solid var(--enroll-primary); border-radius: 9px; }
 .photo-action input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.material-list { display: grid; gap: 15px; }
-.material-upload-card { padding: 14px; background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-12); }
+.material-list { display: grid; gap: var(--mobile-space-16); }
+.material-upload-card { padding: var(--mobile-space-12); background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-12); }
 .material-upload-card > div:first-child strong,
 .material-upload-card > div:first-child small { display: block; }
-.material-upload-card > div:first-child small { margin: 5px 0 12px; color: var(--enroll-muted); }
-.material-upload-card > p { margin: 9px 0 0; color: var(--enroll-muted); font-size: 12px; }
-.custom-upload-button { display: grid; width: 80px; height: 80px; align-content: center; justify-items: center; gap: 6px; color: var(--enroll-primary); font-size: 11px; background: var(--enroll-pale); border: 1px dashed #8db1f2; border-radius: var(--enroll-radius-8); }
+.material-upload-card > div:first-child small { margin: var(--mobile-space-4) 0 var(--mobile-space-12); color: var(--enroll-muted); }
+.material-upload-card > p { margin: var(--mobile-space-8) 0 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.custom-upload-button { display: grid; width: 80px; height: 80px; align-content: center; justify-items: center; gap: var(--mobile-space-4); color: var(--enroll-primary); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); background: var(--enroll-pale); border: 1px dashed #8db1f2; border-radius: var(--enroll-radius-8); }
 .custom-upload-button svg { font-size: 22px; }
-.conditional-materials { display: grid; gap: 12px; padding: 15px; background: #f8faff; border: 1px solid #dce6f5; border-radius: var(--enroll-radius-12); }
-.conditional-materials > h3 { display: flex; margin: 0; align-items: center; gap: 8px; font-size: 16px; }
-.conditional-materials > p { margin: -4px 0 0; color: var(--enroll-muted); font-size: 13px; line-height: 20px; }
-.conditional-group { padding: 13px; background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-10); }
-.conditional-group__fields { display: grid; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--enroll-line); }
-.save-action { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; }
-.save-action > span { display: flex; align-items: center; gap: 5px; color: var(--enroll-success); font-size: 12px; }
+.conditional-materials { display: grid; gap: var(--mobile-space-12); padding: var(--mobile-space-16); background: #f8faff; border: 1px solid #dce6f5; border-radius: var(--enroll-radius-12); }
+.conditional-materials > h3 { display: flex; margin: 0; align-items: center; gap: var(--mobile-space-8); font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); }
+.conditional-materials > p { margin: -4px 0 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.conditional-group { padding: var(--mobile-space-12); background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-10); }
+.conditional-group__fields { display: grid; gap: var(--mobile-space-12); margin-top: var(--mobile-space-12); padding-top: var(--mobile-space-12); border-top: 1px solid var(--enroll-line); }
+.save-action { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--mobile-space-12); }
+.save-action > span { display: flex; align-items: center; gap: var(--mobile-space-4); color: var(--enroll-success); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .save-action .adm-button { min-width: 52%; border-radius: var(--enroll-radius-10); }
 
 @media (max-width: 380px) {
@@ -49,48 +49,48 @@
 
 .edit-page__meta {
   min-height: 39px;
-  padding: 8px 19px;
+  padding: var(--mobile-space-8) var(--mobile-space-20);
   background: #f0f5fc;
 }
-.edit-page .enrollment-content { padding: 13px 19px 96px; }
+.edit-page .enrollment-content { padding: var(--mobile-space-12) var(--mobile-space-20) 96px; }
 .edit-page .compact-notice { margin-top: 0; }
-.edit-form { gap: 17px; }
-.edit-field { gap: 8px; }
-.edit-field__label { color: #60708a; font-size: 14px; }
+.edit-form { gap: var(--mobile-space-16); }
+.edit-field { gap: var(--mobile-space-8); }
+.edit-field__label { color: #60708a; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .edit-field > .adm-input,
-.edit-field > .adm-text-area { min-height: 45px; padding: 10px 12px; border-radius: 7px; }
-.student-photo-field { display: grid; gap: 8px; }
-.student-photo-uploader { grid-template-columns: 43% 57%; padding: 8px 11px; border-radius: var(--enroll-radius-8); }
+.edit-field > .adm-text-area { min-height: 45px; padding: var(--mobile-space-8) var(--mobile-space-12); border-radius: 7px; }
+.student-photo-field { display: grid; gap: var(--mobile-space-8); }
+.student-photo-uploader { grid-template-columns: 43% 57%; padding: var(--mobile-space-8) var(--mobile-space-12); border-radius: var(--enroll-radius-8); }
 .student-photo-placeholder { min-height: 151px; padding: 0; background: transparent; }
 .student-photo-placeholder img { width: 99px; height: 124px; object-fit: cover; border-radius: 6px; }
-.student-photo-placeholder small { color: #738098; font-size: 11px; }
-.photo-action { min-height: 49px; margin: 6px 0; border-radius: 7px; }
+.student-photo-placeholder small { color: #738098; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.photo-action { min-height: 49px; margin: var(--mobile-space-4) 0; border-radius: 7px; }
 
 .edit-page__meta { background: var(--enroll-pale); }
 .edit-page .edit-page__meta {
   align-items: center;
   flex-direction: row;
-  gap: 8px;
+  gap: var(--mobile-space-8);
 }
 .edit-page .edit-page__meta > span {
   min-width: 0;
   flex: 1;
   color: var(--enroll-muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   white-space: nowrap;
 }
 .edit-page .edit-page__meta > em {
   flex: 0 0 auto;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   white-space: nowrap;
 }
-.edit-form { gap: 17px; }
+.edit-form { gap: var(--mobile-space-16); }
 .edit-page .edit-field__control {
   position: relative;
   display: grid;
-  gap: 7px;
+  gap: var(--mobile-space-8);
 }
 .edit-page .edit-field__control > .adm-input,
 .edit-page .edit-field__control > .adm-text-area,
@@ -98,9 +98,10 @@
 .edit-page .edit-field__control > .adm-input,
 .edit-page .edit-field__control > .adm-text-area {
   min-height: 46px;
-  padding: 10px 13px;
+  padding: var(--mobile-space-8) var(--mobile-space-12);
   color: #101b31;
-  font-size: 15px;
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
   background: var(--enroll-surface);
   border: 1px solid #dfe6f0;
 }
@@ -112,25 +113,26 @@
   top: 11px;
   right: 12px;
   z-index: 2;
-  padding: 4px 7px;
-  font-size: 12px;
-  line-height: 17px;
+  padding: var(--mobile-space-4) var(--mobile-space-8);
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   border-radius: 6px;
 }
 .edit-page .edit-field__label {
   color: #596981;
-  font-size: 14px;
-  line-height: 21px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .edit-picker-control {
   display: flex;
   width: 100%;
   min-height: 46px;
-  padding: 0 14px;
+  padding: 0 var(--mobile-space-12);
   align-items: center;
   justify-content: space-between;
   color: #101b31;
-  font-size: 15px;
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
   text-align: left;
   background: var(--enroll-surface);
   border: 1px solid #dfe6f0;
@@ -150,18 +152,19 @@
 .edit-page .modified-reason {
   min-height: 34px;
   margin-top: -5px;
-  padding: 6px 10px;
+  padding: var(--mobile-space-4) var(--mobile-space-8);
   color: #e87325;
-  font-size: 13px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   border-color: #f0a36d;
 }
 .edit-page .edit-field__control:has(.modified-reason) > .adm-text-area { min-height: 48px; }
 .edit-page .compact-notice {
   min-height: 37px;
-  margin-bottom: 14px;
-  padding: 8px 12px;
-  font-size: 13px;
-  line-height: 20px;
+  margin-bottom: var(--mobile-space-12);
+  padding: var(--mobile-space-8) var(--mobile-space-12);
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   background: linear-gradient(100deg, #eaf2ff, #f3f7fe);
 }
 .edit-page .compact-notice svg {
@@ -174,9 +177,9 @@
 .conditional-group { border-radius: var(--enroll-radius-10); }
 .edit-page .student-photo-uploader {
   grid-template-columns: 45% minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--mobile-space-8);
   height: 164px;
-  padding: 8px 11px;
+  padding: var(--mobile-space-8) var(--mobile-space-12);
 }
 .edit-page .student-photo-placeholder {
   min-height: 146px;
@@ -187,43 +190,45 @@
   height: 124px;
 }
 .edit-page .student-photo-placeholder small {
-  font-size: 11px;
-  line-height: 16px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   white-space: nowrap;
 }
 .edit-page .student-photo-actions {
   display: grid;
   align-content: center;
-  gap: 12px;
+  gap: var(--mobile-space-12);
 }
 .edit-page .photo-action {
   min-height: 38px;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .edit-page .enrollment-section-title {
-  margin: 7px 0 -2px;
+  margin: var(--mobile-space-8) 0 -2px;
 }
 .edit-page .enrollment-section-title h2 {
-  font-size: 17px;
-  line-height: 24px;
+  font-size: var(--mobile-font-section);
+  line-height: var(--mobile-leading-section);
 }
 .guardian-household-check {
   min-height: 44px;
-  padding: 10px 12px;
+  padding: var(--mobile-space-8) var(--mobile-space-12);
   color: #24344f;
-  font-size: 14px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   background: #f3f7fd;
   border: 1px solid #d8e4f5;
   border-radius: var(--enroll-radius-8);
 }
 .property-choice-section { min-width: 0; }
-.property-choice-section .enrollment-section-title { margin: 2px 0 12px; }
-.property-choice-list { display: grid; gap: 12px; }
+.property-choice-section .enrollment-section-title { margin: var(--mobile-space-2) 0 var(--mobile-space-12); }
+.property-choice-list { display: grid; gap: var(--mobile-space-12); }
 .property-choice-card {
   --icon-size: 21px;
   width: 100%;
-  padding: 14px;
+  padding: var(--mobile-space-12);
   align-items: flex-start;
   background: var(--enroll-surface);
   border: 1px solid #dce4ef;
@@ -237,52 +242,52 @@
 .property-choice-card .adm-checkbox-content {
   min-width: 0;
   flex: 1;
-  padding-left: 11px;
+  padding-left: var(--mobile-space-12);
 }
 .property-choice-card__head {
   display: flex;
   min-width: 0;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 11px;
+  gap: var(--mobile-space-8);
+  padding-bottom: var(--mobile-space-12);
   border-bottom: 1px solid #e8edf4;
 }
 .property-choice-card__head > strong {
   min-width: 0;
   color: #17243b;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .property-choice-card__head .source-tag { flex: none; }
-.property-choice-card__rows { display: grid; gap: 8px; padding-top: 11px; }
+.property-choice-card__rows { display: grid; gap: var(--mobile-space-8); padding-top: var(--mobile-space-12); }
 .property-choice-card__rows span {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--mobile-space-8);
   color: #748198;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .property-choice-card__rows strong {
   min-width: 0;
   color: #33415a;
-  font-weight: 500;
+  font-weight: var(--mobile-weight-medium);
   overflow-wrap: anywhere;
 }
 .special-property-fields {
   display: grid;
-  gap: 17px;
-  padding: 14px;
+  gap: var(--mobile-space-16);
+  padding: var(--mobile-space-12);
   background: #f8faff;
   border: 1px solid #dce6f5;
   border-radius: var(--enroll-radius-10);
 }
-.special-property-fields .enrollment-section-title { margin: 0 0 1px; }
+.special-property-fields .enrollment-section-title { margin: 0 0 var(--mobile-space-2); }
 .edit-page .material-upload-card {
   display: grid;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--mobile-space-8);
+  padding: var(--mobile-space-12);
   background: var(--enroll-surface);
   border: 1px solid #dfe6f0;
   border-radius: var(--enroll-radius-8);
@@ -291,29 +296,29 @@
 .edit-page .material-upload-card__head > span {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--mobile-space-8);
 }
 .edit-page .material-upload-card__head strong {
   color: #596981;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 21px;
+  font-size: var(--mobile-font-secondary);
+  font-weight: var(--mobile-weight-regular);
+  line-height: var(--mobile-leading-secondary);
 }
 .edit-page .material-upload-card__head em {
-  padding: 2px 6px;
+  padding: var(--mobile-space-2) var(--mobile-space-4);
   color: #e86f1c;
-  font-size: 11px;
+  font-size: var(--mobile-font-secondary);
   font-style: normal;
-  line-height: 16px;
+  line-height: var(--mobile-leading-secondary);
   background: #fff1e7;
   border-radius: 5px;
 }
 .edit-page .material-upload-card__head small {
   display: block;
-  margin-top: 3px;
+  margin-top: var(--mobile-space-2);
   color: #748198;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .edit-page .material-upload-card__control {
   padding: 0;
@@ -324,12 +329,12 @@
 .edit-page .material-upload-card__control .adm-image-uploader { --cell-size: 76px; --gap: 9px; }
 .edit-page .material-upload-card__control > p {
   display: flex;
-  margin: 9px 0 0;
+  margin: var(--mobile-space-8) 0 0;
   align-items: center;
-  gap: 5px;
+  gap: var(--mobile-space-4);
   color: #748198;
-  font-size: 11px;
-  line-height: 17px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .edit-page .material-upload-card__control > p svg { color: #8b9ab0; font-size: 14px; }
 .edit-page .custom-upload-button {
@@ -350,8 +355,9 @@
   height: 46px;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  font-size: 14px;
+  gap: var(--mobile-space-8);
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
   background: var(--enroll-surface);
   border-style: solid;
 }
@@ -360,12 +366,12 @@
   line-height: 20px;
 }
 .edit-page .conditional-materials > p {
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .edit-page .conditional-group .adm-checkbox-content {
-  font-size: 13px;
-  line-height: 19px;
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
 }
 .edit-page .save-action .adm-button {
   width: 52%;
@@ -374,6 +380,152 @@
 .edit-page .save-action > span {
   min-width: 0;
   flex: 1;
-  font-size: 12px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   white-space: nowrap;
+}
+
+/* Approved paper background and forest-teal editor theme. */
+.edit-page--paper {
+  position: relative; isolation: isolate;
+  --enroll-background: #fafbf9;
+  --enroll-form-canvas: linear-gradient(rgb(250 251 249 / 86%), rgb(250 251 249 / 86%)), url('../../assets/form-paper-cool.png');
+  --enroll-primary: #145558; --adm-color-primary: #145558;
+  --enroll-text: #12343e; --enroll-muted: #708493;
+  --enroll-line: #dce5e6; --enroll-surface: #fffefc;
+  padding: 0 0 calc(130px + env(safe-area-inset-bottom));
+  color: var(--enroll-text);
+  background-color: var(--enroll-background);
+  background-image: var(--enroll-form-canvas);
+  background-repeat: repeat;
+  background-size: 480px 480px;
+  font-family: var(--enroll-font-sans); -webkit-font-smoothing: antialiased;
+}
+.edit-page--paper::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('../../assets/prefill-books.png') right 42px / 220px auto no-repeat;
+  opacity: .42;
+}
+.student-edit-nav { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 34px; padding: env(safe-area-inset-top) var(--mobile-space-16) 0; }
+.student-edit-nav button { display: flex; min-height: 44px; margin: -5px 0; padding: 0; align-items: center; gap: var(--mobile-space-4); justify-self: start; border: 0; background: none; font: inherit; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); cursor: pointer; }
+.student-edit-nav strong { font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); font-weight: var(--mobile-weight-semibold); }
+.student-edit-context { position: sticky; top: calc(34px + env(safe-area-inset-top)); z-index: 19; min-height: 34px; margin: 0; padding: var(--mobile-space-8) var(--mobile-space-20) var(--mobile-space-2); color: #657d90; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.student-edit-nav, .student-edit-context { background-color: var(--enroll-background); background-image: var(--enroll-form-canvas); background-repeat: repeat; background-size: 480px 480px; }
+.student-edit-heading { padding: var(--mobile-space-12) var(--mobile-space-20) var(--mobile-space-12); }
+.student-edit-heading h1, .student-edit-household h2 { margin: 0 0 var(--mobile-space-4); color: #12343e; font: 700 var(--mobile-font-page)/var(--mobile-leading-page) "Songti SC", "STSong", "SimSun", serif; letter-spacing: -.025em; }
+.student-edit-heading p, .student-edit-household > p { margin: 0; color: #718695; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--paper .enrollment-content { padding: 0 var(--mobile-space-20) var(--mobile-space-16); }
+.student-edit-form { display: grid; min-width: 0; gap: var(--mobile-space-12); }
+.student-edit-field { display: grid; min-width: 0; gap: var(--mobile-space-4); }
+.student-edit-field__label { display: flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: var(--mobile-space-4) var(--mobile-space-12); color: #657d90; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.student-edit-field__label label { display: flex; align-items: center; gap: var(--mobile-space-8); }
+.student-edit-field em, .student-edit-photo em { color: #c63f3f; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); font-style: normal; }
+.student-edit-source { flex: none; padding: var(--mobile-space-2) var(--mobile-space-8); color: #527d70; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); background: #eaf0eb; border-radius: 5px; }
+.student-edit-source--modified { color: #a97530; background: #fbefd9; }
+.student-edit-field > input, .student-edit-field > textarea, .edit-page--paper .edit-picker-control { width: 100%; min-width: 0; min-height: 40px; padding: var(--mobile-space-8) var(--mobile-space-12); color: #12343e; font: var(--mobile-font-body)/var(--mobile-leading-body) var(--enroll-font-sans); background: #fffefc; border: 1px solid #d8e2e6; border-radius: 7px; }
+.student-edit-field > textarea { min-height: 76px; resize: vertical; }
+.student-edit-field > input::placeholder, .student-edit-field > textarea::placeholder { color: #8a999f; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
+.student-edit-field > input:focus, .student-edit-field > textarea:focus { border-color: #145558; outline: none; box-shadow: none; }
+.edit-page--paper .edit-picker-control { padding-block: var(--mobile-space-8); }
+.edit-page--paper .edit-picker-control svg { color: #718695; font-size: 16px; }
+.student-edit-field > small { color: #7b8d98; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.student-edit-photo { display: grid; gap: var(--mobile-space-8); color: #657d90; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.student-edit-photo__preview { position: relative; display: grid; width: 94px; height: 125px; margin: 0 auto; place-items: center; border-radius: 6px; background: #f0f1ef; }
+.student-edit-photo__preview > img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+.student-edit-photo__preview > span { padding: var(--mobile-space-8); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); text-align: center; }
+.student-edit-photo__remove { position: absolute; top: -6px; right: -6px; display: grid; width: 44px; height: 44px; padding: 0; place-items: center; border: 0; background: transparent; cursor: pointer; }
+.edit-page--paper .student-edit-photo__remove svg { width: 22px; height: 22px; padding: 3px; color: white; background: #145558; border-radius: 50%; }
+.student-edit-photo__empty { display: grid; gap: var(--mobile-space-8); justify-items: center; }
+.student-edit-photo__empty > div:first-child { display: grid; width: 94px; min-height: 125px; gap: var(--mobile-space-8); align-content: center; justify-items: center; border: 1px dashed #b9cbc7; border-radius: 6px; background: #f0f4ef; color: #527d70; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
+.student-edit-photo__empty > div:first-child svg { font-size: 28px; }
+.student-edit-photo small { color: #7b8d98; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); text-align: center; }
+.student-edit-photo__actions { display: flex; width: 100%; gap: var(--mobile-space-12); }
+.student-edit-photo__actions label { position: relative; display: flex; flex: 1; min-width: 0; min-height: 44px; align-items: center; justify-content: center; gap: var(--mobile-space-8); color: #145558; border: 1px solid #c3d3cd; border-radius: 7px; background: #fffefc; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); cursor: pointer; }
+.student-edit-photo__actions input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.student-edit-photo__actions label:has(input:focus-visible) { outline: 2px solid #145558; outline-offset: 3px; }
+.student-edit-household { display: grid; gap: var(--mobile-space-16); padding-top: var(--mobile-space-20); border-top: 1px solid #dce5e6; }
+.student-edit-household h2 { margin: 0 0 -10px; font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); }
+.student-edit-household > p { margin-bottom: 0; }
+.student-edit-household .student-edit-field__label { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.student-edit-household .student-edit-field > input, .student-edit-household .student-edit-field > textarea { min-height: 44px; padding-block: var(--mobile-space-8); }
+.student-edit-household .student-edit-field > textarea { min-height: 78px; }
+.student-edit-reason { display: grid; gap: var(--mobile-space-16); margin-top: -10px; }
+.student-edit-reason > p { margin: 0; padding: var(--mobile-space-8) var(--mobile-space-12); color: #527d70; background: #eef3ee; border-radius: 6px; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.student-edit-school { display: grid; gap: var(--mobile-space-16); margin-top: var(--mobile-space-2); padding-top: var(--mobile-space-20); border-top: 1px solid #dce5e6; }
+.edit-page--paper .fixed-action-bar { min-height: 0; padding: var(--mobile-space-8) var(--mobile-space-16) max(var(--mobile-space-8), env(safe-area-inset-bottom)); border-top: 1px solid #e3e9e6; background: #fffefc; box-shadow: none; }
+.edit-page--paper .save-action .adm-button { --color: #145558; --border-color: #145558; width: 100%; min-width: 0; min-height: 44px; padding: var(--mobile-space-8) var(--mobile-space-12); font-size: var(--mobile-font-title); font-weight: var(--mobile-weight-medium); line-height: var(--mobile-leading-title); border-radius: 8px; }
+.student-edit-picker { --adm-color-primary: #145558; color: #12343e; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+.student-edit-picker .adm-picker-header { background: #faf9f6; }
+.family-edit-form { display: grid; gap: var(--mobile-space-24); }
+.family-edit-section { display: grid; min-width: 0; gap: var(--mobile-space-16); }
+.family-edit-section + .family-edit-section { padding-top: var(--mobile-space-24); border-top: 1px solid var(--enroll-line); }
+.family-edit-section h2 { margin: 0; color: var(--enroll-text); font: 700 var(--mobile-font-section)/var(--mobile-leading-section) "Songti SC", "STSong", "SimSun", serif; }
+.family-edit-section > p { margin: -10px 0 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--family .student-edit-heading { padding-bottom: var(--mobile-space-24); }
+.family-edit-choice { display: grid; gap: var(--mobile-space-8); color: #657d90; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.family-edit-choice > div { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mobile-space-12); }
+.family-edit-choice button { min-height: 44px; color: var(--enroll-text); background: var(--enroll-surface); border: 1px solid #d8e2e6; border-radius: 7px; font: inherit; cursor: pointer; }
+.family-edit-choice button[aria-pressed="true"] { color: #fff; border-color: var(--enroll-primary); background: var(--enroll-primary); }
+.family-edit-choice small { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--property .student-edit-heading { padding-bottom: var(--mobile-space-24); }
+.property-edit-form { display: grid; gap: var(--mobile-space-24); }
+.property-edit-basis, .property-edit-section { display: grid; min-width: 0; gap: var(--mobile-space-16); }
+.property-edit-section { padding-top: var(--mobile-space-24); border-top: 1px solid var(--enroll-line); }
+.property-edit-form h2 { margin: 0; color: var(--enroll-text); font: 700 var(--mobile-font-section)/var(--mobile-leading-section) "Songti SC", "STSong", "SimSun", serif; }
+.property-edit-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mobile-space-8); }
+.property-edit-modes button { min-height: 44px; padding: var(--mobile-space-8) var(--mobile-space-4); color: var(--enroll-text); font: var(--mobile-font-body)/var(--mobile-leading-body) var(--enroll-font-sans); border: 1px solid #d8e2e6; border-radius: 7px; background: var(--enroll-surface); cursor: pointer; }
+.property-edit-modes button[aria-pressed="true"] { color: white; border-color: var(--enroll-primary); background: var(--enroll-primary); }
+.property-edit-basis > p { margin: -6px 0 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.property-edit-section__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-12); }
+.property-edit-section__heading > span { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.property-edit-records { display: grid; gap: var(--mobile-space-12); }
+.property-edit-record { display: grid; min-width: 0; gap: var(--mobile-space-16); padding: var(--mobile-space-16); text-align: left; color: var(--enroll-text); background: var(--enroll-surface); border: 1px solid #d8e2e6; border-radius: 9px; font-family: inherit; cursor: pointer; }
+.property-edit-record[aria-pressed="true"] { border-color: var(--enroll-primary); background: #f0f5f1; }
+.property-edit-record__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--mobile-space-12); }
+.property-edit-record__heading > strong { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); overflow-wrap: anywhere; }
+.property-edit-record__heading > span { flex: none; padding: var(--mobile-space-2) var(--mobile-space-8); border-radius: 5px; color: #708493; background: #f0f2ef; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.property-edit-record[aria-pressed="true"] .property-edit-record__heading > span { color: white; background: var(--enroll-primary); }
+.property-edit-record__details { display: grid; gap: var(--mobile-space-12); padding-top: var(--mobile-space-12); border-top: 1px solid var(--enroll-line); }
+.property-edit-record__details > span { display: grid; gap: var(--mobile-space-4); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.property-edit-record__details strong { color: var(--enroll-text); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); font-weight: var(--mobile-weight-regular); overflow-wrap: anywhere; }
+.property-edit-empty { padding: var(--mobile-space-16) var(--mobile-space-16); border: 1px dashed #ccd8d3; border-radius: 8px; background: rgb(255 255 255 / 45%); }
+.property-edit-empty > strong { color: #526e71; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); font-weight: var(--mobile-weight-medium); }
+.property-edit-empty > p { margin: var(--mobile-space-8) 0 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--materials .student-edit-heading { padding-bottom: var(--mobile-space-32); }
+.edit-page--materials .material-list { gap: var(--mobile-space-20); }
+.edit-page--materials .material-upload-card { gap: var(--mobile-space-12); padding: 0 0 var(--mobile-space-20); border: 0; border-bottom: 1px solid var(--enroll-line); border-radius: 0; background: transparent; box-shadow: none; }
+.edit-page--materials .material-upload-card__head strong { color: var(--enroll-text); font-size: var(--mobile-font-body); font-weight: var(--mobile-weight-semibold); line-height: var(--mobile-leading-body); }
+.edit-page--materials .material-upload-card__head em { padding: 0; color: #a76e42; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); background: transparent; }
+.edit-page--materials .material-upload-card__head small { margin-top: var(--mobile-space-4); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--materials .custom-upload-button { color: #527d70; background: #f0f4ef; border-color: #b9cbc7; border-radius: 7px; }
+.edit-page--materials .material-upload-card__control .adm-image-uploader-space > .adm-space-item:only-child .custom-upload-button { height: 64px; color: var(--enroll-primary); background: rgb(255 255 255 / 60%); border: 1px dashed #b9cbc7; border-radius: 7px; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
+.edit-page--materials .material-upload-card__control > p { margin-top: var(--mobile-space-8); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--materials .material-upload-card__control > p[role="alert"] { color: #b54949; }
+.edit-page--materials .conditional-materials { gap: var(--mobile-space-12); padding: 0; border: 0; border-radius: 0; background: transparent; }
+.edit-page--materials .conditional-materials > h3 { color: var(--enroll-text); font: 700 var(--mobile-font-title)/var(--mobile-leading-title) "Songti SC", "STSong", "SimSun", serif; }
+.edit-page--materials .conditional-materials > h3 svg { font-size: 20px; color: #527d70; }
+.edit-page--materials .conditional-materials > p { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--materials .conditional-group { padding: 0; border: 1px solid #d8e2e6; border-radius: 8px; background: rgb(255 255 255 / 50%); overflow: hidden; }
+.edit-page--materials .conditional-group > .adm-checkbox { display: flex; min-height: 52px; padding: var(--mobile-space-12); --icon-size: 18px; --font-size: var(--mobile-font-body); }
+.edit-page--materials .conditional-group > .adm-checkbox-checked { color: white; background: var(--enroll-primary); }
+.edit-page--materials .conditional-group > .adm-checkbox-checked .adm-checkbox-icon { border-color: white; }
+.edit-page--materials .conditional-group__fields { margin: 0; padding: var(--mobile-space-16) var(--mobile-space-12); gap: var(--mobile-space-16); border: 0; }
+.edit-page--materials .conditional-group__fields .material-upload-card { padding-bottom: 0; border-bottom: 0; }
+.edit-page--materials .edit-field { gap: var(--mobile-space-4); }
+.edit-page--materials .edit-field__label { flex-wrap: wrap; color: #657d90; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--materials .edit-field__label .source-tag { color: #527d70; background: #eaf0eb; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--materials .edit-field__control > .adm-input,
+.edit-page--materials .edit-field__control > .adm-text-area { min-height: 40px; padding: var(--mobile-space-8) var(--mobile-space-12); color: var(--enroll-text); background: var(--enroll-surface); border: 1px solid #d8e2e6; border-radius: 7px; --font-size: var(--mobile-font-body); }
+.edit-page--materials .edit-field__control > .adm-text-area { min-height: 78px; }
+.edit-page--materials .edit-field__control > .adm-input:focus-within,
+.edit-page--materials .edit-field__control > .adm-text-area:focus-within { border-color: var(--enroll-primary); outline: none; box-shadow: none; }
+.edit-page--materials .edit-field input:focus,
+.edit-page--materials .edit-field textarea:focus { outline: none; box-shadow: none; }
+.edit-page--materials .edit-field > small { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.edit-page--paper button:focus-visible { outline: 2px solid #145558; outline-offset: 3px; }
+html:has(.edit-page--paper) { scrollbar-width: none; }
+@media (max-width: 359px) {
+  .student-edit-heading h1 { font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); }
+  .edit-page--paper .enrollment-content, .student-edit-heading, .student-edit-context { padding-inline: var(--mobile-space-16); }
+  .student-edit-field__label { gap: var(--mobile-space-4) var(--mobile-space-8); }
 }

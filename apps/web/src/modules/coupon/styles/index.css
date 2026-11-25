@@ -3,3 +3,15 @@
 @import './components.css';
 @import './pages.css';
 @import './responsive.css';
+
+/* Shared project rhythm; decorative image offsets are not typography scales. */
+.coupon-app .cv-page-padding { padding-inline: var(--mobile-page-gutter); }
+.coupon-app > :not(.cv-home) .cv-primary, .coupon-app .cv-claim-button, .coupon-app .cv-select-submit, .coupon-app .cv-pending-wallet-button { min-height: var(--mobile-action-height); height: auto; padding: var(--mobile-space-12) var(--mobile-space-16); font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); letter-spacing: normal; white-space: normal; }
+.coupon-app .cv-activity-description > p, .coupon-app .cv-activity-dates, .coupon-app .cv-batch, .coupon-app .cv-batch > span, .coupon-app .cv-batch b, .coupon-app .cv-link-rows small { font-size: var(--mobile-font-secondary) !important; line-height: var(--mobile-leading-secondary); }
+.coupon-app .cv-link-rows strong { font-size: var(--mobile-font-body) !important; line-height: var(--mobile-leading-body); }
+.coupon-app .cv-ticket-subtitle { font-size: var(--mobile-font-secondary) !important; line-height: var(--mobile-leading-secondary); }
+.coupon-app .cv-batch, .coupon-app .cv-link-rows > a { min-height: var(--mobile-touch-target); height: auto; padding-block: var(--mobile-space-8); }
+.coupon-app .cv-rules p, .coupon-app .cv-rules li, .coupon-app .cv-rule-panel li { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-reading); }
+.coupon-app .cv-sheet { padding-inline: var(--mobile-space-20); }
+.coupon-app .cv-wallet-summary strong, .coupon-app .cv-merchant-stats strong { font-size: var(--mobile-font-display); line-height: var(--mobile-leading-display); letter-spacing: normal; }
+.coupon-app .cv-activity-info, .coupon-app .cv-ticket-meta, .coupon-app .cv-detail-meta, .coupon-app .cv-request-number, .coupon-app .cv-confirm-fields, .coupon-app .cv-receipt-details { overflow-wrap: anywhere; white-space: normal; }

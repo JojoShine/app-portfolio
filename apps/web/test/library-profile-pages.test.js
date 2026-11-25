@@ -65,15 +65,17 @@ test('办证与借阅规则页头与山水插画沉浸式连续渲染', () => {
   assert.doesNotMatch(css, /\.lib-rules \.lib-page-header > button svg/);
 });
 
-test('个人中心功能页复用统一水墨插画页头', () => {
-  [favorites, history, rules, reading, messages, myEvents].forEach((page) => {
+test('个人中心通用页共用插画页头，阅读计划保留年度标题', () => {
+  [favorites, history, rules, messages, myEvents].forEach((page) => {
     assert.match(page, /lib-personal-subpage/);
     assert.match(page, /<PersonalPageHeader/);
   });
   assert.match(layout, /function PersonalPageHeader\(\{ title, action \}\)/);
   assert.match(css, /\.lib-personal-page-hero\s*\{[^}]*min-height:\s*calc\(clamp\(150px,\s*38vw,\s*178px\)[^}]*personal-subpage-header\.png/s);
   assert.match(css, /\.lib-personal-page-hero\s*\{[^}]*background-position:\s*center,\s*center bottom[^}]*background-size:\s*100% 100%,\s*cover/s);
-  assert.doesNotMatch(reading, /lib-reading-masthead|lib-script-brand/);
+  assert.match(reading, /<PageHeader title="阅读计划"/);
+  assert.match(reading, /readingYear.*海安共读计划/);
+  assert.match(css, /\.lib-reading \.lib-reading-hero\s*\{[^}]*profile-header\.png/s);
   assert.doesNotMatch(css, /\.lib-messages \.lib-message-tabs::after/);
   assert.doesNotMatch(myEvents, /lib-my-events-intro/);
   assert.match(css, /\.lib-page\.lib-messages\s*\{[^}]*background-color:\s*#f4f0e8[^}]*library-paper\.png[^}]*background-size:\s*760px auto[^}]*background-repeat:\s*repeat/s);

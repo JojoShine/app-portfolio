@@ -48,16 +48,6 @@ export const applicationModules = Object.freeze([
     },
   },
   {
-    id: 'snap-report', path: '/snap-report', overviewPath: '/showcase/snap-report',
-    load: () => import('../../modules/snap-report'),
-    profile: {
-      logo: 'Content', name: '随手拍', tagline: '拍下身边问题，识别后确认上报',
-      businessIntroduction: '面向海安市民，将现场拍照、智能识别、位置确认与问题上报整合在一个页面中。',
-      problemStatement: '减少上报时反复选类别、描述问题和补充位置的操作，让身边的公共设施与环境问题更容易被记录。',
-      features: ['拍摄或相册上传多张照片', 'AI 辅助识别对象、问题和程度', '确认发生位置并提交上报', '查看本人的上报记录和详情'],
-    },
-  },
-  {
     id: 'quiz',
     path: '/quiz',
     overviewPath: '/showcase/quiz',

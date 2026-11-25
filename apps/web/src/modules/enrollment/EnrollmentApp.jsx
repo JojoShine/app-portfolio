@@ -4,7 +4,6 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import {
   CategoryPage,
   EnrollmentHomePage,
-  PreprocessPage,
   SchoolListPage,
   SchoolPolicyPage,
 } from './pages/EnrollmentHomeFlow';
@@ -29,14 +28,17 @@ import { EnrollmentLayout } from './components/LayoutComponents';
 import { portalService } from './services/portal.service';
 import useEnrollmentStore from './store/enrollmentStore';
 import './styles/index.css';
+import { PreprocessPage } from './pages/PreprocessPage';
 
 const EnrollmentApp = () => {
   const { pathname } = useLocation();
   const [sessionReady, setSessionReady] = useState(false);
   const [sessionError, setSessionError] = useState('');
+  const [sessionAttempt, setSessionAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
+    setSessionError('');
     identityCapability.ensureLocalSession()
       .then(() => portalService.getPortal())
       .then((portal) => {
@@ -46,20 +48,25 @@ const EnrollmentApp = () => {
         setSessionReady(true);
       }).catch((error) => { if (active) setSessionError(error.message); });
     return () => { active = false; };
-  }, []);
+  }, [sessionAttempt]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    const immersiveService = ['/enrollment/schedule', '/enrollment/policies', '/enrollment/faq', '/enrollment/district', '/enrollment/property-degree', '/enrollment/guide'].includes(pathname);
-    const immersiveBlue = pathname === '/enrollment' || immersiveService || pathname.startsWith('/enrollment/public/');
-    const immersiveCategory = pathname.startsWith('/enrollment/apply/');
-    const color = immersiveBlue ? '#1267df' : immersiveCategory ? '#eaf4ff' : '#ffffff';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#fafbf9');
     document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')
-      ?.setAttribute('content', immersiveBlue ? 'black-translucent' : 'default');
+      ?.setAttribute('content', 'default');
   }, [pathname]);
 
-  if (!sessionReady) return <EnrollmentLayout><div className="enrollment-page"><p role="status">{sessionError || '正在加载招生服务…'}</p></div></EnrollmentLayout>;
+  if (!sessionReady) return <EnrollmentLayout>
+    <div className="enrollment-page edit-page--paper enrollment-session-page">
+      <section className="enrollment-session-state" role={sessionError ? 'alert' : 'status'} aria-busy={!sessionError}>
+        <span className="enrollment-session-state__label">招生报名</span>
+        <h1>{sessionError ? '暂时无法加载' : '正在加载招生服务'}</h1>
+        <p>{sessionError || '正在准备报名信息，请稍候。'}</p>
+        {sessionError && <button type="button" onClick={() => setSessionAttempt((attempt) => attempt + 1)}>重新加载</button>}
+      </section>
+    </div>
+  </EnrollmentLayout>;
 
   return <EnrollmentLayout><Routes>
     <Route index element={<EnrollmentHomePage />} />

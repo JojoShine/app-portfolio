@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { Dialog } from 'antd-mobile';
-import { Arrow, Header, ProductArt, Rows, Rules, Empty, Tabs, Icon } from '../components/UI';
-import voucherDecoration from '../assets/voucher-decoration.png';
+import { Arrow, Header, ProductArt, Rows, Rules, Empty, Tabs, Icon, FixedActions } from '../components/UI';
 import { useMallContext, dateText, statuses } from '../components/MallContext';
 import { redemptionIssue } from '../utils/rules';
 import { redeem, cancelOrder, completeOrder } from '../services/order.service';
@@ -55,13 +54,13 @@ export function CheckoutPage() {
   };
   return <>
 <Header title="确认兑换" />
-<div className="gp-content">
+<div className="gp-content gp-checkout-page">
 <section className="gp-panel gp-order-product">
 <ProductArt product={p} />
 <div>
 <h2>{p.name}</h2>
 <p>{p.spec}</p>
-<strong>{p.price.toLocaleString()} 积分</strong>
+<strong>{p.price.toLocaleString()} <small>积分</small></strong>
 </div>
 </section>
 <section className="gp-panel">
@@ -96,9 +95,9 @@ export function CheckoutPage() {
 </> : <>
 <p className="gp-deadline">预计有效期至：{cutoff}</p>
 <Rules items={['兑换成功后即时发放演示兑换码', '有效期30天，每码限用一次', '发放后不可取消，过期不退积分']} />
-</>}</section>{error && <p className="gp-error" role="alert">{error}</p>}<button className="gp-button" disabled={busy || Boolean(issue)} onClick={submit}>{busy ? '兑换中…' : issue ? issue : `确认兑换 · ${total}积分`}</button>
+</>}</section>{error && <p className="gp-error" role="alert">{error}</p>}<FixedActions className="gp-checkout-footer"><button className="gp-button" disabled={busy || Boolean(issue)} onClick={submit}>{busy ? '兑换中…' : issue ? issue : `确认兑换 · ${total}积分`}</button>
 <p className="gp-footnote">确认后将扣除相应积分</p>
-</div>
+</FixedActions></div>
 </>;
 }
 export function ResultPage() {
@@ -119,11 +118,9 @@ export function ResultPage() {
 <section className="gp-result">
 <Icon name="check" />
 <h2>兑换成功</h2>
-<p>一份绿色好礼，即将走进你的生活</p>
-<ProductArt product={o.product} />
-<h3>{o.product.name}</h3>
-<strong>{o.total} 积分</strong>
-<p>{o.product.type === 'physical' ? (o.delivery === 'shipping' ? '配送订单已创建，可在订单详情模拟收货' : '请在有效期内前往指定地点提货') : '电子凭证已发放，请在有效期内使用'}</p>
+<p>好礼已为你准备</p>
+<div className="gp-result-product"><ProductArt product={o.product} /><div><h3>{o.product.name}</h3><p>实扣 <strong>{o.total.toLocaleString()}</strong><small>积分</small></p></div></div>
+<div className="gp-result-note"><p>{o.product.type === 'physical' ? (o.delivery === 'shipping' ? '配送订单已创建，可在订单详情模拟收货' : '请在有效期内前往指定地点提货。') : '电子凭证已发放，请在有效期内使用。'}</p><p>{o.product.type === 'physical' ? '完成领取前可取消，逾期自动退还积分。' : '发放后不可取消，过期不退积分。'}</p></div>
 </section>
 <Link className="gp-button" to={`/green-points/orders/${o.id}`}>查看{o.delivery === 'shipping' ? '配送订单' : o.product.type === 'physical' ? '提货凭证' : '电子凭证'}</Link>
 <Link className="gp-button gp-outline" to="/green-points">继续逛商城</Link>
@@ -156,7 +153,7 @@ export function OrdersPage() {
 <div>
 <h3>{o.product.name}</h3>
 <p>{o.product.type === 'physical' ? (o.delivery === 'shipping' ? '实物 · 配送到家' : '实物 · 定点自提') : '虚拟 · 电子凭证'}</p>
-<strong>{o.total} 积分 <small>×{o.quantity}</small>
+<strong>{o.total.toLocaleString()} <small>积分</small><small className="gp-order-quantity">×{o.quantity}</small>
 </strong>
 </div>
 </div>
@@ -200,6 +197,8 @@ export function OrderPage() {
   const shipping = o.delivery === 'shipping';
   const action = async cancel => {
     const yes = await Dialog.confirm({
+      getContainer: () => document.querySelector('.gp-app'),
+      bodyClassName: 'gp-confirm-dialog',
       title: cancel ? '取消兑换？' : physical ? shipping ? '确认模拟收货？' : '确认模拟提货？' : '确认模拟使用？',
       content: cancel ? `将退还${o.total}积分${o.couponId ? '及抵扣券' : ''}，订单将关闭。` : '完成后凭证不可再次使用。',
       confirmText: cancel ? '取消并退积分' : '确认完成',
@@ -236,9 +235,8 @@ export function OrderPage() {
 </div>
 </section>
 {!shipping && !(physical && o.status === 'completed') && <section className="gp-panel gp-credential">
-<h2>{physical ? '提货凭证' : '电子凭证'}</h2>{valid ? <>{physical ? qr ? <img src={qr} className="gp-qr" alt="演示提货二维码" /> : <p>正在准备二维码…</p> : <img src={voucherDecoration} className="gp-ticket" alt="" />}<small>演示凭证</small>
-<p>{physical ? '提货码' : '兑换码'}</p>
-<strong className="gp-code">{o.code.match(/.{1,4}/g).join(' ')}</strong>{!physical && <button className="gp-button gp-outline" onClick={copy}>复制兑换码</button>}<p>{physical ? '到店出示二维码或提货码' : '使用时出示兑换码'}</p>
+<h2>{physical ? '提货凭证' : '电子凭证'}</h2>{valid ? <>{physical ? qr ? <img src={qr} className="gp-qr" alt="演示提货二维码" /> : <p>正在准备二维码…</p> : <ProductArt product={o.product} className="gp-ticket" />}<small>演示凭证</small>
+<div className="gp-code-row"><span>{physical ? '提货码' : '兑换码'}</span><strong className="gp-code">{o.code.match(/.{1,4}/g).join(' ')}</strong><button onClick={copy} aria-label={physical ? '复制提货码' : '复制兑换码'}><Icon name="copy" /></button></div><p>{physical ? '到店出示二维码或提货码' : '使用时出示兑换码'}</p>
 </> : <div className="gp-invalid">
 <Icon name="record" />
 <h3>{statuses[o.status]}</h3>
@@ -251,7 +249,7 @@ export function OrderPage() {
 <div>
 <h3>{o.product.name}</h3>
 <p>{o.product.spec}</p>
-<strong>{o.total.toLocaleString()} 积分 <small>×{o.quantity}</small>
+<strong>{o.total.toLocaleString()} <small>积分</small><small className="gp-order-quantity">×{o.quantity}</small>
 </strong>
 </div>
 </div>

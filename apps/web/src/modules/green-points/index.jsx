@@ -8,18 +8,18 @@ import { CheckInPage, PointsPage, MePage, HelpPage } from './pages/AccountPages'
 import { CheckoutPage, ResultPage, OrdersPage, OrderPage } from './pages/OrderPages';
 import { CouponsPage, CollectionPage, AddressesPage, SupportPage } from './pages/MemberPages';
 import { BottomNav } from './components/UI';
-import pageLandscape from './assets/page-landscape.png';
 import './green-points.css';
 export default function GreenPointsApp() {
   const mall = useMall();
   const location = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = '绿色积分商城';
+    document.title = '青禾 · 积分商城';
   }, [location.pathname]);
-  return <div className="gp-app" style={{ '--gp-park-art': `url(${pageLandscape})` }}>
+  const hideNavigation = /\/(products\/[^/]+|checkout\/[^/]+|orders\/[^/]+(?:\/result)?)\/?$/.test(location.pathname);
+  return <div className={`gp-app${hideNavigation ? ' gp-app--focused' : ''}`}>
 <MallContext.Provider value={mall}>{mall.error ? <>
-<Header title="绿色积分商城" />
+<Header title="青禾 · 积分商城" />
 <Empty text={mall.error}>
 <button className="gp-button" onClick={mall.reload}>重新加载</button>
 </Empty>
@@ -49,6 +49,6 @@ export default function GreenPointsApp() {
 <Header title="页面不存在" />
 <Empty text="页面不存在" />
 </>} />
-</Routes>}{mall.data && <BottomNav />}</MallContext.Provider>
+</Routes>}{mall.data && !hideNavigation && <BottomNav />}</MallContext.Provider>
 </div>;
 }

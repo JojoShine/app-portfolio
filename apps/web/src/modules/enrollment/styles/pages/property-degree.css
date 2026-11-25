@@ -1,18 +1,33 @@
-.property-degree-result { margin-bottom: 16px; }
+.property-degree-result { margin-bottom: var(--mobile-space-16); }
 .property-degree-result .enrollment-section-title { margin-top: 0; }
 .property-degree-result .adm-card { border: 1px solid #e0e7f0; border-radius: var(--enroll-radius-12); }
-.property-degree-result__status { display: flex; padding-bottom: 13px; align-items: center; gap: 9px; color: #238a68; border-bottom: 1px solid #edf0f4; }
+.property-degree-result__status { display: flex; padding-bottom: var(--mobile-space-12); align-items: center; gap: var(--mobile-space-8); color: #238a68; border-bottom: 1px solid #edf0f4; }
 .property-degree-result__status svg { font-size: 23px; }
-.property-degree-result__status > div { display: grid; gap: 2px; }
-.property-degree-result__status span { color: #77869a; font-size: 12px; font-weight: 400; }
+.property-degree-result__status > div { display: grid; gap: var(--mobile-space-2); }
+.property-degree-result__status span { color: #77869a; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); font-weight: var(--mobile-weight-regular); }
 .property-degree-status--occupied .property-degree-result__status { color: #d97625; }
-.property-degree-result p { display: grid; grid-template-columns: 74px 1fr; gap: 8px; margin: 11px 0 0; color: #596a82; font-size: 13px; line-height: 21px; }
+.property-degree-result p { display: grid; grid-template-columns: 74px 1fr; gap: var(--mobile-space-8); margin: var(--mobile-space-12) 0 0; color: #596a82; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .property-degree-result p span { color: #8490a2; }
-.property-degree-result h3 { margin: 0 0 12px; color: #24334b; font-size: 15px; line-height: 22px; }
+.property-degree-result h3 { margin: 0 0 var(--mobile-space-12); color: #24334b; font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); }
 .property-degree-property-card .adm-card-body,
 .property-degree-district-card .adm-card-body,
-.property-degree-school-card .adm-card-body { padding: 15px; }
+.property-degree-school-card .adm-card-body { padding: var(--mobile-space-16); }
 .property-degree-district-card { background: #f3f7fd; }
 .property-degree-district-card p { display: block; margin: 0; color: #607089; line-height: 22px; }
-.property-degree-school-card h3 { display: flex; align-items: center; gap: 8px; }
+.property-degree-school-card h3 { display: flex; align-items: center; gap: var(--mobile-space-8); }
 .property-degree-school-card h3 svg { color: var(--enroll-primary); font-size: 20px; }
+.property-degree-page.edit-page--paper .service-query-card { margin-top: var(--mobile-space-20); }
+.property-degree-page.edit-page--paper .service-query-card .adm-card-body { gap: var(--mobile-space-16); padding: var(--mobile-space-16) var(--mobile-space-16); }
+.property-degree-page.edit-page--paper .property-degree-result p { grid-template-columns: max-content minmax(0, 1fr); gap: var(--mobile-space-12); text-align: right; color: #12343e; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.property-degree-page.edit-page--paper .property-degree-result__status { color: #527d70; }
+.property-degree-page.edit-page--paper .property-degree-result { gap: var(--mobile-space-12); margin-top: var(--mobile-space-24); overflow-wrap: anywhere; }
+.property-degree-page.edit-page--paper .property-degree-result .enrollment-section-title { margin: 0; }
+.property-degree-page.edit-page--paper .property-degree-status .adm-card-body { padding: var(--mobile-space-16) var(--mobile-space-16); }
+.property-degree-page.edit-page--paper .property-degree-result__status { align-items: flex-start; padding-bottom: var(--mobile-space-16); color: #647e78; border-color: #e4ebe7; }
+.property-degree-page.edit-page--paper .property-degree-result__status strong { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); font-weight: var(--mobile-weight-semibold); }
+.property-degree-page.edit-page--paper .property-degree-status--available .property-degree-result__status { color: #386e5e; }
+.property-degree-page.edit-page--paper .property-degree-status--occupied .property-degree-result__status { color: #a87838; }
+.property-degree-page.edit-page--paper .property-degree-result p { margin-top: var(--mobile-space-12); }
+.property-degree-page.edit-page--paper .property-degree-result p span { text-align: left; color: #718580; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.property-degree-page.edit-page--paper .property-degree-result__status svg { flex-shrink: 0; }
+.property-degree-page.edit-page--paper .property-degree-result__status > div { min-width: 0; line-height: 1.6; }

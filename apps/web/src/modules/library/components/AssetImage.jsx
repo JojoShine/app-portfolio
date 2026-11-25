@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { appConfig } from '../../../app/config/env';
 import hero from '../assets/library-hero-v4.png';
 import readingEventsHero from '../assets/reading-events-hero.png';
-import homeCommunity from '../assets/home-community-v2.png';
+import homeCommunity from '../assets/home-community-compact-approved.webp';
 
 // 固定页面装饰随前端发布；业务图片由接口提供，失败时不冒用其他业务图片。
 const assets = { hero, readingEventsHero, homeCommunity };

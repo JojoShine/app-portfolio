@@ -121,6 +121,17 @@ export const createEmptyDraft = () => ({
   },
 });
 
+export const getPrefillQuestions = (rules = {}) => ['guardianIsHouseholdHead', 'guardianIsPropertyOwner']
+  .filter((field) => rules?.prefillFields?.includes(field));
+
+export const summarizeMatches = (types = [], results = []) => {
+  const labels = { household: '户籍信息', property: '房产信息', social_security: '社保信息', business_license: '经营信息', parents_no_property: '父辈无房信息' };
+  return [...new Set([...types, ...results.map((result) => result.type)])].map((type) => {
+    const result = results.find((item) => item.type === type);
+    return { type, label: labels[type] || '共享信息', status: result?.status === 'success' ? '已获取' : ['pending', 'modified', 'preserved_manual_value', 'manually_modified'].includes(result?.status) ? '待核对' : '未获取' };
+  });
+};
+
 export const DEFAULT_FLOW = {
   stageId: 'primary',
   categoryId: 'urban',

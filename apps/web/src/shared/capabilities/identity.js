@@ -25,34 +25,52 @@ const withDevelopmentProfile = (user) => (
     : user
 );
 
+// 仅用于避免拿已知无效的本地会话探测接口；真实身份仍由服务端校验。
+const canRestoreSession = (token) => {
+  if (!token || token.startsWith('mock-')) return false;
+  try {
+    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const { exp } = JSON.parse(atob(payload));
+    return !Number.isFinite(exp) || exp * 1000 > Date.now() + 30000;
+  } catch {
+    return true; // 非 JWT 外层凭证交给服务端验证。
+  }
+};
+let localSessionRequest;
+let developmentSessionRequest;
+
 export const identityCapability = {
-  async ensureLocalSession() {
-    const store = useSessionStore.getState();
-    if (store.accessToken && !store.accessToken.startsWith('mock-')) {
-      try {
+  ensureLocalSession() {
+    if (localSessionRequest) return localSessionRequest;
+    localSessionRequest = (async () => {
+      const store = useSessionStore.getState();
+      if (canRestoreSession(store.accessToken)) {
+        try {
+          const user = await apiClient.get('/auth/me', { networkOnly: true });
+          store.setUser(user);
+          return user;
+        } catch (error) {
+          if (error.status !== 401) throw error;
+        }
+      }
+      if (appConfig.publicDemo) {
+        store.clearSession();
+        await ensurePublicDemoSession();
         const user = await apiClient.get('/auth/me', { networkOnly: true });
         store.setUser(user);
         return user;
-      } catch (error) {
-        if (error.status !== 401) throw error;
       }
-    }
-    if (appConfig.publicDemo) {
-      store.clearSession();
-      await ensurePublicDemoSession();
+      if (!import.meta.env.DEV) throw new Error('请通过外层应用登录后再进入');
+      // 与图书馆共用预置身份；服务端仍检查开发环境与回环地址。
+      const session = await apiClient.post('/auth/development-token', {
+        userId: DEVELOPMENT_TEST_USER.userId, displayName: '王芳', roles: ['reader', 'parent', 'citizen'],
+      }, { networkOnly: true });
+      store.setAccessToken(session.accessToken);
       const user = await apiClient.get('/auth/me', { networkOnly: true });
       store.setUser(user);
       return user;
-    }
-    if (!import.meta.env.DEV) throw new Error('请通过外层应用登录后再进入');
-    // 与图书馆共用预置身份；服务端仍检查开发环境与回环地址。
-    const session = await apiClient.post('/auth/development-token', {
-      userId: DEVELOPMENT_TEST_USER.userId, displayName: '王芳', roles: ['reader', 'parent', 'citizen'],
-    }, { networkOnly: true });
-    store.setAccessToken(session.accessToken);
-    const user = await apiClient.get('/auth/me', { networkOnly: true });
-    store.setUser(user);
-    return user;
+    })().finally(() => { localSessionRequest = null; });
+    return localSessionRequest;
   },
   provideAccessToken(accessToken) {
     useSessionStore.getState().setAccessToken(accessToken);
@@ -64,24 +82,28 @@ export const identityCapability = {
     return user;
   },
 
-  async ensureDevelopmentUser() {
-    if (!appConfig.useMockApi) return null;
-
-    if (useSessionStore.getState().accessToken) {
-      try {
-        return await this.getCurrentUser();
-      } catch {
-        useSessionStore.getState().clearSession();
+  ensureDevelopmentUser() {
+    if (!appConfig.useMockApi) return Promise.resolve(null);
+    if (developmentSessionRequest) return developmentSessionRequest;
+    developmentSessionRequest = (async () => {
+      if (canRestoreSession(useSessionStore.getState().accessToken)) {
+        try {
+          return await this.getCurrentUser();
+        } catch (error) {
+          if (error.status !== 401) throw error;
+          useSessionStore.getState().clearSession();
+        }
       }
-    }
 
-    const session = await apiClient.post('/auth/development-token', {
-      userId: DEVELOPMENT_TEST_USER.userId,
-      displayName: DEVELOPMENT_TEST_USER.displayName,
-      roles: DEVELOPMENT_TEST_USER.roles,
-    });
-    useSessionStore.getState().setAccessToken(session.accessToken);
-    return this.getCurrentUser();
+      const session = await apiClient.post('/auth/development-token', {
+        userId: DEVELOPMENT_TEST_USER.userId,
+        displayName: DEVELOPMENT_TEST_USER.displayName,
+        roles: DEVELOPMENT_TEST_USER.roles,
+      });
+      useSessionStore.getState().setAccessToken(session.accessToken);
+      return this.getCurrentUser();
+    })().finally(() => { developmentSessionRequest = null; });
+    return developmentSessionRequest;
   },
 
   clearSession() {

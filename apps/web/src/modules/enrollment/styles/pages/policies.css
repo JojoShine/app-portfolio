@@ -1,16 +1,16 @@
-.public-policy-list { display: grid; gap: 10px; }
+.public-policy-list { display: grid; gap: var(--mobile-space-8); }
 .public-policy-list .adm-card { border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-12); }
-.public-policy-list button { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; background: none; border: 0; }
+.public-policy-list button { display: flex; width: 100%; align-items: center; gap: var(--mobile-space-12); text-align: left; background: none; border: 0; }
 .public-policy-list button > svg:first-child { color: var(--enroll-primary); font-size: 28px; }
 .public-policy-list button span { flex: 1; }
 .public-policy-list button strong,
 .public-policy-list button small { display: block; }
-.public-policy-list button small { margin-top: 4px; color: var(--enroll-muted); }
-.public-policy-list p { margin: 14px 0 0; padding-top: 12px; color: var(--enroll-muted); line-height: 22px; border-top: 1px solid var(--enroll-line); }
-.policy-document-page .enrollment-content { padding-top: 18px; }
+.public-policy-list button small { margin-top: var(--mobile-space-4); color: var(--enroll-muted); }
+.public-policy-list p { margin: var(--mobile-space-12) 0 0; padding-top: var(--mobile-space-12); color: var(--enroll-muted); line-height: 22px; border-top: 1px solid var(--enroll-line); }
+.policy-document-page .enrollment-content { padding-top: var(--mobile-space-16); }
 
 .policy-document-page { background: #f4f7fb; }
-.policy-document-page .enrollment-content { padding-top: calc(18px + env(safe-area-inset-top)); }
+.policy-document-page .enrollment-content { padding-top: calc(var(--mobile-space-16) + env(safe-area-inset-top)); }
 .policy-document {
   overflow: hidden;
   background: var(--enroll-surface);
@@ -19,46 +19,48 @@
   box-shadow: 0 5px 18px rgba(35,62,102,.05);
 }
 .policy-document__header {
-  padding: 24px 20px 20px;
+  padding: var(--mobile-space-24) var(--mobile-space-20) var(--mobile-space-20);
   text-align: center;
   background: linear-gradient(180deg, #eef5ff 0%, var(--enroll-surface) 100%);
   border-bottom: 1px solid #e7ecf3;
 }
 .policy-document__header > span {
   display: inline-flex;
-  padding: 4px 11px;
+  padding: var(--mobile-space-4) var(--mobile-space-12);
   color: var(--enroll-primary);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
+  font-weight: var(--mobile-weight-semibold);
   background: #e2edff;
   border-radius: 999px;
 }
 .policy-document__header h1 {
-  margin: 13px 0 9px;
+  margin: var(--mobile-space-12) 0 var(--mobile-space-8);
   color: #17243a;
-  font-size: 22px;
-  line-height: 32px;
+  font-size: var(--mobile-font-page);
+  line-height: var(--mobile-leading-page);
 }
-.policy-document__header p { margin: 0; color: #67768d; font-size: 13px; line-height: 21px; }
+.policy-document__header p { margin: 0; color: #67768d; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .policy-document__header div {
   display: flex;
-  margin-top: 14px;
+  margin-top: var(--mobile-space-12);
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: var(--mobile-space-8);
   color: #8793a5;
-  font-size: 11px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
 }
 .policy-document__header div i { width: 1px; height: 11px; background: #cfd7e2; }
-.policy-document__body { padding: 20px 18px 26px; }
-.policy-document__body section + section { margin-top: 25px; }
+.policy-document__body { padding: var(--mobile-space-20) var(--mobile-space-16) var(--mobile-space-24); }
+.policy-document__body section + section { margin-top: var(--mobile-space-24); }
 .policy-document__body h2 {
   position: relative;
-  margin: 0 0 11px;
-  padding-left: 11px;
+  margin: 0 0 var(--mobile-space-12);
+  padding-left: var(--mobile-space-12);
   color: #21314b;
-  font-size: 17px;
-  line-height: 25px;
+  font-size: var(--mobile-font-section);
+  line-height: var(--mobile-leading-section);
 }
 .policy-document__body h2::before {
   position: absolute;
@@ -73,10 +75,16 @@
 .policy-document__body p {
   margin: 0;
   color: #4f5f77;
-  font-size: 15px;
-  line-height: 28px;
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
   text-align: justify;
 }
-.policy-document__body ul { margin: 0; padding-left: 21px; color: #4f5f77; }
-.policy-document__body li { padding-left: 2px; font-size: 15px; line-height: 28px; }
-.policy-document__body li + li { margin-top: 5px; }
+.policy-document__body ul { margin: 0; padding-left: var(--mobile-space-20); color: #4f5f77; }
+.policy-document__body li { padding-left: var(--mobile-space-2); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.policy-document__body li + li { margin-top: var(--mobile-space-4); }
+.policy-document-page.edit-page--paper .policy-document { border-color: #dce5df; border-radius: 9px; box-shadow: none; }
+.policy-document-page.edit-page--paper .policy-document__header { background: #f1f5ee; border-color: #dce5df; }
+.policy-document-page.edit-page--paper .policy-document__header > span { color: #527d70; background: #e4ece2; border-radius: 5px; }
+.policy-document-page.edit-page--paper .policy-document__header h1 { color: #12343e; font: 700 var(--mobile-font-page)/var(--mobile-leading-page) "Songti SC", "STSong", "SimSun", serif; }
+.policy-document-page.edit-page--paper .policy-document__body h2 { color: #145558; }
+.policy-document-page.edit-page--paper .policy-document__body p, .policy-document-page.edit-page--paper .policy-document__body li { color: #526b72; line-height: 29px; }

@@ -37,23 +37,42 @@ const activities = [
 ];
 
 const assets = [
-  ['city', 'quiz/city.png', 'city.png'],
-  ['topics', 'quiz/topics.png', 'topics.png'],
-  ['banner-city', 'quiz/banner-city.png', 'banner-city.png'],
-  ['banner-science', 'quiz/banner-science.png', 'banner-science.png'],
-  ['banner-culture', 'quiz/banner-culture.png', 'banner-culture.png'],
-  ['banner-safety', 'quiz/banner-safety.png', 'banner-safety.png'],
+  ['city-sky', 'quiz/city-sky.webp', 'city-sky.webp'],
+  ['science-sky', 'quiz/science-sky.webp', 'science-sky.webp'],
+  ['culture-sky', 'quiz/culture-sky.webp', 'culture-sky.webp'],
+  ['safety-sky', 'quiz/safety-sky.webp', 'safety-sky.webp'],
+  ['city-detail-sky', 'quiz/city-detail-sky.webp', 'city-detail-sky.webp'],
+  ['city-home-approved', 'quiz/city-home-approved.webp', 'city-home-approved.webp'],
+  ['science-home-approved', 'quiz/science-home-approved.webp', 'science-home-approved.webp'],
+  ['culture-home-approved', 'quiz/culture-home-approved.webp', 'culture-home-approved.webp'],
+  ['safety-home-approved', 'quiz/safety-home-approved.webp', 'safety-home-approved.webp'],
+  ['city-home-integrated', 'quiz/city-home-integrated.webp', 'city-home-integrated.webp'],
+  ['city-detail-approved', 'quiz/city-detail-approved.webp', 'city-detail-approved.webp'],
+  ['city-mine-approved', 'quiz/city-mine-approved.webp', 'city-mine-approved.webp'],
+  ['science-mine-approved', 'quiz/science-mine-approved.webp', 'science-mine-approved.webp'],
+  ['safety-mine-approved', 'quiz/safety-mine-approved.webp', 'safety-mine-approved.webp'],
+  ['science-detail-approved', 'quiz/science-detail-approved.webp', 'science-detail-approved.webp'],
+  ['culture-detail-approved', 'quiz/culture-detail-approved.webp', 'culture-detail-approved.webp'],
+  ['safety-detail-approved', 'quiz/safety-detail-approved.webp', 'safety-detail-approved.webp'],
+  ['culture-mine-approved', 'quiz/culture-mine-approved.webp', 'culture-mine-approved.webp'],
 ];
 
 async function seedQuiz(prisma) {
   for (const [id, objectKey] of assets) {
-    await prisma.quizAsset.upsert({ where: { id }, update: {}, create: { id, objectKey, mimeType: 'image/png' } });
+    await prisma.quizAsset.upsert({ where: { id }, update: {}, create: { id, objectKey, mimeType: 'image/webp' } });
   }
   for (const activity of activities) {
-    await prisma.quizActivity.upsert({ where: { id: activity.id }, update: {}, create: {
+    const existing = await prisma.quizActivity.findUnique({ where: { id: activity.id } });
+    const approvedAssetId = activity.type === 'city' ? 'city-home-integrated' : `${activity.type}-home-approved`;
+    const bannerAssetId = `${activity.type}-detail-approved`;
+    const update = {};
+    // 只升级旧版默认插画，管理员自定义图片与用户答题记录均不覆盖。
+    if ([`banner-${activity.type}`, `${activity.type}-approved`, `${activity.type}-sky`, ...(activity.type === 'city' ? ['city-detail-sky'] : [])].includes(existing?.imageAssetId)) update.imageAssetId = bannerAssetId;
+    if ([activity.type === 'city' ? 'city' : 'topics', `${activity.type}-approved`, `${activity.type}-sky`, ...(activity.type === 'city' ? ['city-home-approved'] : [])].includes(existing?.thumbnailAssetId)) update.thumbnailAssetId = approvedAssetId;
+    await prisma.quizActivity.upsert({ where: { id: activity.id }, update, create: {
       id: activity.id, title: activity.title, description: activity.description, type: activity.type,
       minutes: activity.minutes, startsAt: new Date(activity.start), endsAt: new Date(activity.end),
-      imageAssetId: `banner-${activity.type}`, thumbnailAssetId: activity.type === 'city' ? 'city' : 'topics', sort: activity.sort,
+      imageAssetId: bannerAssetId, thumbnailAssetId: approvedAssetId, sort: activity.sort,
     } });
     for (let position = 0; position < activity.count; position += 1) {
       const question = questions[(position + activity.offset) % questions.length];
@@ -75,7 +94,7 @@ async function seedQuiz(prisma) {
 async function seedQuizAssets(assetStore) {
   const sourceDir = path.resolve(__dirname, 'assets/quiz');
   for (const [, objectKey, filename] of assets) {
-    await assetStore.uploadFile({ objectKey, sourcePath: path.join(sourceDir, filename), mimeType: 'image/png' });
+    await assetStore.uploadFile({ objectKey, sourcePath: path.join(sourceDir, filename), mimeType: 'image/webp' });
   }
 }
 

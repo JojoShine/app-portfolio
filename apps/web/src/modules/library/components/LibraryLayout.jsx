@@ -17,6 +17,10 @@ const tabs = [
   ['我的', '/library/profile', UserOutline],
 ];
 
+export function LibraryBrand() {
+  return <div className="lib-brand"><span className="lib-brand-mark" aria-hidden="true" /><span className="lib-brand-copy"><strong>书香海安</strong><small>海安市图书馆</small></span></div>;
+}
+
 export function BottomNav() {
   return <nav className="lib-tabbar grid w-full grid-cols-5" aria-label="主导航">{tabs.map(([label, to, Icon], index) => (
     <NavLink key={to} to={to} end={index === 0} className={({ isActive }) => isActive ? 'is-active' : ''}>

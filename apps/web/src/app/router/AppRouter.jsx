@@ -36,12 +36,12 @@ const AppRouter = () => {
   useEffect(() => {
     if (!appConfig.useMockApi && !appConfig.publicDemo) return;
     const session = appConfig.publicDemo ? identityCapability.ensureLocalSession() : identityCapability.ensureDevelopmentUser();
-    session.catch(error => { if (appConfig.publicDemo) setSessionError(error.message); })
+    session.catch(error => { setSessionError(error.message); })
       .finally(() => setSessionReady(true));
   }, []);
 
   if (!sessionReady) return <ApplicationShell><RouteLoading /></ApplicationShell>;
-  if (sessionError) return <ApplicationShell><ErrorBlock title="演示登录暂不可用" description={sessionError} /><button type="button" onClick={() => window.location.reload()}>重新尝试</button></ApplicationShell>;
+  if (sessionError) return <ApplicationShell><ErrorBlock title={appConfig.publicDemo ? '演示登录暂不可用' : '本地登录暂不可用'} description={sessionError} /><button type="button" onClick={() => window.location.reload()}>重新尝试</button></ApplicationShell>;
 
   return <BrowserRouter basename={appConfig.routerBaseName}>
     <ScrollToTop />

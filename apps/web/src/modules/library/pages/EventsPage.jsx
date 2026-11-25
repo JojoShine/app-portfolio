@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CalendarOutline, ContentOutline, DownOutline, LocationFill, TeamOutline } from 'antd-mobile-icons';
+import { CalendarOutline, DownOutline, LocationFill, TeamOutline } from 'antd-mobile-icons';
 import useSessionStore from '../../../shared/auth/sessionStore';
 import { useLibraryEventRegistrations, useLibraryEvents } from '../hooks/useEventData';
 import AssetImage from '../components/AssetImage';
 import LibraryDialog from '../components/LibraryDialog';
-import { BottomNav, PageState } from '../components/LibraryLayout';
+import { BottomNav, LibraryBrand, PageState } from '../components/LibraryLayout';
 import { filterLibraryEvents, formatLibraryEventDate } from '../utils/format';
 
 const categories = ['全部活动', '读书会', '亲子阅读', '文化讲座', '地方文献'];
@@ -24,7 +24,7 @@ export default function EventsPage() {
   const events = filterLibraryEvents(query.data, category, period);
   const registrations = useMemo(() => new Map((registrationsQuery.data || []).map((item) => [item.eventId, item])), [registrationsQuery.data]);
   return <main className="lib-page lib-events"><header className="lib-events-head">
-    <div className="lib-events-brand"><div><ContentOutline /><span><b>书香海安</b><small>海安市图书馆服务应用</small></span></div><button onClick={() => navigate('/library/my-events')}><CalendarOutline />我的活动</button></div>
+    <div className="lib-events-brand"><LibraryBrand /><button onClick={() => navigate('/library/my-events')}><CalendarOutline />我的活动</button></div>
     <div className="lib-events-title"><h1>阅读活动</h1><i /><p>在文字里<br />遇见更大的海安</p></div>
     <AssetImage className="lib-events-hero-image" fallback="readingEventsHero" alt="读者围桌交流" />
     <aside className="lib-events-motto"><i />阅读<br />让一座城市<br />更温暖<i /></aside>

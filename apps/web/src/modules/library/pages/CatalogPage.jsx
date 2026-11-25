@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Popup, Radio } from 'antd-mobile';
 import { CloseCircleFill, DownOutline, RightOutline, SearchOutline } from 'antd-mobile-icons';
+import { ArrowRight, Books } from '@phosphor-icons/react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLibraryBooks, useLibraryBranches } from '../hooks/useCatalogData';
 import { updateCatalogParams } from '../utils/catalogFilters';
 import AssetImage from '../components/AssetImage';
-import { BottomNav, PageState } from '../components/LibraryLayout';
+import { BottomNav, LibraryBrand, PageState } from '../components/LibraryLayout';
 
 const availabilityOptions = [
   { value: '', label: '全部状态' },
@@ -13,9 +14,9 @@ const availabilityOptions = [
   { value: 'unavailable', label: '暂不可借' },
 ];
 const sortOptions = [
-  { value: 'relevance', label: '按相关性排序' },
-  { value: 'popular', label: '按热度排序' },
-  { value: 'newest', label: '按出版时间排序' },
+  { value: 'relevance', label: '按相关性' },
+  { value: 'popular', label: '按热度' },
+  { value: 'newest', label: '按出版时间' },
 ];
 
 export default function CatalogPage() {
@@ -49,7 +50,7 @@ export default function CatalogPage() {
   const branchLabel = branchId
     ? branchOptions.find((option) => option.value === branchId)?.label || '分馆'
     : '分馆';
-  const availabilityLabel = availability === 'unavailable' ? '不可借' : '可借';
+  const availabilityLabel = availabilityOptions.find((option) => option.value === availability)?.label || '全部状态';
   const sortLabel = sortOptions.find((option) => option.value === sort)?.label || sortOptions[0].label;
 
   const updateParams = (updates) => setParams((current) => updateCatalogParams(current, updates));
@@ -65,14 +66,14 @@ export default function CatalogPage() {
 
   return <main className="lib-page lib-catalog">
     <header className="lib-catalog-head">
-      <span>书香海安</span><small>让阅读成为一种生活方式</small>
-      <aside>江海书卷<br />阅见美好</aside><h1>馆藏</h1><p>在书中，遇见更大的江海</p>
+      <LibraryBrand />
+      <div className="lib-catalog-title"><h1>馆藏</h1><p>在书中，遇见更大的江海</p><Books aria-hidden="true" className="lib-catalog-books" weight="thin" /></div>
     </header>
-    <form className="lib-search-form" onSubmit={submit}>
+    <form className="lib-search-form" data-has-query={Boolean(term)} onSubmit={submit}>
       <SearchOutline />
       <input value={term} onChange={(event) => setTerm(event.target.value)} placeholder="搜索书名、作者或 ISBN" aria-label="搜索书名、作者或 ISBN" />
-      {term ? <button className="lib-search-clear" type="button" aria-label="清空搜索" onClick={clearSearch}><CloseCircleFill /></button> : <span className="lib-search-clear-spacer" />}
-      <button className="lib-search-submit" type="submit">搜索</button>
+      {term && <button className="lib-search-clear" type="button" aria-label="清空搜索" onClick={clearSearch}><CloseCircleFill /></button>}
+      <button className="lib-search-submit" type="submit" aria-label="搜索"><ArrowRight aria-hidden="true" /></button>
     </form>
     <div className="lib-filters">
       <div className="lib-category-row">
@@ -81,15 +82,16 @@ export default function CatalogPage() {
         <button type="button" className={category === '少儿阅读' ? 'is-active' : ''} onClick={() => chooseCategory('少儿阅读')}>少儿</button>
         <button type="button" className={category === '地方文献' ? 'is-active' : ''} onClick={() => chooseCategory('地方文献')}>地方文献</button>
       </div>
-      <button className="lib-filter-button" type="button" data-filtered={Boolean(branchId)} aria-haspopup="dialog" aria-expanded={activeFilter === 'branch'} onClick={() => setActiveFilter('branch')}><span>{branchLabel}</span><DownOutline /></button>
+      <div className="lib-catalog-filter-row"><button className="lib-filter-button" type="button" data-filtered={Boolean(branchId)} aria-haspopup="dialog" aria-expanded={activeFilter === 'branch'} onClick={() => setActiveFilter('branch')}><span>{branchLabel}</span><DownOutline /></button>
       <button className="lib-filter-button" type="button" data-filtered={Boolean(availability)} aria-haspopup="dialog" aria-expanded={activeFilter === 'availability'} onClick={() => setActiveFilter('availability')}><span>{availabilityLabel}</span><DownOutline /></button>
+      <button className="lib-filter-button" type="button" data-filtered={sort !== 'relevance'} aria-haspopup="dialog" aria-expanded={activeFilter === 'sort'} onClick={() => setActiveFilter('sort')}><span>{sortLabel}</span><DownOutline /></button></div>
     </div>
     <PageState {...query} onRetry={query.reload} />
     {query.data && <section className="lib-book-list">
-      <div className="lib-result-count"><p>共找到 <b>{query.data.total}</b> 条相关馆藏</p><button type="button" aria-haspopup="dialog" aria-expanded={activeFilter === 'sort'} onClick={() => setActiveFilter('sort')}><span>{sortLabel}</span><DownOutline /></button></div>
+      <div className="lib-result-count"><p>共 <b>{query.data.total}</b> 条馆藏</p></div>
       {query.data.items.map((book) => <button key={book.id} className="lib-book-row" onClick={() => navigate(`/library/books/${book.id}`)}>
         <div className="lib-book-cover"><AssetImage remote={book.coverUrl} fallback="humanWorld" alt={`${book.title}封面`} /></div>
-        <span><h2>{book.title}</h2><p>{book.author} 著</p><span className="lib-book-tags"><i>文学</i><i>{book.category}</i></span><p className="lib-book-summary">{book.description}</p><b>海安市图书馆&nbsp; · &nbsp;可借 <em>{book.availableCopies}</em> 册</b></span>
+        <span className="lib-catalog-book-copy"><span className="lib-catalog-book-heading"><h2>{book.title}</h2><b className={book.availableCopies ? 'is-available' : 'is-unavailable'}>{book.availableCopies ? <>可借 <em>{book.availableCopies}</em> 册</> : '已借出 · 可预约'}</b></span><p>{book.author} 著</p><p className="lib-book-summary">{book.description}</p></span>
         <RightOutline className="lib-book-row-arrow" />
       </button>)}
     </section>}

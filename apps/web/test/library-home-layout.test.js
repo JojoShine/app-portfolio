@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import postcss from 'postcss';
 
 const css = ['shell.css', 'pages/foundation.css', 'pages/home.css', 'responsive.css']
   .map((file) => readFileSync(new URL(`../src/modules/library/styles/${file}`, import.meta.url), 'utf8')).join('\n');
@@ -19,28 +20,26 @@ test('首页借阅码使用深墨色并与其余朱砂图标区分', () => {
 });
 
 test('首页提醒条与快捷区留出纸面间距并保持票据比例', () => {
-  assert.match(css, /\.lib-home \.lib-reminder\s*\{[^}]*margin-top:\s*8px/s);
-  assert.match(css, /\.lib-home \.lib-reminder\s*\{[^}]*width:\s*calc\(100% \+ 16px\)/s);
-  assert.match(css, /\.lib-home \.lib-reminder\s*\{[^}]*padding:\s*9px 0/s);
-  assert.match(css, /\.lib-home \.lib-reminder\s*\{[^}]*grid-template-columns:\s*max-content minmax\(0,1fr\) 14px 82px/s);
-  assert.match(css, /\.lib-reminder-callno\s*\{[^}]*white-space:\s*nowrap/s);
-  assert.match(css, /\.lib-home \.lib-reminder img\s*\{[^}]*width:\s*44px/s);
-  assert.match(css, /\.lib-home \.lib-reminder\s*\{[^}]*background-color:\s*rgba\(255,253,248,\.46\)/s);
+  assert.match(home, /className="lib-reminder-copy"/);
+  assert.match(home, /className="lib-reminder-ticket"><span>借阅提醒<\/span><RightOutline/);
+  assert.doesNotMatch(home, /READING|REMINDER/);
+  assert.match(css, /\.lib-home \.lib-reminder\s*\{[^}]*padding:\s*var\(--mobile-space-12\)[^}]*grid-template-columns:\s*48px minmax\(0,1fr\) 64px/s);
+  assert.match(css, /\.lib-home \.lib-reminder-ticket::before/);
+  assert.match(css, /\.lib-home \.lib-reminder-ticket::after/);
 });
 
-test('今日一书和右侧组合区等高且活动区包含查看全部入口', () => {
-  assert.match(css, /\.lib-home-grid\s*\{[^}]*height:\s*246px[^}]*min-height:\s*246px/s);
-  assert.match(css, /\.lib-event-peek > button\s*\{[^}]*min-height:\s*72px/s);
-  assert.match(css, /\.lib-event-peek > button img\s*\{[^}]*height:\s*66px/s);
-  assert.match(css, /\.lib-event-heading h3\s*\{[^}]*white-space:\s*nowrap/s);
+test('双栏内容自然撑高且活动区保留查看全部入口', () => {
+  assert.match(css, /\.lib-home \.lib-home-grid\s*\{[^}]*height:\s*auto/s);
+  assert.match(css, /\.lib-home \.lib-event-peek b, \.lib-home \.lib-event-peek small\s*\{[^}]*white-space:\s*normal/s);
   assert.match(home, /className="lib-event-heading"/);
   assert.match(home, /navigate\('\/library\/events'\)/);
 });
 
-test('海安共读以单张插画承载标题和叠加文案', () => {
-  assert.match(assets, /home-community-v2\.png/);
-  assert.match(home, /className="lib-community-visual"[^>]*>[\s\S]*fallback="homeCommunity"[\s\S]*海安共读[\s\S]*以阅读，[\s\S]*共建更温暖的海安/);
-  assert.match(css, /\.lib-community-visual\s*\{[^}]*height:\s*121px[^}]*overflow:\s*hidden/s);
+test('海安共读保留湖景和精简文案，允许文字撑高', () => {
+  assert.match(assets, /home-community-compact-approved\.webp/);
+  assert.match(home, /className="lib-community-visual"[^>]*>[\s\S]*fallback="homeCommunity"[\s\S]*海安共读[\s\S]*在书中，[\s\S]*遇见同频的你/);
+  assert.doesNotMatch(home, /lib-community-quote/);
+  assert.match(css, /\.lib-community-visual\s*\{[^}]*height:\s*auto[^}]*overflow:\s*hidden/s);
   assert.doesNotMatch(css, /\.lib-community > \.lib-community-visual\s*\{[^}]*box-shadow:/s);
   assert.match(css, /\.lib-community-visual > img\s*\{[^}]*position:\s*absolute[^}]*width:\s*100%[^}]*height:\s*100%/s);
 });
@@ -50,16 +49,14 @@ test('今日一书封面使用书脊阴影呈现实体书厚度', () => {
   assert.match(css, /\.lib-book-editorial > img\s*\{[^}]*transform:\s*perspective\(400px\) rotateY\(1deg\)/s);
 });
 
-test('首页箭头按用途区分且通知铃铛按设计稿收窄', () => {
+test('首页箭头使用图标库并保持搜索与列表的不同用途', () => {
   assert.match(home, /RightOutline/);
-  assert.match(home, /className="lib-long-arrow"/);
-  assert.match(css, /\.lib-long-arrow\s*\{[^}]*display:\s*grid[^}]*place-items:\s*center/s);
-  assert.match(css, /\.lib-long-arrow\s*\{[^}]*line-height:\s*1/s);
-  assert.match(css, /\.lib-brand-row button svg\s*\{[^}]*width:\s*28px[^}]*height:\s*28px[^}]*transform:\s*scaleX\(\.82\)[^}]*vertical-align:\s*0/s);
-  assert.match(css, /\.lib-page \.lib-chevron\s*\{[^}]*width:\s*12px[^}]*height:\s*12px[^}]*flex:\s*0 0 12px/s);
+  assert.match(home, /<ArrowRight className="lib-search-arrow"/);
+  assert.doesNotMatch(home, /BellOutline|navigate\('\/library\/messages'\)/);
+  assert.match(css, /\.lib-home \.lib-chevron\s*\{[^}]*width:\s*12px[^}]*height:\s*12px[^}]*flex:\s*0 0 12px/s);
   assert.doesNotMatch(home, /lib-community-arrow/);
   assert.doesNotMatch(css, /\.lib-page \.lib-community-arrow/);
-  assert.match(css, /\.lib-search-entry \.lib-long-arrow\s*\{[^}]*height:\s*27px[^}]*align-self:\s*center[^}]*transform:\s*none/s);
+  assert.doesNotMatch(home, /lib-long-arrow/);
 });
 
 test('各页面返回箭头使用统一尺寸和点击区域', () => {
@@ -69,7 +66,37 @@ test('各页面返回箭头使用统一尺寸和点击区域', () => {
   assert.match(css, /\.lib-home-return a svg\s*\{[^}]*width:\s*20px[^}]*height:\s*20px/s);
 });
 
-test('所有主页面使用同一固定高度的底部导航', () => {
+test('共享导航保持原样，首页单独适配文字放大后的高度', () => {
   assert.match(css, /\.lib-tabbar\s*\{[^}]*height:\s*calc\(72px \+ env\(safe-area-inset-bottom\)\)/s);
-  assert.doesNotMatch(css, /\.lib-home \.lib-tabbar/);
+  assert.match(css, /\.lib-home \.lib-tabbar\s*\{[^}]*height:\s*auto/s);
+});
+
+
+test('首页使用透明水墨素材与双栏内容，活动时间不显示秒', () => {
+  assert.match(home, /home-hero-ink-approved\.webp/);
+  assert.doesNotMatch(home, /<clipPath/);
+  assert.match(css, /\.lib-home \.lib-home-grid\s*\{[^}]*height:\s*auto[^}]*grid-template-columns:\s*minmax\(0,\.95fr\) minmax\(0,1\.05fr\)/s);
+  assert.match(home, /formatLibraryDateTime\(data.events\[0\].startsAt\)/);
+  assert.doesNotMatch(home, /toLocaleString/);
+  assert.match(css, /\.lib-home \.lib-search-entry span\s*\{[^}]*font-size:\s*var\(--mobile-font-body\)/s);
+  assert.match(css, /\.lib-home \.lib-event-peek small\s*\{[^}]*font-size:\s*var\(--mobile-font-secondary\)/s);
+});
+
+
+test('本轮首页业务字号使用项目变量，其他页面维持原有样式', () => {
+  const homeCss = readFileSync(new URL('../src/modules/library/styles/pages/home.css', import.meta.url), 'utf8');
+  postcss.parse(homeCss).walkDecls('font-size', (decl) => {
+    assert.ok(decl.value === 'inherit' || decl.value.startsWith('var(--mobile-font-'), decl.parent.selector);
+  });
+});
+
+test('五个主Tab统一使用同一品牌组件，消息集中在我的', () => {
+  for (const page of ['Home', 'Catalog', 'Services', 'Events', 'Profile']) {
+    const source = readFileSync(new URL(`../src/modules/library/pages/${page}Page.jsx`, import.meta.url), 'utf8');
+    assert.match(source, /<LibraryBrand \/>/, page);
+  }
+  assert.match(layout, /function LibraryBrand\(\)/);
+  const profile = readFileSync(new URL('../src/modules/library/pages/ProfilePage.jsx', import.meta.url), 'utf8');
+  assert.match(profile, /navigate\('\/library\/messages'\)/);
+  assert.match(profile, /profile.counts.unreadMessages/);
 });

@@ -1,0 +1,49 @@
+/* Project-wide mobile typography and spacing. See apps/web/AGENTS.md. */
+:root {
+  --mobile-font-caption: .75rem;
+  --mobile-font-secondary: .875rem;
+  --mobile-font-body: 1rem;
+  --mobile-font-title: 1.125rem;
+  --mobile-font-section: 1.25rem;
+  --mobile-font-page: 1.5rem;
+  --mobile-font-hero: 1.75rem;
+  --mobile-font-display: 2rem;
+  --mobile-font-number: 2.5rem;
+  --mobile-font-number-large: 3rem;
+  --mobile-font-number-featured: 4rem;
+
+  --mobile-leading-caption: 1.125rem;
+  --mobile-leading-secondary: 1.375rem;
+  --mobile-leading-body: 1.5rem;
+  --mobile-leading-title: 1.625rem;
+  --mobile-leading-section: 1.75rem;
+  --mobile-leading-page: 2rem;
+  --mobile-leading-hero: 2.25rem;
+  --mobile-leading-display: 2.5rem;
+  --mobile-leading-reading: 1.75rem;
+  --mobile-leading-number: 1.1;
+
+  --mobile-weight-regular: 400;
+  --mobile-weight-medium: 500;
+  --mobile-weight-semibold: 600;
+  --mobile-weight-bold: 700;
+
+  --mobile-space-2: .125rem;
+  --mobile-space-4: .25rem;
+  --mobile-space-8: .5rem;
+  --mobile-space-12: .75rem;
+  --mobile-space-16: 1rem;
+  --mobile-space-20: 1.25rem;
+  --mobile-space-24: 1.5rem;
+  --mobile-space-32: 2rem;
+  --mobile-space-40: 2.5rem;
+  --mobile-space-48: 3rem;
+
+  --mobile-page-gutter: var(--mobile-space-16);
+  --mobile-card-padding: var(--mobile-space-16);
+  --mobile-section-gap: var(--mobile-space-24);
+  --mobile-field-gap: var(--mobile-space-20);
+  --mobile-label-gap: var(--mobile-space-8);
+  --mobile-touch-target: 2.75rem;
+  --mobile-action-height: 3rem;
+}

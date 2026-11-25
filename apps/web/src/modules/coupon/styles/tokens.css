@@ -1,4 +1,6 @@
 .coupon-app {
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
   --cv-bg: #f7f4ec;
   --cv-paper: #fffdf8;
   --cv-ink: #0c1d28;

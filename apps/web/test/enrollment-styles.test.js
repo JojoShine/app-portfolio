@@ -7,6 +7,50 @@ const base = new URL('../src/modules/enrollment/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, base), 'utf8');
 const pages = ['home', 'category', 'school-list', 'school-policy', 'preprocess', 'application-overview', 'cluster-edit', 'review-submit', 'submit-success', 'application-list', 'application-detail', 'schedule', 'policies', 'faq', 'district-lookup', 'property-degree', 'guide', 'public-query'];
 
+test('报名预览的同行字段保留上下16px留白，不压缩正文行高', () => {
+  const css = postcss.parse(read('styles/pages/review-submit.css'));
+  const style = (selector) => {
+    const declarations = {};
+    css.walkRules(selector, (rule) => rule.walkDecls(({ prop, value }) => { declarations[prop] = value; }));
+    return declarations;
+  };
+  assert.equal(style('.review-page .summary-row').padding, 'var(--mobile-space-16) 0');
+  assert.equal(style('.review-page .summary-row strong')['line-height'], 'var(--mobile-leading-body)');
+});
+
+test('时间轴和报名回执的只读信息行不再压缩上下留白', () => {
+  for (const [file, selector] of [
+    ['application-overview', '.application-overview-page .summary-row'],
+    ['submit-success', '.success-receipt .summary-row'],
+  ]) {
+    const css = postcss.parse(read(`styles/pages/${file}.css`));
+    let padding;
+    css.walkRules(selector, (rule) => rule.walkDecls('padding', (decl) => { padding = decl.value; }));
+    assert.equal(padding, 'var(--mobile-space-16) 0', `${file} 的信息行上下留白不足`);
+  }
+});
+
+test('加载状态采用纸纹主题，查询说明独立换行，政策页保留操作区空间', () => {
+  assert.match(read('EnrollmentApp.jsx'), /edit-page--paper enrollment-session-page/);
+  assert.match(read('EnrollmentApp.jsx'), /重新加载/);
+  assert.match(read('pages/PortalPages.jsx'), /<strong>审核地点<\/strong><span>/);
+  assert.match(read('styles/pages/public-query.css'), /\.offline-arrangement p > span\s*\{ grid-column: 2/);
+  assert.match(read('styles/pages/school-policy.css'), /\.enrollment-page\.policy-page\.edit-page--paper\s*\{ padding-bottom: calc\(156px/);
+});
+
+test('首页使用独立水彩主题，保留动态数据、报名入口与真实咨询弹层', () => {
+  const home = read('pages/EnrollmentHomeFlow.jsx').split('export const CategoryPage')[0];
+  assert.match(home, /portalYear/);
+  assert.match(home, /portalServices\.map/);
+  assert.match(home, /listApplications\(\)/);
+  assert.match(home, /start\(stage.id\)/);
+  assert.match(home, /ContactEntry variant="home"/);
+  assert.doesNotMatch(home, /stage-entry--featured/);
+  assert.match(read('components/ContactStrip.jsx'), /useContacts\(visible\)/);
+  assert.match(read('components/ContactStrip.jsx'), /href: `tel:\$\{contact.dial\}`/);
+  assert.match(read('styles/pages/home.css'), /--enroll-primary: #123a43/);
+});
+
 test('招生所有页面独立维护样式，并使用业务范围内的设计变量', () => {
   assert.match(read('EnrollmentApp.jsx'), /import '\.\/styles\/index\.css'/);
   const entry = read('styles/index.css');
