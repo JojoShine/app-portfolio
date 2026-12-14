@@ -6,3 +6,9 @@ export const HomeServiceIcon = ({ name }) => (
 );
 
 HomeServiceIcon.propTypes = { name: PropTypes.string.isRequired };
+
+export const StageArt = ({ stageId }) => (
+  <span className={`stage-entry__art stage-entry__art--${stageId}`} aria-hidden="true" />
+);
+
+StageArt.propTypes = { stageId: PropTypes.string.isRequired };

@@ -8,21 +8,16 @@
 .enrollment-app .enrollment-content { padding-inline: var(--mobile-page-gutter); }
 .enrollment-app .enrollment-home__content, .enrollment-app .school-selection__content { padding-inline: var(--mobile-page-gutter); }
 .enrollment-app .enrollment-home__nav, .enrollment-app .student-edit-nav, .enrollment-app .prefill-nav, .enrollment-app .school-selection__nav { min-height: 52px; height: auto; padding-inline: var(--mobile-page-gutter); }
-.enrollment-app .student-edit-context { top: calc(52px + env(safe-area-inset-top)); padding-inline: var(--mobile-page-gutter); }
+.enrollment-app .student-edit-context { padding-inline: var(--mobile-page-gutter); }
 .enrollment-app .student-edit-heading, .enrollment-app .prefill-heading, .enrollment-app .school-selection__hero, .enrollment-app .enrollment-home__hero { padding-inline: var(--mobile-page-gutter); }
 .enrollment-app .student-edit-heading h1, .enrollment-app .prefill-heading h1 { font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); }
 .enrollment-app .student-edit-household h2, .enrollment-app .family-edit-section h2, .enrollment-app .property-edit-form h2 { font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); }
-.enrollment-app .enrollment-home .service-entry-grid strong { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
-.enrollment-app .enrollment-home__contact-copy small { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); white-space: normal; }
-.enrollment-app .enrollment-home__contact { flex-wrap: wrap; padding: var(--mobile-card-padding); gap: var(--mobile-space-12); }
-.enrollment-app .enrollment-home__contact-copy { flex-basis: 50%; }
-.enrollment-app .enrollment-home__contact-action { margin-left: auto; min-height: var(--mobile-touch-target); }
 .enrollment-app .student-edit-form, .enrollment-app .family-edit-form, .enrollment-app .property-edit-form, .enrollment-app .material-list { gap: var(--mobile-section-gap); }
 .enrollment-app .student-edit-field, .enrollment-app .edit-field { gap: var(--mobile-label-gap); }
 .enrollment-app .student-edit-field > input, .enrollment-app .student-edit-field > textarea, .enrollment-app .edit-picker-control, .enrollment-app .prefill-field input { min-height: var(--mobile-action-height); padding: var(--mobile-space-8) var(--mobile-space-12); }
-.enrollment-app .prefill-fields { padding-inline: var(--mobile-space-12); }
-.enrollment-app .prefill-section { padding: var(--mobile-card-padding); margin-bottom: var(--mobile-section-gap); }
-.enrollment-app .prefill-field, .enrollment-app .prefill-student .prefill-field { gap: var(--mobile-label-gap); margin-bottom: var(--mobile-field-gap); }
+.enrollment-app .prefill-fields { padding-inline: var(--mobile-page-gutter); }
+.enrollment-app .prefill-section { padding: var(--mobile-card-padding); margin-bottom: var(--mobile-space-16); }
+.enrollment-app .prefill-field { gap: var(--mobile-label-gap); }
 .enrollment-app .school-choice__head h3 { font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); }
 .enrollment-app .school-selection__notice h2 { font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); }
 .enrollment-app .school-choice__facts { grid-template-columns: minmax(0, 1fr); gap: var(--mobile-space-12); }

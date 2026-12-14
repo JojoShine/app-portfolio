@@ -568,3 +568,66 @@
 .edit-page--paper:is(.service-page, .public-query-page, .application-detail-page, .policy-page) .compact-notice--warning { color: #896737; background: #f7f3e9; }
 .edit-page--paper:is(.service-page, .public-query-page, .application-detail-page, .policy-page) .compact-notice--warning svg { color: #a17c43; }
 .edit-page--paper .compact-notice > span { min-width: 0; }
+
+/* Dialogs, toasts and pickers are rendered through portals. */
+.enrollment-dialog, .enrollment-toast, .student-edit-picker {
+  --adm-color-primary: #145558;
+  --adm-color-text: #12343e;
+  --adm-color-background: #fffefc;
+  --adm-color-border: #dce5e6;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.enrollment-dialog.adm-center-popup {
+  --min-width: min(20rem, calc(100vw - 2 * var(--mobile-page-gutter)));
+  --max-width: var(--min-width);
+  --border-radius: 14px;
+}
+.enrollment-dialog .adm-dialog-body:not(.adm-dialog-with-image) {
+  padding: var(--mobile-space-20);
+  color: var(--adm-color-text);
+  background: linear-gradient(rgb(250 251 249 / 86%), rgb(250 251 249 / 86%)), url('../assets/form-paper-cool.png');
+  background-size: cover;
+  border: 1px solid var(--adm-color-border);
+}
+.enrollment-dialog .adm-dialog-title {
+  padding: 0;
+  margin-bottom: var(--mobile-space-12);
+  font: 700 var(--mobile-font-section)/var(--mobile-leading-section) "Songti SC", "STSong", "SimSun", serif;
+}
+.enrollment-dialog .adm-dialog-content {
+  padding: 0 0 var(--mobile-space-20);
+  color: #526d75;
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
+  text-align: center;
+  text-wrap: balance;
+}
+.enrollment-dialog .adm-dialog-action-row { border: 0; gap: var(--mobile-space-12); }
+.enrollment-dialog .adm-dialog-footer .adm-dialog-action-row > .adm-dialog-button {
+  min-height: var(--mobile-action-height);
+  padding: var(--mobile-space-8);
+  border: 1px solid #cbdad8;
+  border-radius: 8px;
+  color: var(--adm-color-primary);
+  background: #fffefc;
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
+}
+.enrollment-dialog .adm-dialog-footer .adm-dialog-action-row > .adm-dialog-button-bold {
+  color: white;
+  background: var(--adm-color-primary);
+  border-color: var(--adm-color-primary);
+}
+.enrollment-toast .adm-toast-main {
+  background: #12343ef5;
+  font-size: var(--mobile-font-body);
+  line-height: var(--mobile-leading-body);
+  border-radius: 10px;
+}
+.student-edit-picker .adm-picker-header-button { min-height: var(--mobile-touch-target); color: var(--adm-color-primary); }
+.enrollment-toast .adm-toast-main-icon {
+  min-width: 0;
+  padding: var(--mobile-space-12) var(--mobile-space-20);
+  text-align: center;
+}
+.enrollment-toast .adm-toast-icon svg { margin-inline: auto; }

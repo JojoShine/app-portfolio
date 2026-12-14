@@ -50,7 +50,7 @@ test('个人页面复用统一返回按钮', () => {
 });
 
 test('收藏与阅读记录的插画不会随页面高度纵向重复', () => {
-  assert.match(css, /\.lib-personal-list\s*\{[^}]*library-paper\.png[^}]*background-repeat:\s*repeat/s);
+  assert.doesNotMatch(css, /\.lib-personal-list\s*\{[^}]*background-image/s);
   assert.doesNotMatch(css, /\.lib-personal-list[^}]*book-detail-paper\.png[^}]*repeat-y/s);
   assert.doesNotMatch(css, /\.lib-favorites\s*\{[^}]*background-image/s);
   assert.doesNotMatch(css, /\.lib-history-summary::after/);
@@ -59,7 +59,7 @@ test('收藏与阅读记录的插画不会随页面高度纵向重复', () => {
 });
 
 test('办证与借阅规则页头与山水插画沉浸式连续渲染', () => {
-  assert.match(css, /\.lib-rules\s*\{[^}]*background-color:\s*#f4f0e8[^}]*library-paper\.png[^}]*background-size:\s*760px auto[^}]*background-repeat:\s*repeat/s);
+  assert.match(rules, /<PersonalPageHeader title="办证与借阅规则"/);
   assert.doesNotMatch(css, /\.lib-rules::before/);
   assert.doesNotMatch(rules, /lib-rules-intro/);
   assert.doesNotMatch(css, /\.lib-rules \.lib-page-header > button svg/);
@@ -71,13 +71,14 @@ test('个人中心通用页共用插画页头，阅读计划保留年度标题',
     assert.match(page, /<PersonalPageHeader/);
   });
   assert.match(layout, /function PersonalPageHeader\(\{ title, action \}\)/);
-  assert.match(css, /\.lib-personal-page-hero\s*\{[^}]*min-height:\s*calc\(clamp\(150px,\s*38vw,\s*178px\)[^}]*personal-subpage-header\.png/s);
-  assert.match(css, /\.lib-personal-page-hero\s*\{[^}]*background-position:\s*center,\s*center bottom[^}]*background-size:\s*100% 100%,\s*cover/s);
+  assert.match(layout, /className="lib-personal-page-hero lib-river"/);
+  assert.match(css, /\.lib-personal-page-hero::after\s*\{[^}]*mask-image:/s);
   assert.match(reading, /<PageHeader title="阅读计划"/);
   assert.match(reading, /readingYear.*海安共读计划/);
-  assert.match(css, /\.lib-reading \.lib-reading-hero\s*\{[^}]*profile-header\.png/s);
+  assert.match(reading, /className="lib-reading-hero lib-river"/);
   assert.doesNotMatch(css, /\.lib-messages \.lib-message-tabs::after/);
   assert.doesNotMatch(myEvents, /lib-my-events-intro/);
-  assert.match(css, /\.lib-page\.lib-messages\s*\{[^}]*background-color:\s*#f4f0e8[^}]*library-paper\.png[^}]*background-size:\s*760px auto[^}]*background-repeat:\s*repeat/s);
-  assert.match(messages, /lib-message-footer/);
+  assert.doesNotMatch(css, /\.lib-page\.lib-messages\s*\{[^}]*background-image/s);
+  assert.match(messages, /className="lib-message-footer lib-river"/);
+  assert.match(css, /\.lib-message-footer\.lib-river::after\s*\{[^}]*mask-image:/);
 });

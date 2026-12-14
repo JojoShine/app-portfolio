@@ -11,7 +11,7 @@
 .lib-message-list p { display: -webkit-box; overflow: hidden; font-size: 12px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .lib-message-list small { margin-top: 5px; font-size: 11px; }
 
-.lib-page.lib-messages { display: flex; flex-direction: column; min-height: 100dvh; padding: calc(12px + env(safe-area-inset-top)) 22px 0; background-color: #f4f0e8; background-image: url('../../assets/library-paper.png'); background-position: center top; background-size: 760px auto; background-repeat: repeat; font-family: "Songti SC", "STSong", serif; }
+.lib-page.lib-messages { display: flex; flex-direction: column; min-height: 100dvh; padding: calc(12px + env(safe-area-inset-top)) 22px 0; font-family: "Songti SC", "STSong", serif; }
 .lib-messages .lib-page-header { min-height: 64px; grid-template-columns: 82px 1fr 82px; }
 .lib-messages .lib-page-header h1 { font-size: 24px; letter-spacing: .04em; }
 .lib-messages .lib-page-header > div > button { font-family: inherit; font-size: 14px; }
@@ -35,12 +35,18 @@
 .lib-messages .lib-message-list p { display: block; overflow: visible; font-size: 15px; color: #73695d; line-height: 1.65; white-space: normal; }
 .lib-messages .lib-message-list > button > svg.lib-message-chevron { width: 10px; height: 15px; padding: 0; margin: 25px 0 0; border-radius: 0; background: none; color: #82786a; box-sizing: border-box; }
 .lib-message-bookmark { position: absolute; top: 0; left: -7px; width: 10px; height: 18px; background: #a6533f; clip-path: polygon(0 0,100% 0,100% 100%,50% 74%,0 100%); }
-.lib-message-footer { position: relative; isolation: isolate; display: flex; justify-content: flex-end; align-items: center; width: calc(100% + 44px); max-width: none; min-height: 230px; margin: auto -22px 0; padding: 42px 26px 34px; }
-.lib-message-footer::before { content: ''; position: absolute; inset: 0; z-index: 0; background: var(--message-footer-art, none) left bottom / cover no-repeat; opacity: .65; mix-blend-mode: multiply; mask-image: linear-gradient(to bottom,transparent,#000 23%); pointer-events: none; }
-.lib-message-footer > div { position: relative; z-index: 1; width: 44%; }
-.lib-message-footer p { margin: 0 0 22px; font-size: 16px; letter-spacing: .2em; color: #625746; line-height: 1.9; }
-.lib-message-footer i { display: block; width: 18px; height: 1px; margin-bottom: 13px; background: #a6533f; }
-.lib-message-footer span { font-size: 12px; color: #8c7e6c; letter-spacing: .18em; }
-.lib-message-footer small { display: block; margin-top: 7px; color: #918471; font-size: 11px; letter-spacing: .08em; line-height: 1.5; }
+.lib-message-footer {
+  width: calc(100% + 2 * var(--mobile-page-gutter));
+  max-width: none;
+  margin: auto calc(-1 * var(--mobile-page-gutter)) 0;
+  padding: 32px var(--mobile-page-gutter) calc(36px + env(safe-area-inset-bottom));
+  font-family: var(--lib-font-serif);
+}
+.lib-message-footer p { margin: 0; font-size: 15px; line-height: 24px; color: #5b5146; letter-spacing: .06em; }
+.lib-message-footer span { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 13px; color: var(--lib-muted); letter-spacing: .16em; }
+.lib-message-footer span::before { content: ""; width: 20px; height: 1px; background: var(--lib-red); }
+.library-app .lib-message-footer.lib-river::after {
+  mask-image: linear-gradient(transparent, #000 42% 86%, transparent), linear-gradient(to right, transparent 40%, #000 68%);
+}
 .lib-message-empty { padding: 36px 0; text-align: center; color: #80776b; font-size: 14px; }
 .lib-message-detail-date { font-size: 12px; color: #918471; }

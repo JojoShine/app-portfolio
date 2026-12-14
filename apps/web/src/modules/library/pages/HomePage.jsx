@@ -3,9 +3,8 @@ import { AppstoreOutline, ContentOutline, LeftOutline, LoopOutline, RightOutline
 import { ArrowRight } from '@phosphor-icons/react';
 import { useLibraryHome } from '../hooks/useCatalogData';
 import AssetImage from '../components/AssetImage';
-import { BottomNav, LibraryBrand, PageState } from '../components/LibraryLayout';
+import { LibraryBrand, PageState } from '../components/LibraryLayout';
 import { formatLibraryDateTime } from '../utils/format';
-import homeHero from '../assets/home-hero-ink-approved.webp';
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -13,13 +12,11 @@ export default function HomePage() {
   const { data } = query;
   return <main className="lib-page lib-home">
     <nav className="lib-home-return" aria-label="返回应用主页"><Link to="/"><LeftOutline /><span>返回主页</span></Link></nav>
-    <section className="lib-hero">
+    <section className="lib-hero lib-river">
       <div className="lib-brand-row">
         <LibraryBrand />
-        <p className="lib-brand-motto">阅读<br /><span>让一座城更温暖</span></p>
       </div>
       <div className="lib-hero-copy"><h1>在阅读中<br /><span>遇见更好的海安</span></h1><p>书页翻动，<br />城市也在向前。</p></div>
-      <img className="lib-hero-image" src={homeHero} alt="书房光影与淡墨晕染的阅读场景" />
       <button className="lib-search-entry" type="button" onClick={() => navigate('/library/catalog')}><SearchOutline /><span>搜索书名、作者或 ISBN</span><ArrowRight className="lib-search-arrow" /></button>
     </section>
     <section className="lib-quick" aria-label="快捷服务">
@@ -42,6 +39,5 @@ export default function HomePage() {
         </section>
       </div>
     </>}
-    <BottomNav />
   </main>;
 }

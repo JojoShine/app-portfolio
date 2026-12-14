@@ -5,6 +5,7 @@ import themeCity from '../assets/theme-city-approved.webp';
 import { Checkbox } from 'antd-mobile';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Art, ProductArt, Arrow, Header, Icon, ProductCard, ProductFilters, Tabs, Empty, Rules, Rows, FixedActions } from '../components/UI';
+import { CheckInCalendar, CheckInIllustration } from '../components/MemberIcons';
 import { useMallContext, dateText } from '../components/MallContext';
 import { checkInSummary, redemptionIssue } from '../utils/rules';
 import { toggleFavorite, recordView } from '../services/collection.service';
@@ -29,12 +30,12 @@ export function HomePage() {
 <input name="q" placeholder="搜索好物与权益" aria-label="搜索好物与权益" />
 </form>
 <section className="gp-balance gp-home-balance">
-<div><span>我的可用积分</span><strong>{data.balance.toLocaleString()}<small> 积分</small></strong></div>
-<Link className="gp-home-signin" to="/green-points/check-in"><Icon name="calendar" />{signed ? '已签到' : '去签到'}</Link>
+<div><span>我的可用积分</span><strong>{data.balance.toLocaleString()}<small>积分</small></strong></div>
+<Link className="gp-home-signin" to="/green-points/check-in"><CheckInCalendar signed={signed} />{signed ? '已签到' : '去签到'}</Link>
 <nav className="gp-balance-actions" aria-label="积分与券包"><Link to="/green-points/points">积分明细<Arrow /></Link><Link to="/green-points/coupons?tab=wallet">我的券包<Arrow /></Link></nav>
 </section>
 <nav className="gp-shortcuts gp-category-shortcuts">{[['bag', '生活好物'], ['ticket', '电子权益'], ['cup', '餐饮美食'], ['gift', '文创周边']].map(([icon, label]) => <Link key={label} to={`/green-points/products?category=${label}`}><span className="gp-shortcut-icon"><Icon name={icon} /></span><span>{label}</span></Link>)}</nav>
-<Link to="/green-points/products" className="gp-editorial-banner"><img src={homeLifestyleBanner} alt="保温杯、银色耳机与帆布袋精选好物" /><div><h2>好物上新<br />积分来换</h2><p>日常所需，都有好去处</p><b>立即逛逛 <Arrow direction="forward" /></b></div></Link>
+<Link to="/green-points/products" className="gp-editorial-banner"><img src={homeLifestyleBanner} alt="保温杯、银色耳机与帆布袋精选好物" /><div><h2>好物上新<br />积分来换</h2><p>精选日用好物</p><b>立即逛逛 <Arrow direction="forward" /></b></div></Link>
 <div className="gp-section-heading"><h2>领券再兑换</h2><Link to="/green-points/coupons">领券中心<Arrow /></Link></div>
 <div className="gp-mini-coupons">{data.coupons.slice(0,2).map(c => <Link to="/green-points/coupons" key={c.id}><div><strong>{c.amount}<small>积分</small></strong><p>满{c.minimum}积分可用</p></div><span className="gp-mini-claim">领取<Arrow /></span></Link>)}</div>
 <div className="gp-section-heading">
@@ -55,7 +56,7 @@ export function HomePage() {
 <h2>为你精选</h2>
 <Checkbox className="gp-redeem-filter" checked={only} onChange={setOnly}>只看可兑换</Checkbox>
 </div>
-<Tabs items={data.categories} value={category} onChange={setCategory} />
+<Tabs categories items={data.categories} value={category} onChange={setCategory} />
 <div className="gp-grid">{visibleProducts.map(p => <ProductCard key={p.id} product={p} />)}</div>{!visibleProducts.length && <Empty text="暂时没有可兑换的商品" />}
 <p className="gp-footnote">每一分，都有好去处</p></div>
 </>;
@@ -78,7 +79,7 @@ export function ProductsPage() {
 <Icon name="search" />
 <input placeholder="搜索商品" aria-label="搜索商品" value={search.get('q') || ''} onChange={e => setSearch(previous => { const next = new URLSearchParams(previous); next.set('q', e.target.value); return next; }, { replace: true })} />
 </div>
-<Tabs items={data.categories} value={category} onChange={setCategory} />
+<Tabs categories items={data.categories} value={category} onChange={setCategory} />
 <ProductFilters type={type} sort={sort} only={only} onTypeChange={setType} onSortChange={setSort} onOnlyChange={setOnly} />
 <div className="gp-section-heading"><span className="gp-muted">共 {products.length} 件好物{search.get('max') ? ` · ${search.get('max')}积分以内` : ''}</span><button onClick={() => {setSearch({});setType('全部类型');setOnly(false);setSort('default');}}>重置筛选</button></div><div className="gp-grid">{products.map(p => <ProductCard key={p.id} product={p} />)}</div>{!products.length && <Empty text="没有符合条件的商品">
 <button onClick={() => {
@@ -158,7 +159,7 @@ export function ActivitiesPage() {
 <Tabs items={['全部', '限时兑换', '折扣兑换', '签到加赠']} value={type} onChange={type => setParams({
         type
       })} />{data.activities.filter(a => type === '全部' || a.type === type).map(a => <section className={`gp-panel gp-activity gp-activity--${a.id}`} key={a.id}>
-<Art name={a.image} src={a.imageUrl} className="gp-activity-photo" />
+{a.id === 'bonus' ? <CheckInIllustration /> : <Art name={a.image} src={a.imageUrl} className="gp-activity-photo" />}
 <h2><Link to={`/green-points/activities/${a.id}`}>{a.title}</Link> <span className="gp-badge">{Date.now() < a.start ? '即将开始' : Date.now() >= a.end ? '已结束' : '进行中'}</span></h2>
 <p className="gp-muted">{dateText(a.start).split(' ')[0]} — {dateText(a.end).split(' ')[0]}</p>{a.id !== 'bonus' ? <>
 <p>{a.description}</p>
@@ -186,7 +187,7 @@ export function ActivityPage() {
   return <>
 <Header title="活动详情" />
 <div className="gp-content">
-<section className={`gp-activity-hero${a.id === 'bonus' ? ' gp-activity-hero--bonus' : ''}`}><Art name={a.image} src={a.imageUrl} /><div>
+<section className={`gp-activity-hero${a.id === 'bonus' ? ' gp-activity-hero--bonus' : ''}`}>{a.id === 'bonus' ? <CheckInIllustration /> : <Art name={a.image} src={a.imageUrl} />}<div>
 <h2>{a.title}</h2>
 <p>{a.description}</p>
 <p>{dateText(a.start).split(' ')[0]} — {dateText(a.end).split(' ')[0]}</p>

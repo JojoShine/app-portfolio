@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { HeartOutline, HeartFill, DownOutline, RightOutline, LeftOutline, InformationCircleOutline } from 'antd-mobile-icons';
+import { HeartOutline, HeartFill, DownOutline, RightOutline, InformationCircleOutline } from 'antd-mobile-icons';
 import { Toast } from 'antd-mobile';
 import { Bank } from '@phosphor-icons/react';
 import { useLibraryBook } from '../hooks/useCatalogData';
 import { createBookReservation } from '../services/library.service';
 import AssetImage from '../components/AssetImage';
-import { PageState } from '../components/LibraryLayout';
+import { PageHeader, PageState } from '../components/LibraryLayout';
 
 export default function BookDetailPage() {
   const { id } = useParams(); const query = useLibraryBook(id); const book = query.data;
@@ -26,10 +26,9 @@ export default function BookDetailPage() {
     : book?.description;
   const reserve = async () => { if (submitting) return; setSubmitting(true); try { const branch = book.holdings.find((item) => item.availableCopies === 0)?.branchId || book.holdings[0]?.branchId; await createBookReservation({ bookId: book.id, pickupBranchId: branch }); Toast.show('预约成功'); } catch (error) { Toast.show(error.message); } finally { setSubmitting(false); } };
   return <main className="lib-page lib-detail">
-    <header className="lib-detail-header" aria-label="图书详情">
-      <button type="button" className="lib-detail-back" onClick={() => navigate(-1)}><LeftOutline />返回</button>
+    <PageHeader title="图书详情" action={
       <button type="button" className="lib-detail-heart" aria-label={isWanted ? '取消想读' : '加入想读'} aria-pressed={isWanted} onClick={toggleWanted}>{isWanted ? <HeartFill /> : <HeartOutline />}</button>
-    </header>
+    } />
     <PageState {...query} onRetry={query.reload} />
     {book && <>
       <section className="lib-book-hero"><div className="lib-book-composition">

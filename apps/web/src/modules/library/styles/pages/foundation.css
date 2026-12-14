@@ -13,16 +13,15 @@
 .lib-hero-copy h1 { margin: 0; font-size: clamp(25px, 6vw, 34px); line-height: 1.35; letter-spacing: .03em; }
 .lib-hero-copy h1 span { white-space: nowrap; }
 .lib-hero-copy p { margin: 30px 0 0; color: var(--lib-muted); font-family: "Songti SC", serif; font-size: 16px; line-height: 1.8; }
-.lib-hero-image { position: absolute; right: 0; bottom: 70px; width: 62%; height: 370px; object-fit: cover; object-position: 52% center; clip-path: polygon(36% 0, 100% 0, 100% 100%, 18% 92%); }
 .lib-search-entry { position: absolute; z-index: 4; right: 22px; bottom: 30px; left: 22px; display: grid; height: 58px; padding: 0 18px; grid-template-columns: 26px 1fr 28px; align-items: center; color: var(--lib-muted) !important; text-align: left; background: var(--lib-sheet) !important; border: 1px solid var(--lib-edge) !important; border-radius: 30px; box-shadow: 0 8px 30px rgba(70,58,44,.12); }
 .lib-search-entry svg { width: 25px; height: 25px; }
 .lib-search-entry span { padding-left: 12px; font-size: 16px; }
 .lib-search-entry b { color: var(--lib-ink); font-size: 26px; font-weight: 400; }
-.lib-quick { display: grid; margin: 0 -16px; padding: 17px 12px; grid-template-columns: repeat(4, 1fr); background: var(--lib-sheet); border-bottom: 1px solid var(--lib-edge); }
+.lib-quick { display: grid; margin: 0 -16px; padding: 17px 12px; grid-template-columns: repeat(4, 1fr); background: var(--lib-sheet); }
 .lib-quick button { position: relative; display: grid; padding: 4px; place-items: center; gap: 7px; font-size: 13px; }
 .lib-quick button:not(:last-child)::after { position: absolute; right: 0; width: 1px; height: 42px; background: var(--lib-edge); content: ""; }
 .lib-quick svg { width: 25px; height: 25px; color: var(--lib-red); }
-.lib-reminder { display: grid; width: 100%; min-height: 94px; margin: 24px 0 0; padding: 12px 10px; grid-template-columns: 48px minmax(0,1fr) 24px; align-items: center; gap: 13px; text-align: left; background: rgba(255,253,248,.65) !important; border-top: 1px solid var(--lib-edge) !important; border-bottom: 1px solid var(--lib-edge) !important; }
+.lib-reminder { display: grid; width: 100%; min-height: 94px; margin: 24px 0 0; padding: 12px 10px; grid-template-columns: 48px minmax(0,1fr) 24px; align-items: center; gap: 13px; text-align: left; }
 .lib-reminder img { width: 48px; aspect-ratio: 2/3; object-fit: cover; box-shadow: 0 4px 12px rgba(70,58,44,.12); }
 .lib-reminder span { min-width: 0; }
 .lib-reminder b, .lib-reminder small { display: block; }
@@ -124,12 +123,6 @@
 .lib-loan > button:disabled { color: var(--lib-faint); background: #ebe7e0; }
 .lib-view-all { display: flex; width: 100%; margin: 4px 0 12px; align-items: center; justify-content: center; gap: 7px; }
 .lib-view-all svg { width: 17px; height: 17px; }
-.lib-service-links { border-top: 1px solid var(--lib-edge); }
-.lib-service-links button { display: grid; width: 100%; min-height: 84px; padding: 0 4px; grid-template-columns: 34px minmax(0,1fr) 22px; align-items: center; gap: 14px; text-align: left; border-bottom: 1px solid var(--lib-edge); }
-.lib-service-links > button > svg:first-child { width: 30px; height: 30px; color: var(--lib-red); }
-.lib-service-links b, .lib-service-links small { display: block; }
-.lib-service-links b { font-family: "Songti SC", serif; font-size: 19px; }
-.lib-service-links small { margin-top: 4px; color: var(--lib-muted); }
 .lib-reservation-list article { display: grid; min-height: 188px; padding: 22px 0; grid-template-columns: 104px minmax(0,1fr); gap: 20px; border-bottom: 1px solid var(--lib-edge); }
 .lib-reservation-list article > img { width: 104px; aspect-ratio: 2/3; object-fit: cover; }
 .lib-reservation-list em { display: inline-block; padding: 5px 10px; color: var(--lib-red); font-style: normal; background: var(--lib-red-wash); border-radius: 8px; }
@@ -169,15 +162,6 @@
 
 /* Events */
 .lib-events { padding-top: env(safe-area-inset-top); }
-.lib-events-head { position: relative; margin: 0 -16px; padding: 22px 22px 0; overflow: hidden; }
-.lib-events-head > span { color: var(--lib-red); font-family: "Songti SC", serif; font-size: 18px; }
-.lib-events-head > button { position: absolute; top: 15px; right: 18px; padding: 0; }
-.lib-events-head > h1 { position: relative; z-index: 2; margin: 42px 0 5px; font-size: 43px; }
-.lib-events-head > p { position: relative; z-index: 2; margin: 0; color: var(--lib-muted); }
-.lib-events-head > img { width: calc(100% + 44px); height: 330px; margin: -28px -22px 0; object-fit: cover; mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%); }
-.lib-events-head > div { position: absolute; z-index: 3; bottom: 28px; left: 22px; }
-.lib-events-head > div h2 { margin: 0; color: var(--lib-red); font-size: 35px; }
-.lib-events-head > div p { margin: 4px 0 0; font-size: 16px; }
 .lib-event-tabs { display: flex; margin: 0 -16px; padding: 0 16px 5px; overflow-x: auto; background: var(--lib-sheet); scrollbar-width: none; }
 .lib-event-tabs button { flex: 0 0 auto; padding: 0 13px; white-space: nowrap; }
 .lib-event-tabs button.is-active { height: 36px; color: #fff; background: var(--lib-red); border-radius: 18px; }
@@ -247,7 +231,7 @@
 
 @media (min-width: 620px) {
   .lib-page { padding-right: 28px; padding-left: 28px; }
-  .lib-hero, .lib-events-head { margin-right: -28px; margin-left: -28px; }
+  .lib-hero { margin-right: -28px; margin-left: -28px; }
   .lib-home-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 32px; }
   .lib-quick { margin-right: -28px; margin-left: -28px; padding-right: 24px; padding-left: 24px; }
   .lib-event-cover, .lib-branch-image { width: calc(100% + 56px); margin-right: -28px; margin-left: -28px; }
@@ -266,13 +250,13 @@
 /* Approved mockup fidelity pass */
 html:has(.library-app), body:has(.library-app), #root:has(.library-app) { min-height: 100%; background: #ddd8d0; scrollbar-width: none; }
 html:has(.library-app)::-webkit-scrollbar, body:has(.library-app)::-webkit-scrollbar { display: none; }
-.library-app { width: 100%; min-height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--lib-paper) url('../../assets/library-paper.png') center top / 760px auto repeat; box-shadow: none; }
+.library-app { width: 100%; min-height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--lib-sheet); box-shadow: none; }
 .lib-page { min-height: 100dvh; padding: calc(16px + env(safe-area-inset-top)) 22px calc(94px + env(safe-area-inset-bottom)); background: transparent; }
 .lib-page h1, .lib-page h2, .lib-page h3 { font-weight: 600; }
 .lib-page-header { min-height: 62px; grid-template-columns: 48px 1fr 80px; }
 .lib-page-header h1 { font-size: 24px; letter-spacing: .08em; }
-.lib-tabbar { right: auto; left: 50%; width: 100%; height: calc(72px + env(safe-area-inset-bottom)); padding: 8px 18px calc(9px + env(safe-area-inset-bottom)); background: #faf7f0 url('../../assets/library-paper.png') center / 760px auto; transform: translateX(-50%); }
+.lib-tabbar { right: auto; left: 50%; width: 100%; height: calc(72px + env(safe-area-inset-bottom)); padding: 8px 18px calc(9px + env(safe-area-inset-bottom)); background: var(--lib-sheet); transform: translateX(-50%); }
 .lib-tabbar a { min-height: 54px; font-family: "Songti SC", serif; font-size: 13px; }
 .lib-tabbar a svg { width: 26px; height: 26px; }
 .lib-tabbar a.is-active::after { bottom: -1px; width: 24px; height: 3px; }
-.lib-fixed-actions, .lib-single-action { right: 22px; left: 22px; background: var(--lib-paper) url('../../assets/library-paper.png') center / 760px auto; }
+.lib-fixed-actions, .lib-single-action { right: 22px; left: 22px; background: var(--lib-sheet); }

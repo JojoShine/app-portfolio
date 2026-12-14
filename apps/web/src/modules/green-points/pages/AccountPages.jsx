@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CheckCircle } from '@phosphor-icons/react';
 import { Arrow, Header, Icon, Tabs, Empty } from '../components/UI';
 import { useMallContext, dateText } from '../components/MallContext';
 import homeBanner from '../assets/home-editorial-approved.webp';
+import { CheckInCalendar, CompletedOrder, MemberAvatar } from '../components/MemberIcons';
 import { checkIn } from '../services/account.service';
 import { checkInSummary } from '../utils/rules';
 export function CheckInPage() {
@@ -52,7 +54,7 @@ export function CheckInPage() {
             const done = i < position;
             const active = !signed && i === position;
             return <div key={i} className={active ? 'today' : done ? 'done' : ''}>
-<Icon name={done ? 'check' : active ? 'calendar' : 'gift'} />
+{done ? <CheckCircle weight="duotone" aria-hidden="true" /> : active ? <CheckInCalendar signed={false} /> : <Icon name="gift" />}
 <span>第{i + 1}天</span>
 <strong>{active ? <>今日<span className="gp-day-reward">未签</span></> : <>{i === 6 && '额外'}<span className="gp-day-reward">{i === 6 ? '+30积分' : '+10积分'}</span></>}</strong>
 </div>;
@@ -105,7 +107,7 @@ export function PointsPage() {
 <span className="gp-ledger-icon"><Icon name={r.orderId ? 'bag' : r.title.startsWith('每日签到') ? 'calendar' : 'gift'} /></span><div>{r.orderId ? <Link to={`/green-points/orders/${r.orderId}`}>{r.title}<Arrow /></Link> : <h3>{r.title}</h3>}<small>{dateText(r.time)}</small>
 </div>
 <strong className={r.amount < 0 ? 'debit' : ''}>{r.amount > 0 ? '+' : ''}{r.amount}</strong>
-</div>)}{!records.length && <Empty text="暂无积分记录" />}</section>{records.length > limit && <button className="gp-button gp-outline" onClick={() => setLimit(limit + 20)}>加载更多</button>}<p className="gp-footnote">绿色行为奖励由城市服务记录同步展示</p>
+</div>)}{!records.length && <Empty icon="record" text="暂无积分记录" />}</section>{records.length > limit && <button className="gp-button gp-outline" onClick={() => setLimit(limit + 20)}>加载更多</button>}<p className="gp-footnote">绿色行为奖励由城市服务记录同步展示</p>
 </div>
 </>;
 }
@@ -117,9 +119,9 @@ export function MePage() {
     <Header title="我的" />
     <div className="gp-content gp-me-page">
       <section className="gp-profile">
-        <span className="gp-avatar"><Icon name="user" /></span>
+        <span className="gp-avatar"><MemberAvatar /></span>
         <div><h2>绿色生活同行者</h2><p>每一份行动，都值得奖励</p></div>
-        <Link className="gp-me-checkin" to="/green-points/check-in"><Icon name={signed ? 'check' : 'calendar'} />{signed ? '已签到' : '去签到'}</Link>
+        <Link className="gp-me-checkin" to="/green-points/check-in"><CheckInCalendar signed={signed} />{signed ? '已签到' : '去签到'}</Link>
       </section>
       <section className="gp-me-wallet" aria-label="我的资产">
         <Link className="gp-me-points" to="/green-points/points"><div><span>我的可用积分</span><strong>{data.balance.toLocaleString()}<small>积分</small></strong></div><span>积分明细<Arrow /></span></Link>
@@ -127,7 +129,15 @@ export function MePage() {
       </section>
       <section className="gp-panel gp-me-orders">
         <div className="gp-section-heading"><h2>我的兑换</h2><Link to="/green-points/orders">全部订单<Arrow /></Link></div>
-        <div className="gp-order-shortcuts">{[['待提货', 'pending', 'gift'], ['待收货', 'shipping', 'building'], ['待使用', 'available', 'ticket'], ['已完成', 'completed', 'check']].map(([label, status, icon]) => <Link key={status} to={`/green-points/orders?status=${label}`}><span className="gp-me-order-icon"><Icon name={icon} /><b>{data.orders.filter(o => o.status === status).length}</b></span><span>{label}</span></Link>)}</div>
+        <div className="gp-order-shortcuts">{[
+          ['待提货', 'pending', <Icon key="pending" name="gift" />],
+          ['待收货', 'shipping', <Icon key="shipping" name="building" />],
+          ['待使用', 'available', <Icon key="available" name="ticket" />],
+          ['已完成', 'completed', <CompletedOrder key="completed" />]
+        ].map(([label, status, icon]) => {
+          const count = data.orders.filter(o => o.status === status).length;
+          return <Link key={status} to={`/green-points/orders?status=${label}`}><span className="gp-me-order-icon">{icon}{count > 0 && <b>{count}</b>}</span><span>{label}</span></Link>;
+        })}</div>
         <Link className="gp-me-reminder" to="/green-points/orders"><Icon name="clock" /><span>{pendingCount ? `有 ${pendingCount} 笔兑换待领取、收货或使用` : '好物兑换后，可在这里查看进度'}</span><Arrow /></Link>
       </section>
       <section className="gp-panel gp-me-services"><div className="gp-section-heading"><h2>我的服务</h2><span>兑换前后，都有照应</span></div><div className="gp-me-service-grid">{[['pin', '收货地址', '管理配送信息', 'addresses'], ['tag', '领券中心', '兑换好物更划算', 'coupons'], ['support', '客服与售后', '问题反馈与记录', 'support'], ['calendar', '每日签到', signed ? '今日已签到' : '积攒每日小奖励', 'check-in'], ['record', '积分明细', '查看积分收支', 'points'], ['leaf', '规则与帮助', '了解兑换与使用', 'help']].map(([icon, label, detail, path]) => <Link key={path} to={`/green-points/${path}`}><span className="gp-me-service-icon"><Icon name={icon} /></span><div><b>{label}</b><small>{detail}</small></div><Arrow /></Link>)}</div></section>

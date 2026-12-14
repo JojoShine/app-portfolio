@@ -89,3 +89,16 @@ test('待提交报名可从列表调用后端删除并同步移除前端记录',
   assert.match(page, /event\.stopPropagation\(\)/);
   assert.match(service, /api\.delete\(`\/enrollment\/applications\/\$\{encodeURIComponent\(applicationId\)\}`\)/);
 });
+
+test('招生政策与首页共用学段插画，查阅政策不启动报名', () => {
+  const home = read('pages/EnrollmentHomeFlow.jsx');
+  const policies = read('pages/PortalPages.jsx').split('const PolicySchools =')[1].split('export const FaqPage')[0];
+  for (const page of [home, policies]) {
+    assert.match(page, /<StageArt stageId=\{stage\.id\} \/>/);
+  }
+  assert.doesNotMatch(read('styles/pages/policies.css'), /\.stage-entry__art/);
+  assert.match(policies, /<SchoolPolicyPopup /);
+  assert.doesNotMatch(policies, /onConfirm=|selectSchool\(|acceptPolicy\(|\/enrollment\/apply/);
+  assert.match(read('components/SchoolPolicyPopup.jsx'), /onConfirm && <footer>/);
+  assert.match(read('pages/SchoolListPage.jsx'), /<SchoolPolicyPopup .*onConfirm=/);
+});

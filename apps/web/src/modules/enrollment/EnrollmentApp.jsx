@@ -16,7 +16,6 @@ import {
 import {
   ApplicationDetailPage,
   ApplicationListPage,
-  DistrictLookupPage,
   FaqPage,
   GuidePage,
   PoliciesPage,
@@ -28,6 +27,7 @@ import { EnrollmentLayout } from './components/LayoutComponents';
 import { portalService } from './services/portal.service';
 import useEnrollmentStore from './store/enrollmentStore';
 import './styles/index.css';
+import { DistrictLookupPage } from './pages/DistrictLookupPage';
 import { PreprocessPage } from './pages/PreprocessPage';
 
 const EnrollmentApp = () => {

@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   Button,
-  Card,
   Checkbox,
-  Toast,
 } from 'antd-mobile';
 import {
   CheckCircleFill,
@@ -17,6 +15,7 @@ import {
   getCategory,
   getStage,
 } from '../domain/constants';
+import { showEnrollmentToast } from '../components/feedback';
 import useEnrollmentStore from '../store/enrollmentStore';
 import enrollmentService from '../services';
 import {
@@ -27,7 +26,7 @@ import {
   SectionTitle,
   StatusTag,
 } from '../components';
-import { HomeServiceIcon } from '../components/HomeServiceIcon';
+import { HomeServiceIcon, StageArt } from '../components/HomeServiceIcon';
 
 export const EnrollmentHomePage = () => {
   const navigate = useNavigate();
@@ -74,7 +73,7 @@ export const EnrollmentHomePage = () => {
               type="button"
               onClick={() => start(stage.id)}
             >
-              <span className={`stage-entry__art stage-entry__art--${stage.id}`} aria-hidden="true" />
+              <StageArt stageId={stage.id} />
               <span className="stage-entry__copy">
                 <strong>{stage.shortName}</strong>
                 <small>{stage.description}</small>
@@ -94,22 +93,20 @@ export const EnrollmentHomePage = () => {
           我的报名
         </SectionTitle>
         {currentApplication ? (
-          <>
-            <Card className="application-summary" onClick={() => navigate(`/enrollment/applications/${currentApplication.id}`)}>
-              <div className="application-summary__top">
-                <strong>{currentApplication.maskedStudentName} <span>·</span> {currentApplication.schoolName}</strong>
-                <StatusTag status={currentApplication.status} />
+          <Link className="application-summary" data-status={currentApplication.status} to={`/enrollment/applications/${currentApplication.id}`}>
+            <div className="application-summary__top">
+              <strong>{currentApplication.maskedStudentName} <span>·</span> {currentApplication.schoolName}</strong>
+              <StatusTag status={currentApplication.status} />
+            </div>
+            {currentApplication.status === '退回修改' ? (
+              <div className="application-summary__action">
+                <span>请按老师意见补充报名信息</span>
+                <span className="application-summary__modify">去修改</span>
               </div>
-              {currentApplication.status === '退回修改' ? (
-                <div className="application-summary__action">
-                  <span>请按老师意见补充报名信息</span>
-                  <Button size="mini" color="primary" fill="outline">去修改</Button>
-                </div>
-              ) : (
-                <p>{currentApplication.status === '初审通过' ? (currentApplication.offlineArrangement ? '线下审核安排已公布' : '线下审核安排待公布') : `${currentApplication.stageName} · ${currentApplication.categoryName}`}</p>
-              )}
-            </Card>
-          </>
+            ) : (
+              <p>{currentApplication.status === '初审通过' ? (currentApplication.offlineArrangement ? '线下审核安排已公布' : '线下审核安排待公布') : `${currentApplication.stageName} · ${currentApplication.categoryName}`}</p>
+            )}
+          </Link>
         ) : applicationLoadError ? (
           <CompactNotice type="warning">{applicationLoadError}</CompactNotice>
         ) : (
@@ -122,9 +119,9 @@ export const EnrollmentHomePage = () => {
         <SectionTitle>招生服务</SectionTitle>
         <div className="service-entry-grid">
           {portalServices.map((entry) => (
-              <button key={entry.id} type="button" onClick={() => navigate(`/enrollment/${entry.id}`)}>
+              <button key={entry.id} type="button" onClick={() => navigate(entry.id === 'guide' ? '/enrollment/guide?tab=operation' : `/enrollment/${entry.id}`)}>
                 <HomeServiceIcon name={entry.id} />
-                <strong>{entry.id === 'property-degree' ? '房产学位' : entry.title}</strong>
+                <strong>{entry.title}</strong>
               </button>
           ))}
         </div>
@@ -169,11 +166,11 @@ export const SchoolPolicyPage = () => {
 
   const proceed = () => {
     if (!policyLoaded) {
-      Toast.show({ content: '学校政策尚未加载完成' });
+      showEnrollmentToast({ content: '学校政策尚未加载完成' });
       return;
     }
     if (!checked) {
-      Toast.show({ content: '请勾选已阅读招生政策' });
+      showEnrollmentToast({ content: '请勾选已阅读招生政策' });
       return;
     }
     acceptPolicy(true);

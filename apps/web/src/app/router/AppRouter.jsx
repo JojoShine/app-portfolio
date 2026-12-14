@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useMatch } from 'react-router-dom';
 import { DotLoading, ErrorBlock } from 'antd-mobile';
 import { appConfig } from '../config/env';
 import { applicationModules } from '../registry/applications';
@@ -29,6 +29,15 @@ const ScrollToTop = () => {
   return null;
 };
 
+const DemoNotice = () => {
+  const enrollment = useMatch('/enrollment/*');
+  const coupon = useMatch('/coupon/*');
+  const library = useMatch('/library/*');
+  const greenPoints = useMatch('/green-points/*');
+  if (enrollment || coupon || library || greenPoints) return null;
+  return <div className="public-demo-notice" role="note">公共演示 · 测试账号数据共享，请勿提交真实信息或敏感材料</div>;
+};
+
 const AppRouter = () => {
   const [sessionReady, setSessionReady] = useState(!appConfig.useMockApi && !appConfig.publicDemo);
   const [sessionError, setSessionError] = useState('');
@@ -46,7 +55,7 @@ const AppRouter = () => {
   return <BrowserRouter basename={appConfig.routerBaseName}>
     <ScrollToTop />
     <ApplicationShell>
-      {appConfig.publicDemo && <div className="public-demo-notice" role="note">公共演示 · 测试账号数据共享，请勿提交真实信息或敏感材料</div>}
+      {appConfig.publicDemo && <DemoNotice />}
       <Suspense fallback={<RouteLoading />}>
         <Routes>
           <Route path="/" element={<CatalogPage />} />

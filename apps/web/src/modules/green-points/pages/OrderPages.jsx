@@ -78,8 +78,8 @@ export function CheckoutPage() {
             }}>+</button>
 </div>
 </div>
-<Rows items={[["商品积分", `${p.price * quantity}积分`], ["可用积分", `${data.balance}积分`]]} />
-<div className="gp-form"><label>积分抵扣券<select value={coupon?.id || ''} disabled={busy} onChange={e => {setCouponId(e.target.value);setRequestId(crypto.randomUUID());}}><option value="">不使用抵扣券</option>{eligibleCoupons.map(c => <option key={c.id} value={c.id}>{c.title} · 减{c.amount}积分</option>)}</select></label></div><Link className="gp-menu" to="/green-points/coupons">{eligibleCoupons.length ? '查看更多抵扣券' : '暂无可用券，去领券中心看看'}<Arrow /></Link><Rows items={[["优惠抵扣", `−${coupon?.amount || 0}积分`], ["实付积分", `${total}积分`]]} />
+<Rows items={[["商品积分", `${(p.price * quantity).toLocaleString()} 积分`], ["可用积分", `${data.balance.toLocaleString()} 积分`]]} />
+<div className="gp-form"><label>积分抵扣券<select value={coupon?.id || ''} disabled={busy} onChange={e => {setCouponId(e.target.value);setRequestId(crypto.randomUUID());}}><option value="">不使用抵扣券</option>{eligibleCoupons.map(c => <option key={c.id} value={c.id}>{c.title} · 减{c.amount}积分</option>)}</select></label></div><Link className="gp-menu" to="/green-points/coupons">{eligibleCoupons.length ? '查看更多抵扣券' : '暂无可用券，去领券中心看看'}<Arrow /></Link><Rows items={[["优惠抵扣", coupon?.amount ? `−${coupon.amount.toLocaleString()} 积分` : '0 积分'], ["实付积分", `${total.toLocaleString()} 积分`]]} />
 </section>
 <section className="gp-panel">
 <h2>{p.type === 'physical' ? '选择领取方式' : '权益领取说明'}</h2>{p.type === 'physical' && <><Tabs items={['定点自提', '配送到家']} value={delivery === 'shipping' ? '配送到家' : '定点自提'} onChange={v => {setDelivery(v === '配送到家' ? 'shipping' : 'pickup');setRequestId(crypto.randomUUID());}} />{delivery === 'shipping' && <div className="gp-form"><label>收货地址<select value={selectedAddressId} onChange={e => {setAddressId(e.target.value);setRequestId(crypto.randomUUID());}}><option value="">请选择地址</option>{data.addresses.map(a => <option key={a.id} value={a.id}>{a.name} · {a.detail}</option>)}</select></label><Link to="/green-points/addresses">管理 / 新增地址<Arrow /></Link><p className="gp-muted">免运费 · 演示配送，7天内可模拟收货；收货前可取消。</p></div>}</>}{p.type === 'physical' ? delivery === 'pickup' && <>
@@ -95,7 +95,7 @@ export function CheckoutPage() {
 </> : <>
 <p className="gp-deadline">预计有效期至：{cutoff}</p>
 <Rules items={['兑换成功后即时发放演示兑换码', '有效期30天，每码限用一次', '发放后不可取消，过期不退积分']} />
-</>}</section>{error && <p className="gp-error" role="alert">{error}</p>}<FixedActions className="gp-checkout-footer"><button className="gp-button" disabled={busy || Boolean(issue)} onClick={submit}>{busy ? '兑换中…' : issue ? issue : `确认兑换 · ${total}积分`}</button>
+</>}</section>{error && <p className="gp-error" role="alert">{error}</p>}<FixedActions className="gp-checkout-footer"><button className="gp-button" disabled={busy || Boolean(issue)} onClick={submit}>{busy ? '兑换中…' : issue ? issue : `确认兑换 · ${total.toLocaleString()} 积分`}</button>
 <p className="gp-footnote">确认后将扣除相应积分</p>
 </FixedActions></div>
 </>;
@@ -158,7 +158,7 @@ export function OrdersPage() {
 </div>
 </div>
 <footer>查看订单详情<Arrow /></footer>
-</Link>)}{!list.length && <Empty text="还没有相关兑换记录" />}{list.length > limit && <button className="gp-button gp-outline" onClick={() => setLimit(limit + 20)}>加载更多</button>}</div>
+</Link>)}{!list.length && <Empty icon="record" text="还没有相关兑换记录" />}{list.length > limit && <button className="gp-button gp-outline" onClick={() => setLimit(limit + 20)}>加载更多</button>}</div>
 </>;
 }
 export function OrderPage() {
@@ -200,7 +200,7 @@ export function OrderPage() {
       getContainer: () => document.querySelector('.gp-app'),
       bodyClassName: 'gp-confirm-dialog',
       title: cancel ? '取消兑换？' : physical ? shipping ? '确认模拟收货？' : '确认模拟提货？' : '确认模拟使用？',
-      content: cancel ? `将退还${o.total}积分${o.couponId ? '及抵扣券' : ''}，订单将关闭。` : '完成后凭证不可再次使用。',
+      content: cancel ? `将退还${o.total.toLocaleString()} 积分${o.couponId ? '及抵扣券' : ''}，订单将关闭。` : '完成后凭证不可再次使用。',
       confirmText: cancel ? '取消并退积分' : '确认完成',
       cancelText: '暂不操作'
     });
@@ -264,7 +264,7 @@ export function OrderPage() {
 </> : <Rules items={[o.product.usage || o.product.spec, '使用时出示兑换码，每码限用一次', '发放后不可取消，过期不退积分', '请在有效期内使用兑换码']} />}</section>
 <section className="gp-panel">
 <h2>订单信息</h2>
-<Rows items={[["订单编号", o.id], ["兑换时间", dateText(o.time)], ["优惠抵扣", `${o.discount || 0}积分`], ["实扣积分", `${o.total}积分`]]} />
+<Rows items={[["订单编号", o.id], ["兑换时间", dateText(o.time)], ["优惠抵扣", `${(o.discount || 0).toLocaleString()} 积分`], ["实扣积分", `${o.total.toLocaleString()} 积分`]]} />
 <p className="gp-order-note">{physical ? '完成领取前可取消并退还实扣积分；\n逾期自动关闭并退还积分。' : '虚拟商品发放后不可取消，过期不退积分。'}</p>
 </section>{message && <p role="status" className="gp-feedback">{message}</p>}{valid && <>
 <div className="gp-buttons">{physical && <button className="gp-button gp-outline" disabled={busy} onClick={() => action(true)}>取消兑换</button>}<button className="gp-button" disabled={busy} onClick={() => action(false)}>模拟{physical ? shipping ? '收货完成' : '提货完成' : '使用'}</button>

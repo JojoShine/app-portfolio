@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Popup, Toast } from 'antd-mobile';
+import { Popup } from 'antd-mobile';
 import { AddOutline, LeftOutline, CheckCircleFill, CloseCircleFill, InformationCircleOutline } from 'antd-mobile-icons';
 import { fileCapability, identityCapability } from '../../../shared/capabilities';
 import { getStage, getPrefillQuestions, summarizeMatches } from '../domain/constants';
 import enrollmentService from '../services';
+import { showEnrollmentToast } from '../components/feedback';
 import useEnrollmentStore from '../store/enrollmentStore';
 
 export const PreprocessPage = () => {
@@ -54,7 +55,7 @@ export const PreprocessPage = () => {
       setPreview('');
       setMatched(null);
     } catch (reason) {
-      Toast.show({ content: reason.message || '删除失败，请重试' });
+      showEnrollmentToast({ content: reason.message || '删除失败，请重试' });
     } finally { setBusy(false); }
   };
   if (!school) return <Navigate to="/enrollment" replace />;
@@ -62,9 +63,9 @@ export const PreprocessPage = () => {
   const runMatch = async (event) => {
     event.preventDefault();
     if (running.current) return;
-    if (!photo) return Toast.show('请上传学生证件照');
-    if (!authorized) return Toast.show('请先阅读并同意数据查询授权说明');
-    if (questions.some((key) => values[key] === '')) return Toast.show('请选择监护人是否为户主／产权人');
+    if (!photo) return showEnrollmentToast('请上传学生证件照');
+    if (!authorized) return showEnrollmentToast('请先阅读并同意数据查询授权说明');
+    if (questions.some((key) => values[key] === '')) return showEnrollmentToast('请选择监护人是否为户主／产权人');
     if (matched) { setResultOpen(true); return; }
     running.current = true;
     setBusy(true);
@@ -120,7 +121,7 @@ export const PreprocessPage = () => {
       setResultOpen(true);
     } catch (error) {
       setError(error.message || '保存失败，请重试');
-      Toast.show({ content: error.message || '保存失败，请重试' });
+      showEnrollmentToast({ content: error.message || '保存失败，请重试' });
       if (draftRef.current) {
         try { sync(await enrollmentService.getApplication(draftRef.current.id)); } catch { /* Keep the last confirmed version for retry. */ }
       }
@@ -130,16 +131,19 @@ export const PreprocessPage = () => {
 
   return <div className="enrollment-page prefill-page">
     <header className="prefill-nav"><button type="button" disabled={busy} onClick={() => navigate('/enrollment/schools')}><LeftOutline />返回</button><strong>信息预填</strong><span /></header>
-    <div className="prefill-heading"><p>{school.name} · {getStage(flow.stageId).shortName}</p><h1>补充信息，开始报名</h1></div>
+    <div className="prefill-heading"><p>{school.name} · {getStage(flow.stageId).shortName}</p><h1>填写基本信息</h1></div>
     <form onSubmit={runMatch}>
       <fieldset disabled={busy} className="prefill-fields">
         <section className="prefill-section"><h2>学生信息</h2><div className="prefill-student">
           {photo ? <div className="prefill-photo prefill-photo--uploaded">
             {preview && <img src={preview} alt="学生证件照预览" />}
             <button className="prefill-photo__remove" type="button" aria-label="删除学生证件照" disabled={busy} onClick={removePhoto}><CloseCircleFill /></button>
-          </div> : <label className="prefill-photo"><AddOutline /><span>上传证件照</span><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="学生证件照" onChange={(event) => { const file = event.target.files?.[0]; if (!file) return; if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) { Toast.show('请选择10MB以内的JPG、PNG或WebP图片'); event.target.value = ''; return; } setPhoto(file); setMatched(null); }} /></label>}
-          <div>{field('name', '学生姓名', '请输入姓名')}{field('document', '身份证号', '请输入身份证号', true)}</div>
-        </div></section>
+          </div> : <label className="prefill-photo"><AddOutline /><span>上传照片</span><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="学生证件照" onChange={(event) => { const file = event.target.files?.[0]; if (!file) return; if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) { showEnrollmentToast('请选择10MB以内的JPG、PNG或WebP图片'); event.target.value = ''; return; } setPhoto(file); setMatched(null); }} /></label>}
+          <div className="prefill-photo-guide"><strong>学生证件照</strong><p>近期正面免冠照</p><p>JPG、PNG 或 WebP<br />不超过 10 MB</p></div>
+        </div>
+          {field('name', '学生姓名', '请输入姓名')}
+          {field('document', '身份证号', '请输入身份证号', true)}
+        </section>
         <section className="prefill-section"><h2>监护人信息</h2>
           {field('guardianName', '监护人姓名', '请输入姓名')}{field('guardianPhone', '联系电话', '请输入手机号码', false, true)}{field('guardianDocument', '身份证号', '请输入身份证号', true)}
           {questions.map((key) => <div className="prefill-choice" key={key} role="group" aria-label={key === 'guardianIsHouseholdHead' ? '是否为户主' : '是否为产权人'}><span>{key === 'guardianIsHouseholdHead' ? '是否为户主' : '是否为产权人'}</span><div>{[['yes', '是'], ['no', '否']].map(([value, label]) => <label key={value}><input type="radio" required name={key} value={value} checked={values[key] === value} onChange={() => setField(key, value)} />{label}</label>)}</div></div>)}
@@ -149,10 +153,10 @@ export const PreprocessPage = () => {
         </section>
       </fieldset>
       {error && <p className="prefill-error" role="alert">{error}</p>}
-      <footer className="prefill-actions"><div className="prefill-consent"><label><input type="checkbox" checked={authorized} disabled={busy} onChange={(event) => setAuthorized(event.target.checked)} />我已阅读并同意</label><button type="button" onClick={() => setAuthorizationOpen(true)}>《数据查询授权说明》</button></div><button className="prefill-primary" disabled={busy} type="submit">{busy ? '正在保存并匹配…' : '匹配数据'}</button></footer>
+      <footer className="prefill-actions"><div className="prefill-consent"><label><input type="checkbox" checked={authorized} disabled={busy} onChange={(event) => setAuthorized(event.target.checked)} />我已阅读并同意</label><button type="button" onClick={() => setAuthorizationOpen(true)}>《数据查询授权说明》</button></div><button className="prefill-primary" disabled={busy} type="submit">{busy ? '正在保存并匹配…' : '保存并匹配信息'}</button></footer>
     </form>
     <Popup visible={resultOpen} showCloseButton onClose={() => setResultOpen(false)} onMaskClick={() => setResultOpen(false)} getContainer={() => document.querySelector('.enrollment-app')} bodyClassName="school-policy-popup">
-      <section className="school-policy-sheet prefill-result" role="dialog" aria-modal="true" aria-labelledby="match-title"><header><h2 id="match-title">数据匹配结果</h2><p>具体信息可在报名时间轴中核对、补充</p></header><div className="school-policy-sheet__body"><p>{school.name}</p><div className="prefill-results">{matched?.map((item) => <div key={item.type}><span>{item.label}</span><em className={item.status === '已获取' ? 'is-found' : ''}>{item.status === '已获取' ? <CheckCircleFill /> : <InformationCircleOutline />}{item.status}</em></div>)}{values.siblingEnabled && <div><span>长幼随学</span><em><InformationCircleOutline />待核对</em></div>}</div>{!matched?.length && <p>暂未获取共享信息，可继续手工补充。</p>}<p className="prefill-result-note">已获取不代表信息无误或资格审核通过。多套房产、有异议或未获取的信息，请进入时间轴后选择、核对或补充。</p></div><footer><button type="button" onClick={() => { useEnrollmentStore.getState().completePreprocess(); navigate('/enrollment/overview', { replace: true }); }}>继续填写</button></footer></section>
+      <section className="school-policy-sheet prefill-result" role="dialog" aria-modal="true" aria-labelledby="match-title"><header><h2 id="match-title">数据匹配结果</h2><p>可在下一步核对和补充信息</p></header><div className="school-policy-sheet__body"><p>{school.name}</p><div className="prefill-results">{matched?.map((item) => <div key={item.type}><span>{item.label}</span><em className={item.status === '已获取' ? 'is-found' : ''}>{item.status === '已获取' ? <CheckCircleFill /> : <InformationCircleOutline />}{item.status}</em></div>)}{values.siblingEnabled && <div><span>长幼随学</span><em><InformationCircleOutline />待核对</em></div>}</div>{!matched?.length && <p>暂未获取共享信息，可继续手工补充。</p>}<p className="prefill-result-note">匹配结果不代表资格审核通过。请核对已获取的信息，并手动补充缺失项。</p></div><footer><button type="button" onClick={() => { useEnrollmentStore.getState().completePreprocess(); navigate('/enrollment/overview', { replace: true }); }}>继续填写</button></footer></section>
     </Popup>
     <Popup visible={authorizationOpen} showCloseButton onClose={() => setAuthorizationOpen(false)} onMaskClick={() => setAuthorizationOpen(false)} getContainer={() => document.querySelector('.enrollment-app')} bodyClassName="school-policy-popup"><section className="school-policy-sheet"><header><h2>数据查询授权说明</h2></header><div className="school-policy-sheet__body"><p>为辅助本次入学报名，在你同意后，将使用填写的身份信息，按所选学校要求查询户籍、房产等共享信息，并带入报名草稿。</p><p>查询结果仅用于辅助填写，不代表资格审核结论。未获取或存在异议的信息，可在报名时间轴中补充、核对和说明。</p><p>请确认你有权提供学生、监护人及在校生的信息。未经勾选同意，不会发起共享数据查询。</p></div><footer><button type="button" onClick={() => setAuthorizationOpen(false)}>我知道了</button></footer></section></Popup>
   </div>;

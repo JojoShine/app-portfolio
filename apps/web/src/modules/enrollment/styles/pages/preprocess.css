@@ -63,10 +63,13 @@
 html:has(.prefill-page) { scrollbar-width: none; }
 .prefill-section { padding: var(--mobile-space-16) var(--mobile-space-16); }
 .prefill-section h2 { margin-bottom: var(--mobile-space-16); }
-.prefill-student { display: block; }
-.prefill-photo { width: 110px; min-height: 144px; margin: 0 auto var(--mobile-space-20); }
+.prefill-student { display: flex; align-items: center; gap: var(--mobile-space-20); margin-bottom: var(--mobile-space-16); }
+.prefill-photo-guide { color: #526e79; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.prefill-photo-guide strong { color: #12343e; font-size: var(--mobile-font-body); font-weight: var(--mobile-weight-medium); }
+.prefill-photo-guide p { margin-top: var(--mobile-space-4); }
+.prefill-photo { flex: none; width: 90px; min-height: 120px; color: #21645f; background: #f1f6f2; border-color: #9bbcb3; }
 .prefill-photo > img { height: 112px; }
-.prefill-photo.prefill-photo--uploaded { height: 144px; padding: 0; gap: 0; border: 0; background: transparent; overflow: visible; cursor: default; }
+.prefill-photo.prefill-photo--uploaded { height: 120px; padding: 0; gap: 0; border: 0; background: transparent; overflow: visible; cursor: default; }
 .prefill-photo--uploaded > img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
 .prefill-page .prefill-photo__remove { position: absolute; top: -6px; right: -6px; display: grid; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #526e79; place-items: center; }
 .prefill-photo__remove svg { width: 22px; height: 22px; background: #fffefc; border-radius: 50%; }
@@ -82,3 +85,7 @@ html:has(.prefill-page) { scrollbar-width: none; }
 .prefill-page .prefill-choice input[type="radio"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .prefill-sibling { padding-top: var(--mobile-space-16); }
 @media (max-width: 359px) { .prefill-consent { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); } }
+.prefill-heading::after { width: min(36%, 150px); height: 100%; opacity: .85; mask-image: linear-gradient(transparent, #000 12% 80%, transparent); }
+.prefill-heading p { max-width: 66%; overflow-wrap: anywhere; }
+.prefill-field input:focus { border-color: #145558; box-shadow: 0 0 0 1px #145558; }
+.prefill-page .prefill-photo:focus-within { outline: 2px solid #145558; outline-offset: 2px; }

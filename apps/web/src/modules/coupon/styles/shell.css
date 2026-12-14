@@ -8,3 +8,12 @@
 .coupon-app img { max-width: 100%; }
 .coupon-app button, .coupon-app input { font: inherit; }
 .coupon-app > *, .coupon-app article > *, .coupon-app section > * { min-width: 0; }
+
+/* The artwork fills the bottom inset. Keep the content above it in normal flow. */
+.coupon-app:has(> * > .cv-footer, > .cv-detail, > .cv-scan, > .cv-home, > .cv-merchants) { padding-bottom: 0; }
+.coupon-app > :is(:has(> .cv-footer), .cv-detail) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.coupon-app > * > :has(+ .cv-footer) { margin-bottom: auto; }

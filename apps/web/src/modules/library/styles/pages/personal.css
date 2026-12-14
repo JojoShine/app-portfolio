@@ -1,7 +1,5 @@
 /* Personal library pages */
 .lib-personal-list, .lib-rules { min-height: 100vh; padding: env(safe-area-inset-top) 20px 34px; font-family: "Songti SC", "STSong", serif; }
-.lib-personal-list { isolation: isolate; background-color: #f4f0e8; background-image: url('../../assets/library-paper.png'); background-position: center top; background-size: 760px auto; background-repeat: repeat; }
-.lib-rules { background-color: #f4f0e8; background-image: url('../../assets/library-paper.png'); background-position: center top; background-size: 760px auto; background-repeat: repeat; }
 .lib-personal-list .lib-page-header, .lib-rules .lib-page-header { grid-template-columns: 48px minmax(0,1fr) 48px; }
 .lib-personal-list .lib-page-header h1, .lib-rules .lib-page-header h1 { font-size: 21px; letter-spacing: .05em; }
 .lib-rules .lib-page-header { position: relative; z-index: 1; min-height: 54px; }

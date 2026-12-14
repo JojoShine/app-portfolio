@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
@@ -17,25 +17,30 @@ import FavoritesPage from './pages/FavoritesPage';
 import ReadingHistoryPage from './pages/ReadingHistoryPage';
 import BorrowingRulesPage from './pages/BorrowingRulesPage';
 import LoginPage from './pages/LoginPage';
+import { LibraryTabs } from './components/LibraryLayout';
+import useSessionStore from '../../shared/auth/sessionStore';
 import './styles/index.css';
 
 export default function LibraryApp() {
+  const token = useSessionStore((state) => state.accessToken);
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return <div className="library-app"><Routes>
-    <Route index element={<HomePage />} />
-    <Route path="catalog" element={<CatalogPage />} />
+    <Route element={<LibraryTabs key={token} />}>
+      <Route index element={<HomePage />} />
+      <Route path="catalog" element={<CatalogPage />} />
+      <Route path="services" element={<ServicesPage />} />
+      <Route path="events" element={<EventsPage />} />
+      <Route path="profile" element={<ProfilePage />} />
+    </Route>
     <Route path="books/:id" element={<BookDetailPage />} />
-    <Route path="services" element={<ServicesPage />} />
     <Route path="reservations" element={<BookReservationsPage />} />
     <Route path="seats" element={<SeatSelectionPage />} />
-    <Route path="events" element={<EventsPage />} />
     <Route path="events/:id" element={<EventDetailPage />} />
     <Route path="my-events" element={<MyEventsPage />} />
     <Route path="reading-plan" element={<ReadingPlanPage />} />
     <Route path="branches/:id" element={<BranchDetailPage />} />
     <Route path="messages" element={<MessagesPage />} />
-    <Route path="profile" element={<ProfilePage />} />
     <Route path="favorites" element={<FavoritesPage />} />
     <Route path="reading-history" element={<ReadingHistoryPage />} />
     <Route path="rules" element={<BorrowingRulesPage />} />

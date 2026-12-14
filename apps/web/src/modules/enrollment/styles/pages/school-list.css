@@ -10,7 +10,7 @@ html:has(.school-selection) { scrollbar-width: none; }
   --enroll-surface: #fffefb;
   --enroll-background: #faf9f6;
   --adm-color-primary: var(--enroll-primary);
-  padding: 0 0 calc(183 * var(--school-u) + env(safe-area-inset-bottom));
+  padding: 0 0 calc(136px + env(safe-area-inset-bottom));
   color: var(--enroll-text);
   background: var(--enroll-background);
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -21,14 +21,14 @@ html:has(.school-selection) { scrollbar-width: none; }
 .school-selection button { cursor: pointer; }
 .school-selection button:focus-visible, .school-selection a:focus-visible, .school-selection input:focus-visible { outline: 2px solid var(--enroll-primary); outline-offset: 3px; }
 .school-selection__nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: calc(76 * var(--school-u) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) var(--mobile-space-16) 0; }
-.school-selection__nav > a { display: inline-flex; align-items: center; gap: var(--mobile-space-4); min-height: 44px; justify-self: start; color: inherit; text-decoration: none; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
-.school-selection__nav > a svg { font-size: calc(34 * var(--school-u)); }
+.school-selection__nav > button { padding: 0; border: 0; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: var(--mobile-space-4); min-height: 44px; justify-self: start; color: inherit; text-decoration: none; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
+.school-selection__nav > button svg { font-size: calc(34 * var(--school-u)); }
 .school-selection__nav > strong { font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); font-weight: var(--mobile-weight-semibold); }
-.school-selection__hero { position: relative; isolation: isolate; height: calc(253 * var(--school-u)); padding: var(--mobile-space-12) var(--mobile-space-20) 0; }
-.school-selection__hero::before { content: ''; position: absolute; z-index: -1; right: 0; top: calc(4 * var(--school-u)); width: calc(350 * var(--school-u)); height: calc(208 * var(--school-u)); background: url('../../assets/school-selection-approved.png') calc(-480 * var(--school-u)) calc(-180 * var(--school-u)) / calc(899 * var(--school-u)) calc(1748 * var(--school-u)) no-repeat; clip-path: polygon(26% 0, 100% 0, 100% 91%, 52% 91%, 52% 100%, 0 100%, 0 67%, 26% 67%); mask-image: linear-gradient(to right, transparent, #000 18%); }
+.school-selection__hero { position: relative; isolation: isolate; min-height: 122px; padding: var(--mobile-space-12) var(--mobile-space-20) 0; }
+.school-selection__hero::before { content: ''; position: absolute; z-index: -1; right: 0; top: calc(4 * var(--school-u)); width: calc(350 * var(--school-u)); height: calc(208 * var(--school-u)); background: url('../../assets/school-selection-approved.png') calc(-480 * var(--school-u)) calc(-180 * var(--school-u)) / calc(899 * var(--school-u)) calc(1748 * var(--school-u)) no-repeat; clip-path: polygon(26% 0, 100% 0, 100% 91%, 52% 91%, 52% 100%, 0 100%, 0 67%, 26% 67%); mask-image: linear-gradient(to right, transparent, #000 32%), linear-gradient(transparent, #000 12% 78%, transparent); mask-composite: intersect; }
 .school-selection__eyebrow { margin: 0 0 var(--mobile-space-2); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); color: #a55221; letter-spacing: .02em; }
 .school-selection__hero h1 { position: relative; margin: 0; font: 700 var(--mobile-font-page)/var(--mobile-leading-page) "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif; letter-spacing: -.035em; color: #0a3640; }
-.school-selection__stage { position: absolute; bottom: 0; left: calc(40 * var(--school-u)); right: calc(30 * var(--school-u)); display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-8); }
+.school-selection__stage { position: absolute; bottom: 0; left: var(--mobile-page-gutter); right: calc(30 * var(--school-u)); display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-8); }
 .school-selection__stage button > span { color: var(--enroll-muted); font-weight: var(--mobile-weight-regular); }
 .school-selection__stage strong { color: var(--enroll-text); font-weight: var(--mobile-weight-semibold); }
 .school-selection__stage button { display: inline-flex; align-items: center; flex: none; gap: var(--mobile-space-4); min-height: 44px; padding: 0; border: 0; background: none; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); font-weight: var(--mobile-weight-semibold); }
@@ -39,19 +39,16 @@ html:has(.school-selection) { scrollbar-width: none; }
 .school-selection__categories button::after { content: ''; position: absolute; inset: -4px 0; }
 .school-selection__categories button[aria-pressed="true"] { color: #fff; background: var(--enroll-primary); border-radius: calc(14 * var(--school-u)); font-weight: var(--mobile-weight-semibold); }
 .school-selection__categories button[aria-pressed="true"]::before, .school-selection__categories button[aria-pressed="true"] + button::before { display: none; }
-.school-selection__description { margin: var(--mobile-space-12) var(--mobile-space-4) var(--mobile-space-16); }
-.school-selection__description p { margin: 0 0 var(--mobile-space-8); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.school-selection__description small { display: block; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); color: var(--enroll-muted); }
-.school-selection__search { display: flex; align-items: center; gap: var(--mobile-space-12); min-height: calc(78 * var(--school-u)); padding: 0 var(--mobile-space-12); border: 1px solid var(--enroll-line); border-radius: calc(18 * var(--school-u)); background: #fff; color: #70818a; }
+.school-selection__search { margin-top: var(--mobile-space-12); display: flex; align-items: center; gap: var(--mobile-space-12); min-height: calc(78 * var(--school-u)); padding: 0 var(--mobile-space-12); border: 1px solid var(--enroll-line); border-radius: 12px; background: #fff; color: #70818a; }
 .school-selection__search svg { flex: none; font-size: calc(36 * var(--school-u)); }
 .school-selection__search input { width: 100%; min-width: 0; min-height: 40px; padding: var(--mobile-space-8) 0; color: var(--enroll-text); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); border: 0; outline: 0; background: none; }
 .school-selection__search input::placeholder { color: #7c8991; }
 .school-selection__list-title { display: flex; align-items: center; justify-content: space-between; min-height: calc(44 * var(--school-u)); margin: var(--mobile-space-16) 0 var(--mobile-space-8); }
 .school-selection__list-title h2 { margin: 0; font-size: var(--mobile-font-section); font-weight: var(--mobile-weight-semibold); line-height: var(--mobile-leading-section); }
 .school-selection__list-title > span { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.school-selection__list { display: grid; gap: var(--mobile-space-12); margin-inline: calc(-5 * var(--school-u)); }
-.school-choice { overflow: hidden; background: #fefefd; border: 1px solid #d9e2de; border-radius: calc(18 * var(--school-u)); }
-.school-choice.is-selected { border-color: #78a493; }
+.school-selection__list { display: grid; gap: var(--mobile-space-12); margin-inline: 0; }
+.school-choice { overflow: hidden; background: #fefefd; border: 1px solid #d9e2de; border-radius: 12px; }
+.school-choice.is-selected { border-color: #438071; }
 .school-choice__select { position: relative; display: block; cursor: pointer; }
 .school-choice__select > input { position: absolute; right: calc(26 * var(--school-u)); top: calc(40 * var(--school-u)); width: calc(52 * var(--school-u)); height: calc(52 * var(--school-u)); margin: 0; accent-color: var(--enroll-primary); cursor: pointer; }
 .school-choice__select > input { appearance: none; border: 1.5px solid #b7cbc0; border-radius: 50%; background: #fffefb; }
@@ -59,7 +56,7 @@ html:has(.school-selection) { scrollbar-width: none; }
 .school-choice:not(.is-selected) { border-color: #d5e1da; background: #fffefb; }
 .school-choice:not(.is-selected) .school-choice__head { background: #f7f9f5; }
 .school-choice__select:has(input:focus-visible) { outline: 2px solid var(--enroll-primary); outline-offset: -4px; }
-.school-choice__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-12); min-height: calc(141 * var(--school-u)); padding: var(--mobile-space-12) var(--mobile-space-16) var(--mobile-space-8); background: #f5f8f4; }
+.school-choice__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-12); min-height: 60px; padding: var(--mobile-space-12) var(--mobile-space-16) var(--mobile-space-8); background: #f5f8f4; }
 .school-choice__head > div { min-width: 0; flex: 1; padding-right: var(--mobile-space-32); }
 .school-choice__head h3 { margin: 0 0 var(--mobile-space-4); font: 700 var(--mobile-font-title)/var(--mobile-leading-title) "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif; color: #0a2630; overflow-wrap: anywhere; }
 .school-choice__head span { display: inline-block; padding: var(--mobile-space-2) var(--mobile-space-8); border-radius: calc(8 * var(--school-u)); color: #22644e; background: #e8efe9; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
@@ -69,8 +66,8 @@ html:has(.school-selection) { scrollbar-width: none; }
 .school-choice__facts > div { display: grid; grid-template-columns: calc(160 * var(--school-u)) minmax(0,1fr); gap: var(--mobile-space-12); }
 .school-choice__facts dd { margin: 0; overflow-wrap: anywhere; }
 .school-choice__policy { display: flex; justify-content: flex-end; align-items: center; gap: var(--mobile-space-4); width: calc(100% - 60 * var(--school-u)); min-height: max(44px, 88 * var(--school-u)); margin: 0 var(--mobile-space-16); padding: var(--mobile-space-8) 0; border: 0; border-top: 1px solid var(--enroll-line); color: var(--enroll-text); background: none; font-size: var(--mobile-font-secondary) !important; line-height: var(--mobile-leading-secondary); }
-.school-selection__notice { position: relative; isolation: isolate; display: flex; gap: var(--mobile-space-12); min-height: calc(178 * var(--school-u)); margin: var(--mobile-space-12) calc(-5 * var(--school-u)) 0; padding: var(--mobile-space-16) var(--mobile-space-12); overflow: hidden; background: #eef4ee; border-radius: calc(18 * var(--school-u)); }
-.school-selection__notice::after { content: ''; position: absolute; z-index: -1; right: 0; bottom: 0; width: calc(220 * var(--school-u)); height: calc(147 * var(--school-u)); background: url('../../assets/school-notice-foliage.png') right bottom / contain no-repeat; pointer-events: none; }
+.school-selection__notice { position: relative; isolation: isolate; display: flex; gap: var(--mobile-space-12); min-height: calc(178 * var(--school-u)); margin: var(--mobile-space-12) 0 0; padding: var(--mobile-space-16) var(--mobile-space-12); overflow: hidden; background: #eef4ee; border-radius: 12px; }
+.school-selection__notice::after { content: ''; position: absolute; z-index: -1; right: 0; bottom: 0; width: calc(220 * var(--school-u)); height: calc(147 * var(--school-u)); background: url('../../assets/school-notice-foliage.png') right bottom / contain no-repeat; opacity: .55; pointer-events: none; }
 .school-selection__notice > svg { flex: none; margin-top: calc(2 * var(--school-u)); color: #bd8c42; font-size: calc(39 * var(--school-u)); }
 .school-selection__notice h2 { margin: 0 0 var(--mobile-space-4); font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); font-weight: var(--mobile-weight-semibold); }
 .school-selection__notice p { margin: 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
@@ -99,7 +96,7 @@ html:has(.school-selection) { scrollbar-width: none; }
 .school-policy-sheet__body h3 { margin: 0 0 var(--mobile-space-8); font: 700 var(--mobile-font-title)/var(--mobile-leading-title) "Songti SC", "SimSun", serif; }
 .school-policy-sheet__body h4 { margin: var(--mobile-space-20) 0 var(--mobile-space-8); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); color: #145558; }
 .school-policy-sheet__body p { margin: var(--mobile-space-8) 0; }
-.school-policy-sheet__body ol { padding-left: var(--mobile-space-20); }
+.school-policy-sheet__body ol { list-style: decimal; padding-left: var(--mobile-space-20); }
 .school-policy-sheet__meta { color: #6d807b; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .school-policy-sheet > footer { flex: none; padding: var(--mobile-space-12) var(--mobile-space-20) max(var(--mobile-space-16), env(safe-area-inset-bottom)); background: #fffefb; border-top: 1px solid #e3e8e7; }
 .school-policy-sheet__consent { display: flex; align-items: center; gap: var(--mobile-space-8); min-height: 36px; margin-bottom: var(--mobile-space-8); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); cursor: pointer; }
@@ -115,5 +112,10 @@ html:has(.school-selection) { scrollbar-width: none; }
 @media (max-width: 359px) {
   .school-selection__stage button { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
   .school-choice__facts { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-  .school-selection__description small, .school-selection__notice p { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+  .school-selection__notice p { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 }
+.school-selection__search:focus-within { border-color: var(--enroll-primary); }
+.school-selection .school-selection__search input:focus-visible { outline: none; }
+.school-selection .school-choice__policy { color: #145558; font-size: var(--mobile-font-secondary); }
+.school-policy-sheet__body li::marker { color: #48766b; }
+.school-selection__footer p { overflow-wrap: anywhere; }

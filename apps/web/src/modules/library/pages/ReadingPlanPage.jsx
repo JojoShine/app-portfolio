@@ -31,8 +31,8 @@ export default function ReadingPlanPage() {
   const progress = Math.min(100, Math.max(0, Number(data?.progress) || 0));
   const records = data?.checkIns || [];
   return <main className="lib-page lib-reading">
-    <section className="lib-reading-hero">
-      <PageHeader title="阅读计划" action={<span className="lib-reading-brand"><b>书香海安</b><small>阅读让生活更美好</small></span>} />
+    <section className="lib-reading-hero lib-river">
+      <PageHeader title="阅读计划" />
       <header className="lib-reading-masthead"><h2><em>{readingYear}</em> 海安共读计划</h2><p>在书中遇见更好的自己</p></header>
     </section>
     <PageState {...query} onRetry={query.reload} />

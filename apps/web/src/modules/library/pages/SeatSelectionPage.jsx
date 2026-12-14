@@ -7,10 +7,7 @@ import useSeatAvailability from '../hooks/useSeatData';
 import { createSeatReservation } from '../services/library.service';
 import { PageHeader, PageState } from '../components/LibraryLayout';
 import { SeatDatePicker, SeatTimePicker } from '../components/SeatDateTimePicker';
-import seatLandscape from '../assets/seat-header.png';
-import seatBook from '../assets/seat-book-panel.png';
 import seatPlant from '../assets/seat-plant-approved.webp';
-import seatBrandLockup from '../assets/seat-brand-lockup.png';
 
 function Plant() {
   return <img className="lib-seat-plant" src={seatPlant} alt="" aria-hidden="true" />;
@@ -50,9 +47,9 @@ export default function SeatSelectionPage() {
     catch (error) { Toast.show(error.message); reloadSeats(); }
     finally { setSubmitting(false); }
   };
-  return <main className="lib-page lib-seat-page" style={{ '--seat-landscape': `url("${seatLandscape}")`, '--seat-book': `url("${seatBook}")` }}>
-    <PageHeader title="座位预约" action={<span className="lib-vertical-brand"><img src={seatBrandLockup} alt="书香海安" /></span>} />
-    <header className="lib-seat-masthead"><h2>在书香里<br />遇见更好的自己</h2><p>阅读，让海安更温暖</p><i aria-hidden="true" /><span aria-hidden="true">江海书卷<br />阅见未来</span></header>
+  return <main className="lib-page lib-seat-page">
+    <PageHeader title="座位预约" />
+    <header className="lib-seat-masthead lib-river"><h2>在书香里<br />遇见更好的自己</h2><p>阅读，让海安更温暖</p></header>
     <section className="lib-seat-controls"><button aria-label="选择分馆" disabled={submitting} onClick={() => setPicker('branch')}><BranchIcon /><span>{branch?.name || '选择分馆'}</span><RightOutline /></button><div><button aria-label="选择日期" disabled={submitting} onClick={() => setPicker('date')}><CalendarOutline /><span>{dateLabel}</span><RightOutline /></button><button aria-label="选择时段" disabled={submitting} onClick={() => setPicker('time')}><ClockCircleOutline /><span>{timeLabel}</span><RightOutline /></button><button aria-label="选择阅览区" disabled={submitting || loading} onClick={() => setPicker('area')}><FloorIcon /><span>{currentArea || '选择阅览区'}</span><RightOutline /></button></div></section>
     <div className="lib-seat-title"><h2>{currentArea || '阅览区'}</h2><span>静心阅读 · 遇见更大的世界</span></div>
     <PageState {...branches} onRetry={branches.reload} />

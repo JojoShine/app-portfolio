@@ -216,27 +216,31 @@ export const mockApiAdapter = async (config) => {
   if (method === 'get' && path === '/enrollment/contents') return response(config, contents.filter((item) => (!params.type || item.type === params.type) && (!params.stage || !item.stage || item.stage === params.stage)));
   if (method === 'get' && path === '/enrollment/faqs') return response(config, contents.filter((item) => item.type === 'faq'));
   if (method === 'get' && path === '/enrollment/guides') return response(config, contents.filter((item) => item.type === 'guide' && (!params.stage || item.stage === params.stage)));
-  if (method === 'get' && path === '/enrollment/districts') return response(config, {
-    keyword: params.keyword,
-    location: params.latitude && params.longitude ? { latitude: Number(params.latitude), longitude: Number(params.longitude) } : null,
-    notice: '查询结果仅供参考，请以当年招生政策和学校审核为准。',
-    regions: [
-      { id: 'wenjiao', name: '文教学区', description: '覆盖文教路、育才路及周边住宅片区，具体边界以当年招生政策公布范围为准。' },
-      { id: 'chaoyang', name: '朝阳学区', description: '覆盖朝阳路东段、学府路北段及相邻社区，学校根据实际报名情况进行审核。' },
-      { id: 'chunhui', name: '春晖学区', description: '覆盖春晖社区、滨河片区及周边符合条件的住宅区域。' },
-      { id: 'chengnan', name: '城南学区', description: '覆盖城南大道、科教新城及周边新建住宅片区。' },
-    ],
-    schools: schools.filter((item) => item.category === 'urban').slice(0, 2),
-  });
+  if (method === 'get' && path === '/enrollment/districts') {
+    const regions = [
+      { id: 'demo-chaoyang', name: '朝阳学区（演示）', description: '朝阳路、学府路两侧演示范围' },
+      { id: 'demo-qinghe', name: '青禾学区（演示）', description: '青禾镇及周边演示范围' },
+    ];
+    const districts = { urban: ['demo-chaoyang'], non_urban: ['demo-qinghe'] };
+    const { keyword = '', regionId } = params;
+    const rows = schools.map((school) => ({ ...school, districtIds: districts[school.category] || [] }))
+      .filter((school) => (keyword || regionId)
+        && (!regionId || school.districtIds.includes(regionId))
+        && (!keyword || school.address.includes(keyword) || school.scopeSummary.includes(keyword)));
+    return response(config, { keyword, regions, schools: rows, notice: '结果仅供参考，以当年招生政策和学校审核为准。' });
+  }
   if (method === 'get' && path === '/enrollment/property-degrees') {
-    const occupied = String(params.keyword || '').includes('26号');
+    const { type = 'address', keyword } = params;
+    const records = [
+      { address: '示例市朝阳路 90 号', certificate: 'DEMO-2026-0002', degree: { status: 'occupied', label: '学位已占用', year: '2026年', stage: '小学学段' } },
+      { address: '示例市朝阳路 88 号', certificate: 'DEMO-2026-0001', degree: { status: 'available', label: '学位未占用' } },
+    ];
+    const record = records.find((item) => item[type] === keyword);
     return response(config, {
-      queryType: params.type || 'address',
-      queryValue: params.keyword,
-      degree: occupied
-        ? { status: 'occupied', label: '学位已占用', year: '2026年', stage: '小学学段' }
-        : { status: 'available', label: '学位未占用' },
-      notice: '查询结果仅反映当前系统记录，最终以教育主管部门核验结果为准。',
+      queryType: type,
+      queryValue: keyword,
+      degree: record?.degree || { status: 'unknown', label: '暂未查到学位信息' },
+      notice: '查询结果仅反映当前系统记录，未查到不代表未占用，最终以教育主管部门核验结果为准。',
     });
   }
   if (method === 'get' && path === '/enrollment/public/captcha') {

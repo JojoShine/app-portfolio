@@ -5,23 +5,20 @@ import { readFileSync } from 'node:fs';
 const css = ['pages/foundation.css', 'pages/events.css', 'responsive.css']
   .map((file) => readFileSync(new URL(`../src/modules/library/styles/${file}`, import.meta.url), 'utf8')).join('\n');
 const page = readFileSync(new URL('../src/modules/library/pages/EventsPage.jsx', import.meta.url), 'utf8');
-const assetImage = readFileSync(new URL('../src/modules/library/components/AssetImage.jsx', import.meta.url), 'utf8');
-
-test('活动页使用独立的四人共读主视觉素材', () => {
-  assert.match(assetImage, /readingEventsHero/);
-  assert.match(page, /fallback="readingEventsHero"/);
+test('活动页采用统一页头并保留我的活动入口', () => {
+  assert.match(page, /className="lib-events-head lib-river"/);
+  assert.doesNotMatch(page, /readingEventsHero|秋日共读季/);
+  assert.match(page, /navigate\('\/library\/my-events'\).*我的活动/);
 });
 
-test('活动页主视觉从顶部和左侧渐隐融入纸张背景', () => {
-  assert.match(css, /\.lib-events-head::before\s*\{[^}]*background:[^}]*linear-gradient\(to bottom/s);
-  assert.match(css, /\.lib-events-head > \.lib-events-hero-image\s*\{[^}]*mask-image:[^}]*transparent 0/s);
+test('无匹配活动时提供日期筛选入口', () => {
+  assert.match(page, /events.length === 0.*lib-personal-empty[\s\S]*?setPeriodOpen\(true\).*选择活动日期/);
 });
 
-test('活动分类标签不被全局按钮高度撑大', () => {
-  assert.match(css, /\.lib-event-tabs button\s*\{[^}]*min-height:\s*0[^}]*height:\s*30px/s);
-  assert.match(css, /\.lib-event-tabs button\.is-active\s*\{[^}]*min-height:\s*32px[^}]*height:\s*32px/s);
-  assert.match(css, /\.lib-event-tabs button\.is-active\s*\{[^}]*padding:\s*0 11px[^}]*font-size:\s*14px/s);
-  assert.match(css, /\.lib-event-tabs button\s*\{[^}]*font-family:\s*"Songti SC"[^}]*font-weight:\s*500/s);
+test('活动筛选和日期按钮保留触控高度，当前分类用下划线标记', () => {
+  assert.match(css, /\.lib-event-tabs button\s*\{[^}]*min-height:\s*44px/s);
+  assert.match(css, /\.lib-event-categories button\.is-active::after\s*\{[^}]*height:\s*2px/s);
+  assert.match(css, /\.lib-event-categories\s*\{[^}]*overflow-x:\s*auto/s);
 });
 
 test('活动日期使用月份左上日期右下的错位布局', () => {
@@ -40,7 +37,7 @@ test('重点活动图片来自业务记录，保留原有图片容器布局', ()
 });
 
 test('重点活动右侧插画随卡片高度铺满且宽度响应屏幕', () => {
-  assert.match(css, /\.lib-event-list \.lib-event-book\s*\{[^}]*bottom:\s*0[^}]*width:\s*clamp\(150px,\s*42vw,\s*190px\)[^}]*height:\s*auto/s);
+  assert.match(css, /\.lib-event-list \.lib-event-book\s*\{[^}]*bottom:\s*0[^}]*width:\s*clamp\(118px,\s*36vw,\s*190px\)[^}]*height:\s*auto/s);
   assert.match(css, /\.lib-event-book-photo\s*\{[^}]*height:\s*100%[^}]*object-fit:\s*cover/s);
 });
 

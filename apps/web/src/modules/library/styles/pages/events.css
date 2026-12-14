@@ -1,27 +1,15 @@
 /* Events */
 .lib-events { padding-right: 0; padding-left: 0; }
-.lib-events-head { margin: 0; padding: 25px 28px 0; }
-.lib-events-head > h1 { margin-top: 37px; font-size: 46px; }
-.lib-events-head > img { width: calc(100% + 56px); height: 365px; margin: -65px -28px 0; mask-image: none; object-position: center; }
-.lib-events-head > div { bottom: 32px; left: 28px; }
-.lib-events-head > div h2 { font-size: 36px; }
 .lib-event-tabs { margin: 0; padding: 0 19px 4px; }
 .lib-event-list { padding: 0 24px; }
 .lib-event-list > button { min-height: 162px; grid-template-columns: 75px minmax(0,1fr); }
 .lib-event-list > button > img { height: 92px; }
 .lib-events { padding-top: 0; }
-.lib-events-head { margin-top: 0; padding: 14px 22px 0; }
-.lib-events-head > button { top: 8px; }
-.lib-events-head > h1 { margin-top: 30px; font-size: 40px; }
-.lib-events-head > img { height: 275px; margin-top: -45px; }
-.lib-events-head > div { bottom: 18px; }
-.lib-events-head > div h2 { font-size: 31px; }
 .lib-event-tabs { height: 46px; align-items: center; }
 .lib-event-list > button { min-height: 136px; padding: 13px 0; }
 .lib-event-list h2 { font-size: 18px; }
 /* Event detail is scoped so the activity list keeps its approved composition. */
 .lib-page.lib-event-detail { position: relative; isolation: isolate; padding: env(safe-area-inset-top) var(--mobile-page-gutter) calc(3 * var(--mobile-leading-title) + var(--mobile-space-8) + env(safe-area-inset-bottom)); background: #f4f0e8; font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
-.lib-event-detail::before { position: absolute; z-index: -1; inset: 0; background: url('../../assets/library-paper.png') center top / 760px auto repeat; opacity: .16; content: ''; pointer-events: none; }
 .lib-event-detail :where(h1,h2,p,li,button,span) { overflow-wrap: anywhere; }
 .lib-event-detail button:focus-visible { outline: 2px solid var(--lib-red); outline-offset: 2px; }
 .lib-event-detail .lib-page-header { position: relative; z-index: 4; display: flex; flex-wrap: wrap; justify-content: space-between; min-height: 64px; gap: var(--mobile-space-8); }
@@ -35,7 +23,6 @@
 .lib-event-detail .lib-event-art { position: relative; isolation: isolate; width: calc(100% + 2 * var(--mobile-page-gutter)); max-width: none; height: auto; margin: 0 calc(-1 * var(--mobile-page-gutter)); }
 .lib-event-detail .lib-event-cover.is-photo { display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 1.5; margin: 0; object-fit: cover; object-position: center; mask-image: linear-gradient(to bottom,#000 80%,transparent); }
 .lib-event-detail .lib-event-title { position: relative; isolation: isolate; z-index: 2; margin: calc(-1 * var(--mobile-space-16)) 0 0; padding: 0 var(--mobile-space-24) var(--mobile-space-24); }
-.lib-event-detail .lib-event-title::before { position: absolute; z-index: -1; right: 0; bottom: 0; width: 36%; height: 210px; background: url('../../assets/event-detail-architecture-approved.webp') right bottom / contain no-repeat; opacity: .65; content: ''; pointer-events: none; }
 .lib-event-detail .lib-event-title small { color: #61594d; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .lib-event-detail .lib-event-title h1 { margin: var(--mobile-space-8) 0 var(--mobile-space-12); color: var(--lib-ink); font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); font-weight: 600; letter-spacing: normal; }
 .lib-event-detail .lib-event-title > i { display: block; width: 62px; height: 2px; margin-bottom: var(--mobile-space-12); background: #a34f38; }
@@ -68,46 +55,13 @@
 .lib-event-detail .lib-dialog-content { color: #686258; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-reading); }
 .lib-event-detail .lib-dialog footer button { min-height: var(--mobile-action-height); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 
-/* Reading events — source artwork fidelity */
+/* Reading events */
 .lib-page.lib-events {
   min-height: 100dvh;
   padding: 0 0 calc(72px + env(safe-area-inset-bottom));
-  background: #f6f0e5 url('../../assets/library-paper.png') center top / 760px auto repeat;
+  background: var(--lib-sheet);
 }
-.lib-events-head {
-  position: relative;
-  height: auto;
-  min-height: 368px;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background: rgba(250,247,239,.42) url('../../assets/library-paper.png') center top / 760px auto;
-}
-.lib-events-head::before {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(246,240,229,.98) 0 25px, rgba(246,240,229,.62) 55px, transparent 109px),
-    linear-gradient(to right, rgba(246,240,229,.98) 0 23%, rgba(246,240,229,.9) 34%, rgba(246,240,229,.36) 49%, transparent 66%);
-  content: "";
-  pointer-events: none;
-}
-.lib-events-head > .lib-events-brand {
-  position: relative;
-  z-index: 5;
-  right: auto;
-  bottom: auto;
-  left: auto;
-  display: flex;
-  height: auto;
-  min-height: 74px;
-  flex-wrap: wrap;
-  gap: var(--mobile-space-12);
-  padding: var(--mobile-space-16) var(--mobile-page-gutter) 0;
-  align-items: flex-start;
-  justify-content: space-between;
-}
+.lib-events-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .lib-events-brand > button {
   display: flex;
   min-height: var(--mobile-touch-target);
@@ -122,131 +76,12 @@
   width: 18px;
   height: 18px;
 }
-.lib-events-head > .lib-events-title {
-  position: relative;
-  z-index: 4;
-  right: auto;
-  bottom: auto;
-  left: auto;
-  width: 205px;
-  margin: 23px 0 0 22px;
-}
-.lib-events-title h1 {
-  margin: 0;
-  font-family: "Songti SC", "STSong", serif;
-  font-size: 42px;
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: .04em;
-}
-.lib-events-title > i {
-  display: block;
-  width: 24px;
-  height: 1px;
-  margin: 15px 0 12px;
-  background: var(--lib-red);
-}
-.lib-events-head > .lib-events-title p {
-  margin: 0;
-  color: #5f5750;
-  font-family: "Songti SC", "STSong", serif;
-  font-size: 14px;
-  line-height: 1.5;
-  letter-spacing: .06em;
-}
-.lib-events-head > .lib-events-hero-image {
-  position: absolute;
-  z-index: 1;
-  top: 51px;
-  right: 0;
-  width: 326px;
-  height: 317px;
-  margin: 0;
-  object-fit: cover;
-  object-position: 48% 57%;
-  filter: saturate(.76) contrast(.91) brightness(1.04);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.6) 12%, #000 26%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.6) 12%, #000 26%, #000 82%, transparent 100%);
-}
-.lib-events-motto {
-  position: absolute;
-  z-index: 4;
-  top: 96px;
-  right: 25px;
-  color: #554c45;
-  font-family: "Songti SC", "STSong", serif;
-  font-size: 12px;
-  line-height: 1.45;
-}
-.lib-events-motto i {
-  display: block;
-  width: 12px;
-  height: 1px;
-  margin: 0 0 10px;
-  background: #8e847a;
-}
-.lib-events-motto i:last-child { margin: 10px 0 0; }
-.lib-events-head > .lib-events-campaign {
-  position: absolute;
-  z-index: 4;
-  bottom: 27px;
-  left: 22px;
-}
-.lib-events-campaign > i {
-  display: block;
-  width: 13px;
-  height: 1px;
-  margin-bottom: 9px;
-  background: #a55543;
-}
-.lib-events-head > .lib-events-campaign h2 {
-  margin: 0;
-  color: #a55340;
-  font-family: "Songti SC", "STSong", serif;
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.1;
-}
-.lib-events-head > .lib-events-campaign p {
-  margin: 5px 0 0;
-  color: #29231f;
-  font-family: "Songti SC", "STSong", serif;
-  font-size: 14px;
-}
-.lib-event-tabs {
-  display: flex;
-  height: 56px;
-  margin: 0;
-  padding: 0 16px;
-  align-items: center;
-  gap: 0;
-  overflow: hidden;
-  background: rgba(252,249,242,.94) url('../../assets/library-paper.png') center / 760px auto;
-  border-bottom: 1px solid rgba(190,180,166,.35);
-}
-.lib-event-categories { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.lib-event-tabs { display: flex; height: 49px; margin: 0 var(--mobile-page-gutter); padding: 0; gap: 8px; align-items: center; background: transparent; border-bottom: 1px solid var(--lib-edge); }
+.lib-event-categories { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 18px; }
 .lib-event-categories::-webkit-scrollbar { display: none; }
-.lib-event-tabs button {
-  flex: 0 0 auto;
-  min-height: 0;
-  height: 30px;
-  padding: 0 8px;
-  color: #2d2824;
-  font-family: "Songti SC", "STSong", "SimSun", serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 30px;
-}
-.lib-event-tabs button.is-active {
-  min-height: 32px;
-  height: 32px;
-  padding: 0 11px;
-  color: #fff;
-  background: var(--lib-red);
-  border-radius: 16px;
-  font-size: 14px;
-  line-height: 32px;
-}
+.lib-event-tabs button { min-height: 44px; padding: 0; font: 15px/22px var(--lib-font-sans); color: var(--lib-muted); }
+.lib-event-categories button.is-active { position: relative; min-height: 48px; color: var(--lib-red); background: transparent; font-weight: 600; }
+.lib-event-categories button.is-active::after { position: absolute; inset: auto 20% 0; height: 2px; background: currentColor; content: ""; }
 .lib-event-tabs .lib-event-period {
   display: flex;
   flex: 0 0 66px;
@@ -270,7 +105,6 @@
 .lib-event-period-options input:focus-visible { outline: 2px solid #a34f38; outline-offset: 3px; }
 .lib-event-period-options label > span { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .lib-event-period-options small { color: #82796b; font-size: 12px; }
-.lib-event-empty { padding: 32px 22px; text-align: center; color: #82796b; font-size: 14px; line-height: 1.8; }
 .lib-event-list {
   padding: 0 18px;
   background: rgba(248,243,233,.2);
@@ -399,12 +233,13 @@
   align-self: center;
 }
 .lib-event-list .is-featured .lib-event-copy {
-  padding: 6px 80px 0 0;
+  padding: 6px clamp(94px, 30vw, 160px) 0 0;
   align-self: start;
 }
 .lib-event-list .is-featured .lib-event-copy > em { height: 16px; padding: 0 5px; }
 .lib-event-list .is-featured .lib-event-copy h2 { margin: 4px 0 2px; font-weight: 700; }
-.lib-event-list .is-featured .lib-event-copy p { margin-bottom: 7px; }
+.lib-event-list .is-featured .lib-event-copy p { margin-bottom: 7px; font-size: 13px; }
+.lib-event-list > button .lib-event-copy :is(h2, p, small) { white-space: normal; overflow-wrap: anywhere; }
 .lib-event-copy > em {
   display: inline-flex;
   height: 18px;
@@ -529,8 +364,8 @@
 .lib-event-list > button:not(.is-featured) .lib-event-copy p {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: 11px;
-  line-height: 15px;
+  font-size: 13px;
+  line-height: 19px;
   white-space: normal;
 }
 .lib-event-list > button:not(.is-featured) .lib-event-copy > small {
@@ -597,11 +432,11 @@
   right: 0;
   bottom: 0;
   display: block;
-  width: clamp(150px, 42vw, 190px);
+  width: clamp(118px, 36vw, 190px);
   height: auto;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 48%);
-  mask-image: linear-gradient(to right, transparent, #000 48%);
+  -webkit-mask-image: linear-gradient(to right, transparent 14%, #000 65%);
+  mask-image: linear-gradient(to right, transparent 14%, #000 65%);
 }
 .lib-event-book-photo {
   display: block;
@@ -625,9 +460,3 @@
 .lib-events-footer { height: auto; min-height: 46px; gap: 8px 16px; flex-wrap: wrap; padding: 10px 0; }
 
 .lib-event-list > button:not(.is-featured) .lib-event-copy > small > span { white-space: normal; line-height: 1.4; }
-
-.lib-events-head { container-type: inline-size; }
-@container (max-width: 18rem) {
-  .lib-events-head > .lib-events-campaign { position: relative; bottom: auto; left: auto; margin: var(--mobile-space-24) var(--mobile-page-gutter); }
-  .lib-events-head > .lib-events-motto { display: none; }
-}

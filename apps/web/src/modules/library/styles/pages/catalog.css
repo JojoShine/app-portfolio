@@ -1,12 +1,11 @@
-/* Approved catalogue only. Other library screens keep their existing styling. */
-.lib-page.lib-catalog { padding: calc(var(--mobile-space-16) + env(safe-area-inset-top)) var(--mobile-page-gutter) calc(3 * var(--mobile-leading-secondary) + var(--mobile-space-24) + env(safe-area-inset-bottom)); background: var(--lib-paper) url('../../assets/library-paper.png') center top / 760px auto repeat; font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
+/* Catalogue */
+.lib-page.lib-catalog { padding: calc(var(--mobile-space-16) + env(safe-area-inset-top)) var(--mobile-page-gutter) calc(3 * var(--mobile-leading-secondary) + var(--mobile-space-24) + env(safe-area-inset-bottom)); background: var(--lib-sheet); font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 .lib-catalog :where(h1,h2,p,small,b,span) { overflow-wrap: anywhere; }
 .lib-catalog :where(button,input):focus-visible { outline: 2px solid var(--lib-red); outline-offset: 3px; }
 .lib-catalog > .lib-catalog-head { position: relative; display: flex; max-width: none; min-height: 0; margin: 0 0 var(--mobile-space-20); padding: 0; flex-direction: column; align-items: stretch; gap: var(--mobile-space-24); background: none; }
 .lib-catalog-title { position: static; min-width: 0; padding: 0; border: 0; }
 .lib-catalog .lib-catalog-title h1 { margin: 0; padding: 0; color: var(--lib-ink); font-family: var(--lib-font-serif); font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); }
 .lib-catalog .lib-catalog-title p { position: static; margin: var(--mobile-space-4) 0 0; color: var(--lib-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.lib-catalog-title > .lib-catalog-books { position: absolute; top: 0; right: 0; width: 32px; height: 32px; color: #9a9285; }
 .lib-catalog .lib-search-form { height: auto; min-height: var(--mobile-action-height); margin: 0; padding: 0 var(--mobile-space-12); grid-template-columns: 24px minmax(0,1fr) 44px; align-items: center; gap: var(--mobile-space-8); background: #fffdf8e6; border: 1px solid #bdb5a7; border-radius: 28px; }
 .lib-catalog .lib-search-form[data-has-query="true"] { grid-template-columns: 24px minmax(0,1fr) 44px 44px; }
 .lib-catalog .lib-search-form > svg { width: 24px; height: 24px; margin: 0; color: #645f56; }
@@ -41,9 +40,7 @@
 .lib-catalog .lib-book-row .is-available { color: #32633f; }
 .lib-catalog .lib-book-row .is-unavailable { color: var(--lib-red); }
 .lib-catalog .lib-book-row-arrow { width: 12px; height: 16px; align-self: start; margin-top: var(--mobile-space-4); color: #645f56; }
-.lib-catalog .lib-tabbar { width: min(100%,760px); height: auto; min-height: 72px; padding: var(--mobile-space-8) var(--mobile-space-12) calc(var(--mobile-space-12) + env(safe-area-inset-bottom)); }
-.lib-catalog .lib-tabbar a { min-height: 54px; gap: var(--mobile-space-4); font-family: var(--lib-font-sans); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.lib-catalog-filter-sheet { max-height: 80dvh; padding: var(--mobile-space-20) var(--mobile-space-20) calc(var(--mobile-space-24) + env(safe-area-inset-bottom)); overflow-y: auto; color: var(--lib-ink); background: var(--lib-paper) url('../../assets/library-paper.png') center / 760px auto; border-radius: 12px 12px 0 0; }
+.lib-catalog-filter-sheet { max-height: 80dvh; padding: var(--mobile-space-20) var(--mobile-space-20) calc(var(--mobile-space-24) + env(safe-area-inset-bottom)); overflow-y: auto; color: var(--lib-ink); background: var(--lib-sheet); border-radius: 12px 12px 0 0; }
 .lib-catalog-filter-sheet section > header { display: flex; min-height: var(--mobile-touch-target); align-items: center; justify-content: space-between; gap: var(--mobile-space-12); border-bottom: 1px solid var(--lib-edge); }
 .lib-catalog-filter-sheet h2 { margin: 0; font-family: var(--lib-font-serif); font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); }
 .lib-catalog-filter-sheet header button { min-height: var(--mobile-touch-target); padding: 0; color: var(--lib-muted); background: transparent; border: 0; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }

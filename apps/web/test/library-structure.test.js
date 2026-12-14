@@ -32,3 +32,13 @@ test('页面查询通过领域 Hook 调用，Service 保持纯请求层', () => 
   const service = read('services/library.service.js');
   assert.doesNotMatch(service, /from 'react'|useState|useEffect/);
 });
+
+test('所有图书馆页面共用纸底，页头江景单次绘制并渐隐', () => {
+  const css = read('styles/unified.css');
+  assert.match(read('styles/index.css').trim(), /@import '\.\/unified\.css';$/);
+  assert.match(css, /\.library-app \.lib-page\s*\{[^}]*background: var\(--lib-surface\)/);
+  assert.match(css, /\.lib-river::after\s*\{[^}]*var\(--lib-landscape\)[^}]*no-repeat[^}]*mask-image:/);
+  for (const file of readdirSync(new URL('pages/', moduleUrl)).filter(name => name.endsWith('.jsx'))) {
+    assert.match(read('pages/' + file), /className="lib-page /, file);
+  }
+});

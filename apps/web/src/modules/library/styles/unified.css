@@ -1,0 +1,163 @@
+.library-app .lib-page {
+  background: var(--lib-surface);
+  padding-top: env(safe-area-inset-top);
+  isolation: isolate;
+}
+
+.library-app .lib-tabbar {
+  width: min(100%, 760px);
+  min-height: 0;
+  height: calc(68px + env(safe-area-inset-bottom));
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  background: var(--lib-sheet);
+  border-top: 1px solid var(--lib-edge);
+  box-shadow: 0 -3px 16px #55422206;
+}
+.library-app .lib-tabbar a { font: 13px/18px var(--lib-font-sans); gap: 4px; -webkit-tap-highlight-color: transparent; }
+.library-app .lib-tabbar a svg { width: 23px; height: 23px; }
+.library-app .lib-tabbar a[aria-busy="true"] { color: var(--lib-red); transition: color 0s .18s; }
+.library-app .lib-tabbar a.is-active { font-weight: 600; }
+.library-app .lib-tabbar a.is-active::after { bottom: -2px; width: 16px; height: 2px; }
+
+.library-app .lib-page .lib-page-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 56px;
+  gap: 4px;
+}
+.library-app .lib-page .lib-page-header > .lib-back-button { margin-left: -10px; justify-items: center; padding: 0; }
+.library-app .lib-page .lib-page-header h1 {
+  margin: 0;
+  font: 600 20px/28px var(--lib-font-serif);
+  letter-spacing: .04em;
+}
+.library-app .lib-page .lib-page-header > div > button { font: 14px/20px var(--lib-font-sans); }
+
+/* Keep the river below the navigation and behind the open part of the header. */
+.library-app .lib-river {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+.library-app .lib-river::after {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 500px);
+  aspect-ratio: 3;
+  max-height: 100%;
+  background: var(--lib-landscape) right bottom / 100% auto no-repeat;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom, transparent, #000 35% 84%, transparent),
+              linear-gradient(to right, transparent 34%, #000 70%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.library-app .lib-page :is(.lib-service-head, .lib-catalog-head, .lib-events-head, .lib-profile-brand) {
+  width: calc(100% + 2 * var(--mobile-page-gutter));
+  margin: 0 calc(-1 * var(--mobile-page-gutter));
+  padding: 16px var(--mobile-page-gutter) 20px;
+  min-height: 0;
+  gap: 0;
+  border: 0;
+  background: transparent;
+}
+.library-app .lib-page:is(.lib-services, .lib-profile, .lib-login) { padding-inline: var(--mobile-page-gutter); }
+.library-app .lib-page .lib-events-head { width: 100%; margin: 0; }
+.library-app .lib-page :is(.lib-catalog-title, .lib-events-title, .lib-service-head) h1 {
+  margin: 20px 0 4px;
+  font: 600 var(--mobile-font-hero)/1.3 var(--lib-font-serif);
+  letter-spacing: .035em;
+}
+.library-app .lib-page :is(.lib-catalog-title p, .lib-events-title p, .lib-service-subtitle, .lib-profile-brand p) {
+  margin: 0;
+  font: 14px/22px var(--lib-font-sans);
+  letter-spacing: normal;
+  color: var(--lib-muted);
+}
+.library-app .lib-page .lib-profile-brand p { margin-top: 12px; }
+.lib-home .lib-home-return, .lib-services .lib-service-head button {
+  position: absolute;
+  inset: 19px var(--mobile-page-gutter) auto auto;
+  min-height: 44px;
+}
+.lib-home .lib-home-return { top: calc(19px + env(safe-area-inset-top)); }
+.library-app .lib-page :is(.lib-home-return a, .lib-service-head button, .lib-events-brand button) {
+  font: 14px/22px var(--lib-font-sans);
+  color: var(--lib-ink);
+}
+.library-app .lib-home .lib-hero { min-height: 0; }
+.library-app .lib-home .lib-hero::after {
+  width: min(110%, 560px);
+  bottom: 54px;
+  mask-image: linear-gradient(transparent, #000 38% 85%, transparent), linear-gradient(to right, transparent 16%, #000 57%);
+  mask-composite: intersect;
+}
+.lib-home .lib-brand-row { padding-top: 16px; }
+.lib-home .lib-hero-copy { padding: 24px var(--mobile-page-gutter) 36px; }
+.lib-home .lib-hero-copy h1 { font-size: clamp(23px, 6.6vw, 30px); line-height: 1.38; }
+.lib-home .lib-hero-copy h1::after { margin-top: 12px; background: var(--lib-red); }
+.lib-home .lib-hero-copy p { margin-top: 10px; }
+.library-app .lib-page :is(.lib-search-entry, .lib-search-form) {
+  min-height: 48px;
+  border-radius: 24px;
+  background: var(--lib-sheet);
+  border: 1px solid #ded6c9;
+  box-shadow: 0 3px 10px #4b37240a;
+}
+.lib-home .lib-quick { background: transparent; padding-top: 4px; }
+.library-app .lib-home .lib-quick button { font-size: 14px; gap: 5px; }
+.library-app .lib-home .lib-quick button svg { color: var(--lib-red); }
+
+.library-app .lib-page :is(.lib-reservation-masthead, .lib-seat-masthead) { min-height: 0; padding: 10px var(--mobile-page-gutter) 24px; gap: 4px; }
+.library-app .lib-page :is(.lib-reservation-masthead, .lib-seat-masthead) h2 { font: 600 22px/1.38 var(--lib-font-serif); }
+.library-app .lib-reading .lib-reading-masthead { padding-left: 0; }
+.library-app .lib-services .lib-reader-strip { grid-template-columns: 28px 1fr auto; gap: 12px; padding: 14px; background: var(--lib-sheet); border-radius: 10px; border: 1px solid var(--lib-edge); }
+@media (max-width: 479px) {
+  .library-app .lib-services .lib-reader-signature { display: none; }
+}
+@media (min-width: 480px) {
+  .library-app .lib-services .lib-reader-strip { grid-template-columns: 28px 1fr auto 136px; }
+}
+.library-app .lib-services .lib-reader-strip em { margin: 0; transform: none; align-self: center; }
+.lib-services .lib-reader-strip small { font-size: 13px; }
+.library-app .lib-login section .adm-button-primary { background: var(--lib-red); color: white; min-height: 46px; }
+.library-app .lib-page :is(.lib-reading-footer, .lib-profile-footer, .lib-reservation-footer)::before {
+  background: var(--lib-landscape) left bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(transparent, #000 94%), linear-gradient(to right, #000, transparent 90%);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+}
+
+.lib-seat-controls > div button:not(:last-child) {
+  flex: 1 1 142px;
+  gap: 4px;
+  padding-inline: 6px;
+  font-size: var(--mobile-font-secondary);
+}
+.lib-page .lib-seat-controls > div button:not(:last-child) > span { white-space: nowrap; }
+.library-app .lib-events { display: flex; flex-direction: column; }
+.lib-events .lib-events-footer { margin-top: auto; justify-content: center; }
+.lib-events .lib-events-footer span { font-size: 13px; color: var(--lib-muted); letter-spacing: .14em; }
+.lib-page .lib-personal-empty h2 { color: var(--lib-ink); font-weight: 600; }
+.lib-page .lib-personal-empty p { font: 14px/1.7 var(--lib-font-sans); color: var(--lib-muted); }
+.lib-page .lib-personal-empty button { min-height: 44px; border-radius: 24px; }
+.lib-page .lib-personal-empty > svg { color: var(--lib-red); }
+.lib-page .lib-message-tabs { margin: 0 0 10px; padding: 0; gap: 0; }
+.lib-page .lib-message-tabs button { min-height: 48px; position: relative; font-size: 15px; }
+.lib-page .lib-message-tabs button.is-active { color: var(--lib-ink); font-weight: 600; background: transparent; box-shadow: none; }
+.lib-page .lib-message-tabs button.is-active::after { content: ""; position: absolute; bottom: 0; left: 25%; width: 50%; height: 2px; background: var(--lib-red); }
+.lib-page .lib-message-list { border: 0; }
+
+.lib-page .lib-detail-actions, .lib-page .lib-event-enroll {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  background: var(--lib-sheet);
+  border-top: 1px solid var(--lib-edge);
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+}
+.library-app dialog.lib-dialog { max-width: 430px; background: var(--lib-surface); }

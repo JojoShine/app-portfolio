@@ -8,23 +8,23 @@ const css = ['pages/foundation.css', 'pages/services.css', 'responsive.css']
 const services = readFileSync(new URL('../src/modules/library/pages/ServicesPage.jsx', import.meta.url), 'utf8');
 const login = readFileSync(new URL('../src/modules/library/pages/LoginPage.jsx', import.meta.url), 'utf8');
 
-test('服务页顶部使用独立建筑线稿并保留可编辑标题层', () => {
-  assert.match(services, /service-library-sketch\.png/);
-  assert.match(services, /className="lib-service-sketch"/);
+test('服务页使用公共江景，保留标题及借阅记录入口', () => {
+  assert.match(services, /className="lib-service-head lib-river"/);
   assert.match(services, /<LibraryBrand \/>/);
-  assert.match(css, /\.lib-service-sketch\s*\{[^}]*object-fit:\s*contain[^}]*opacity:/s);
-  assert.match(css, /\.lib-services > \.lib-service-head\s*\{[^}]*max-width:\s*none[^}]*background-image:\s*none/s);
-  assert.match(css, /\.lib-service-head h1\s*\{[^}]*margin:\s*var\(--mobile-space-16\) 0 var\(--mobile-space-4\)[^}]*font-size:\s*42px/s);
+  assert.match(services, /<h1>借阅服务<\/h1>/);
+  assert.match(services, /navigate\('\/library\/reservations'\).*借阅记录/);
+  assert.doesNotMatch(services, /service-library-sketch/);
 });
 
 test('服务页借阅与预约区域按设计稿形成连续分隔式页面', () => {
   assert.match(services, /className="lib-reader-signature"/);
   assert.match(services, /className="lib-loan-excerpt"/);
-  assert.match(services, /service-seat-icon\.png/);
+  assert.match(services, /<BookOpen [^>]*\/>[\s\S]*<Armchair /);
   assert.match(css, /\.lib-reader-strip\s*\{[^}]*position:\s*relative/s);
   assert.match(css, /\.lib-loan\s*\{[^}]*height:\s*190px[^}]*grid-template-columns:\s*108px minmax\(0,1fr\) 92px[^}]*grid-template-rows:\s*150px 20px/s);
   assert.match(css, /\.lib-loan > img\s*\{[^}]*height:\s*150px[^}]*object-fit:\s*cover/s);
-  assert.match(css, /\.lib-service-links\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\) 88px/s);
+  assert.match(css, /\.lib-service-links > button\s*\{[^}]*width:\s*100%[^}]*border-bottom:/);
+  assert.doesNotMatch(css, /\.lib-service-links\s*\{[^}]*grid-template-columns:/);
   assert.match(css, /\.lib-reader-signature\s*\{[^}]*min-width:\s*0[^}]*overflow:\s*hidden/s);
   assert.match(css, /\.lib-reader-signature small\s*\{[^}]*font-size:\s*11px[^}]*letter-spacing:\s*\.04em[^}]*white-space:\s*nowrap/s);
 });

@@ -1,19 +1,22 @@
 .review-page.edit-page--paper { padding-bottom: env(safe-area-inset-bottom); }
-.review-page .student-edit-heading { padding-bottom: var(--mobile-space-32); }
-.review-page .enrollment-content { padding: 0 var(--mobile-space-20) var(--mobile-space-32); }
-.review-sections { display: grid; gap: var(--mobile-space-24); }
-.review-section { min-width: 0; margin: 0; }
-.review-section + .review-section { padding-top: var(--mobile-space-20); border-top: 1px solid var(--enroll-line); }
-.review-section__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-12); margin-bottom: var(--mobile-space-12); }
-.review-section__head h2 { margin: 0; color: var(--enroll-text); font: 700 var(--mobile-font-section)/var(--mobile-leading-section) "Songti SC", "STSong", "SimSun", serif; }
-.review-section__head button { display: grid; width: 44px; height: 44px; padding: 0; place-items: center; flex: none; color: var(--enroll-primary); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); background: transparent; border: 1px solid #dce5e1; border-radius: 8px; cursor: pointer; }
-.review-section__card { min-width: 0; padding: 0 var(--mobile-space-16); border: 1px solid #e2e7e2; border-radius: 9px; background: rgb(255 255 255 / 65%); }
+.review-page .enrollment-content { padding-bottom: var(--mobile-space-32); }
+.review-sections { display: grid; gap: var(--mobile-space-16); }
+.review-section {
+  scroll-margin-top: calc(64px + env(safe-area-inset-top)); min-width: 0; padding-inline: var(--mobile-card-padding);
+  border: 1px solid #dfe7e1; border-radius: 13px; background: var(--enroll-surface);
+}
+.review-section__head button {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 56px;
+  color: var(--enroll-text); font: 700 var(--mobile-font-section)/var(--mobile-leading-section) "Songti SC", "STSong", "SimSun", serif;
+}
+.review-section__head svg { color: var(--enroll-muted); font-size: var(--mobile-font-body); }
+.review-section__card { min-width: 0; border-top: 1px solid var(--enroll-line); }
 .review-page .summary-row { display: grid; grid-template-columns: fit-content(5.5rem) minmax(0, 1fr); align-items: baseline; gap: var(--mobile-space-12); min-height: 0; padding: var(--mobile-space-16) 0; border-bottom: 1px solid #e7ebe6; }
 .review-page .summary-row:last-child { border-bottom: 0; }
 .review-page .summary-row span { color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .review-page .summary-row strong { color: var(--enroll-text); font-size: var(--mobile-font-body); font-weight: var(--mobile-weight-medium); line-height: var(--mobile-leading-body); text-align: right; overflow-wrap: anywhere; }
-.review-photo { display: grid; gap: var(--mobile-space-12); padding: var(--mobile-space-16) 0; border-bottom: 1px solid var(--enroll-line); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.review-photo img { width: 90px; height: 120px; justify-self: center; object-fit: contain; border-radius: 6px; }
+.review-photo { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-12); padding: var(--mobile-space-16) 0; border-bottom: 1px solid var(--enroll-line); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.review-photo img { width: 66px; height: 88px; justify-self: center; object-fit: contain; border-radius: 6px; }
 .review-photo svg { font-size: 40px; color: #527d70; }
 .review-person-group { padding-top: var(--mobile-space-16); }
 .review-person-group + .review-person-group { border-top: 1px solid var(--enroll-line); }

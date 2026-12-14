@@ -1,16 +1,8 @@
 /* Reading plan: the approved masthead, book shelf, current read and timeline. */
 .lib-page.lib-reading { position: relative; isolation: isolate; padding: env(safe-area-inset-top) var(--mobile-page-gutter) 0; background: var(--lib-paper); font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
-.lib-reading::before { position: absolute; z-index: -1; inset: 0; background: url('../../assets/library-paper.png') center top / 760px auto repeat; opacity: .16; content: ''; pointer-events: none; }
 .lib-reading :where(h1,h2,p,span,b,blockquote,button) { overflow-wrap: anywhere; }
 .lib-reading button:focus-visible { outline: 2px solid var(--lib-red); outline-offset: 3px; }
-.lib-reading .lib-reading-hero { margin: 0 calc(-1 * var(--mobile-page-gutter)); padding: 0 var(--mobile-page-gutter) var(--mobile-space-16); background: url('../../assets/profile-header.png') right bottom / cover no-repeat; }
-.lib-reading .lib-page-header { display: flex; flex-wrap: wrap; min-height: 56px; align-items: center; justify-content: space-between; gap: var(--mobile-space-8); }
-.lib-reading .lib-page-header > .lib-back-button { flex: 0 0 96px; justify-content: start; justify-items: start; padding-left: var(--mobile-space-8); }
-.lib-reading .lib-page-header h1 { flex: 1 1 4em; font-family: var(--lib-font-sans); font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); letter-spacing: normal; }
-.lib-reading .lib-page-header > div { flex: 0 0 96px; margin-left: auto; }
-.lib-reading-brand { display: grid; max-width: 100%; gap: var(--mobile-space-4); color: #746956; text-align: right; }
-.lib-reading-brand b { font-family: var(--lib-font-serif); font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); font-weight: 600; }
-.lib-reading-brand small { font-size: var(--mobile-font-caption); line-height: var(--mobile-leading-caption); }
+.lib-reading .lib-reading-hero { margin: 0 calc(-1 * var(--mobile-page-gutter)); padding: 0 var(--mobile-page-gutter) var(--mobile-space-16); }
 .lib-reading .lib-reading-masthead { padding: var(--mobile-space-8) var(--mobile-space-8) 0; }
 .lib-reading .lib-reading-masthead h2 { margin: 0; font-family: var(--lib-font-serif); font-size: var(--mobile-font-page); line-height: var(--mobile-leading-display); font-weight: 600; }
 .lib-reading-masthead h2 em { color: #91432e; font-size: var(--mobile-font-display); font-style: normal; font-weight: 500; }
@@ -53,7 +45,7 @@
 .lib-reading .lib-checkins article b em { color: #91432e; font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); font-style: normal; }
 .lib-reading .lib-checkins article p { margin: 0; color: #514a3f; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 .lib-reading .lib-reading-footer { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mobile-space-24); width: calc(100% + 2 * var(--mobile-page-gutter)); max-width: none; margin: var(--mobile-space-16) calc(-1 * var(--mobile-page-gutter)) 0; padding: var(--mobile-space-24) var(--mobile-page-gutter) calc(var(--mobile-space-32) + env(safe-area-inset-bottom)); background: none; }
-.lib-reading .lib-reading-footer::before { position: absolute; z-index: -1; inset: 0; background: url('../../assets/reading-plan-footer.png') right bottom / 100% auto no-repeat; opacity: .6; content: ''; pointer-events: none; }
+.lib-reading .lib-reading-footer::before { position: absolute; z-index: -1; inset: 0; opacity: .6; content: ''; pointer-events: none; }
 .lib-reading .lib-reading-footer button { display: flex; flex: 1 1 12rem; min-width: 0; min-height: var(--mobile-action-height); align-items: center; justify-content: center; gap: var(--mobile-space-8); padding: var(--mobile-space-12); color: #302b25; background: #dfd7c966; border: 1px solid #c7baa34d; border-radius: 7px; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 .lib-reading .lib-reading-footer button svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .lib-reading .lib-reading-footer button svg:last-child { width: 12px; height: 12px; flex: 0 0 12px; }

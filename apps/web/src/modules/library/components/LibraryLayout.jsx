@@ -1,6 +1,9 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { CalendarOutline, ContentOutline, LeftOutline, UnorderedListOutline, UserOutline } from 'antd-mobile-icons';
+import useSessionStore from '../../../shared/auth/sessionStore';
+import { createTabData, prepareTab } from '../hooks/tabData';
 
 function HomeIcon() {
   return (
@@ -21,12 +24,46 @@ export function LibraryBrand() {
   return <div className="lib-brand"><span className="lib-brand-mark" aria-hidden="true" /><span className="lib-brand-copy"><strong>书香海安</strong><small>海安市图书馆</small></span></div>;
 }
 
-export function BottomNav() {
-  return <nav className="lib-tabbar grid w-full grid-cols-5" aria-label="主导航">{tabs.map(([label, to, Icon], index) => (
-    <NavLink key={to} to={to} end={index === 0} className={({ isActive }) => isActive ? 'is-active' : ''}>
-      <Icon /><span>{label}</span>
-    </NavLink>
-  ))}</nav>;
+export function LibraryTabs() {
+  const token = useSessionStore((state) => state.accessToken);
+  const [entries] = useState(() => createTabData(token && token !== 'mock-parent-access-token'));
+  const [pending, setPending] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const request = useRef(0);
+
+  useLayoutEffect(() => {
+    setPending('');
+    return () => { request.current += 1; };
+  }, [location]);
+
+  // Keep the current screen visible during the first request. A newer tap wins.
+  const switchTab = async (event, to) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const id = ++request.current;
+    const entry = entries.get(to);
+    if (!entry.load || (entry.data && !entry.promise) || to === location.pathname) {
+      setPending('');
+      return;
+    }
+    event.preventDefault();
+    setPending(to);
+    entry.promise ??= prepareTab(entry).finally(() => { entry.promise = null; });
+    await entry.promise;
+    if (id === request.current) navigate(to);
+  };
+
+  return <>
+    <Outlet context={entries.get(location.pathname.replace(/\/$/, ''))} />
+    <nav className="lib-tabbar grid w-full grid-cols-5" aria-label="主导航">
+      {tabs.map(([label, to, Icon], index) => (
+        <NavLink key={to} to={to} end={index === 0} aria-busy={pending === to}
+          onClick={(event) => switchTab(event, to)} className={({ isActive }) => isActive ? 'is-active' : ''}>
+          <Icon /><span>{label}</span>
+        </NavLink>
+      ))}
+    </nav>
+  </>;
 }
 
 export function PageHeader({ title, action }) {
@@ -35,7 +72,7 @@ export function PageHeader({ title, action }) {
 }
 
 export function PersonalPageHeader({ title, action }) {
-  return <section className="lib-personal-page-hero"><PageHeader title={title} action={action} /></section>;
+  return <section className="lib-personal-page-hero lib-river"><PageHeader title={title} action={action} /></section>;
 }
 
 export function PageState({ loading, error, onRetry }) {

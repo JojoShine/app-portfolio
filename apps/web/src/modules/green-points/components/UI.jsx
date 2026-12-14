@@ -106,24 +106,28 @@ Rules.propTypes = {
 };
 export function Empty({
   text = '暂无记录',
+  icon = 'leaf',
   children
 }) {
   return <div className="gp-empty">
-<Icon name="leaf" />
+<Icon name={icon} />
 <h3>{text}</h3>{children || <Link to="/green-points">去商城看看</Link>}</div>;
 }
 Empty.propTypes = {
   text: PropTypes.string,
+  icon: PropTypes.string,
   children: PropTypes.node
 };
 export function Tabs({
+  categories = false,
   items,
   value,
   onChange
 }) {
-  return <div className="gp-tabs">{items.map(item => <button key={item} className={value === item ? 'selected' : ''} aria-pressed={value === item} onClick={() => onChange(item)}>{item}</button>)}</div>;
+  return <div className={categories ? 'gp-tabs gp-category-tabs' : 'gp-tabs'}>{items.map(item => <button key={item} className={value === item ? 'selected' : ''} aria-pressed={value === item} onClick={() => onChange(item)}>{item}</button>)}</div>;
 }
 Tabs.propTypes = {
+  categories: PropTypes.bool,
   items: PropTypes.array.isRequired,
   value: PropTypes.string,
   onChange: PropTypes.func.isRequired

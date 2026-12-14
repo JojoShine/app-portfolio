@@ -1,15 +1,17 @@
 .library-app {
-  --lib-paper: #f5f0e6;
-  --lib-sheet: #fffdf8;
-  --lib-ink: #22211e;
-  --lib-muted: #6f6a61;
+  --lib-surface: linear-gradient(#faf9f3db, #faf9f3db), url('../assets/library-paper.png') center top / 720px auto repeat;
+  --lib-landscape: url('../assets/profile-header.png');
+  --lib-paper: #faf8f2;
+  --lib-sheet: #fffefa;
+  --lib-ink: #292620;
+  --lib-muted: #6c655c;
   --lib-faint: #9a9388;
-  --lib-edge: #d8d0c2;
-  --lib-red: #a84f3d;
+  --lib-edge: #e5ded2;
+  --lib-red: #a44430;
   --lib-red-wash: #ead8d1;
   --lib-amber: #8a642b;
   --lib-green: #486457;
-  --lib-page-gutter: clamp(14px, 4vw, 22px);
+  --lib-page-gutter: var(--mobile-page-gutter);
   --lib-touch-target: 44px;
   --lib-radius-sm: 8px;
   --lib-radius-md: 12px;

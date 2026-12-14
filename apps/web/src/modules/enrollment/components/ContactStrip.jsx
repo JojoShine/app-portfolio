@@ -17,7 +17,7 @@ export const ContactEntry = ({ stageId, variant = 'default' }) => {
       <button className={variant === 'home' ? 'enrollment-home__contact' : 'contact-entry'} type="button" aria-label="电话咨询" aria-haspopup="dialog" aria-expanded={visible} onClick={() => setVisible(true)}>
         {variant === 'home' ? <>
           <HomeServiceIcon name="phone" />
-          <span className="enrollment-home__contact-copy"><strong>招生咨询</strong><small>报名有疑问？电话联系咨询</small></span>
+          <span className="enrollment-home__contact-copy"><strong>招生咨询</strong><small>查看各学段咨询电话</small></span>
           <span className="enrollment-home__contact-action">电话咨询 <RightOutline /></span>
         </> : <><PhoneFill /><span>电话咨询</span></>}
       </button>

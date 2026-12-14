@@ -1,14 +1,13 @@
 import { Navigate, useNavigate } from 'react-router-dom';
-import { CalendarOutline, ContentOutline, FileOutline, RightOutline } from 'antd-mobile-icons';
+import { CalendarOutline, FileOutline, RightOutline } from 'antd-mobile-icons';
+import { Armchair, BookOpen } from '@phosphor-icons/react';
 import { Toast } from 'antd-mobile';
 import useSessionStore from '../../../shared/auth/sessionStore';
 import { useLibraryLoans } from '../hooks/useReaderData';
 import { renewLoan } from '../services/library.service';
 import AssetImage from '../components/AssetImage';
-import { BottomNav, LibraryBrand, PageState } from '../components/LibraryLayout';
+import { LibraryBrand, PageState } from '../components/LibraryLayout';
 import { daysUntil, formatLibraryDate } from '../utils/format';
-import serviceSketch from '../assets/service-library-sketch.png';
-import seatIcon from '../assets/service-seat-icon.png';
 
 const excerpts = {
   '长安的荔枝': '一骑红尘妃子笑，无人知是荔枝来。',
@@ -25,11 +24,8 @@ export default function ServicesPage() {
   if (!hasReaderSession) return <Navigate to="/library/login" replace state={{ from: '/library/services' }} />;
 
   return <main className="lib-page lib-services">
-    <header className="lib-service-head">
-      <img className="lib-service-sketch" src={serviceSketch} alt="" aria-hidden="true" />
+    <header className="lib-service-head lib-river">
       <LibraryBrand />
-      <aside>阅读让城市更美好</aside>
-      <p className="lib-service-sketch-note">书卷常在<br />城市常新</p>
       <h1>借阅服务</h1>
       <p className="lib-service-subtitle">在书中，遇见更大的海安</p>
       <button onClick={() => navigate('/library/reservations')}>借阅记录 <RightOutline /></button>
@@ -49,9 +45,12 @@ export default function ServicesPage() {
     </article>)}
     <button className="lib-view-all" onClick={() => navigate('/library/reservations')}>查看全部借阅 <RightOutline /></button>
     <section className="lib-service-links">
-      <div><button onClick={() => navigate('/library/reservations')}><ContentOutline /><span><b>图书预约</b><small>预约你感兴趣的图书</small></span><RightOutline /></button><button onClick={() => navigate('/library/seats')}><img className="lib-service-seat-icon" src={seatIcon} alt="" /><span><b>座位预约</b><small>今天 14:00–17:00 · 二楼静阅区</small></span><RightOutline /></button></div>
-      <aside>阅读<br />是一座城市<br />最温柔的力量<i /></aside>
+      <button onClick={() => navigate('/library/reservations')}>
+        <BookOpen aria-hidden="true" /><span><b>图书预约</b><small>预约你感兴趣的图书</small></span><RightOutline />
+      </button>
+      <button onClick={() => navigate('/library/seats')}>
+        <Armchair aria-hidden="true" /><span><b>座位预约</b><small>今天 14:00–17:00 · 二楼静阅区</small></span><RightOutline />
+      </button>
     </section>
-    <BottomNav />
   </main>;
 }

@@ -1,9 +1,9 @@
 /* The approved image's app area is x=70…830, y=100…1660 (760px wide).
    One source unit scales with the H5 container, not the desktop viewport. */
-.enrollment-app:has(.enrollment-home) { container-type: inline-size; }
+.enrollment-app:has(.enrollment-home, .policy-document-page, .faq-page) { container-type: inline-size; }
 html:has(.enrollment-home) { scrollbar-width: none; }
+.enrollment-home, .policy-document-page, .faq-page { --home-u: .1315789474cqw; }
 .enrollment-home {
-  --home-u: .1315789474cqw;
   --enroll-primary: #123a43;
   --enroll-text: #12343e;
   --enroll-muted: #536d70;
@@ -28,7 +28,7 @@ html:has(.enrollment-home) { scrollbar-width: none; }
   padding: env(safe-area-inset-top) var(--mobile-space-20) 0;
 }
 .enrollment-home__nav > span { font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); font-weight: var(--mobile-weight-semibold); letter-spacing: .035em; }
-.enrollment-home__return, .enrollment-home__help { position: relative; display: inline-flex; align-items: center; min-height: calc(76 * var(--home-u)); color: var(--enroll-text); text-decoration: none; }
+.enrollment-home__return, .enrollment-home__help { position: relative; display: inline-flex; align-items: center; min-height: var(--mobile-touch-target); color: var(--enroll-text); text-decoration: none; }
 .enrollment-home__return::after, .enrollment-home__help::after { position: absolute; inset: -4px 0; content: ''; }
 .enrollment-home__return { gap: var(--mobile-space-4); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); justify-self: start; }
 .enrollment-home__return svg { font-size: calc(34 * var(--home-u)); }
@@ -37,33 +37,37 @@ html:has(.enrollment-home) { scrollbar-width: none; }
 .enrollment-home__hero::before {
   position: absolute;
   z-index: -1;
-  top: calc(-20 * var(--home-u));
+  bottom: 0;
   right: 0;
   width: 100%;
-  height: calc(248 * var(--home-u));
+  height: calc(245 * var(--home-u));
   background-image: url('../../assets/home-approved.png');
   background-repeat: no-repeat;
   background-size: calc(899 * var(--home-u)) calc(1750 * var(--home-u));
   background-position: calc(-70 * var(--home-u)) calc(-156 * var(--home-u));
-  mask-image: linear-gradient(to bottom, transparent, #000 8%), linear-gradient(to right, transparent 63%, #000 72%), linear-gradient(to top, #000, transparent 22%);
+  /* Fade the campus into the paper before the next panel in the artwork. */
+  mask-image:
+    linear-gradient(transparent, #000 10% 79%, transparent),
+    linear-gradient(to right, transparent 63%, #000 73%),
+    linear-gradient(to top, #000 6%, transparent 23%);
   mask-composite: intersect, add;
   content: '';
 }
 .enrollment-home__eyebrow { margin: 0 0 var(--mobile-space-8); color: #a55221; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); letter-spacing: .03em; }
 .enrollment-home__hero h1 { margin: 0; color: #0a3a42; font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif; font-size: var(--mobile-font-hero); font-weight: var(--mobile-weight-bold); line-height: var(--mobile-leading-hero); letter-spacing: -.035em; }
-.enrollment-home__subtitle { margin: var(--mobile-space-8) 0 0; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.enrollment-home__subtitle { color: #425f62; margin: var(--mobile-space-8) 0 0; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .enrollment-home__hero h1, .enrollment-home__subtitle { position: relative; top: calc(-14 * var(--home-u)); }
 .enrollment-home__content { position: relative; padding: 0 var(--mobile-space-16) calc(32 * var(--home-u) + env(safe-area-inset-bottom)); }
-.enrollment-home .enrollment-section-title { min-height: calc(42 * var(--home-u)); margin: var(--mobile-space-16) var(--mobile-space-4) var(--mobile-space-8); gap: var(--mobile-space-8); }
+.enrollment-home .enrollment-section-title { min-height: calc(42 * var(--home-u)); margin: var(--mobile-space-20) var(--mobile-space-4) var(--mobile-space-8); gap: var(--mobile-space-8); }
 .enrollment-home .enrollment-section-title h2 { padding: 0; font-size: var(--mobile-font-section); font-weight: var(--mobile-weight-semibold); line-height: var(--mobile-leading-section); }
 .enrollment-home .enrollment-section-title h2::before { content: none; }
-.enrollment-home__stages { padding: var(--mobile-space-8) var(--mobile-space-12) var(--mobile-space-4); background: var(--enroll-surface); border-radius: calc(24 * var(--home-u)); }
+.enrollment-home__stages { padding: var(--mobile-space-12) var(--mobile-space-12) var(--mobile-space-4); background: var(--enroll-surface); border-radius: var(--enroll-radius-14); }
 .enrollment-home__stages .enrollment-section-title { margin: 0 0 var(--mobile-space-8); min-height: calc(44 * var(--home-u)); }
-.home-section-action { position: relative; display: inline-flex; align-items: center; gap: var(--mobile-space-4); min-height: calc(36 * var(--home-u)); padding: 0; border: 0; background: none; color: var(--enroll-text); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); text-decoration: none; }
+.home-section-action { position: relative; display: inline-flex; align-items: center; gap: var(--mobile-space-4); min-height: calc(36 * var(--home-u)); padding: 0; border: 0; background: none; color: #23605d; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); text-decoration: none; }
 .home-section-action::after { position: absolute; inset: -12px 0; content: ''; }
 .home-section-action span { color: #a55221; }
 .stage-entry-grid { display: grid; }
-.enrollment-home .stage-entry { display: flex; align-items: center; gap: var(--mobile-space-12); width: 100%; min-height: calc(132 * var(--home-u)); padding: 0; text-align: left; border: 0; border-radius: 0; background: none; }
+.enrollment-home .stage-entry { display: flex; align-items: center; gap: var(--mobile-space-12); width: 100%; min-height: max(4rem, calc(138 * var(--home-u))); padding: 0; text-align: left; border: 0; border-radius: 0; background: none; }
 .enrollment-home .stage-entry + .stage-entry { border-top: 1px solid var(--enroll-line); }
 .home-reference-art, .stage-entry__art {
   display: block;
@@ -72,7 +76,12 @@ html:has(.enrollment-home) { scrollbar-width: none; }
   background-repeat: no-repeat;
   background-size: calc(899 * var(--home-u)) calc(1750 * var(--home-u));
 }
-.stage-entry__art { width: calc(210 * var(--home-u)); height: calc(118 * var(--home-u)); }
+.stage-entry__art {
+  width: calc(210 * var(--home-u));
+  height: calc(118 * var(--home-u));
+  mask-image: linear-gradient(transparent, #000 6% 95%, transparent), linear-gradient(to right, transparent, #000 6% 94%, transparent);
+  mask-composite: intersect;
+}
 .stage-entry__art--kindergarten { background-position: calc(-118 * var(--home-u)) calc(-490 * var(--home-u)); }
 .stage-entry__art--primary { background-position: calc(-118 * var(--home-u)) calc(-619 * var(--home-u)); }
 .stage-entry__art--middle { background-position: calc(-118 * var(--home-u)) calc(-745 * var(--home-u)); }
@@ -81,38 +90,74 @@ html:has(.enrollment-home) { scrollbar-width: none; }
 .stage-entry strong { font-size: var(--mobile-font-title); font-weight: var(--mobile-weight-semibold); line-height: var(--mobile-leading-title); }
 .stage-entry small { margin-top: var(--mobile-space-4); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .stage-entry > svg { flex: none; color: var(--enroll-muted); font-size: calc(29 * var(--home-u)); margin-right: calc(7 * var(--home-u)); }
-.enrollment-home .application-summary { border: 0; border-radius: calc(23 * var(--home-u)); background: var(--enroll-pale); box-shadow: none; }
-.enrollment-home .application-summary .adm-card-body { padding: var(--mobile-space-16); }
+.enrollment-home .application-summary {
+  display: block;
+  padding: var(--mobile-card-padding);
+  border-radius: var(--enroll-radius-14);
+  background: var(--enroll-pale);
+  color: var(--enroll-text);
+  text-decoration: none;
+}
 .application-summary__top, .application-summary__action { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-12); }
 .application-summary__top strong { min-width: 0; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); font-weight: var(--mobile-weight-medium); overflow-wrap: anywhere; }
-.application-summary__top .adm-tag { flex: none; }
+.enrollment-home .application-summary__top .adm-tag {
+  flex: none;
+  padding: var(--mobile-space-2) var(--mobile-space-8);
+  border: 0;
+  border-radius: 6px;
+  color: #245c53;
+  background: #dbeae0;
+}
+.application-summary[data-status="待提交"] .adm-tag,
+.application-summary[data-status="退回修改"] .adm-tag { color: #8b4c16; background: #ffedd4; }
+.application-summary[data-status="初审不通过"] .adm-tag { color: #973f38; background: #fbe4de; }
+.application-summary__modify { flex: none; color: #145558; font-weight: var(--mobile-weight-medium); }
 .enrollment-home .application-summary p, .application-summary__action { margin: var(--mobile-space-4) 0 0; color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.application-summary--empty { display: flex; align-items: center; gap: var(--mobile-space-20); min-height: calc(178 * var(--home-u)); padding: var(--mobile-space-12) var(--mobile-space-16) var(--mobile-space-12) calc(128 * var(--home-u)); }
-.application-summary + .enrollment-section-title { margin-bottom: var(--mobile-space-4); }
+.enrollment-home .application-summary--empty { display: flex; align-items: center; justify-content: center; gap: var(--mobile-space-20); }
 .application-summary--empty strong { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); font-weight: var(--mobile-weight-medium); }
 .home-service-icon { width: calc(64 * var(--home-u)); height: calc(64 * var(--home-u)); }
-.home-service-icon--empty { width: calc(130 * var(--home-u)); height: calc(130 * var(--home-u)); background-position: calc(-226 * var(--home-u)) calc(-1002 * var(--home-u)); }
+.home-service-icon--empty {
+  width: calc(144 * var(--home-u));
+  height: calc(144 * var(--home-u));
+  background-position: calc(-218 * var(--home-u)) calc(-995 * var(--home-u));
+  mask-image: radial-gradient(ellipse closest-side, #000 84%, transparent 119%);
+}
 .home-service-icon--schedule { background-position: calc(-188 * var(--home-u)) calc(-1258 * var(--home-u)); }
 .home-service-icon--policies { background-position: calc(-417 * var(--home-u)) calc(-1258 * var(--home-u)); }
 .home-service-icon--faq { background-position: calc(-649 * var(--home-u)) calc(-1258 * var(--home-u)); }
 .home-service-icon--district { background-position: calc(-188 * var(--home-u)) calc(-1392 * var(--home-u)); }
 .home-service-icon--property-degree { background-position: calc(-417 * var(--home-u)) calc(-1392 * var(--home-u)); }
 .home-service-icon--guide { background-position: calc(-649 * var(--home-u)) calc(-1392 * var(--home-u)); }
-.enrollment-home .service-entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--mobile-space-12); padding: var(--mobile-space-12) var(--mobile-space-4); background: var(--enroll-surface); border-radius: calc(24 * var(--home-u)); }
+.enrollment-home .service-entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--mobile-space-12); padding: var(--mobile-space-12) var(--mobile-space-4); background: var(--enroll-surface); border-radius: var(--enroll-radius-14); }
 .service-entry-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--mobile-space-4); min-height: calc(102 * var(--home-u)); padding: 0; border: 0; border-radius: 8px; background: none; }
-.service-entry-grid strong { font-size: var(--mobile-font-secondary); font-weight: var(--mobile-weight-regular); line-height: var(--mobile-leading-secondary); }
-.enrollment-home__contact { display: flex; align-items: center; gap: var(--mobile-space-16); width: 100%; min-height: calc(114 * var(--home-u)); margin-top: var(--mobile-space-12); padding: var(--mobile-space-8) var(--mobile-space-16); border: 0; border-radius: calc(24 * var(--home-u)); text-align: left; background: var(--enroll-pale); }
+.enrollment-home .service-entry-grid strong { font-size: var(--mobile-font-body); font-weight: var(--mobile-weight-regular); line-height: var(--mobile-leading-body); }
+.enrollment-home__contact { display: flex; align-items: center; gap: var(--mobile-space-12); width: 100%; min-height: calc(114 * var(--home-u)); margin-top: var(--mobile-space-12); padding: var(--mobile-card-padding); border: 0; border-radius: var(--enroll-radius-14); text-align: left; background: var(--enroll-pale); }
 .home-service-icon--phone { width: calc(80 * var(--home-u)); height: calc(80 * var(--home-u)); border-radius: calc(22 * var(--home-u)); background-position: calc(-129 * var(--home-u)) calc(-1563 * var(--home-u)); }
 .enrollment-home__contact-copy { flex: 1; min-width: 0; }
 .enrollment-home__contact-copy strong { display: block; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); font-weight: var(--mobile-weight-medium); }
-.enrollment-home__contact-copy small { display: block; margin-top: var(--mobile-space-4); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); white-space: nowrap; }
-.enrollment-home__contact-action { display: inline-flex; align-items: center; gap: var(--mobile-space-4); flex: none; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.enrollment-home__contact-copy small { display: block; margin-top: var(--mobile-space-4); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.enrollment-home__contact-action { display: inline-flex; color: #23605d; min-height: var(--mobile-touch-target); align-items: center; gap: var(--mobile-space-4); flex: none; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .enrollment-contact-popup--home { --enroll-primary: #123a43; --enroll-text: #12343e; --enroll-muted: #536d70; --enroll-pale: #eef3ed; --enroll-line: #e4e8e5; color: var(--enroll-text); background: #fffefb; }
 .enrollment-home button, .enrollment-home a { -webkit-tap-highlight-color: transparent; }
 .enrollment-home button:focus-visible, .enrollment-home a:focus-visible { outline: 2px solid var(--enroll-primary); outline-offset: 3px; }
-.enrollment-home .stage-entry:active, .enrollment-home .service-entry-grid button:active, .enrollment-home__contact:active { opacity: .75; }
+.enrollment-home .application-summary:active, .enrollment-home .stage-entry:active, .enrollment-home .service-entry-grid button:active, .enrollment-home__contact:active { opacity: .75; }
 .enrollment-page:not(.enrollment-home):not(.category-page):not(.public-query-page) { padding-top: env(safe-area-inset-top); }
-@media (max-width: 350px) {
-  .stage-entry small { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-  .enrollment-home__contact-copy small { white-space: normal; }
+@container (min-width: 540px) {
+  .enrollment-home__hero { display: flex; flex-direction: column; justify-content: center; }
+  .enrollment-home__hero h1 { font-size: var(--mobile-font-display); line-height: var(--mobile-leading-display); }
+  .enrollment-home__hero h1, .enrollment-home__subtitle { top: 0; }
+}
+@container (max-width: 404px) {
+  .enrollment-home__hero { overflow: clip; }
+  .enrollment-home__hero::before { right: -3%; }
+}
+@container (max-width: 379px) {
+  .enrollment-home__hero h1 { font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); }
+  .enrollment-home__hero { padding-bottom: var(--mobile-space-20); }
+  .enrollment-home__contact { padding-inline: var(--mobile-space-12); gap: var(--mobile-space-8); }
+}
+@container (max-width: 350px) {
+  .enrollment-home__hero::before { right: -6%; }
+  .enrollment-home__return, .enrollment-home .service-entry-grid strong { font-size: var(--mobile-font-secondary); }
+  .enrollment-home .stage-entry { gap: var(--mobile-space-8); }
 }

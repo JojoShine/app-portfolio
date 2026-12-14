@@ -7,7 +7,7 @@
 /* Shared project rhythm; decorative image offsets are not typography scales. */
 .coupon-app .cv-page-padding { padding-inline: var(--mobile-page-gutter); }
 .coupon-app > :not(.cv-home) .cv-primary, .coupon-app .cv-claim-button, .coupon-app .cv-select-submit, .coupon-app .cv-pending-wallet-button { min-height: var(--mobile-action-height); height: auto; padding: var(--mobile-space-12) var(--mobile-space-16); font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); letter-spacing: normal; white-space: normal; }
-.coupon-app .cv-activity-description > p, .coupon-app .cv-activity-dates, .coupon-app .cv-batch, .coupon-app .cv-batch > span, .coupon-app .cv-batch b, .coupon-app .cv-link-rows small { font-size: var(--mobile-font-secondary) !important; line-height: var(--mobile-leading-secondary); }
+.coupon-app .cv-activity-dates, .coupon-app .cv-batch, .coupon-app .cv-batch > span, .coupon-app .cv-batch b, .coupon-app .cv-link-rows small { font-size: var(--mobile-font-secondary) !important; line-height: var(--mobile-leading-secondary); }
 .coupon-app .cv-link-rows strong { font-size: var(--mobile-font-body) !important; line-height: var(--mobile-leading-body); }
 .coupon-app .cv-ticket-subtitle { font-size: var(--mobile-font-secondary) !important; line-height: var(--mobile-leading-secondary); }
 .coupon-app .cv-batch, .coupon-app .cv-link-rows > a { min-height: var(--mobile-touch-target); height: auto; padding-block: var(--mobile-space-8); }
@@ -15,3 +15,51 @@
 .coupon-app .cv-sheet { padding-inline: var(--mobile-space-20); }
 .coupon-app .cv-wallet-summary strong, .coupon-app .cv-merchant-stats strong { font-size: var(--mobile-font-display); line-height: var(--mobile-leading-display); letter-spacing: normal; }
 .coupon-app .cv-activity-info, .coupon-app .cv-ticket-meta, .coupon-app .cv-detail-meta, .coupon-app .cv-request-number, .coupon-app .cv-confirm-fields, .coupon-app .cv-receipt-details { overflow-wrap: anywhere; white-space: normal; }
+
+/* Keep the paper illustrations at a readable scale on wide screens. */
+.coupon-app > :not(.cv-home) {
+  --cv-host-top-inset: 0px;
+  max-width: 560px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.coupon-app:has(.cv-home) { background: #fffaf1; }
+.coupon-app .cv-sheet { max-width: 560px; }
+.coupon-app .cv-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  flex: none;
+  padding: env(safe-area-inset-top) var(--mobile-page-gutter) 0;
+  height: auto;
+  min-height: calc(48px + env(safe-area-inset-top));
+  color: inherit;
+}
+.cv-header a { display: inline-flex; gap: 4px; align-items: center; justify-self: start; min-height: var(--cv-touch-target); font-size: var(--mobile-font-secondary); }
+.cv-header strong { font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); }
+.coupon-app .cv-sheet-option[aria-pressed=true] { color: var(--cv-accent-strong); font-weight: 600; }
+.coupon-app .cv-sheet-option[aria-pressed=true]::after { content: '✓'; }
+.coupon-app .cv-sheet-heading > button { min-width: 44px; min-height: 44px; }
+.coupon-app .cv-empty { color: #58646a; }
+.coupon-app .cv-empty h2 { color: var(--cv-ink); font-size: var(--mobile-font-title); }
+.coupon-app .cv-empty p { font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
+.coupon-app .cv-primary:not(:disabled) { background-color: #c74b20; border-color: #bf491e; }
+.coupon-app .cv-primary:active, .coupon-app .cv-shortcuts a:active { filter: brightness(.94); }
+.coupon-app .cv-two-actions > * { min-height: var(--mobile-action-height); }
+
+.coupon-app .cv-header--scenic {
+  min-height: calc(64px + env(safe-area-inset-top));
+  margin-bottom: var(--mobile-space-8);
+}
+.cv-header--scenic::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(34%, 114px);
+  height: 64px;
+  background: url('../assets/records-banner.png') right center / auto 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent 12%, black 42%), linear-gradient(transparent, black 24%, black 68%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}

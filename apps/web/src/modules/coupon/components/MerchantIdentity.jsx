@@ -1,7 +1,14 @@
 import PropTypes from 'prop-types';
-import { LocationOutline, LoopOutline, RightOutline } from 'antd-mobile-icons';
-import Artwork from './Artwork';
-export default function MerchantIdentity({ store, onSwitch }) {
-  return <div className="cv-merchant-identity"><div className="cv-merchant-avatar"><Artwork name="merchant-avatar" /></div><div><h2>{store?.shortName || store?.name || '演示商家'}</h2><p>{store?.branch || '当前门店'}</p><small><LocationOutline /> {store?.address}</small></div>{onSwitch && <button onClick={onSwitch}><LoopOutline />演示商家切换 <RightOutline /></button>}<Artwork name="merchant-card-art" className="cv-identity-landscape" /></div>;
+import { LocationOutline } from 'antd-mobile-icons';
+
+export default function MerchantIdentity({ store }) {
+  const [name, ...branches] = (store?.name || '演示商家').split(' · ');
+  return <section className="cv-merchant-identity">
+    <h2>{name} {branches.length > 0 && <small>{branches.join(' · ')}</small>}</h2>
+    {store && <>
+      <p><LocationOutline /><span>{store.address?.split(/(?=（)/).map((part) => <span className="cv-address-part" key={part}>{part}</span>)}</span></p>
+      <p><span>{store.status}</span>{store.hours}</p>
+    </>}
+  </section>;
 }
-MerchantIdentity.propTypes = { store: PropTypes.object, onSwitch: PropTypes.func };
+MerchantIdentity.propTypes = { store: PropTypes.object };

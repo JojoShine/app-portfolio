@@ -17,3 +17,8 @@
 .success-actions .adm-button-primary { --color: #145558; --border-color: #145558; color: white; }
 .success-actions .adm-button-fill-none { color: #52746e; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 @media (max-width: 359px) { .success-page .enrollment-content { padding-inline: var(--mobile-space-16); } }
+.success-page .success-mark { margin: var(--mobile-space-16) auto; width: 64px; height: 64px; }
+.success-page .success-receipt { margin-block: var(--mobile-space-24) var(--mobile-space-16); border-radius: 14px; background: var(--enroll-surface); }
+.success-receipt h2 { padding-bottom: var(--mobile-space-12); border-bottom: 1px dashed #ccdad1; margin: 0; }
+.success-receipt .summary-row:last-child { padding-bottom: 0; }
+.success-page .success-reminder h2 { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }

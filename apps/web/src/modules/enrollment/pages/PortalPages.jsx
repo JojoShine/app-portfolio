@@ -1,37 +1,46 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   Button,
   Card,
-  Dialog,
   Input,
   Picker,
-  SearchBar,
   Tabs,
-  Toast,
 } from 'antd-mobile';
 import {
-  AppOutline,
   CalendarOutline,
   CheckCircleFill,
   CheckShieldOutline,
+  CloseCircleFill,
   ContentOutline,
   DownOutline,
+  EnvironmentOutline,
   ExclamationCircleOutline,
   FileOutline,
+  InformationCircleOutline,
   LocationOutline,
   LeftOutline,
   RightOutline,
+  SearchOutline,
   UserCircleOutline,
 } from 'antd-mobile-icons';
 import {
-  CATEGORIES,
+  getCategory,
+  getStage,
   STAGES,
 } from '../domain/constants';
+import { operationGuides } from '../domain/guide';
+import { BusinessGuide } from '../components/BusinessGuide';
+import { groupSchedule, scheduleDate, scheduleStatus } from '../domain/schedule';
+import { StageArt } from '../components/HomeServiceIcon';
+import { SchoolPolicyPopup } from '../components/SchoolPolicyPopup';
+import { confirmEnrollment, showEnrollmentToast } from '../components/feedback';
 import useEnrollmentStore from '../store/enrollmentStore';
 import enrollmentService from '../services';
 import {
   CompactNotice,
+  ContactEntry,
   SectionTitle,
   ServiceHero,
   StatusTag,
@@ -51,9 +60,14 @@ const formatDateTime = (value) => {
   });
 };
 
-const formatDateRange = (startsAt, endsAt) => {
+const formatDateRange = (startsAt, endsAt, compact = false) => {
   const start = formatDateTime(startsAt);
   const end = formatDateTime(endsAt);
+  if (compact && start && end) {
+    const from = formatScheduleDate(startsAt);
+    const to = formatScheduleDate(endsAt);
+    if (from.time && to.time && from.date === to.date) return `${start}–${to.time}`;
+  }
   return start && end ? `${start} 至 ${end}` : start || end || '待公布';
 };
 
@@ -77,7 +91,8 @@ const applicationStatusClass = {
   已录取: 'admitted',
 };
 
-const GUIDE_STEP_ICONS = [AppOutline, ContentOutline, CheckShieldOutline, FileOutline, CheckCircleFill, UserCircleOutline];
+const canEdit = (status) => status === '待提交' || status === '退回修改';
+const resumeLabel = (status) => status === '退回修改' ? '修改报名' : '继续填写';
 
 export const ApplicationListPage = () => {
   const navigate = useNavigate();
@@ -90,6 +105,9 @@ export const ApplicationListPage = () => {
   const [loadError, setLoadError] = useState('');
   const [deletingId, setDeletingId] = useState('');
   const [loading, setLoading] = useState(true);
+  const [retry, setRetry] = useState(0);
+  const clearFilters = () => { setStudentName('all'); setStageId('all'); };
+  const filtered = studentName !== 'all' || stageId !== 'all';
   const applications = useMemo(() => source.filter((application) => (
     (studentName === 'all' || application.studentName === studentName)
     && (stageId === 'all' || application.stage === stageId)
@@ -106,12 +124,13 @@ export const ApplicationListPage = () => {
       .then(setSource)
       .catch((error) => setLoadError(error.message || '报名记录加载失败'))
       .finally(() => setLoading(false));
-  }, [fallbackApplication]);
+  }, [fallbackApplication, retry]);
 
   const deleteDraft = async (event, application) => {
     event.stopPropagation();
-    const confirmed = await Dialog.confirm({
-      content: '确定删除这条待提交报名吗？删除后无法恢复。',
+    const confirmed = await confirmEnrollment({
+      title: '删除待提交报名？',
+      content: '删除后无法恢复这份报名草稿。',
       confirmText: '删除',
       cancelText: '取消',
     });
@@ -120,10 +139,11 @@ export const ApplicationListPage = () => {
     try {
       await enrollmentService.deleteApplication(application.id);
       setSource((items) => items.filter((item) => item.id !== application.id));
+      if (studentName === application.studentName && !source.some((item) => item.id !== application.id && item.studentName === studentName)) setStudentName('all');
       if (fallbackApplication?.id === application.id) resetDraft();
-      Toast.show({ content: '待提交报名已删除' });
+      showEnrollmentToast({ content: '待提交报名已删除' });
     } catch (error) {
-      Toast.show({ content: error.message || '删除失败' });
+      showEnrollmentToast({ content: error.message || '删除失败' });
     } finally {
       setDeletingId('');
     }
@@ -132,10 +152,13 @@ export const ApplicationListPage = () => {
   return (
     <div className="enrollment-page application-list-shell edit-page--paper">
       <header className="student-edit-nav"><button type="button" onClick={() => navigate('/enrollment')}><LeftOutline />返回</button><strong>我的报名</strong><span /></header>
-      <section className="student-edit-heading"><p>{year}年 · 招生报名</p><h1>每一步，都有记录</h1><p>查看报名信息，及时关注审核进度。</p></section>
+      <section className="student-edit-heading">
+        <p>{year} · 入学服务</p>
+        <h1>报名记录</h1>
+        {!loading && !loadError && <p aria-live="polite">{filtered ? `筛选出 ${applications.length} 条，共 ${source.length} 条` : `共 ${source.length} 条记录`}</p>}
+      </section>
       <main className="enrollment-content application-list-page">
-        <section className="application-filter-panel">
-          <strong><CalendarOutline /> 报名记录{!loading && <span>共 {applications.length} 条</span>}</strong>
+        {source.length > 0 && <section className="application-filter-panel" aria-label="筛选报名记录">
           <div className="application-filter-controls">
             <Picker
               popupClassName="student-edit-picker"
@@ -164,44 +187,45 @@ export const ApplicationListPage = () => {
               )}
             </Picker>
           </div>
-          <p>可按学生和学段筛选报名记录</p>
-        </section>
-        {loadError && <CompactNotice type="warning">{loadError}</CompactNotice>}
-        {loading && <p className="application-list-empty" role="status">正在加载报名记录…</p>}
-        {!loading && !loadError && applications.length === 0 && <div className="application-list-empty"><FileOutline /><strong>{source.length ? '暂无符合筛选条件的记录' : '暂无报名记录'}</strong><p>{source.length ? '试试其他学生或学段。' : '完成报名后，可在这里查看进度。'}</p></div>}
-        <div className="application-list">
-          {applications.map((application) => (
-            <Card key={application.id} className={`application-list-card application-list-card--${applicationStatusClass[application.status] || 'draft'}`} onClick={() => navigate(`/enrollment/applications/${application.id}`)}>
-              <div className="application-list-card__head">
-                <span><UserCircleOutline /></span>
-                <div><strong>{application.studentName}</strong><small>{application.schoolName}</small></div>
-                <div className="application-list-card__status">
-                  <StatusTag status={application.status} />
-                  {application.hasUpdate && <em>有更新</em>}
-                </div>
-              </div>
-              <div className="application-list-card__meta">
-                <p><span>报名类型</span><strong>{application.stageName} <i>·</i> {application.categoryName}</strong></p>
-                <p><span>报名编号</span><strong title={application.applicationNumber || application.id}>{application.applicationNumber || application.id}</strong></p>
-                <p><span>更新时间</span><strong>{formatDateTime(application.updatedAt)}</strong></p>
-              </div>
-              <div className="application-list-card__actions">
-                {application.status === '待提交' && (
-                  <button
-                    type="button"
-                    className="application-list-card__delete"
-                    disabled={deletingId === application.id}
-                    onClick={(event) => deleteDraft(event, application)}
-                  >
+          {filtered && <button type="button" className="application-reset" onClick={clearFilters}>清空筛选</button>}
+        </section>}
+        {loadError ? <div className="application-list-empty" role="alert">
+          <strong>报名记录加载失败</strong><p>{loadError}</p>
+          <button type="button" onClick={() => setRetry((n) => n + 1)}>重新加载</button>
+        </div> : loading ? <p className="application-list-empty" role="status">正在加载报名记录…</p>
+          : applications.length === 0 ? <div className="application-list-empty">
+            <FileOutline /><strong>{source.length ? '暂无符合筛选条件的记录' : '暂无报名记录'}</strong>
+            <p>{source.length ? '可以更换学生或学段。' : '选择学段和学校，开始填写报名信息。'}</p>
+            {source.length ? <button type="button" onClick={clearFilters}>查看全部记录</button> : <Link to="/enrollment">去报名</Link>}
+          </div> : <div className="application-list">
+            {applications.map((application) => {
+              const path = `/enrollment/applications/${application.id}`;
+              const editable = canEdit(application.status);
+              return <article key={application.id} className={`application-list-card application-list-card--${applicationStatusClass[application.status] || 'draft'}`}>
+                <Link to={path} className="application-list-card__body">
+                  <div className="application-list-card__head">
+                    <strong>{application.studentName || application.maskedStudentName}</strong>
+                    {application.hasUpdate && <span>有更新</span>}
+                    <StatusTag status={application.status} />
+                  </div>
+                  <h2>{application.schoolName}</h2>
+                  <p>{[application.stageName, application.categoryName].filter(Boolean).join(' · ')}</p>
+                  <div className="application-list-card__meta">
+                    <span>报名编号</span><strong>{application.applicationNumber || application.id}</strong>
+                    <span>更新时间</span><time>{formatDateTime(application.updatedAt) || '暂无'}</time>
+                  </div>
+                </Link>
+                <div className="application-list-card__actions">
+                  {application.status === '待提交' && <button type="button" className="application-list-card__delete"
+                    disabled={deletingId === application.id} onClick={(event) => deleteDraft(event, application)}>
                     {deletingId === application.id ? '删除中…' : '删除草稿'}
-                  </button>
-                )}
-                <button type="button" onClick={(event) => { event.stopPropagation(); navigate(`/enrollment/applications/${application.id}`); }}>查看详情</button>
-              </div>
-            </Card>
-          ))}
-        </div>
-        <CompactNotice type="info">历史报名记录长期保留，提交后的记录只读展示。</CompactNotice>
+                  </button>}
+                  <Link to={path}>查看详情{!editable && <RightOutline />}</Link>
+                  {editable && <Link className="application-resume" to={path + '?resume=1'}>{resumeLabel(application.status)}</Link>}
+                </div>
+              </article>;
+            })}
+          </div>}
       </main>
     </div>
   );
@@ -210,29 +234,44 @@ export const ApplicationListPage = () => {
 export const ApplicationDetailPage = () => {
   const navigate = useNavigate();
   const { applicationId } = useParams();
-  const fallbackApplication = useEnrollmentStore((state) => state.application);
-  const [application, setApplication] = useState(fallbackApplication?.id === applicationId ? fallbackApplication : null);
+  const [params] = useSearchParams();
+  const resume = params.get('resume') === '1';
+  const [application, setApplication] = useState(null);
+  const [retry, setRetry] = useState(0);
   const [loadError, setLoadError] = useState('');
   const markRead = useEnrollmentStore((state) => state.markApplicationRead);
   const hydrateDraftFromServer = useEnrollmentStore((state) => state.hydrateDraftFromServer);
   const resetDraft = useEnrollmentStore((state) => state.resetDraft);
 
   useEffect(() => {
+    let active = true;
+    setLoadError('');
     enrollmentService.getApplication(applicationId).then((record) => {
-      setApplication(record);
+      if (!active) return;
       hydrateDraftFromServer(record, record.verifications || []);
-    }).catch((error) => setLoadError(error.message || '报名详情加载失败'));
-  }, [applicationId, hydrateDraftFromServer]);
+      if (resume && canEdit(record.status)) navigate('/enrollment/overview', { replace: true });
+      else setApplication(record);
+    }).catch((error) => { if (active) setLoadError(error.message || '报名详情加载失败'); });
+    return () => { active = false; };
+  }, [applicationId, hydrateDraftFromServer, navigate, resume, retry]);
 
   useEffect(() => () => markRead(), [markRead]);
 
-  if (!application) {
-    return (
-      <div className="enrollment-page edit-page--paper application-detail-page">
-        <main className="enrollment-content"><CompactNotice type={loadError ? 'warning' : 'info'}>{loadError || '正在加载报名详情…'}</CompactNotice></main>
-      </div>
-    );
-  }
+  const header = <header className="student-edit-nav">
+    <button type="button" onClick={() => navigate('/enrollment/applications')}><LeftOutline />返回</button>
+    <strong>报名详情</strong><span />
+  </header>;
+  if (!application || application.id !== applicationId) return (
+    <div className="enrollment-page edit-page--paper application-detail-page">
+      {header}
+      <main className="enrollment-content">
+        {loadError ? <div className="application-list-empty" role="alert">
+          <strong>报名详情加载失败</strong><p>{loadError}</p>
+          <button type="button" onClick={() => setRetry((n) => n + 1)}>重新加载</button>
+        </div> : <p className="application-list-empty" role="status">正在加载报名详情…</p>}
+      </main>
+    </div>
+  );
 
   const statusMessage = {
     待提交: '报名尚未提交，请继续完善信息',
@@ -242,33 +281,28 @@ export const ApplicationDetailPage = () => {
     初审不通过: '可查看原因并重新报名其他学校',
     已录取: '录取结果已统一发布',
   }[application.status];
-  const detailStatusTone = {
-    待提交: 'draft',
-    审核中: 'reviewing',
-    退回修改: 'warning',
-    初审不通过: 'danger',
-  }[application.status] || 'success';
-  const detailStatusStamp = {
-    待提交: '草稿',
-    审核中: '审核',
-    退回修改: '退回',
-    初审通过: '通过',
-    初审不通过: '未通过',
-    已录取: '录取',
-  }[application.status];
+  const editable = canEdit(application.status);
+  const arrangement = application.offlineArrangement;
+  const sections = [
+    ['student', '学生信息', UserCircleOutline],
+    ['family', '家庭及户籍信息', ContentOutline],
+    ['property', '房产及居住信息', LocationOutline],
+    ['materials', '报名材料', FileOutline],
+  ];
 
   const handleDelete = () => {
-    Dialog.confirm({
-      content: '确定要删除这条报名记录吗？删除后无法恢复。',
+    confirmEnrollment({
+      title: '删除报名记录？',
+      content: '删除后无法恢复这条报名记录。',
       confirmText: '删除',
       cancelText: '取消',
       onConfirm: () => {
         enrollmentService.deleteApplication(applicationId).then(() => {
           resetDraft();
-          Toast.show({ content: '已删除' });
+          showEnrollmentToast({ content: '已删除' });
           navigate('/enrollment/applications');
         }).catch((error) => {
-          Toast.show({ content: error.message || '删除失败' });
+          showEnrollmentToast({ content: error.message || '删除失败' });
         });
       },
     });
@@ -276,422 +310,530 @@ export const ApplicationDetailPage = () => {
 
   return (
     <div className="enrollment-page edit-page--paper application-detail-page">
-      <header className="student-edit-nav"><button type="button" onClick={() => navigate('/enrollment/applications')}><LeftOutline />返回</button><strong>报名详情</strong><span /></header>
+      {header}
       <main className="enrollment-content">
-        <section className={`detail-status detail-status--${detailStatusTone}`}>
-          <div className="detail-status__stamp" aria-hidden="true">
-            <b>{detailStatusStamp}</b>
-            <i>招生报名</i>
+        <section className={`detail-status detail-status--${applicationStatusClass[application.status] || 'draft'}`}>
+          <div className="detail-status__title">
+            {editable ? <FileOutline /> : application.status === '审核中' ? <CalendarOutline /> : application.status === '初审不通过' ? <ExclamationCircleOutline /> : <CheckCircleFill />}
+            <h1>{application.status}</h1>
+            {application.hasUpdate && <span>有更新</span>}
           </div>
-          <div><h1>{application.status}</h1><p>{statusMessage}</p>{application.status === '初审通过' && <strong>{application.offlineArrangement ? '线下审核安排已公布' : '线下审核安排待公布'}</strong>}</div>
-          {application.hasUpdate && <span>有更新</span>}
+          <p>{statusMessage}</p>
+          <time>更新于 {formatDateTime(application.updatedAt) || '暂无'}</time>
         </section>
-
-        <Card className="student-application-card">
-          <div className="student-application-card__inner">
-            <span className="student-application-card__avatar"><UserCircleOutline /></span>
-            <div className="student-application-card__copy">
-              <h2>{application.studentName}</h2>
-              <p>{application.schoolName}</p>
-              <p>{application.stageName} <span>·</span> {application.categoryName}</p>
-              <small title={application.applicationNumber || application.id}>报名号：{application.applicationNumber || application.id}</small>
-            </div>
-          </div>
-        </Card>
-
-        <SectionTitle>报名信息</SectionTitle>
-        <div className="detail-link-list">
-          {['学生信息', '监护人信息', '户籍信息', '房产及居住信息', '材料信息'].map((label) => (
-            <button type="button" key={label} onClick={() => navigate('/enrollment/review?readonly=1')}><ContentOutline />{label}<span>查看 <RightOutline /></span></button>
-          ))}
-        </div>
-
-        <SectionTitle>审核信息</SectionTitle>
-        <Card className="review-summary-card">
-          <CheckCircleFill />
-          <strong>{application.status}</strong>
-          <span>更新时间：{formatDateTime(application.updatedAt) || '暂无'}</span>
-        </Card>
-
-        {application.reviewMessage && <CompactNotice type={application.status === '初审不通过' ? 'warning' : 'info'}>审核意见：{application.reviewMessage}</CompactNotice>}
-        {application.returnedFields?.length > 0 && <CompactNotice type="warning">需修改：{application.returnedFields.join('、')}</CompactNotice>}
-        {application.offlineArrangement ? (
-          <div className="offline-arrangement">
-            <p><CalendarOutline /><strong>审核时间</strong>{formatDateRange(application.offlineArrangement.startsAt, application.offlineArrangement.endsAt)}</p>
-            <p><LocationOutline /><strong>审核地点</strong>{application.offlineArrangement.location}</p>
-            {application.offlineArrangement.materials && <p><FileOutline /><strong>携带材料</strong>{formatList(application.offlineArrangement.materials)}</p>}
-            {application.offlineArrangement.notes && <p><ExclamationCircleOutline /><strong>注意事项</strong>{application.offlineArrangement.notes}</p>}
-          </div>
-        ) : application.status === '初审通过' ? <CompactNotice type="info">线下审核安排待统一公布。</CompactNotice> : null}
-
-        {application.status === '审核中' && <CompactNotice type="info">报名已成功提交，请耐心等待学校审核。</CompactNotice>}
-        <div className="application-detail-actions">
-          {['待提交', '退回修改'].includes(application.status) && <Button block color="primary" size="large" onClick={() => navigate('/enrollment/overview')}>继续完善报名</Button>}
-          {application.status === '待提交' && <Button block className="delete-application-btn" size="large" fill="outline" onClick={handleDelete}>删除报名记录</Button>}
-          <Button block className="back-to-list-btn" size="large" fill="outline" onClick={() => navigate('/enrollment/applications')}>返回我的报名</Button>
-        </div>
+        {(application.reviewMessage || application.returnedFields?.length > 0) && <section className="detail-feedback">
+          <h2>审核意见</h2>
+          {application.reviewMessage && <p>{application.reviewMessage}</p>}
+          {application.returnedFields?.length > 0 && <p>需修改：{application.returnedFields.join('、')}</p>}
+        </section>}
+        {arrangement ? <section className="detail-arrangement">
+          <h2>线下审核安排</h2>
+          <dl>
+            <dt>审核时间</dt><dd>{formatDateRange(arrangement.startsAt, arrangement.endsAt, true)}</dd>
+            <dt>审核地点</dt><dd>{arrangement.location}</dd>
+            {arrangement.materials && <><dt>携带材料</dt><dd>{formatList(arrangement.materials)}</dd></>}
+            {arrangement.notes && <><dt>注意事项</dt><dd>{arrangement.notes}</dd></>}
+          </dl>
+        </section> : application.status === '初审通过' ? <CompactNotice type="info">线下审核安排待统一公布。</CompactNotice> : null}
+        <section className="detail-record">
+          <h2>{application.studentName || application.maskedStudentName}</h2>
+          <p>{application.schoolName}</p>
+          <p>{[application.stageName, application.categoryName].filter(Boolean).join(' · ')}</p>
+          <div>报名编号 <strong>{application.applicationNumber || application.id}</strong></div>
+        </section>
+        <section className="detail-link-list">
+          <header><h2>报名资料</h2><Link to="/enrollment/review?readonly=1">查看全部 <RightOutline /></Link></header>
+          {sections.map(([key, label, Icon]) => <Link key={key} to={`/enrollment/review?readonly=1&section=${key}`}>
+            <Icon />{label}<RightOutline />
+          </Link>)}
+        </section>
+        {editable && <footer className="application-detail-actions">
+          {application.status === '待提交' && <button type="button" onClick={handleDelete}>删除草稿</button>}
+          <button type="button" onClick={() => navigate('/enrollment/overview')}>{resumeLabel(application.status)}</button>
+        </footer>}
       </main>
     </div>
   );
+};
+
+const renderScheduleTimes = ({ start, end }, season) => {
+  const from = scheduleDate(start);
+  const to = scheduleDate(end);
+  const showYear = from.year !== String(season) || to.year !== String(season);
+  const renderTime = (label, timestamp, { year, month, day, time }) => (
+    <div>
+      <span>{label}</span>
+      <time dateTime={new Date(timestamp).toISOString()}>
+        {showYear && <span>{year}年</span>}
+        <strong>{month}<small>月</small>{day}<small>日</small></strong>
+        {time}
+      </time>
+    </div>
+  );
+  return <div className="schedule-card__times">
+    {renderTime('开始时间', start, from)}
+    <svg width="32" height="16" viewBox="0 0 32 16" fill="none" aria-hidden="true">
+      <path d="M2 8h28m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    {renderTime('截止时间', end, to)}
+  </div>;
 };
 
 export const SchedulePage = () => {
-  const [stageId, setStageId] = useState('primary');
-  const [windows, setWindows] = useState([]);
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const stage = getStage(params.get('stage'));
+  const year = useEnrollmentStore((state) => state.seasonYear);
+  const selectStage = useEnrollmentStore((state) => state.selectStage);
+  const selectCategory = useEnrollmentStore((state) => state.selectCategory);
+  const [windows, setWindows] = useState(null);
   const [loadError, setLoadError] = useState('');
-  const currentStage = STAGES.find((stage) => stage.id === stageId) || STAGES[0];
+  const [retry, setRetry] = useState(0);
+  const [now, setNow] = useState(Date.now);
+  const groups = useMemo(() => groupSchedule(windows || [], stage.id), [windows, stage.id]);
 
   useEffect(() => {
+    let active = true;
     setLoadError('');
-    enrollmentService.getWindows({ stage: stageId })
-      .then(setWindows)
-      .catch((error) => {
-        setWindows([]);
-        setLoadError(error.message || '报名时间加载失败');
-      });
-  }, [stageId]);
+    enrollmentService.getWindows()
+      .then((items) => { if (active) setWindows(items); })
+      .catch((error) => { if (active) setLoadError(error.message || '报名时间加载失败'); });
+    return () => { active = false; };
+  }, [retry]);
+
+  useEffect(() => {
+    // The API accepts submissions through the exact closing instant.
+    const next = Math.min(...groups.flatMap(({ start, end }) => [start, end + 1]).filter((time) => time > now));
+    if (!Number.isFinite(next)) return;
+    const update = () => setNow(Date.now());
+    const timer = setTimeout(update, Math.min(next - Date.now(), 86400000));
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [groups, now]);
+
+  const openSchools = (category) => {
+    selectStage(stage.id);
+    selectCategory(category);
+    navigate(`/enrollment/apply/${stage.id}`, { state: { fromSchedule: true } });
+  };
 
   return (
-    <div className="enrollment-page edit-page--paper service-page schedule-page">
-      <ServiceHero title="报名时间" subtitle="查看各学段报名开始与截止时间" />
+    <div className="enrollment-page schedule-page">
+      <header className="schedule-nav">
+        <Link to="/enrollment"><LeftOutline />返回</Link><strong>报名时间</strong>
+      </header>
+      <section className="schedule-hero">
+        <p>{year} · 入学服务</p>
+        <h1>报名日程</h1>
+      </section>
       <main className="enrollment-content">
-        <Tabs className="service-tabs schedule-stage-tabs" activeKey={stageId} onChange={setStageId}>
-          {STAGES.map((stage) => <Tabs.Tab title={stage.shortName} key={stage.id} />)}
-        </Tabs>
-        {loadError && <CompactNotice type="warning">{loadError}</CompactNotice>}
-        {!loadError && windows.length > 0 && <SectionTitle>{currentStage.shortName}报名安排</SectionTitle>}
-        <div className="schedule-list service-card-list">
-          {!loadError && CATEGORIES.map((category, index) => {
-            const current = windows.find((item) => item.category === category.id);
-            if (!current) return null;
-            const start = formatScheduleDate(current.startsAt);
-            const end = formatScheduleDate(current.endsAt);
-            return (
-              <article className={`schedule-card schedule-card--${category.tone}`} key={category.id}>
-                <header>
-                  <span>{index + 1}</span>
-                  <div><strong>{category.name}</strong><small>{category.description}</small></div>
-                </header>
-                <div className="schedule-card__times">
-                  <div>
-                    <span>开始时间</span>
-                    <time><strong>{start.date}</strong><small>{start.time}</small></time>
-                  </div>
-                  <i aria-hidden="true" />
-                  <div>
-                    <span>截止时间</span>
-                    <time><strong>{end.date}</strong><small>{end.time}</small></time>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        <div className="schedule-stage-tabs" role="group" aria-label="选择学段">
+          {STAGES.map((item) => <button key={item.id} type="button" aria-pressed={item.id === stage.id}
+            onClick={() => setParams({ stage: item.id }, { replace: true })}>{item.shortName}</button>)}
         </div>
-        {!loadError && windows.length === 0 && <CompactNotice type="info">当前学段暂无报名时间安排。</CompactNotice>}
-        <CompactNotice type="info">具体材料要求请查看当年招生政策。</CompactNotice>
+        {loadError ? <div className="schedule-message" role="alert">{loadError}
+          <button type="button" onClick={() => setRetry((value) => value + 1)}>重新加载</button>
+        </div> : !windows ? <p className="schedule-message" role="status">正在加载报名时间…</p>
+          : !groups.length && <p className="schedule-message" role="status">当前学段暂无报名时间安排。</p>}
+        {groups.map((group, index) => {
+          const status = scheduleStatus(group, now);
+          const open = status === '报名中';
+          return <section className="schedule-group" key={`${group.start}-${group.end}`}>
+            <article className="schedule-card">
+              <header>
+                <h2>{stage.shortName}报名时间</h2>
+                <span role="status" data-status={status}>{status}</span>
+              </header>
+              {renderScheduleTimes(group, year)}
+            </article>
+            <header className="schedule-schools-heading">
+              <h2>适用学校</h2>
+              {index === 0 && <Link to="/enrollment/policies" state={{ fromSchedule: true }}>招生政策<RightOutline /></Link>}
+            </header>
+            <div className="schedule-schools">
+              {group.categories.map(({ id, name }) => <button key={id} type="button" disabled={!open} onClick={() => openSchools(id)}>
+                <span className={`schedule-school-art schedule-school-art--${id}`} aria-hidden="true" />
+                {name}{id !== 'private' && '公办'}学校
+                {open && <RightOutline />}
+              </button>)}
+            </div>
+          </section>;
+        })}
+        {groups.some((group) => scheduleStatus(group, now) === '报名中') && <p className="schedule-hint">
+          <InformationCircleOutline />选择学校类别，查看可报名的学校。
+        </p>}
       </main>
     </div>
   );
 };
 
-export const PoliciesPage = () => {
+const PolicySchools = ({ stageId }) => {
   const year = useEnrollmentStore((state) => state.seasonYear);
-  const [policy, setPolicy] = useState(null);
-  const [loadError, setLoadError] = useState('');
+  const [schools, setSchools] = useState(null);
+  const [school, setSchool] = useState(null);
+  const [error, setError] = useState('');
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    enrollmentService.getContents({ type: 'policy' })
-      .then((contents) => setPolicy(contents?.[0] || null))
-      .catch((error) => setLoadError(error.message || '招生政策加载失败'));
-  }, []);
+    let active = true;
+    setError('');
+    enrollmentService.getSchools({ stage: stageId })
+      .then((items) => { if (active) setSchools(items); })
+      .catch((reason) => { if (active) setError(reason.message || '学校加载失败'); });
+    return () => { active = false; };
+  }, [stageId, retry]);
 
+  useEffect(() => {
+    document.getElementById(`policies-${stageId}`)?.scrollIntoView({ block: 'nearest' });
+  }, [stageId, schools, error]);
+
+  return <div className="policy-schools" id={`policies-${stageId}`}>
+    {error ? <div role="alert">{error}<button type="button" onClick={() => setRetry((n) => n + 1)}>重新加载</button></div>
+      : !schools ? <p role="status">正在加载学校…</p>
+        : !schools.length ? <p role="status">当前学段暂无学校。</p>
+          : schools.map((item) => (
+            <button key={item.id} type="button" aria-haspopup="dialog" onClick={() => setSchool(item)}>
+              <span>{item.name}</span><small>{getCategory(item.categoryId).name}</small><RightOutline />
+            </button>
+          ))}
+    {school && <SchoolPolicyPopup school={school} year={year} onClose={() => setSchool(null)} />}
+  </div>;
+};
+
+PolicySchools.propTypes = { stageId: PropTypes.string.isRequired };
+
+export const PoliciesPage = () => {
+  const navigate = useNavigate();
+  const fromSchedule = useLocation().state?.fromSchedule;
+  const year = useEnrollmentStore((state) => state.seasonYear);
+  const [policy, setPolicy] = useState();
+  const [loadError, setLoadError] = useState('');
+  const [retry, setRetry] = useState(0);
+  const [expanded, setExpanded] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    setLoadError('');
+    enrollmentService.getContents({ type: 'policy' })
+      .then((contents) => { if (active) setPolicy(contents?.[0] || null); })
+      .catch((error) => { if (active) setLoadError(error.message || '招生政策加载失败'); });
+    return () => { active = false; };
+  }, [retry]);
+
+  const title = policy?.title?.replace(new RegExp(`^${year}\\s*年\\s*`), '') || '招生工作指引';
+  const sections = policy?.content?.sections || [];
   return (
-    <div className="enrollment-page edit-page--paper service-page policy-document-page">
-      <ServiceHero title="招生政策" subtitle="查看本年度招生报名政策说明" />
+    <div className="enrollment-page policy-document-page">
+      <header className="policy-nav">
+        <button type="button" onClick={() => navigate(fromSchedule ? -1 : '/enrollment')}><LeftOutline />返回</button>
+        <strong>招生政策</strong>
+      </header>
+      <section className="policy-hero">
+        <p>{year} · 入学服务</p>
+        <h1>{title}</h1>
+      </section>
       <main className="enrollment-content">
-        {loadError && <CompactNotice type="warning">{loadError}</CompactNotice>}
-        {policy && (
-          <article className="policy-document">
-            <header className="policy-document__header">
-              <span>招生政策</span>
-              <h1>{policy.title}</h1>
-              <p>{policy.summary}</p>
-              <div><time>{year}年发布</time><i />适用于本年度招生报名</div>
-            </header>
-            <div className="policy-document__body">
-              {policy.content?.sections?.map((section) => (
-                <section key={section.title}>
-                  <h2>{section.title}</h2>
-                  {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                  {section.items?.length > 0 && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
-                </section>
-              ))}
-            </div>
-          </article>
-        )}
-        {!loadError && !policy && <CompactNotice type="info">暂无招生政策。</CompactNotice>}
+        {loadError ? <div className="policy-document__body" role="alert">
+          {loadError}<button type="button" onClick={() => setRetry((n) => n + 1)}>重新加载</button>
+        </div> : !policy ? <p role="status">{policy === null ? '暂无招生政策。' : '正在加载招生政策…'}</p>
+          : <article className="policy-document__body">
+            {sections.map((section, index) => (
+              <section key={index}>
+                <header><h2>{section.title}</h2>{index === 0 && policy.summary && <span>{policy.summary}</span>}</header>
+                {section.paragraphs?.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+                {!!section.items?.length && <ul>{section.items.map((item, i) => <li key={i}>{item}</li>)}</ul>}
+              </section>
+            ))}
+            {!sections.length && <p>{policy.summary || '暂无政策正文。'}</p>}
+          </article>}
+        <section className="policy-stages">
+          <h2>各校招生政策</h2>
+          <p>选择学段，再查看目标学校的招生政策。</p>
+          <div className="policy-stage-list">
+            {STAGES.map((stage) => (
+              <div key={stage.id}>
+                <button type="button" className="policy-stage" aria-expanded={expanded === stage.id}
+                  onClick={() => setExpanded(expanded === stage.id ? '' : stage.id)}>
+                  <StageArt stageId={stage.id} />
+                  <strong>{stage.shortName}</strong>
+                  {expanded === stage.id ? <DownOutline /> : <RightOutline />}
+                </button>
+                {expanded === stage.id && <PolicySchools stageId={stage.id} />}
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
 };
 
 export const FaqPage = () => {
-  const [query, setQuery] = useState('');
-  const [source, setSource] = useState([]);
+  const year = useEnrollmentStore((state) => state.seasonYear);
+  const [source, setSource] = useState(null);
   const [loadError, setLoadError] = useState('');
+  const [retry, setRetry] = useState(0);
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('');
+  const [expanded, setExpanded] = useState();
 
   useEffect(() => {
+    let active = true;
+    setLoadError('');
     enrollmentService.getFaqs()
-      .then(setSource)
-      .catch((error) => setLoadError(error.message || '常见问答加载失败'));
-  }, []);
+      .then((items) => {
+        if (active) setSource(items.map(({ id, title, content, summary }) => ({
+          id, title, category: content?.category?.trim(), answer: content?.answer || summary,
+        })));
+      })
+      .catch((error) => { if (active) setLoadError(error.message || '常见问答加载失败'); });
+    return () => { active = false; };
+  }, [retry]);
 
-  const items = source.filter((item) => (
-    !query.trim() || `${item.title}${item.content?.answer || ''}`.includes(query.trim())
+  const categories = [...new Set((source || []).map((item) => item.category).filter(Boolean))];
+  const keyword = query.trim().toLowerCase();
+  const items = (source || []).filter((item) => (
+    (!category || item.category === category)
+    && (!keyword || [item.title, item.answer].some((text) => text?.toLowerCase().includes(keyword)))
   ));
+  const filter = (nextQuery, nextCategory) => {
+    setQuery(nextQuery);
+    setCategory(nextCategory);
+    setExpanded(undefined);
+  };
+
+  let results;
+  if (loadError) {
+    results = <div className="faq-message" role="alert">
+      {loadError}<button type="button" onClick={() => setRetry((value) => value + 1)}>重新加载</button>
+    </div>;
+  } else if (!source || !source.length) {
+    results = <p className="faq-message" role="status">{source ? '暂无常见问答。' : '正在加载常见问答…'}</p>;
+  } else if (!items.length) {
+    results = <div className="faq-message" role="status">
+      未找到匹配的问答。<button type="button" onClick={() => filter('', '')}>查看全部问答</button>
+    </div>;
+  } else {
+    results = <div className="faq-list">
+      {items.map((item, index) => {
+        const open = expanded === undefined ? index === 0 : expanded === item.id;
+        return <article className="faq-item" key={item.id}>
+          <h2><button type="button" aria-expanded={open} aria-controls={`faq-answer-${item.id}`}
+            onClick={() => setExpanded(open ? null : item.id)}>
+            {item.title}<DownOutline aria-hidden="true" />
+          </button></h2>
+          <p className="faq-answer" id={`faq-answer-${item.id}`} hidden={!open}>{item.answer}</p>
+        </article>;
+      })}
+    </div>;
+  }
+
   return (
-    <div className="enrollment-page edit-page--paper service-page content-page faq-page">
-      <ServiceHero title="常见问答" subtitle="查看招生报名常见问题解答" />
-      <div className="sticky-search faq-search"><SearchBar value={query} onChange={setQuery} placeholder="搜索报名问题" /></div>
+    <div className="enrollment-page faq-page">
+      <header className="faq-nav">
+        <Link to="/enrollment"><LeftOutline />返回</Link><strong>常见问答</strong>
+      </header>
+      <section className="faq-hero">
+        <p>{year} · 入学服务</p>
+        <h1>报名答疑</h1>
+      </section>
       <main className="enrollment-content">
-        {loadError && <CompactNotice type="warning">{loadError}</CompactNotice>}
-        <div className="faq-list service-card-list">
-          {items.map((item) => (
-            <article className="faq-item" key={item.id}>
-              <header><span>问</span><h2>{item.title}</h2></header>
-              <div className="faq-answer"><span>答</span><p>{item.content?.answer || item.summary}</p></div>
-            </article>
+        <label className="faq-search">
+          <SearchOutline aria-hidden="true" />
+          <input type="search" aria-label="搜索问题或关键词" placeholder="搜索问题或关键词"
+            value={query} onChange={(event) => filter(event.target.value, category)} />
+        </label>
+        {categories.length > 0 && <div className="faq-categories" role="group" aria-label="问答分类">
+          {['', ...categories].map((name) => (
+            <button key={name} type="button" aria-pressed={category === name}
+              onClick={() => filter(query, name)}>{name || '全部'}</button>
           ))}
-        </div>
-        {!loadError && items.length === 0 && <CompactNotice type="info">暂无匹配问答。</CompactNotice>}
-      </main>
-    </div>
-  );
-};
-
-export const DistrictLookupPage = () => {
-  const [mode, setMode] = useState('map');
-  const [address, setAddress] = useState('');
-  const [selectedRegion, setSelectedRegion] = useState(null);
-  const [searched, setSearched] = useState(false);
-  const [result, setResult] = useState(null);
-  const [searching, setSearching] = useState(false);
-  const [searchError, setSearchError] = useState('');
-  const [regions, setRegions] = useState([]);
-
-  useEffect(() => {
-    enrollmentService.searchDistrict({ mode: 'map' })
-      .then((data) => setRegions(data?.regions || []))
-      .catch((error) => setSearchError(error.message || '学区数据加载失败'));
-  }, []);
-
-  const runSearch = async (query) => {
-    setSearching(true);
-    setSearchError('');
-    try {
-      setResult(await enrollmentService.searchDistrict(query));
-      setSearched(true);
-    } catch (error) {
-      setResult(null);
-      setSearched(true);
-      setSearchError(error.message || '学区查询失败');
-    } finally {
-      setSearching(false);
-    }
-  };
-
-  const searchAddress = () => {
-    if (!address.trim()) {
-      Toast.show({ content: '请输入查询地址' });
-      return;
-    }
-    runSearch({ keyword: address.trim() });
-  };
-
-  const selectRegion = (region) => {
-    setSelectedRegion(region);
-    runSearch({ regionId: region.id });
-  };
-
-  const changeMode = (key) => {
-    setMode(key);
-    setSelectedRegion(null);
-    setSearched(false);
-    setResult(null);
-    setSearchError('');
-  };
-
-  return (
-    <div className="enrollment-page edit-page--paper service-page content-page district-lookup-page">
-      <ServiceHero title="查询学区范围" subtitle="通过区域地图或房屋地址查询" />
-      <main className="enrollment-content">
-        <Tabs className="service-tabs district-query-tabs" activeKey={mode} onChange={changeMode}>
-          <Tabs.Tab title="区域地图" key="map">
-            <div className="district-region-map" aria-label="学区划分地图">
-              <div className="district-region-map__water" aria-hidden="true" />
-              <div className="district-region-map__areas">
-                {regions.map((region, index) => (
-                  <button
-                    type="button"
-                    key={region.id}
-                    className={`district-region district-region--${index + 1} ${selectedRegion?.id === region.id ? 'is-selected' : ''}`}
-                    onClick={() => selectRegion(region)}
-                  >
-                    <span>{region.name}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="district-region-map__legend"><i />学区划分区域<span>点击地图区域查看详情</span></div>
-            </div>
-            {selectedRegion && (
-              <section className="district-region-summary">
-                <strong>{selectedRegion.name}</strong>
-                <p>{selectedRegion.description}</p>
-              </section>
-            )}
-          </Tabs.Tab>
-          <Tabs.Tab title="房屋地址" key="address">
-            <div className="district-search-box">
-              <LocationOutline />
-              <Input value={address} onChange={setAddress} placeholder="请输入小区、道路或详细地址" />
-            </div>
-            <Button block color="primary" size="large" loading={searching} onClick={searchAddress}>查询学区</Button>
-          </Tabs.Tab>
-        </Tabs>
-        {searchError && <CompactNotice type="warning">{searchError}</CompactNotice>}
-        {searched && (
-          <div className="district-result-list">
-            <SectionTitle>{mode === 'map' ? '学区内学校' : '可能对应的学校'}</SectionTitle>
-            {(result?.schools || []).map((school) => (
-              <Card key={school.id}>
-                <h3><AppOutline /> {school.name}</h3>
-                <p><strong>招生范围</strong>{school.scopeSummary}</p>
-                <p><strong>学校地址</strong>{school.address}</p>
-              </Card>
-            ))}
-            {!searchError && (result?.schools || []).length === 0 && <CompactNotice type="info">暂未查到匹配学校。</CompactNotice>}
-          </div>
-        )}
-        <CompactNotice type="info">{result?.notice || '查询结果仅供参考，请以当年招生政策和学校审核为准。'}</CompactNotice>
+        </div>}
+        {results}
+        <ContactEntry variant="home" />
       </main>
     </div>
   );
 };
 
 export const PropertyDegreeLookupPage = () => {
+  const year = useEnrollmentStore((state) => state.seasonYear);
   const [mode, setMode] = useState('address');
   const [value, setValue] = useState('');
   const [result, setResult] = useState(null);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState('');
+  const input = useRef(null);
+  const requestId = useRef(0);
+  const byAddress = mode === 'address';
+  const degree = result?.degree;
 
-  const changeMode = (key) => {
-    setMode(key);
-    setValue('');
+  const edit = (next) => {
+    requestId.current += 1;
+    setValue(next);
+    setSearching(false);
     setResult(null);
     setSearchError('');
   };
 
-  const search = async () => {
-    if (!value.trim()) {
-      Toast.show({ content: mode === 'address' ? '请输入房产地址' : '请输入不动产权证号' });
+  const search = async (event) => {
+    event.preventDefault();
+    if (searching) return;
+    const keyword = value.trim();
+    if (keyword.length < 2) {
+      setSearchError(byAddress ? '请输入完整房产地址' : '请输入完整的不动产权证号');
+      input.current.focus();
       return;
     }
+    const id = ++requestId.current;
     setSearching(true);
+    setResult(null);
     setSearchError('');
     try {
-      setResult(await enrollmentService.searchPropertyDegree({ type: mode, keyword: value.trim() }));
+      const data = await enrollmentService.searchPropertyDegree({ type: mode, keyword });
+      if (requestId.current === id) setResult(data);
     } catch (error) {
-      setResult(null);
-      setSearchError(error.message || '房产学位查询失败');
+      if (requestId.current === id) setSearchError(error.message || '房产学位查询失败');
     } finally {
-      setSearching(false);
+      if (requestId.current === id) setSearching(false);
     }
   };
 
   return (
-    <div className="enrollment-page edit-page--paper service-page content-page property-degree-page">
-      <ServiceHero title="房产学位查询" subtitle="查询房产对应学位占用情况" />
+    <div className="enrollment-page edit-page--paper property-degree-page">
+      <header className="property-degree-nav">
+        <Link to="/enrollment"><LeftOutline />返回</Link><strong>房产学位查询</strong>
+      </header>
+      <section className="property-degree-hero">
+        <p>{year} · 入学服务</p>
+        <h1>学位查询</h1>
+      </section>
       <main className="enrollment-content">
-        <Tabs className="service-tabs property-degree-tabs" activeKey={mode} onChange={changeMode}>
-          <Tabs.Tab title="房产地址" key="address" />
-          <Tabs.Tab title="产权证号" key="certificate" />
-        </Tabs>
-        <Card className="service-query-card">
-          <label>{mode === 'address' ? '房产地址' : '不动产权证号'}</label>
-          <div>{mode === 'address' ? <LocationOutline /> : <ContentOutline />}<Input value={value} onChange={setValue} placeholder={mode === 'address' ? '请输入小区、道路或详细地址' : '请输入不动产权证号'} /></div>
-          <Button block color="primary" size="large" loading={searching} onClick={search}>查询学位占用情况</Button>
-        </Card>
-        {searchError && <CompactNotice type="warning">{searchError}</CompactNotice>}
-        {result && (
-          <div className="property-degree-result service-card-list">
-            <SectionTitle>查询结果</SectionTitle>
-            <Card className={`property-degree-status property-degree-status--${result.degree?.status}`}>
-              <div className="property-degree-result__status">
-                {result.degree?.status === 'available' ? <CheckCircleFill /> : <ExclamationCircleOutline />}
-                <div><strong>{result.degree?.label}</strong></div>
-              </div>
-              <p><span>查询方式</span>{result.queryType === 'address' ? '房产地址' : '产权证号'}</p>
-              <p><span>查询内容</span>{result.queryValue}</p>
-              {result.degree?.status === 'occupied' && <p><span>占用年度</span>{result.degree.year}</p>}
-              {result.degree?.status === 'occupied' && <p><span>占用学段</span>{result.degree.stage}</p>}
-            </Card>
+        <form className="property-degree-form" onSubmit={search}>
+          <Tabs className="service-tabs property-degree-tabs" activeKey={mode} onChange={(key) => { setMode(key); edit(''); }}>
+            <Tabs.Tab title="房产地址" key="address" />
+            <Tabs.Tab title="产权证号" key="certificate" />
+          </Tabs>
+          <div className="property-degree-field">
+            {byAddress ? <EnvironmentOutline /> : <FileOutline />}
+            <input ref={input} aria-label={byAddress ? '房产地址' : '不动产权证号'}
+              placeholder={byAddress ? '请输入完整房产地址' : '请输入不动产权证号'}
+              autoComplete="off" enterKeyHint="search" maxLength={500}
+              value={value} onChange={(event) => edit(event.target.value)} />
+            {value && <button type="button" aria-label="清空输入" onClick={() => { edit(''); input.current.focus(); }}>
+              <CloseCircleFill />
+            </button>}
           </div>
+          <button type="submit" className="property-degree-submit" disabled={searching}>
+            {searching ? '查询中…' : '查询学位占用情况'}
+          </button>
+        </form>
+        {searchError && <p role="alert" className="property-degree-error">{searchError}</p>}
+        {degree && (
+          <section className="property-degree-result" aria-live="polite">
+            <h2>查询结果</h2>
+            <div className="property-degree-details">
+              <strong className={`property-degree-status property-degree-status--${degree.status}`} role="status">
+                {degree.status === 'occupied' ? <ExclamationCircleOutline /> :
+                  degree.status === 'available' ? <CheckCircleFill /> : <InformationCircleOutline />}
+                {degree.label}
+              </strong>
+              <p><span>查询方式</span>{byAddress ? '房产地址' : '产权证号'}</p>
+              <p><span>{byAddress ? '房产地址' : '产权证号'}</span>{result.queryValue}</p>
+              {degree.status === 'occupied' && <>
+                <p><span>占用年度</span>{degree.year || '未提供'}</p>
+                <p><span>占用学段</span>{degree.stage || '未提供'}</p>
+              </>}
+            </div>
+          </section>
         )}
-        <CompactNotice type="info">{result?.notice || '查询结果仅供参考，最终以教育主管部门核验结果为准。'}</CompactNotice>
+        <p className="property-degree-notice"><InformationCircleOutline />
+          查询结果仅供参考，未查到记录不代表学位未占用。最终以教育主管部门核验结果为准。
+        </p>
       </main>
     </div>
   );
 };
 
-export const GuidePage = () => {
+const OperationGuide = () => {
   const [stageId, setStageId] = useState('primary');
-  const [guides, setGuides] = useState([]);
+  const [guides, setGuides] = useState(null);
   const [loadError, setLoadError] = useState('');
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
+    let active = true;
     setLoadError('');
-    enrollmentService.getGuides({ stage: stageId })
-      .then(setGuides)
+    enrollmentService.getGuides()
+      .then((data) => {
+        if (active) setGuides(operationGuides(data));
+      })
       .catch((error) => {
-        setGuides([]);
-        setLoadError(error.message || '操作指南加载失败');
+        if (active) setLoadError(error.message || '操作指南加载失败');
       });
-  }, [stageId]);
+    return () => { active = false; };
+  }, [retry]);
 
-  const guide = guides[0];
-  const steps = guide?.content?.steps || [];
+  if (loadError) return <div role="alert" className="guide-message">
+    {loadError}<button type="button" onClick={() => setRetry((count) => count + 1)}>重新加载</button>
+  </div>;
+  if (!guides) return <p className="guide-message" role="status">正在加载操作指南…</p>;
+
+  const selected = guides.find(({ stage }) => stage === stageId) || guides[0];
   return (
-    <div className="enrollment-page edit-page--paper service-page content-page guide-page">
-      <ServiceHero title="招生报名操作指南" subtitle="查看不同学段的报名操作流程" />
+    <>
+      {guides.length > 1 && <label className="guide-stage">
+        报名学段
+        <select value={selected.stage} onChange={(event) => setStageId(event.target.value)}>
+          {guides.map(({ stage }) => <option key={stage} value={stage}>{getStage(stage).shortName}</option>)}
+        </select>
+      </label>}
+      {!selected?.steps.length ? <p className="guide-message" role="status">暂无操作指南。</p> : (
+        <ol className="guide-steps" aria-label="报名步骤">
+          {selected.steps.map(({ title, description, tip, art }, index) => (
+            <li key={title}>
+              <span className="guide-number" aria-hidden="true">{index + 1}</span>
+              <div className="guide-copy">
+                <h2>{title}</h2>
+                {description && <p>{description.split(/(点击|「[^」]+」[。，、！？]?)/).map((part, i) =>
+                  i % 2 ? <span key={i} className="guide-action-name">{part}</span> : part,
+                )}</p>}
+                {tip && <p className="guide-tip">{tip}</p>}
+              </div>
+              {art && <span className="guide-art" data-art={art} aria-hidden="true" />}
+              {art === 'materials' && <p className="guide-property-note">
+                自建房、拆迁安置房等请在「房产及居住信息」中选择「特殊房产」，手动录入。
+              </p>}
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
+};
+
+export const GuidePage = () => {
+  const year = useEnrollmentStore((state) => state.seasonYear);
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') === 'operation' ? 'operation' : 'business';
+
+  return (
+    <div className="enrollment-page guide-page">
+      <header className="guide-nav">
+        <Link to="/enrollment"><LeftOutline />返回</Link><strong>招生服务</strong>
+      </header>
+      <section className="guide-hero">
+        <p>{year} · 入学服务</p>
+        <h1>报名指南</h1>
+      </section>
       <main className="enrollment-content">
-        <Tabs className="service-tabs guide-stage-tabs" activeKey={stageId} onChange={setStageId}>
-          {STAGES.map((stage) => <Tabs.Tab title={stage.shortName} key={stage.id} />)}
+        <Tabs className="guide-tabs" activeKey={tab} onChange={(key) => setParams({ tab: key }, { replace: true })}>
+          <Tabs.Tab title="业务指南" key="business"><BusinessGuide /></Tabs.Tab>
+          <Tabs.Tab title="操作指南" key="operation"><OperationGuide /></Tabs.Tab>
         </Tabs>
-        {loadError && <CompactNotice type="warning">{loadError}</CompactNotice>}
-        <div className="guide-steps service-card-list">
-          {steps.map((step, index) => {
-            const item = typeof step === 'string' ? { title: step, description: '', tip: '' } : step;
-            const StepIcon = GUIDE_STEP_ICONS[index] || ContentOutline;
-            return (
-              <section className={`guide-step-card guide-step-card--${(index % 3) + 1}`} key={item.title}>
-                <div className="guide-step-card__visual">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <StepIcon />
-                  <i /><i />
-                </div>
-                <div className="guide-step-card__content">
-                  <em>第{index + 1}步</em>
-                  <h2>{item.title}</h2>
-                  {item.description && <p>{item.description}</p>}
-                  {item.tip && <small>{item.tip}</small>}
-                </div>
-              </section>
-            );
-          })}
-        </div>
-        {!loadError && steps.length === 0 && <CompactNotice type="info">当前学段暂无操作指南。</CompactNotice>}
-        <CompactNotice type="info">部门数据只用于辅助填写，最终资格由学校老师审核。</CompactNotice>
       </main>
     </div>
   );
@@ -734,7 +876,7 @@ export const PublicQueryPage = () => {
 
   const search = async () => {
     if (!name.trim() || documentSuffix.trim().length !== 6 || !captcha.trim() || !captchaInfo.token) {
-      Toast.show({ content: '未查询到匹配结果或信息有误' });
+      showEnrollmentToast({ content: '未查询到匹配结果或信息有误' });
       return;
     }
     setSearching(true);
@@ -749,7 +891,7 @@ export const PublicQueryPage = () => {
       setResultData(data);
       setResult(true);
     } catch {
-      Toast.show({ content: '未查询到匹配结果或信息有误' });
+      showEnrollmentToast({ content: '未查询到匹配结果或信息有误' });
       await refreshCaptcha();
     } finally {
       setSearching(false);

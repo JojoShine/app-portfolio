@@ -1,5 +1,5 @@
 /* My events */
-.lib-my-events { padding-right: 22px; padding-left: 22px; background: var(--lib-paper) url('../../assets/library-paper.png') center / 760px auto; font-family: "Songti SC", "STSong", serif; }
+.lib-my-events { padding-right: 22px; padding-left: 22px; background: var(--lib-paper); font-family: "Songti SC", "STSong", serif; }
 .lib-my-events .lib-page-header { min-height: 62px; grid-template-columns: 72px 1fr 72px; }
 .lib-my-events .lib-personal-tabs { margin: 8px 0 6px; }
 .lib-my-event-list { display: grid; }

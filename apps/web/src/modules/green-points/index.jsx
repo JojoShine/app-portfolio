@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { useMall } from './hooks/useMall';
 import { MallContext } from './components/MallContext';
@@ -12,7 +12,7 @@ import './green-points.css';
 export default function GreenPointsApp() {
   const mall = useMall();
   const location = useLocation();
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
     document.title = '青禾 · 积分商城';
   }, [location.pathname]);

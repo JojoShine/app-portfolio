@@ -37,10 +37,10 @@ export const SchoolPolicyPopup = ({ school, year, onClose, onConfirm }) => {
           {!policy.policyContent?.sections?.length && <p>该学校暂无补充政策内容。</p>}
         </article>}
       </div>
-      <footer>
+      {onConfirm && <footer>
         <label className="school-policy-sheet__consent"><input type="checkbox" checked={checked} disabled={!policy} onChange={(event) => setChecked(event.target.checked)} /><span>我已阅读并理解上述招生政策</span></label>
         <button type="button" disabled={!policy || !checked} onClick={() => { if (policy && checked) onConfirm(policy); }}>同意并继续</button>
-      </footer>
+      </footer>}
     </section>
   </Popup>;
 };
@@ -49,5 +49,5 @@ SchoolPolicyPopup.propTypes = {
   school: PropTypes.shape({ id: PropTypes.string.isRequired, name: PropTypes.string.isRequired }).isRequired,
   year: PropTypes.number,
   onClose: PropTypes.func.isRequired,
-  onConfirm: PropTypes.func.isRequired,
+  onConfirm: PropTypes.func,
 };

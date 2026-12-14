@@ -1,139 +1,168 @@
-.district-policy-card {
-  border: 1px solid var(--enroll-line);
-  border-radius: var(--enroll-radius-14);
-  box-shadow: 0 6px 20px rgba(26, 44, 82, .05);
+.district-lookup-page {
+  container-type: inline-size;
+  padding-bottom: env(safe-area-inset-bottom);
+  --enroll-muted: #506d70;
+  --enroll-line: #dfe7e1;
+  color: #09353c;
+  background: #faf9f5;
+  -webkit-font-smoothing: antialiased;
 }
-.district-search-box .adm-input { min-height: 48px; padding: 0 var(--mobile-space-12); background: #f8faff; border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-10); }
-.district-policy-card h2 { margin: var(--mobile-space-12) 0 var(--mobile-space-8); font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); }
-.district-policy-card p { color: var(--enroll-muted); line-height: 22px; }
-.district-search-box { display: flex; align-items: center; gap: var(--mobile-space-8); padding: var(--mobile-space-12); background: var(--enroll-surface); border: 1px solid var(--enroll-line); border-radius: 13px; }
-.district-search-box > svg { color: var(--enroll-primary); font-size: 22px; }
-.district-search-box .adm-input { flex: 1; }
-.district-result-list .adm-card { margin: 0; border: 1px solid var(--enroll-line); border-radius: var(--enroll-radius-12); }
-.district-result-list .adm-card + .adm-card { margin-top: var(--mobile-space-12); }
-.district-result-list .adm-card-body { padding: var(--mobile-space-16); }
-.district-result-list h3 { display: flex; margin: 0 0 var(--mobile-space-12); align-items: center; gap: var(--mobile-space-8); }
-.district-result-list h3 svg { color: var(--enroll-primary); }
-.district-result-list p { display: grid; grid-template-columns: 74px 1fr; gap: var(--mobile-space-8); margin: var(--mobile-space-12) 0 0; color: var(--enroll-muted); line-height: 22px; }
-.district-result-list { margin-bottom: var(--mobile-space-16); }
-.district-query-tabs { margin-bottom: var(--mobile-space-16); }
-.district-query-tabs .adm-tabs-header {
-  margin-bottom: var(--mobile-space-16);
-  background: var(--enroll-surface);
-  border: 1px solid #e0e7f0;
-  border-radius: var(--enroll-radius-10);
-}
-.district-query-tabs .adm-tabs-tab {
-  min-height: 46px;
-  padding: var(--mobile-space-12) 0;
-  color: #66758c;
-  font-size: var(--mobile-font-body);
-  line-height: var(--mobile-leading-body);
-}
-.district-query-tabs .adm-tabs-tab-active { color: var(--enroll-primary); font-weight: var(--mobile-weight-semibold); }
-.district-query-tabs .adm-tabs-tab-line { height: 3px; background: var(--enroll-primary); border-radius: 3px; }
-.district-query-tabs .adm-tabs-content { padding: 0; }
-.district-region-map {
-  position: relative;
-  height: 264px;
-  margin-bottom: var(--mobile-space-12);
-  overflow: hidden;
-  background: #edf3f7;
-  border: 1px solid #d6e0e9;
-  border-radius: 11px;
-}
-.district-region-map__water {
-  position: absolute;
-  top: -35px;
-  bottom: 35px;
-  left: -42px;
-  width: 78px;
-  background: #b8dcf2;
-  border-right: 7px solid rgba(255,255,255,.75);
-  border-radius: 45%;
-  transform: rotate(7deg);
-}
-.district-region-map__areas { position: absolute; inset: 12px 12px 44px 22px; }
-.district-region {
-  position: absolute;
+.district-lookup-page :is(h1, h2, h3, p, dl, dd) { margin: 0; }
+.district-nav {
   display: grid;
-  padding: var(--mobile-space-8);
-  color: #28516e;
-  font-size: var(--mobile-font-secondary);
-  line-height: var(--mobile-leading-secondary);
-  font-weight: var(--mobile-weight-semibold);
-  border: 3px solid var(--enroll-surface);
-  place-items: center;
-  transition: filter .15s ease, transform .15s ease;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--mobile-page-gutter);
 }
-.district-region span { padding: var(--mobile-space-4) var(--mobile-space-8); background: rgba(255,255,255,.72); border-radius: 999px; }
-.district-region--1 { top: 2%; left: 2%; width: 50%; height: 49%; background: #a9d7c0; clip-path: polygon(5% 10%, 88% 0, 100% 78%, 73% 100%, 0 88%); }
-.district-region--2 { top: 0; right: 0; width: 49%; height: 52%; background: #b8d2f0; clip-path: polygon(4% 8%, 92% 0, 100% 78%, 66% 100%, 0 82%); }
-.district-region--3 { bottom: 0; left: 0; width: 51%; height: 51%; background: #f0d5a9; clip-path: polygon(0 9%, 70% 0, 100% 25%, 88% 100%, 8% 91%); }
-.district-region--4 { right: 0; bottom: 0; width: 51%; height: 51%; background: #c8c0e8; clip-path: polygon(4% 22%, 68% 0, 100% 9%, 94% 90%, 15% 100%); }
-.district-region.is-selected {
-  z-index: 2;
-  color: var(--enroll-surface);
-  background: var(--enroll-primary);
-  filter: drop-shadow(0 5px 8px rgba(23,103,232,.28));
-  transform: scale(1.025);
+.district-nav a {
+  display: flex;
+  justify-self: start;
+  align-items: center;
+  gap: var(--mobile-space-4);
+  min-height: var(--mobile-touch-target);
+  color: inherit;
+  text-decoration: none;
 }
-.district-region.is-selected span { background: rgba(12,67,157,.54); }
-.district-region-map__legend {
+.district-nav strong, .district-results h2 { font-size: var(--mobile-font-section); font-weight: var(--mobile-weight-semibold); }
+.district-hero {
+  --district-u: min(calc(100cqw / 914), .55px);
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: calc(258 * var(--district-u));
+  gap: 6px;
+  padding: 8px var(--mobile-page-gutter) 18px;
+}
+.district-hero::after {
   position: absolute;
+  content: '';
   right: 0;
   bottom: 0;
-  left: 0;
+  width: calc(485 * var(--district-u));
+  height: calc(282 * var(--district-u));
+  background: url('../../assets/district-approved.png') right calc(-92 * var(--district-u)) no-repeat;
+  background-size: calc(914 * var(--district-u)) calc(1721 * var(--district-u));
+  mask-image: linear-gradient(to right, transparent, #000 9%), linear-gradient(transparent, #000 10% 94%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.district-hero p { color: #a44916; }
+.district-hero h1 {
+  color: #082f34;
+  font: 700 var(--mobile-font-number)/1.17 "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  letter-spacing: .02em;
+}
+.district-lookup-page .enrollment-content { padding-block: var(--mobile-space-8) var(--mobile-space-20); }
+.district-search {
   display: flex;
-  height: 43px;
-  padding: 0 var(--mobile-space-12);
   align-items: center;
-  gap: var(--mobile-space-8);
-  color: #53647b;
+  gap: 10px;
+  padding: 2px 2px 2px 11px;
+  background: var(--enroll-surface);
+  border: 1px solid #74928e;
+  border-radius: 11px;
+}
+.district-search:focus-within { border-color: var(--enroll-primary); box-shadow: 0 0 0 2px #14555820; }
+.district-search svg { font-size: var(--mobile-font-section); flex: none; }
+.district-search input { flex: 1; min-width: 0; font: inherit; background: transparent; border: 0; outline: none; }
+.district-search input::placeholder { color: #617679; }
+.district-search button {
+  min-height: 40px;
+  padding-inline: 19px;
+  color: white;
+  background: #095953;
+  border-radius: 9px;
+  font-weight: var(--mobile-weight-semibold);
+}
+.district-map {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 716 / 444;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: var(--enroll-radius-12);
+  box-shadow: 0 0 0 1px #0a52451a;
+  background: #eff1ef;
+}
+.district-map-live, .district-map-static { position: absolute; inset: 0; z-index: 0; }
+/* Keep the bottom 44 of 444 pixels with the original attribution fixed during zoom. */
+.district-map-static { bottom: calc(100% * 44 / 444); overflow: auto; scrollbar-width: none; user-select: none; }
+.district-map-static svg { display: block; max-width: none; overflow: hidden; pointer-events: none; }
+.district-map-credit { position: absolute; bottom: 0; width: 100%; overflow: hidden; pointer-events: none; }
+.district-legend, .district-zoom {
+  position: absolute;
+  background: white;
+  border-radius: 7px;
+  box-shadow: 0 2px 6px #14393929;
+}
+.district-legend {
+  left: 9px;
+  top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
   font-size: var(--mobile-font-secondary);
   line-height: var(--mobile-leading-secondary);
-  background: rgba(255,255,255,.94);
-  border-top: 1px solid #dde5ed;
+  pointer-events: none;
 }
-.district-region-map__legend i { width: 11px; height: 11px; background: #a9d7c0; border-radius: 3px; }
-.district-region-map__legend span { margin-left: auto; color: #8995a6; }
-.district-region-summary {
-  margin-bottom: var(--mobile-space-12);
-  padding: var(--mobile-space-12) var(--mobile-space-12);
-  background: #eef5ff;
-  border: 1px solid #cddff8;
-  border-radius: 9px;
+.district-legend::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: #0fad8a45;
+  border: 1px solid #087968;
+  border-radius: 3px;
 }
-.district-region-summary strong { color: #2059a8; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.district-region-summary p { margin: var(--mobile-space-4) 0 0; color: #596b83; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.district-query-tabs .district-search-box {
-  position: relative;
-  margin-bottom: var(--mobile-space-12);
-  padding: 0;
-  background: transparent;
-  border: 0;
+.district-zoom { right: 9px; bottom: 12%; }
+.district-zoom button { display: block; width: 40px; height: 40px; font-size: var(--mobile-font-page); }
+.district-zoom button + button { border-top: 1px solid var(--enroll-line); }
+.district-zoom button:disabled { opacity: .45; }
+.district-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block: 12px 20px;
+  font-size: var(--mobile-font-secondary);
 }
-.district-query-tabs .district-search-box > svg { position: absolute; left: 14px; z-index: 2; }
-.district-query-tabs .district-search-box .adm-input {
-  min-height: 50px;
-  padding-left: var(--mobile-space-40);
+.district-tabs span { margin-right: 4px; color: var(--enroll-muted); }
+.district-tabs button {
+  padding: 6px 14px;
+  min-height: 40px;
   background: var(--enroll-surface);
-  border-color: #cfd9e5;
+  border: 1px solid #d1dfda;
+  border-radius: var(--enroll-radius-8);
+  font-weight: var(--mobile-weight-semibold);
 }
-.district-query-tabs + .compact-notice { margin-top: var(--mobile-space-16); }
-
-.district-policy-card {
-  border-radius: var(--enroll-radius-12);
-  box-shadow: 0 4px 15px rgba(31, 65, 110, .05);
+.district-tabs button[aria-pressed="true"] { color: #fff; background: var(--enroll-primary); border-color: transparent; }
+.district-results h2, .district-schools button { display: flex; align-items: center; justify-content: space-between; }
+.district-results h2 { margin: 0 2px 12px; line-height: var(--mobile-leading-section); }
+.district-results h2 span, .district-results p, .district-schools dl {
+  font-size: var(--mobile-font-secondary);
+  font-weight: normal;
+  color: var(--enroll-muted);
+  line-height: var(--mobile-leading-secondary);
 }
-.service-tabs.district-query-tabs .adm-tabs-header { margin-bottom: var(--mobile-space-16); }
-.district-lookup-page.edit-page--paper .district-region-map { background: #f1f4ed; border-color: #dce5df; }
-.district-lookup-page.edit-page--paper .district-region-map__water { background: #c6dedb; }
-.district-lookup-page.edit-page--paper .district-region--2 { background: #c9dbd4; }
-.district-lookup-page.edit-page--paper .district-region--3 { background: #e6dcc4; }
-.district-lookup-page.edit-page--paper .district-region--4 { background: #d5dbbe; }
-.district-lookup-page.edit-page--paper .district-region.is-selected { color: #fff; background: #145558; filter: none; }
-.district-lookup-page.edit-page--paper .district-region.is-selected span { background: #145558; }
-.district-lookup-page.edit-page--paper .district-region-summary { background: #eef3e9; border-color: #d6e2d5; }
-.district-lookup-page.edit-page--paper .district-region-summary strong { color: #145558; }
-.district-lookup-page.edit-page--paper .district-result-list p { grid-template-columns: max-content minmax(0, 1fr); gap: var(--mobile-space-12); overflow-wrap: anywhere; }
+.district-results .district-match { margin-bottom: 12px; overflow-wrap: anywhere; }
+.district-schools { padding-inline: 10px; border-radius: var(--enroll-radius-12); background: var(--enroll-surface); }
+.district-schools article + article { border-top: 1px solid var(--enroll-line); }
+.district-schools h3 { font: var(--mobile-weight-semibold) var(--mobile-font-title)/var(--mobile-leading-title) var(--enroll-font-sans); }
+.district-schools button { width: 100%; padding: 10px 6px; gap: 8px; overflow-wrap: anywhere; text-align: left; }
+.district-schools button svg { flex: none; font-size: var(--mobile-font-body); }
+.district-schools button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.district-schools dl { padding: 2px 10px; margin-bottom: 10px; background: #edf3e9; border-radius: var(--enroll-radius-10); }
+.district-schools dl div { display: grid; grid-template-columns: max-content 1fr; gap: 12px; padding-block: 6px; }
+.district-schools dl div + div { border-top: 1px solid #d5e3da; }
+.district-schools dd { color: var(--enroll-deep); overflow-wrap: anywhere; }
+.district-results .district-notice { display: flex; gap: 6px; margin-top: 16px; text-wrap: pretty; }
+.district-notice svg { flex: none; font-size: var(--mobile-font-title); }
+.district-lookup-page .district-message { margin-block: 20px; text-align: center; color: var(--enroll-muted); }
+.district-message button { display: block; margin: 8px auto; color: var(--enroll-primary); }
+@container (max-width: 379px) {
+  .district-hero h1 { font-size: var(--mobile-font-display); }
+  .district-search { gap: 6px; }
+  .district-search button, .district-tabs button { padding-inline: 10px; }
+  .district-schools h3 { font-size: var(--mobile-font-body); }
+}

@@ -56,8 +56,6 @@
 .lib-services .lib-loan > div { grid-column: 2; grid-row: 1; }
 .lib-services .lib-loan > button { grid-column: 3; grid-row: 1; width: max-content; min-width: 76px; margin: 0; align-self: center; justify-self: end; }
 .lib-services .lib-loan-excerpt { grid-column: 1 / -1; grid-row: 2; margin-top: 12px !important; padding: 8px 0 0; line-height: 1.6; border-top: 1px solid rgba(184,173,155,.3); }
-.lib-services .lib-service-links { grid-template-columns: minmax(0,1fr) clamp(68px,21vw,88px); }
-.lib-services .lib-service-links > aside { margin-left: 0; padding-left: clamp(10px,4vw,18px); }
 
 .lib-event-list > button, .lib-event-list > button.is-featured, .lib-event-list > button:not(.is-featured) { height: auto; }
 .lib-event-list > button.is-featured { min-height: 0; padding: 8px 0 5px; align-items: start; }
@@ -82,5 +80,5 @@
   .lib-services .lib-loan p, .lib-services .lib-loan code, .lib-services .lib-loan small { font-size: 11px; }
   .lib-event-list { padding-right: 12px; padding-left: 12px; }
   .lib-event-list > button:not(.is-featured) { grid-template-columns: minmax(78px,27%) 50px minmax(0,1fr); gap: 8px; }
-  .lib-event-list .is-featured .lib-event-copy { padding-right: 58px; }
+  .lib-event-list > button.is-featured { grid-template-columns: 62px minmax(0,1fr); gap: 8px; }
 }

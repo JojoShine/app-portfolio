@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { NavBar } from 'antd-mobile';
 import { ContentOutline, LeftOutline, RightOutline } from 'antd-mobile-icons';
 import enrollmentSchoolHero from '../assets/enrollment-school-hero.png';
@@ -81,9 +81,10 @@ GovHero.propTypes = {
 };
 
 export const ServiceHero = ({ title, subtitle }) => {
+  const fromSchedule = useLocation().state?.fromSchedule;
   const navigate = useNavigate();
   return <>
-    <header className="student-edit-nav"><button type="button" onClick={() => navigate('/enrollment')}><LeftOutline />返回</button><strong>招生服务</strong><span /></header>
+    <header className="student-edit-nav"><button type="button" onClick={() => navigate(fromSchedule ? -1 : '/enrollment')}><LeftOutline />返回</button><strong>招生服务</strong><span /></header>
     <section className="student-edit-heading service-paper-heading"><h1>{title}</h1><p>{subtitle}</p></section>
   </>;
 };

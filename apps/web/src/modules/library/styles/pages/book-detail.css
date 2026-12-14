@@ -1,19 +1,14 @@
 /* Approved book detail. Keep all rules scoped to this page. */
 .lib-page.lib-detail { isolation: isolate; display: flex; flex-direction: column; padding: env(safe-area-inset-top) var(--mobile-page-gutter) calc(4 * var(--mobile-leading-title) + var(--mobile-space-16) + env(safe-area-inset-bottom)); background: var(--lib-paper); font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
-.lib-page.lib-detail::before { position: absolute; z-index: -1; inset: 0; background: url('../../assets/library-paper.png') center top / 760px auto repeat; opacity: .16; content: ''; pointer-events: none; }
 .lib-detail :where(h1,h2,h3,p,blockquote,span,b) { overflow-wrap: anywhere; }
 .lib-detail :where(button):focus-visible { outline: 2px solid var(--lib-red); outline-offset: 3px; }
 .lib-detail > * { flex-shrink: 0; }
-.lib-detail-header { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: var(--mobile-space-16); }
-.lib-detail .lib-detail-header button { display: flex; min-height: var(--mobile-touch-target); padding: var(--mobile-space-8) 0; align-items: center; justify-content: center; gap: var(--mobile-space-8); color: var(--lib-ink); font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
-.lib-detail-header .lib-detail-back > svg { width: 20px; height: 24px; }
-.lib-detail-header .lib-detail-heart { min-width: var(--mobile-touch-target); }
-.lib-detail-header .lib-detail-heart > svg { width: 28px; height: 28px; }
-.lib-detail-header .lib-detail-heart[aria-pressed="true"] { color: var(--lib-red); }
 .lib-detail .lib-book-hero { display: block; position: relative; isolation: isolate; container-type: inline-size; margin: var(--mobile-space-8) calc(-1 * var(--mobile-page-gutter)) 0; padding: var(--mobile-space-16) var(--mobile-space-24) 0; }
 .lib-book-composition { display: grid; grid-template-columns: minmax(0,42%) minmax(0,1fr); column-gap: var(--mobile-space-24); }
+.lib-detail .lib-page-header .lib-detail-heart { display: grid; width: 44px; margin-right: -10px; place-items: center; color: var(--lib-ink); }
+.lib-detail .lib-page-header .lib-detail-heart[aria-pressed="true"] { color: var(--lib-red); }
 .lib-detail-cover { grid-column: 1; grid-row: 1 / 3; min-width: 0; align-self: start; }
-.lib-detail .lib-detail-scene { z-index: -1; grid-column: 1 / -1; grid-row: 2; width: calc(100% + 2 * var(--mobile-space-24)); margin: 0 calc(-1 * var(--mobile-space-24)); aspect-ratio: 43/18; background: url('../../assets/book-detail-reading-approved.webp') center bottom / cover no-repeat; mask-image: linear-gradient(166deg, transparent 34%, #00000047 40%, #000 48%), linear-gradient(to bottom, #000 88%, transparent); mask-composite: intersect; filter: saturate(.8); pointer-events: none; }
+.lib-detail .lib-detail-scene { z-index: -1; grid-column: 1 / -1; grid-row: 2; width: calc(100% + 2 * var(--mobile-space-24)); margin: 0 calc(-1 * var(--mobile-space-24)); aspect-ratio: 5/1; background: var(--lib-landscape) center 79% / cover; mix-blend-mode: multiply; mask-image: linear-gradient(transparent, #000 44% 75%, transparent); pointer-events: none; }
 .lib-detail .lib-detail-cover img { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 2px; box-shadow: -3px 2px 0 #c9c0ac, 4px 8px 14px #4335242e; }
 .lib-detail-book-info { position: relative; grid-column: 2; grid-row: 1; min-width: 0; padding-top: var(--mobile-space-8); }
 .lib-detail .lib-book-hero h1 { margin: 0; color: var(--lib-ink); font-family: var(--lib-font-serif); font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); font-weight: 600; }
@@ -48,7 +43,7 @@
 .lib-detail-actions button.primary { color: #fffdf8; background: var(--lib-red); }
 .lib-detail-actions button:disabled { opacity: .55; }
 
-@container (max-width: 18rem) {
+@container (max-width: 15rem) {
   .lib-book-composition { display: flex; flex-direction: column; gap: var(--mobile-space-24); }
-  .lib-detail-cover { width: 42%; }
+  .lib-detail-cover { width: 42%; align-self: center; }
 }

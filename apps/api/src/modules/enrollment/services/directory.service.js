@@ -19,8 +19,14 @@ exports.districts = async ({ keyword, regionId }) => {
   const where = { seasonId: season.id, active: true };
   if (regionId) where.districts = { some: { districtId: regionId } };
   if (keyword) where.OR = [{ scopeSummary: { contains: keyword, mode: 'insensitive' } }, { address: { contains: keyword, mode: 'insensitive' } }];
-  const schools = regionId || keyword ? await db.enrollmentSchool.findMany({ where, orderBy: { sort: 'asc' } }) : [];
-  return { keyword, regions, schools: schools.map(serializeSchool), notice: '查询结果仅供参考，请以当年招生政策和学校审核为准。' };
+  const schools = regionId || keyword ? await db.enrollmentSchool.findMany({
+    where, orderBy: { sort: 'asc' },
+    include: { districts: { where: { districtId: { in: regions.map(({ id }) => id) } }, select: { districtId: true } } },
+  }) : [];
+  const results = schools.map((school) => ({
+    ...serializeSchool(school), districtIds: school.districts.map(({ districtId }) => districtId),
+  }));
+  return { keyword, regions, schools: results, notice: '结果仅供参考，以当年招生政策和学校审核为准。' };
 };
 exports.propertyDegree = async ({ type, keyword }) => {
   const record = await db.enrollmentPropertyDegree.findFirst({ where: { active: true, ...(type === 'address' ? { address: keyword } : { certificateHash: digest(keyword) }) } });

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { appConfig } from '../../app/config/env';
+import { merchantDemoEnabled } from './services/merchant.service';
 import HomePage from './pages/HomePage';
 import ActivityPage from './pages/ActivityPage';
 import WalletPage from './pages/WalletPage';
@@ -30,7 +30,7 @@ export default function CouponApp() {
     <Route path="select/:storeId" element={<SelectCouponPage />} />
     <Route path="pending/:id" element={<PendingPage />} />
     <Route path="result/:id" element={<VerificationResultPage />} />
-    {appConfig.useMockApi && <>
+    {merchantDemoEnabled && <>
       <Route path="merchant" element={<MerchantPage />} />
       <Route path="merchant/manual" element={<ManualCodePage />} />
       <Route path="merchant/scan" element={<ScanPage />} />

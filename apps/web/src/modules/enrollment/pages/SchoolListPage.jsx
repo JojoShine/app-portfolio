@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Popup } from 'antd-mobile';
 import { CheckCircleFill, InformationCircleFill, LeftOutline, RightOutline, SearchOutline } from 'antd-mobile-icons';
 import { SchoolPolicyPopup } from '../components/SchoolPolicyPopup';
@@ -10,6 +10,7 @@ import enrollmentService from '../services';
 export const SchoolListPage = () => {
   const navigate = useNavigate();
   const { stageId } = useParams();
+  const fromSchedule = useLocation().state?.fromSchedule;
   const flow = useEnrollmentStore((state) => state.flow);
   const selectStage = useEnrollmentStore((state) => state.selectStage);
   const selectCategory = useEnrollmentStore((state) => state.selectCategory);
@@ -47,7 +48,7 @@ export const SchoolListPage = () => {
   const schoolSource = loading ? [] : result.schools;
   const schools = schoolSource.filter((school) => school.name.includes(query.trim()));
   const selectedSchool = stage.id === flow.stageId
-    ? schoolSource.find((school) => school.id === flow.schoolId)
+    ? schools.find((school) => school.id === flow.schoolId)
     : null;
 
   const changeStage = (nextStage) => {
@@ -73,13 +74,13 @@ export const SchoolListPage = () => {
   return (
     <div className="enrollment-page school-selection">
       <header className="school-selection__nav">
-        <Link to="/enrollment"><LeftOutline />返回</Link>
+        <button type="button" onClick={() => navigate(fromSchedule ? -1 : '/enrollment')}><LeftOutline />返回</button>
         <strong>选择学校</strong>
       </header>
 
       <section className="school-selection__hero">
         <p className="school-selection__eyebrow">{year} · 入学报名</p>
-        <h1>为孩子选择报名学校</h1>
+        <h1>为孩子选择学校</h1>
         <div className="school-selection__stage">
           <button type="button" aria-label={`当前学段：${stage.shortName}，点击切换`} aria-haspopup="dialog" aria-expanded={stagePickerOpen} onClick={() => setStagePickerOpen(true)}>
             <span>当前学段：</span><strong>{stage.shortName}</strong><RightOutline />
@@ -95,16 +96,12 @@ export const SchoolListPage = () => {
             </button>
           ))}
         </div>
-        <div className="school-selection__description">
-          <p>{category.id === 'private' ? '民办学校' : `${category.name}公办学校`}</p>
-          <small>请根据实际情况选择学校，报名条件以招生政策为准。</small>
-        </div>
         <label className="school-selection__search">
           <SearchOutline aria-hidden="true" />
           <input type="search" aria-label="搜索学校名称" placeholder="搜索学校名称" value={query} onChange={(event) => setQuery(event.target.value)} />
         </label>
         <div className="school-selection__list-title">
-          <h2>选择学校</h2>
+          <h2>{category.id === 'private' ? '民办学校' : `${category.name}公办学校`}</h2>
           {!loading && !result.error && <span aria-live="polite">共 {schools.length} 所</span>}
         </div>
         <div className="school-selection__list" aria-busy={loading}>
@@ -133,13 +130,13 @@ export const SchoolListPage = () => {
         </div>
         <aside className="school-selection__notice">
           <InformationCircleFill aria-hidden="true" />
-          <div><h2>报名前请确认</h2><p>请根据户籍、居住地及招生范围选择学校。<br />具体报名条件以学校招生政策为准。</p></div>
+          <div><h2>报名前请确认</h2><p>请核对户籍、居住地和招生范围，报名条件以学校招生政策为准。</p></div>
         </aside>
       </main>
 
       <footer className="school-selection__footer">
         <p aria-live="polite">{selectedSchool ? <>已选： <strong>{selectedSchool.name}</strong></> : '请先选择报名学校'}</p>
-        <button type="button" disabled={!selectedSchool || loading} onClick={() => viewPolicy(selectedSchool)}>下一步 · 阅读招生政策 <RightOutline /></button>
+        <button type="button" disabled={!selectedSchool || loading} onClick={() => viewPolicy(selectedSchool)}>阅读招生政策 <RightOutline /></button>
       </footer>
 
       {policySchool && <SchoolPolicyPopup school={policySchool} year={year} onClose={() => setPolicySchool(null)} onConfirm={(policy) => {

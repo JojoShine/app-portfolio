@@ -39,8 +39,8 @@ test('分馆详情底部按设计稿展示真实近期活动', () => {
   assert.match(css, /\.lib-branch-recent-card strong\s*\{[^}]*font-size:\s*16px[^}]*font-weight:\s*600/s);
 });
 
-test('白色信息区使用低对比纸张纹理', () => {
-  assert.match(css, /\.lib-branch-card\s*\{[^}]*rgba\(255,253,248,\.64\)[^}]*url\('\.\.\/\.\.\/assets\/library-paper\.png'\)[^}]*\/ 360px auto/s);
-  assert.match(css, /\.lib-floor-services button\s*\{[^}]*rgba\(255,253,248,\.68\)[^}]*url\('\.\.\/\.\.\/assets\/library-paper\.png'\)[^}]*\/ 340px auto/s);
-  assert.match(css, /\.lib-branch-recent-card\s*\{[^}]*rgba\(255,253,248,\.68\)[^}]*url\('\.\.\/\.\.\/assets\/library-paper\.png'\)[^}]*\/ 340px auto/s);
+test('分馆信息区、楼层和活动卡片使用统一纸面色', () => {
+  assert.match(css, /\.lib-branch-card\s*\{[^}]*background: var\(--lib-sheet\)/s);
+  assert.match(css, /\.lib-floor-services button\s*\{[^}]*background: var\(--lib-sheet\)/s);
+  assert.match(css, /\.lib-branch-recent-card\s*\{[^}]*background: var\(--lib-sheet\)/s);
 });

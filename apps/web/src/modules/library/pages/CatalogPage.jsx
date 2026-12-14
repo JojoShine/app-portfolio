@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Popup, Radio } from 'antd-mobile';
 import { CloseCircleFill, DownOutline, RightOutline, SearchOutline } from 'antd-mobile-icons';
-import { ArrowRight, Books } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLibraryBooks, useLibraryBranches } from '../hooks/useCatalogData';
 import { updateCatalogParams } from '../utils/catalogFilters';
 import AssetImage from '../components/AssetImage';
-import { BottomNav, LibraryBrand, PageState } from '../components/LibraryLayout';
+import { LibraryBrand, PageState } from '../components/LibraryLayout';
 
 const availabilityOptions = [
   { value: '', label: '全部状态' },
@@ -29,13 +29,13 @@ export default function CatalogPage() {
   const availability = params.get('availability') || '';
   const sort = params.get('sort') || 'relevance';
   const branchesQuery = useLibraryBranches();
-  const query = useLibraryBooks({
+  const query = useLibraryBooks(params.size ? {
     q: params.get('q') || undefined,
     category: category || undefined,
     branchId: branchId || undefined,
     availability: availability || undefined,
     sort,
-  }, [params.toString()]);
+  } : null, [params.toString()]);
 
   const branchOptions = useMemo(() => [
     { value: '', label: '全部分馆' },
@@ -65,9 +65,9 @@ export default function CatalogPage() {
   useEffect(() => setTerm(params.get('q') || ''), [params]);
 
   return <main className="lib-page lib-catalog">
-    <header className="lib-catalog-head">
+    <header className="lib-catalog-head lib-river">
       <LibraryBrand />
-      <div className="lib-catalog-title"><h1>馆藏</h1><p>在书中，遇见更大的江海</p><Books aria-hidden="true" className="lib-catalog-books" weight="thin" /></div>
+      <div className="lib-catalog-title"><h1>馆藏</h1><p>在书中，遇见更大的江海</p></div>
     </header>
     <form className="lib-search-form" data-has-query={Boolean(term)} onSubmit={submit}>
       <SearchOutline />
@@ -86,8 +86,8 @@ export default function CatalogPage() {
       <button className="lib-filter-button" type="button" data-filtered={Boolean(availability)} aria-haspopup="dialog" aria-expanded={activeFilter === 'availability'} onClick={() => setActiveFilter('availability')}><span>{availabilityLabel}</span><DownOutline /></button>
       <button className="lib-filter-button" type="button" data-filtered={sort !== 'relevance'} aria-haspopup="dialog" aria-expanded={activeFilter === 'sort'} onClick={() => setActiveFilter('sort')}><span>{sortLabel}</span><DownOutline /></button></div>
     </div>
-    <PageState {...query} onRetry={query.reload} />
-    {query.data && <section className="lib-book-list">
+    <PageState loading={query.loading && !query.data} error={query.error} onRetry={query.reload} />
+    {query.data && <section className="lib-book-list" aria-busy={query.loading}>
       <div className="lib-result-count"><p>共 <b>{query.data.total}</b> 条馆藏</p></div>
       {query.data.items.map((book) => <button key={book.id} className="lib-book-row" onClick={() => navigate(`/library/books/${book.id}`)}>
         <div className="lib-book-cover"><AssetImage remote={book.coverUrl} fallback="humanWorld" alt={`${book.title}封面`} /></div>
@@ -103,6 +103,5 @@ export default function CatalogPage() {
         </Radio.Group>
       </section>}
     </Popup>
-    <BottomNav />
   </main>;
 }
