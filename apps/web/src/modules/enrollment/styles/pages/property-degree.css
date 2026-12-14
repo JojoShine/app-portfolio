@@ -25,7 +25,7 @@
   color: inherit;
   text-decoration: none;
 }
-.property-degree-nav strong, .property-degree-result h2 {
+.property-degree-result h2 {
   font-size: var(--mobile-font-section);
   line-height: var(--mobile-leading-section);
   font-weight: var(--mobile-weight-semibold);
@@ -165,5 +165,5 @@
 @container (max-width: 383px) {
   .property-degree-hero h1 { font-size: var(--mobile-font-display); }
   .property-degree-hero { padding-bottom: var(--mobile-space-20); }
-  .property-degree-form .property-degree-tabs .adm-tabs-tab, .property-degree-nav strong { font-size: var(--mobile-font-body); }
+  .property-degree-form .property-degree-tabs .adm-tabs-tab { font-size: var(--mobile-font-body); }
 }

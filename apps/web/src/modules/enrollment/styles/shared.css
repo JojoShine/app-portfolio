@@ -1,3 +1,11 @@
+.enrollment-home__nav > span,
+:is(.schedule-nav, .policy-nav, .faq-nav, .district-nav, .property-degree-nav, .guide-nav) > strong {
+  font-size: var(--mobile-font-title);
+  line-height: var(--mobile-leading-title);
+  font-weight: var(--mobile-weight-semibold);
+  letter-spacing: .035em;
+}
+
 .enrollment-page {
   min-height: 100vh;
   padding-bottom: max(var(--mobile-space-24), env(safe-area-inset-bottom));

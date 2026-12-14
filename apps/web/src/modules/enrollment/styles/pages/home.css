@@ -27,7 +27,6 @@ html:has(.enrollment-home) { scrollbar-width: none; }
   height: calc(76 * var(--home-u) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) var(--mobile-space-20) 0;
 }
-.enrollment-home__nav > span { font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); font-weight: var(--mobile-weight-semibold); letter-spacing: .035em; }
 .enrollment-home__return, .enrollment-home__help { position: relative; display: inline-flex; align-items: center; min-height: var(--mobile-touch-target); color: var(--enroll-text); text-decoration: none; }
 .enrollment-home__return::after, .enrollment-home__help::after { position: absolute; inset: -4px 0; content: ''; }
 .enrollment-home__return { gap: var(--mobile-space-4); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); justify-self: start; }

@@ -26,7 +26,6 @@
   padding-inline: var(--mobile-page-gutter);
 }
 .policy-nav button { justify-self: start; gap: var(--mobile-space-4); }
-.policy-nav strong { font-size: var(--mobile-font-section); font-weight: var(--mobile-weight-semibold); }
 .policy-hero {
   position: relative;
   display: grid;

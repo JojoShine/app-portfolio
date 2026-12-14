@@ -29,7 +29,6 @@
   padding-inline: var(--mobile-page-gutter);
 }
 .schedule-nav a { justify-self: start; gap: var(--mobile-space-4); }
-.schedule-nav strong { font-size: var(--mobile-font-section); font-weight: var(--mobile-weight-semibold); }
 .schedule-hero {
   position: relative;
   display: grid;
@@ -84,7 +83,14 @@
 }
 .schedule-group { margin-top: var(--mobile-space-16); }
 .schedule-group + .schedule-group { margin-top: var(--mobile-section-gap); }
-.schedule-card { border-radius: var(--enroll-radius-12); padding: var(--mobile-card-padding); background: #edf3ea; }
+.schedule-card {
+  border-radius: var(--enroll-radius-12);
+  padding: var(--mobile-card-padding);
+  background:
+    linear-gradient(140deg, #f8f6e9, rgb(233 244 236 / 92%) 48%, rgb(220 238 230 / 56%)),
+    url('../../assets/school-notice-foliage.png') right -14px bottom -12px / 52% auto no-repeat,
+    #edf3ea;
+}
 .schedule-card header, .schedule-schools-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-8); }
 .schedule-page h2 { font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); font-weight: var(--mobile-weight-bold); }
 .schedule-card header { border-bottom: 1px solid #adcbc0; padding-bottom: var(--mobile-space-12); }
