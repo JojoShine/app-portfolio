@@ -38,6 +38,36 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'city-coupon', path: '/city-coupon', overviewPath: '/showcase/city-coupon',
+    load: () => import('../../modules/city-coupon'),
+    profile: {
+      logo: 'Coupon', name: '消费券-通用场景', tagline: '城市好券，全城通用',
+      businessIntroduction: '每天分三场发放城市消费券，可在合作餐馆、商超、书店等门店使用。',
+      problemStatement: '按场次查看可领的券，出发前确认适用门店和满减条件，到店出示券码。',
+      features: ['分时领券与开抢提醒', '个人券包和用券记录', '适用商户查询与导航', '动态示意券码与模拟核销'],
+    },
+  },
+  {
+    id: 'home-service', path: '/home-service', overviewPath: '/showcase/home-service',
+    load: () => import('../../modules/home-service'),
+    profile: {
+      logo: 'Home', name: '橙邻到家', tagline: '好服务，送到家',
+      businessIntroduction: '挑选附近的保洁、收纳和维修服务人员，预约合适的上门时间。',
+      problemStatement: '提前了解服务范围、费用和可约时段，随时跟进服务进度与售后。',
+      features: ['附近服务人员与项目搜索', '分时预约与优惠券抵扣', '模拟收银、沟通及进度跟踪', '地址管理、服务评价和售后'],
+    },
+  },
+  {
+    id: 'mahjong', path: '/mahjong', overviewPath: '/showcase/mahjong',
+    load: () => import('../../modules/mahjong'),
+    profile: {
+      logo: 'Shopbag', name: '雀喜自助麻将', tagline: '好手气，开一局！',
+      businessIntroduction: '查看门店包间、空闲时段与价格，提前预约或到店即用。',
+      problemStatement: '让选房、核对费用、到店开门和包间续时都能在手机上完成。',
+      features: ['切换门店与房型', '分时预订与冲突检测', '模拟支付与自助开门', '订单查询、取消与续时'],
+    },
+  },
+  {
     id: 'policy-match', path: '/policy-match', overviewPath: '/showcase/policy-match',
     load: () => import('../../modules/policy-match'),
     profile: {
@@ -82,7 +112,7 @@ export const applicationModules = Object.freeze([
     load: () => import('../../modules/coupon'),
     profile: {
       logo: 'Coupon',
-      name: '消费券',
+      name: '消费券-专项场景',
       tagline: '连接活动运营、用户领券与商户核销',
       businessIntroduction: '为促消费活动提供从券包发放到门店核销的完整移动端服务，兼顾消费者使用体验与商户操作效率。',
       problemStatement: '解决活动信息分散、券状态难查询、适用商户不直观，以及人工核销效率低且记录难追溯的问题。',

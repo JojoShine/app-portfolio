@@ -32,9 +32,14 @@ const ScrollToTop = () => {
 const DemoNotice = () => {
   const enrollment = useMatch('/enrollment/*');
   const coupon = useMatch('/coupon/*');
+  const cityCoupon = useMatch('/city-coupon/*');
   const library = useMatch('/library/*');
   const greenPoints = useMatch('/green-points/*');
-  if (enrollment || coupon || library || greenPoints) return null;
+  const quiz = useMatch('/quiz/*');
+  const policyMatch = useMatch('/policy-match/*');
+  const mahjong = useMatch('/mahjong/*');
+  const homeService = useMatch('/home-service/*');
+  if (enrollment || coupon || cityCoupon || library || greenPoints || quiz || policyMatch || mahjong || homeService) return null;
   return <div className="public-demo-notice" role="note">公共演示 · 测试账号数据共享，请勿提交真实信息或敏感材料</div>;
 };
 

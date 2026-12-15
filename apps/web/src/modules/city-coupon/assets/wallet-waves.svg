@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 148" preserveAspectRatio="none">
+  <defs>
+    <path id="fold" d="M-4 108C47 167 87 117 157 159 M-4 112C46 164 87 122 157 159 M-4 116C45 161 87 127 157 159 M-4 120C44 158 87 132 157 159 M-4 124C43 155 87 137 157 159"/>
+  </defs>
+  <path fill="#f9ac5b" opacity=".12" d="M0 119Q46 161 105 148H0ZM360 108Q324 149 234 148H360Z"/>
+  <path fill="#ffcf7e" opacity=".22" d="M0 136Q54 125 117 148H0ZM360 130Q311 118 249 148H360Z"/>
+  <g fill="none" stroke="#df9141" stroke-width=".65" opacity=".35">
+    <use href="#fold"/>
+    <use href="#fold" transform="translate(360 -3) scale(-1 1)"/>
+  </g>
+</svg>

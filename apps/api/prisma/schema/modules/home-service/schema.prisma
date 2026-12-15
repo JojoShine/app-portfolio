@@ -1,0 +1,25 @@
+/// 橙邻到家预约订单
+model HomeServiceOrder {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.VarChar(255)
+  workerId Int
+  serviceId Int
+  startsAt DateTime @db.Timestamptz(3)
+  endsAt DateTime @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  status String @db.VarChar(20)
+  quantity Int
+  price Int
+  coupon Int?
+  discount Int @default(0)
+  extra Int @default(0)
+  payment String? @db.VarChar(20)
+  details Json
+  review Json?
+  claim Json?
+  startedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([userId, createdAt])
+  @@index([workerId, endsAt])
+  @@map("home_service_orders")
+}

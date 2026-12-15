@@ -4,15 +4,17 @@ import assert from 'node:assert/strict';
 import { catalogMockApiAdapter } from '../src/features/catalog/mocks/mockApi.js';
 
 const expectedNames = [
-  '政策智能匹配', '图书馆服务', '通用答题', '积分商城', '消费券', '招生报名',
+  '消费券-通用场景', '橙邻到家', '雀喜自助麻将', '政策智能匹配', '图书馆服务', '通用答题', '积分商城', '消费券-专项场景', '招生报名',
 ];
 
-test('应用目录只保留已完成的六个可体验应用', async () => {
+test('应用目录只保留已完成的可体验应用', async () => {
   const response = await catalogMockApiAdapter({ method: 'get', url: '/api/app/apps' });
   const applications = response.data.data;
 
   assert.deepEqual(applications.map(({ name }) => name), expectedNames);
-  assert.equal(applications.length, 6);
+  assert.equal(applications.length, expectedNames.length);
+  assert.deepEqual(applications.slice(0, 3).map(app => app.path), ['/city-coupon', '/home-service', '/mahjong']);
+  assert.equal(applications.find(app => app.name === '消费券-专项场景').path, '/coupon');
 });
 
 test('可体验应用置顶并按建设时间倒序排列', async () => {
@@ -20,8 +22,7 @@ test('可体验应用置顶并按建设时间倒序排列', async () => {
   const applications = response.data.data;
   const activeApplications = applications.filter(({ status }) => status === 'active');
 
-  assert.deepEqual(activeApplications.map(({ name }) => name), expectedNames.slice(0, 6));
-  assert.ok(applications.slice(0, 6).every(({ status }) => status === 'active'));
+  assert.deepEqual(activeApplications.map(({ name }) => name), expectedNames);
   assert.ok(applications.every(({ status }) => status === 'active'));
-  assert.deepEqual(applications.map(({ sort }) => sort), Array.from({ length: 6 }, (_, index) => index + 1));
+  assert.deepEqual(applications.map(({ sort }) => sort), expectedNames.map((_, index) => index + 1));
 });

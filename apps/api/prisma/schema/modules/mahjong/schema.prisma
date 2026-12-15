@@ -1,0 +1,25 @@
+/// 雀喜包间预约
+model MahjongBooking {
+  /// 预约编号
+  id String @id @default(uuid()) @db.Uuid
+  /// 预约人
+  userId String @db.VarChar(255)
+  /// 跨门店唯一房间编号
+  roomId Int
+  /// 下单时每小时单价（元）
+  rate Int
+  /// 入场时间
+  startsAt DateTime @db.Timestamptz(3)
+  /// 离场时间（含续时）
+  endsAt DateTime @db.Timestamptz(3)
+  /// 取消时间
+  cancelledAt DateTime? @db.Timestamptz(3)
+  /// 最近模拟开门时间
+  openedAt DateTime? @db.Timestamptz(3)
+  /// 下单时间
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, createdAt])
+  @@index([roomId, endsAt])
+  @@map("mahjong_bookings")
+}

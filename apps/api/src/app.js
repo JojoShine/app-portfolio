@@ -58,10 +58,13 @@ app.use('/api/files', system.file.routes);
 app.use('/api/app', system.app.routes);
 app.use('/api/enrollment', enrollment.routes);
 app.use('/api/coupon', coupon.routes);
+app.use('/api/city-coupon', require('./modules/city-coupon').routes);
 app.use('/api/library', library.routes);
 app.use('/api/policy-match', require('./modules/policy-match').routes);
 app.use('/api/green-points', require('./modules/green-points').routes);
 app.use('/api/quiz', require('./modules/quiz').routes);
+app.use('/api/mahjong', require('./modules/mahjong').routes);
+app.use('/api/home-service', require('./modules/home-service').routes);
 
 // 404 处理
 app.use((req, res, next) => next(new NotFoundError()));

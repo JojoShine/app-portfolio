@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SearchBar, Toast } from 'antd-mobile';
+import { House } from '@phosphor-icons/react';
 import {
   AppOutline, AppstoreOutline, BankcardOutline, CheckShieldOutline, CollectMoneyOutline,
   ContentOutline, CouponOutline, EnvironmentOutline, FileOutline, FillinOutline, MoreOutline,
@@ -20,7 +21,7 @@ const ALL_CATEGORIES = 'all';
 const ICON_COMPONENTS = {
   BookOpen: FileOutline, Briefcase: ShopbagOutline, Building2: BankcardOutline,
   DollarSign: CollectMoneyOutline, Content: ContentOutline, Coupon: CouponOutline,
-  Fillin: FillinOutline, GraduationCap: FillinOutline, Home: ShopbagOutline,
+  Fillin: FillinOutline, GraduationCap: FillinOutline, Home: House,
   MapPin: EnvironmentOutline, Shield: CheckShieldOutline, Shopbag: ShopbagOutline,
   Send: SendOutline, Team: TeamOutline, Users: TeamOutline, Zap: PayCircleOutline,
 };

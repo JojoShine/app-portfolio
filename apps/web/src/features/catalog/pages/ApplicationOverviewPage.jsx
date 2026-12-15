@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Toast } from 'antd-mobile';
+import { House } from '@phosphor-icons/react';
 import {
   CheckShieldOutline,
   ContentOutline,
@@ -21,6 +22,7 @@ const LOGOS = {
   Content: ContentOutline,
   Coupon: CouponOutline,
   GraduationCap: FillinOutline,
+  Home: House,
   Shopbag: ShopbagOutline,
 };
 

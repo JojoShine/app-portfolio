@@ -1,0 +1,17 @@
+/// 城市消费券体验记录，与专项活动券隔离
+model CityCoupon {
+  id String @id @default(uuid()) @db.Uuid
+  owner String @db.VarChar(64)
+  kind Int
+  day DateTime @db.Date
+  batch DateTime @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  claimedAt DateTime @default(now()) @db.Timestamptz(3)
+  usedAt DateTime? @db.Timestamptz(3)
+  shop Int?
+  amount Int?
+
+  @@unique([owner, day, kind])
+  @@index([batch, kind])
+  @@map("city_coupons")
+}

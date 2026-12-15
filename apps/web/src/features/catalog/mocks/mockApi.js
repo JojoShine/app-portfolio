@@ -12,10 +12,13 @@ const categories = [
 ];
 
 const applications = [
+  { id: '158', name: '消费券-通用场景', description: '城市好券分时领取、适用商户查询和到店用券', icon: 'Coupon', path: '/city-coupon', status: 'active', categoryId: '002', sort: -4 },
+  { id: '157', name: '橙邻到家', description: '家庭保洁、家电清洗与上门服务预约', icon: 'Home', path: '/home-service', status: 'active', categoryId: '009', sort: -3 },
+  { id: '156', name: '雀喜自助麻将', description: '包间预约、订单管理、自助开门与续时', icon: 'Shopbag', path: '/mahjong', status: 'active', categoryId: '009', sort: -2 },
   { id: '149', name: '图书馆服务', description: '支持馆藏查询、借阅续借、座位预约和阅读活动', icon: 'BookOpen', path: '/library', status: 'active', categoryId: '004', sort: 1 },
   { id: '127', name: '通用答题', description: '主题活动挑战、即时答案反馈、成绩回顾与排行榜', icon: 'Content', path: '/quiz', status: 'active', categoryId: '006', sort: 2 },
   { id: '126', name: '积分商城', description: '绿色签到、积分好礼与城市权益兑换', icon: 'Shopbag', path: '/green-points', status: 'active', categoryId: '003', sort: 3 },
-  { id: '125', name: '消费券', description: '覆盖消费券发放、领取、查看与核销的全流程服务', icon: 'Coupon', path: '/coupon', status: 'active', categoryId: '002', sort: 4 },
+  { id: '125', name: '消费券-专项场景', description: '覆盖消费券发放、领取、查看与核销的全流程服务', icon: 'Coupon', path: '/coupon', status: 'active', categoryId: '002', sort: 4 },
   { id: '116', name: '招生报名', description: '幼儿园入学、幼升小和小升初报名服务', icon: 'GraduationCap', path: '/enrollment', status: 'active', categoryId: '004', sort: 5 },
   { id: '155', name: '政策智能匹配', description: '个人与企业画像、可解释政策匹配与申报办理', icon: 'Zap', path: '/policy-match', status: 'active', categoryId: '008', sort: -1 },
 ].sort((left, right) => left.sort - right.sort).map((app, index) => ({ ...app, sort: index + 1 }));

@@ -4,6 +4,9 @@ const db = require('../src/config/database');
 
 const moduleTables = [
   'users', 'files', 'categories', 'apps',
+  'mahjong_bookings',
+  'home_service_orders',
+  'city_coupons',
   'enrollment_seasons', 'enrollment_windows', 'enrollment_schools', 'enrollment_contents',
   'enrollment_applications', 'enrollment_application_versions', 'enrollment_verifications',
   'enrollment_materials', 'enrollment_publications', 'enrollment_audit_logs', 'enrollment_profiles',
