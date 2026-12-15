@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>政策智能匹配 · 交互原型</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#102446;--text:#394e6c;--muted:#62748d;--blue:#1559e9;--tint:#edf4ff;--line:#e7edf6;--orange:#cc5606;--paper:#f3f7fc;--r:19px;font:15px/1.55 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:#dce6f3}
+body,h1,h2,h3,h4,p{margin:0}b,strong,h1,h2,h3,h4{font-weight:650}h1{font-size:26px;line-height:1.35;letter-spacing:-.7px}h2{font-size:19px;line-height:1.45}h3{font-size:17px;line-height:1.55}p{color:var(--muted);font-size:14px}small,.small{font-size:13px;color:var(--muted)}
+button,input{font:inherit;color:inherit;outline-offset:3px}button{cursor:pointer;border:none;background:none;text-align:inherit;padding:0;transition:transform .16s,background-color .16s}button:active{transform:scale(.975);opacity:.8}button:disabled{opacity:.45;cursor:default}svg,.obj{flex:none;vertical-align:middle}svg{stroke-width:1.85;display:inline-block}button:focus-visible{outline:2px solid var(--blue)}
+#app{position:relative;max-width:480px;margin:auto;min-height:100dvh;background:var(--paper);isolation:isolate;--px:20px;box-shadow:0 0 60px #163d7715}
+nav,footer{position:sticky;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(15px)}
+nav{top:0;display:grid;grid-template-columns:1fr auto 1fr;height:56px;align-items:center;padding:0 12px;border-bottom:1px solid #24457408}nav strong{font-size:17px}nav button{width:42px;height:42px;display:grid;place-items:center}nav .demo{justify-self:end;margin-right:6px;font-size:11px;letter-spacing:.6px;color:#486486;border:1px solid #5b7ea63d;border-radius:7px;padding:2px 7px}
+.sky nav{position:relative;background:none;backdrop-filter:none;border:0}.sky{background:linear-gradient(#d3eaff,#e9f3ff 320px,var(--paper) 540px)!important}
+main{padding:0 var(--px) 24px;animation:enter .24s ease-out}
+@keyframes enter{from{opacity:.6;transform:translateY(5px)}}
+.row,.between,.action,.link,.primary,.secondary,.tag,.tab,.input,.notice,.opt,.chip,.tick,.round{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.row>div,.between>div{min-width:0}.grow{flex:1}.stack{display:grid;gap:12px}.gap{margin-top:16px}.gap2{margin-top:24px}.blue,.link{color:var(--blue)}.link{font-size:14px;gap:3px;font-weight:550;min-height:36px}.orange{color:var(--orange)}.center{text-align:center}.block{display:block;width:100%}
+.obj{width:var(--s,84px);aspect-ratio:1;display:block;background:url(objects.png) no-repeat;background-size:200% 200%;background-position:0 0}.obj.office{background-position:100% 0}.obj.files{background-position:0 100%}.obj.house{background-position:100% 100%}
+.panel{background:white;border-radius:var(--r);box-shadow:0 4px 15px #1b436306;padding:18px}.cut{border-top:1px solid var(--line)}.primary,.secondary{min-height:50px;flex:1;border-radius:14px;justify-content:center;font-weight:600;font-size:16px;text-align:center;gap:6px}.primary,.round{color:white;background:linear-gradient(108deg,#206bff,#124fdd);box-shadow:0 5px 13px #1756db21}.secondary{color:var(--blue);background:var(--tint)}.round{width:33px;height:33px;border-radius:50%;justify-content:center}.primary:disabled{box-shadow:none}
+footer{bottom:0;padding:12px var(--px) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;margin-top:auto}footer .secondary{max-width:112px}footer .minor{text-align:center;font-size:12px;min-width:46px;color:var(--text)}.minor svg{display:block;margin:0 auto 2px}
+#app{display:flex;flex-direction:column}#app>nav,#app>footer{flex:none}
+.cover{position:absolute;top:0;left:0;width:100%;height:260px;z-index:-1;background:linear-gradient(160deg,#f0f7fe,#c7e5fc);overflow:hidden;mask-image:linear-gradient(black 87%,transparent)}
+.cover:before{content:'';position:absolute;inset:48px 0 0;background:url(city.png) 98% bottom/cover no-repeat;mask-image:linear-gradient(transparent,black 11%,black 100%)}
+.hero{height:184px;padding:19px 4px 0}.hero h1{font-size:36px;line-height:1.24;font-weight:800;letter-spacing:-1px}.hero em{color:var(--blue);font-style:normal;position:relative;z-index:0}.hero em:after{content:'';position:absolute;left:1%;right:-3%;bottom:-4px;border-top:5px solid #ffb12e;height:6px;border-radius:50%;transform:rotate(-3deg);z-index:-1}.hero p{color:#465e7a;margin-top:15px;font-size:14px}
+.identities{display:grid;grid-template-columns:1fr 1fr;gap:12px}.identity{border:1.5px solid white;position:relative;background:linear-gradient(145deg,#fff 30%,#e1efff);border-radius:22px;box-shadow:0 7px 22px #19489e12;overflow:hidden;padding:18px 0 16px 16px}.identity h2{font-size:21px;font-weight:700}.identity p{margin:2px 0 33px;font-size:13px;color:#506583}.identity .obj{position:absolute;right:4px;bottom:4px;--s:92px}.identity .round{margin-top:40px}.identity+.identity{background:linear-gradient(145deg,white 30%,#e4edff)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);margin:20px -6px 18px}.quick button{text-align:center;font-size:13px;font-weight:500;color:#304460;min-height:60px}.quick svg{display:block;margin:0 auto 8px;color:#185ce4;fill:#d9eaff}
+.sheet{background:white;border-radius:26px 26px 0 0;padding:13px var(--px) 16px;margin:0 calc(-1 * var(--px)) -24px;flex:1}.page-home main{display:flex;flex-direction:column;flex:1}
+.hot{padding:12px 0;gap:12px;width:100%;text-align:left}.hot+.hot{border-top:1px solid var(--line)}.hot h3{font-size:16px}.hot p{font-size:12px;margin-top:4px}.hot .obj{--s:47px}.hot .money{display:flex;flex-direction:column;gap:0;align-items:flex-end;line-height:1.3;white-space:nowrap}.money{color:var(--orange);font-size:14px;display:inline-flex;gap:3px;align-items:baseline}.money strong{font:700 26px/1.1 'Helvetica Neue',sans-serif;letter-spacing:-.7px}.money b{font-size:15px}.hot .money strong{font-size:21px}.hot .money b{font-size:13px}.hot .money span{font-size:11px;color:var(--muted)}
+.invite{margin-top:10px;background:#f1f6ff;color:#194783;border-radius:14px;padding:13px;font-size:14px;width:100%;gap:10px}.invite svg{color:var(--blue)}.title{padding:20px 0 14px}.title p{margin-top:6px}.title .obj{--s:74px}
+.steps{display:flex;gap:6px;margin-top:19px}.steps i{height:4px;border-radius:4px;flex:1;background:#d9e3f2}.steps .done{background:var(--blue)}.stepno{color:var(--blue);font-weight:600;font-size:13px;margin-bottom:6px}
+.field+.field{margin-top:18px}.field h3{font-size:15px;margin-bottom:9px}.options{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:9px}.opt,.input{border-radius:12px;background:#f5f7fb;justify-content:center;min-height:46px;border:1.5px solid transparent;color:var(--text);font-size:14px;position:relative}.opt.on,.chip.on{color:var(--blue);background:#edf4ff;font-weight:600;border-color:var(--blue)}.opt.on:after{content:'';position:absolute;top:50%;right:9px;transform:translateY(-70%) rotate(45deg);width:4px;height:8px;border:solid var(--blue);border-width:0 2px 2px 0}.options[style="--n:3"] .opt.on:after{display:none}.input{padding:0 13px;gap:6px}.input:focus-within{background:white;border-color:var(--blue)}input{width:100%;min-width:0;background:transparent;border:none;font-size:16px;outline:none;padding:9px 0}input::placeholder{color:#8191a7;font-size:14px}.unit{white-space:nowrap;font-size:14px;color:var(--muted)}.hint{margin:13px 1px 0;font-size:13px;display:flex;gap:7px;align-items:flex-start;color:var(--muted)}.hint svg{margin-top:2px}
+.kv{display:flex;justify-content:space-between;padding:10px 0;align-items:flex-start;gap:20px}.kv>span{color:var(--muted);flex:none;font-size:14px}.kv>b{font-weight:500;text-align:right;overflow-wrap:anywhere}.kv+.kv{border-top:1px solid #eff3f8}.kv:last-child{padding-bottom:1px}
+.tab{justify-content:space-around;gap:0}.tab button{flex:auto;position:relative;padding:14px 0;font-size:15px;color:var(--muted);text-align:center}.tab button.on{color:var(--blue);font-weight:650}.tab .on:after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:26px;height:4px;background:var(--blue);border-radius:8px}
+.doclist{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.doclist>div{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--text)}.doclist svg{color:var(--blue)}.reason.orange{color:#a84c05}.report{margin:0 0;padding:18px 0 12px}.report h1{font-size:24px;font-weight:700}.report strong{font-size:40px;line-height:1.15;color:var(--blue);font-family:'Helvetica Neue',sans-serif}.report .obj{--s:94px}.report .small{color:#415b7d}.report .link{font-size:13px}.report p{margin-top:5px}
+.notice{border-radius:13px;padding:12px 13px;font-size:13px;line-height:1.55;color:#924410;background:#fff3e2;gap:8px}.notice b{font-weight:600}.notice.info{background:var(--tint);color:#25509e}.notice button{white-space:nowrap;font-weight:600;color:#a84c05}.notice .link{min-height:auto}
+.match{text-align:left;width:100%;padding:17px 18px}.match h3{font-weight:650}.match .between, .match .row{flex-wrap:wrap}.match .money{margin:8px 0 14px}.match .money+.small{margin-top:-4px;font-size:12px}.tag{display:inline-flex;padding:3px 7px;gap:4px;font-size:12px;color:#1558c7;border-radius:6px;background:#ecf4ff;white-space:nowrap;vertical-align:middle}.tag.warm{color:#b15100;background:#fff2df}.tag.gray{color:#54647f;background:#f0f3f8}.reason{font-size:13px;line-height:1.55;padding-top:12px;color:#405577;gap:6px}.reason svg{color:var(--blue)}.reason.orange svg{color:inherit}.reason span{flex:1}.reason>svg:last-child,.hot>svg:last-child{color:#8899ae}
+.benefit{position:relative;padding:16px 0 18px}.benefit h1{font-size:24px;margin:12px 0 17px}.benefit .money strong{font-size:40px}.benefit .money b{font-size:20px}.benefit .obj{--s:102px;position:absolute;bottom:16px;right:0}.benefit p{font-size:13px;margin-top:7px;color:#435f80}.check{padding:11px 0;display:flex;gap:10px;align-items:center;font-size:14px}.check b{font-weight:500}.check small{flex:none}.check+.check{border-top:1px solid var(--line)}.check:last-child{padding-bottom:0}.circle{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;color:white;background:#2167ed;flex:none}.circle.fail{background:#8697b3}.circle.wait{background:#ef8a14}.circle svg{stroke-width:2.8}.line{width:100%;min-height:54px;display:flex;align-items:center;gap:12px}.line+.line{border-top:1px solid var(--line)}.line>svg:first-child{color:var(--blue)}.line>svg:last-child{color:#8798af}.line b{font-weight:550;flex:1}.tight{padding-block:6px}
+</style>
+<style>
+.compare{display:grid;grid-template-columns:1fr 1fr;text-align:center;border-radius:20px;overflow:hidden;background:white}.compare>div{padding:13px 8px;font-size:14px}.compare>div:nth-of-type(even){border-left:1px solid var(--line)}.compare>small{grid-column:span 2;padding:7px 0;background:#edf3fb;color:#546a87}.compare .obj{--s:65px;margin:0 auto 8px}.compare h3{font-size:15px}.compare .money{margin-top:10px}.compare .primary,.compare .secondary{min-height:43px;font-size:14px;width:100%}.compare .tag{margin-top:9px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.chip{padding:6px 13px;font-size:13px;justify-content:center;border-radius:20px;background:#fff;color:var(--text);border:1px solid #e2e9f3}.search{background:white;gap:10px;color:#516b8b}.search input{color:var(--ink)}.empty{text-align:center;padding:44px 10px}.empty .obj,.success .obj{margin:0 auto 18px;--s:105px}.empty p,.success p{margin:9px 0 20px}.success{padding:36px 0 12px;text-align:center}.success .obj{--s:126px}.success h1{margin-top:11px}.loading{margin-top:10vh}.orbit{border-radius:50%;width:176px;height:176px;position:relative;display:grid;place-items:center;background:radial-gradient(#fff,#e3f1ff);margin:0 auto 29px;box-shadow:0 0 0 14px #ffffff65,0 0 0 32px #e5f2ff60}.orbit:after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid #95c7ff;border-top-color:#115bfa;animation:spin 1.4s infinite linear}.orbit .obj{margin:0;--s:105px}@keyframes spin{to{transform:rotate(360deg)}}
+.tick{font-size:14px;align-items:flex-start;width:100%;color:var(--text);line-height:1.65}.tick .circle{margin-top:2px;border-radius:6px}.tick .circle.off{background:white;border:1.5px solid #a8bad5}.timeline{padding-left:15px;margin-top:20px}.node{position:relative;border-left:2px solid #dfe9f9;padding:0 0 24px 22px}.node:before{content:'';position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#cfd9ea;box-shadow:0 0 0 4px white}.node.active:before{background:var(--blue);box-shadow:0 0 0 5px #e6f0ff}.node:last-child{border:0;padding-bottom:0}.node p{font-size:13px;margin-top:4px}.node:last-child:not(.active){color:var(--muted)}
+details{padding:15px 0}summary{cursor:pointer;font-weight:550;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:7px}summary::-webkit-details-marker{display:none}details[open] svg{transform:rotate(180deg)}details+details{border-top:1px solid var(--line)}details p{padding-top:10px;line-height:1.8}#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:11px 18px;background:#102447ed;color:white;font-size:14px;border-radius:13px;z-index:12;pointer-events:none}#toast:empty{display:none}
+@media(max-width:360px){#app{--px:14px}.identity .obj{--s:75px}.identity{padding-left:12px}.identity h2{font-size:19px}.hero h1{font-size:32px}.cover:before{top:max(48px,calc(260px - 56.85vw));background-size:125% auto}.report .small{font-size:12px}.hero p{font-size:12px}.opt.on:after{right:7px}.hot .obj{--s:37px}.hot h3,.match h3{font-size:15px}.hot{gap:6px}.panel{padding-inline:13px}.notice{font-size:12px;padding-inline:9px}.report .obj{--s:70px}.report h1{font-size:21px}.benefit .obj{--s:71px}.benefit h1{font-size:21px}.primary,.secondary{font-size:15px}.compare h3{font-size:13px}.compare>div{font-size:13px;padding-inline:5px}.tab button{font-size:14px}.opt{font-size:13px}.money strong{font-size:22px}.chip{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+const icons={
+  "arrow-right": "<path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" />",
+  "chevron-right": "<path d=\"m9 18 6-6-6-6\" />",
+  "pencil-line": "<path d=\"M13 21h8\" />\n  <path d=\"m15 5 4 4\" />\n  <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />",
+  "sliders-horizontal": "<path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />",
+  "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" />\n  <path d=\"M12 17h.01\" />",
+  "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />",
+  "circle-alert": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />",
+  "chevron-left": "<path d=\"m15 18-6-6 6-6\" />",
+  "chevron-down": "<path d=\"m6 9 6 6 6-6\" />",
+  "building-2": "<path d=\"M10 12h4\" />\n  <path d=\"M10 8h4\" />\n  <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" />\n  <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" />\n  <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />",
+  "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" />",
+  "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" />",
+  "file-check-2": "<path d=\"M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"m14 20 2 2 4-4\" />",
+  "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\" />\n  <path d=\"M20 21a8 8 0 0 0-16 0\" />",
+  "plus": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />",
+  "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />",
+  "search": "<path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />",
+  "book-open": "<path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />",
+  "clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" />\n  <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />\n  <path d=\"M12 11h4\" />\n  <path d=\"M12 16h4\" />\n  <path d=\"M8 11h.01\" />\n  <path d=\"M8 16h.01\" />",
+  "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />",
+  "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" />",
+  "check": "<path d=\"M20 6 9 17l-5-5\" />",
+  "minus": "<path d=\"M5 12h14\" />",
+  "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" />",
+  "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />",
+  "loader-circle": "<path d=\"M21 12a9 9 0 1 1-6.219-8.56\" />",
+  "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" />\n  <path d=\"M9 18h6\" />\n  <path d=\"M10 22h4\" />"
+}
+const app=document.querySelector('#app'), toast=document.querySelector('#toast')
+const icon=(n,s=20)=>`<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${icons[n]}</svg>`
+const obj=n=>`<i class="obj ${n}" aria-hidden="true"></i>`
+const btn=(a,t,c='',attr='')=>`<button type="button" class="${c}" data-action="${a}" ${attr}>${t}</button>`
+const link=(a,t)=>btn(a,t+icon('chevron-right',16),'link')
+const bar=(a,t,left='')=>`<footer>${left}${btn(a,t,'primary')}</footer>`
+const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`
+const hint=t=>`<p class="hint">${icon('shield-check',17)}${t}</p>`
+const kv=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`
+const row=(a,i,l,v='')=>btn(a,icon(i,21)+'<b>'+l+'</b><small>'+v+'</small>'+icon('chevron-right',17),'line')
+const tabs=(arr,on,act)=>`<div class="tab">${arr.map((t,i)=>btn(act+':'+i,t,on===i?'on':'','aria-pressed="'+(on===i)+'"')).join('')}</div>`
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let timer,tipTimer
+function tip(s){toast.textContent=s;clearTimeout(tipTimer);tipTimer=setTimeout(()=>toast.textContent='',2200)}
+const fields={
+ age:['年龄','岁',1,120],degree:['最高学历',['大专及以下','本科','硕士','博士']],year:['毕业年份','年',1950,2040],cert:['人才或职业资质',['职业资格','人才认定','暂未取得','暂不确定']],
+ work:['就业状态',['已就业','灵活就业','待就业','在校']],social:['连续缴纳社保','个月',0,900],startup:['是否已创办企业',['是','否']],startYears:['创业年限','年',0,100],
+ years:['成立年限','年',0,200],people:['员工人数','人',1,999999],tax:['纳税状态',['正常','异常']],jobs:['本年度新增就业','人',0,999999],
+ rd:['研发投入占营收比例','%',0,100],tech:['高新技术企业资质',['有效','暂无','暂不确定']],patents:['有效知识产权','项',0,999999],stage:['项目阶段',['筹备','研发','产业化']]
+}
+const data={age:28,degree:'本科',year:2024,cert:'暂不确定',work:'已就业',social:12,startup:'否',startYears:1,years:3,people:86,tax:'正常',jobs:5,rd:6,tech:'有效',patents:2,stage:'研发'}
+const groups=[['年龄与学历','age','degree','year','cert'],['就业与创业','work','social','startup','startYears'],['企业经营情况','years','people','tax','jobs'],['研发与资质','rd','tech','patents','stage']]
+const rules={
+ age:['年龄在 18 至 35 岁之间',x=>x>=18&&x<=35],degree:['本科及以上学历',x=>x!=='大专及以下'],work:['已就业',x=>x==='已就业'],social:['连续缴纳社保满 6 个月',x=>x>=6],
+ year:['2024 年及以后毕业',x=>x>=2024],flex:['灵活就业人员',x=>x==='灵活就业','work'],insured:['已缴纳社保',x=>x>0,'social'],startup:['已创办企业',x=>x==='是'],startYears:['创业不超过 3 年',x=>x<=3],cert:['持有职业资格',x=>x==='职业资格'],insured12:['连续缴纳社保满 12 个月',x=>x>=12,'social'],
+ years:['成立不超过 5 年',x=>x<=5],tax:['纳税状态正常',x=>x==='正常'],rd:['研发投入占比不低于 3%',x=>x>=3],tech:['有效高新技术企业资质',x=>x==='有效'],jobs:['新增就业不少于 3 人',x=>x>=3],patents:['有效知识产权不少于 3 项',x=>x>=3],stage:['项目处于产业化阶段',x=>x==='产业化'],people:['员工人数不超过 300 人',x=>x<=300]
+}
+const policies=[
+ ['青年人才成长支持计划','人才',10,'cap','age degree work social'],
+ ['青年人才安居支持','人才',2,'house','age degree'],
+ ['高校毕业生就业支持','就业',3,'cap','age degree year',true],
+ ['职业技能提升支持','就业',3000,'files','cert insured12'],
+ ['青年创业启动扶持','创业',5,'office','startup startYears age'],
+ ['灵活就业社保补贴','补贴',0,'files','flex insured',true],
+ ['初创企业研发投入补助','科技创新',30,'office','years tax rd'],
+ ['高新技术企业成长支持','惠企',50,'office','tech tax',true],
+ ['企业稳岗扩岗支持','就业',1500,'files','jobs tax'],
+ ['知识产权成果转化支持','科技创新',20,'files','patents stage'],
+ ['中小企业数字化扶持','惠企',15,'office','people tax',true]
+].map(([name,cat,amt,art,keys,external],id)=>({id,name,cat,amt,art,keys:keys.split(' '),external,co:id>=6}))
+let co=false,id=0,filter=0,library=0,query='',editing=-1,selected=0,route='home',past=[],saved=new Set([1,6]),historyList=[false,true],forms={},records=[{id:3,stage:'已办结',date:'2025.10.12',code:'PM20251012008'}]
+const role=c=>c?'企业':'个人'
+const current=()=>policies[id]
+const unit=k=>typeof fields[k][1]==='string'?fields[k][1]:''
+const value=k=>data[k]+unit(k)
+const keys=g=>groups[g].slice(1).filter(k=>k!=='startYears'||data.startup==='是')
+const checks=p=>p.keys.map(r=>{const [name,check,k=r]=rules[r];return {name,k,v:k==='startYears'&&data.startup==='否'?'未创业':value(k),s:data[k]==='暂不确定'?1:check(data[k])&&!(k==='startYears'&&data.startup==='否')?0:2}})
+const status=p=>Math.max(...checks(p).map(c=>c.s))
+const byType=()=>policies.filter(p=>p.co===co)
+const money=p=>`<div class="money"><span>${p.amt===1500?'每人':p.amt?'最高':''}</span><b><strong>${p.amt||'按月'}</strong>${p.amt>100?'元':p.amt?'万元':'补贴'}</b></div>`
+const mats=()=>co?['营业执照','经营情况证明','项目说明']:['身份证明','就业证明','学历证明']
+const profile=()=>co?'示例科技有限公司':'林小青'
+const reportDate='2026.12.15'
+const intro=(title,sub,art)=>`<div class="between title"><div><h1>${title}</h1><p>${sub}</p></div>${art?obj(art):''}</div>`
+function home(){
+ const choice=(c,t,i)=>btn('begin:'+Number(c),`<h2>${role(c)}匹配</h2><p>${t}</p><span class="round">${icon('arrow-right',19)}</span>${obj(i)}`,'identity')
+ return `<div class="cover"></div><div class="hero"><h1>找到你的<br><em>专属政策</em></h1><p>选身份，查补贴，看条件</p></div>
+ <div class="identities">${choice(false,'就业 · 住房 · 创业','cap')}${choice(true,'研发 · 用工 · 经营','office')}</div>
+ <div class="quick">${[['library','book-open','政策库'],['records','clipboard-list','我的申报'],['favorites','star','我的收藏'],['history','history','匹配记录']].map(([a,i,t])=>btn(a,icon(i,25)+t)).join('')}</div>
+ <div class="sheet"><div class="between"><h2>热门政策</h2>${link('library','查看全部')}</div>
+ ${[0,6,1].map(n=>{let p=policies[n];return btn('detail:'+n,`${obj(p.art)}<div class="grow"><h3>${p.name}</h3><p>${role(p.co)} · ${p.cat}　12 月 31 日截止</p></div>${money(p)}`,'hot row')}).join('')}
+ ${btn('guide',icon('circle-help')+'<span class="grow">第一次用？了解匹配和申报流程</span>'+icon('chevron-right',17),'invite row')}</div>`
+}
+function step(n,t,art,label){
+ return `<div class="steps">${[1,2,3].map(i=>`<i class="${i<=n?'done':''}"></i>`).join('')}</div><div class="title between"><div><div class="stepno">${label}　${n} / 3</div><h1>${t}</h1></div>${obj(art)}</div>`
+}
+function field(k){
+ const [label,opts,min,max]=fields[k]
+ return `<div class="field"><h3 id="l-${k}">${label}</h3>${Array.isArray(opts)?`<div class="options" style="--n:${opts.length===3?3:2}">${opts.map((o,i)=>btn('set:'+k+':'+i,o,'opt '+(data[k]===o?'on':''),'aria-pressed="'+(data[k]===o)+'"')).join('')}</div>`:`<label class="input"><input type="number" inputmode="${k==='rd'?'decimal':'numeric'}" min="${min}" max="${max}" step="${k==='rd'?'0.01':'1'}" aria-labelledby="l-${k}" data-key="${k}" required value="${data[k]}"><span class="unit">${opts}</span></label>`}</div>`
+}
+function form(n){
+ const g=Number(co)*2+n-1
+ return step(n,groups[g][0],co?'office':n===1?'cap':'files',role(co)+'匹配')+`<div class="panel">${keys(g).map(field).join('')}</div>`+hint('已带入示例资料，请勿填写真实信息。')
+}
+function confirmInfo(){
+ return step(3,'确认匹配信息','files',role(co)+'匹配')+'<div class="stack">'+[0,1].map(i=>{let g=Number(co)*2+i;return `<section class="panel"><div class="between"><h3>${groups[g][0]}</h3>${btn('edit:'+i,icon('pencil-line',15)+'修改','link')}</div>${keys(g).map(k=>kv(fields[k][0],value(k))).join('')}</section>`}).join('')+'</div>'
+}
+const signal=s=>`<i class="circle ${['','wait','fail'][s]}">${icon(['check','circle-help','minus'][s],14)}</i>`
+function loading(){
+ timer=setTimeout(()=>go('results',true),2100)
+ return `<div class="success loading"><div class="orbit">${obj('files')}</div><h1>正在逐项核对条件</h1><p>正在匹配 ${byType().length} 项${role(co)}政策</p></div><div class="panel"><div class="check">${signal(0)}已整理${role(co)}资料</div><div class="check blue">${icon('loader-circle')}核对申报条件与重复享受限制</div></div>`
+}
+function card(p,plain=false){
+ const c=checks(p),s=status(p)
+ const prefix={social:'社保',years:'成立',rd:'研发占比 ',jobs:'新增就业',people:'员工',stage:'项目',tax:'纳税'}
+ const reason=s===0?c.map(({k,v})=>k==='year'?v+'毕业':k==='tech'?'高企资质有效':k==='startup'?'已创业':(prefix[k]||'')+v).join(' · '):(s===1?'待确认 · ':'未满足 · ')+c.find(a=>a.s===s).name
+ return btn('detail:'+p.id,`<div class="between"><h3>${p.name}</h3>${tag(plain?role(p.co)+' · '+p.cat:p.cat)}</div><div class="between">${money(p)}<small>2026.12.31 截止</small></div><div class="reason cut row ${s&&!plain?'orange':''}">${icon(plain?'map-pin':s?'circle-alert':'circle-check',16)}<span>${plain?'通用地区 · '+(p.external?'外部办理':'在线申报'):reason}</span>${icon('chevron-right',16)}</div>`,'match panel')
+}
+function empty(title,sub,a='library',t='浏览政策库'){return `<div class="panel empty">${obj('files')}<h3>${title}</h3><p>${sub}</p>${btn(a,t,'secondary block')}</div>`}
+function quickConfirm(){
+ const key=co?'tech':'cert'
+ return `<div class="panel"><h3>${co?'高新技术企业资质是否有效？':'目前持有什么资质？'}</h3><p style="margin:6px 0 16px">选择后立即更新匹配结果</p><div class="stack">${fields[key][1].slice(0,-1).map((t,i)=>btn('resolve:'+key+':'+i,t+icon('arrow-right',16),'opt')).join('')}</div></div>`
+}
+function results(){
+ const arr=[0,1,2].map(i=>byType().filter(p=>status(p)===i))
+ return `<div class="report between"><div><div class="small">${role(co)}匹配报告 · 通用地区</div><h1><strong>${arr[0].length}</strong> 项政策符合条件</h1>${btn('confirm',icon('sliders-horizontal',15)+'修改匹配信息','link')}</div>${obj('files')}</div>
+ ${!co&&arr[0].some(p=>p.id===0)?`<div class="notice">${icon('info',17)}<span class="grow">人才成长与安居支持只能选一项</span>${btn('compare','去对比')}</div>`:''}
+ ${tabs(['符合条件','待确认','暂不符合'].map((s,i)=>s+' '+arr[i].length),filter,'filter')}
+ <div class="stack" style="margin-top:9px">${filter===1&&arr[1].length?quickConfirm():''}${arr[filter].map(p=>card(p)).join('')||empty(['暂无符合条件的政策','全部条件已核对','所有政策都已通过初筛'][filter],'可修改资料后重新匹配','confirm','查看匹配信息')}</div>
+ ${hint('仅供演示，实际资格以主管部门审核为准。')}`
+}
+function conflict(n){return records.find(r=>r.date.startsWith('2026')&&(r.id===n||(r.id<2&&n<2)))}
+const details=()=>{
+ const p=current(),cs=checks(p),s=status(p)
+ return `<div class="benefit">${tag(role(co)+' · '+p.cat)} ${tag(p.external?'外部办理':'在线申报')}<h1>${p.name}</h1>${money(p)}<p>申报截止　2026 年 12 月 31 日</p>${obj(p.art)}</div>
+ <div class="stack"><div class="panel"><div class="between"><h3>申报条件</h3>${tag(['全部符合','有待确认项','暂不符合'][s],s?'warm':'')}</div><p style="margin:5px 0 3px">根据${role(co)}示例资料，已满足 ${cs.filter(c=>!c.s).length} / ${cs.length} 项</p>
+ ${cs.map(c=>`<div class="check">${signal(c.s)}<b class="grow">${c.name}</b><small class="${c.s?'orange':''}">${c.v}</small></div>`).join('')}</div>
+ ${id<2?`<div class="notice">${icon('info',18)}<div class="grow"><b>本年度限选一项</b><br>与「${policies[1-id].name}」不可同时申报。</div>${btn('compare','对比政策')}</div>`:'<p class="notice info">本年度仅可申报一次，能否与其他政策叠加需另行核实。</p>'}
+ <div class="panel"><div class="between"><h3>所需材料</h3><small>共 3 项</small></div><div class="doclist">${mats().map(m=>`<div>${icon('file-text',16)}${m}</div>`).join('')}</div></div>
+ </div>${hint('演示政策，金额不代表实际发放标准。')}`
+}
+function detailBar(){
+ const p=current(),s=status(p),r=conflict(id)
+ return bar(r?'record:'+records.indexOf(r):s?'revise':p.external?'external':'apply',r?r.id===id?'查看申报记录':'查看互斥申报记录':s===1?'补充资料':s?'修改匹配信息':p.external?'查看办理指引':'模拟申报',btn('save',icon('star',22)+(saved.has(id)?'已收藏':'收藏'),'minor'+(saved.has(id)?' blue':''))+btn('home',icon('house',22)+'首页','minor'))
+}
+function compare(){
+ const pair=policies.slice(0,2)
+ const sides=fn=>pair.map((p,i)=>'<div>'+fn(p,i)+'</div>').join('')
+ const block=(k,a,b)=>'<small>'+k+'</small>'+sides((p,i)=>i?b:a)
+ return `<div class="notice gap">${icon('info',18)}<div><b>本年度只能选一项</b><br>两项政策不可同时申报或重复享受。</div></div>
+ <div class="compare gap">${sides(p=>obj(p.art)+'<h3>'+p.name+'</h3>'+money(p)+'<br>'+tag(status(p)?'暂不符合':'符合条件',status(p)?'gray':''))}
+ ${block('年龄与学历','18–35 岁 · 本科及以上','18–35 岁 · 本科及以上')}
+ ${block('就业要求','已就业','无此要求')}
+ ${block('连续缴纳社保','至少 6 个月','无此要求')}
+ ${block('申报截止','2026.12.31','2026.12.31')}
+ ${sides(p=>btn('detail:'+p.id,'查看详情',p.id?'secondary':'primary'))}</div>
+ <p class="hint">${icon('lightbulb',17)}${!status(pair[0])?'两项均符合初筛条件。成长支持的补贴上限更高，需额外核对就业与社保情况。':!status(pair[1])?'安居支持不要求就业状态及连续缴纳社保月数。':'两项均有年龄与学历要求，请核对匹配信息。'}</p>`
+}
+function libraryItems(){
+ const list=policies.filter(p=>(!library||Number(p.co)===library-1)&&(p.name+p.cat).includes(query.trim()))
+ return `<div class="between" style="margin:0 0 11px"><small>共 ${list.length} 项政策</small>${link('home','按条件匹配')}</div><div class="stack">${list.map(p=>card(p,true)).join('')||empty('没有找到相关政策','换个关键词试试','reset','清空筛选')}</div>`
+}
+function libraryPage(){
+ return `<label class="input search gap">${icon('search')}<input type="search" value="${esc(query)}" id="query" aria-label="搜索政策" placeholder="搜索政策名称或类别"></label>
+ <div class="chips">${['全部','个人政策','企业政策'].map((t,i)=>btn('lib:'+i,t,'chip '+(library===i?'on':''))).join('')}</div><div id="items">${libraryItems()}</div>`
+}
+const draft=()=>forms[id]??={purpose:0,docs:new Set(),ack:false}
+
+const tick=(action,t,on)=>btn(action,`<span class="circle ${on?'':'off'}">${on?icon('check',15):''}</span><span>${t}</span>`,'tick','role="checkbox" aria-checked="'+on+'"')
+function applyInfo(){
+ return step(1,'确认申报信息',current().art,'模拟申报')+`<div class="stack"><div class="panel"><h3>${current().name}</h3><div class="gap cut">${kv(co?'申报企业':'申请人',profile())+kv('联系电话','138 **** 0000')+kv('申报地区','通用地区')+kv('申报年度','2026 年')}</div></div>
+ <div class="panel"><h3>重复享受核对</h3><p style="margin:6px 0 15px">本年度是否已申报或享受过该政策${id<2?'或与其互斥的政策':''}？</p>
+ <div class="options">${['没有','已申报或享受'].map((t,i)=>btn('purpose:'+i,t,'opt '+(i===draft().purpose?'on':''))).join('')}</div>
+ ${draft().purpose?'<div class="notice gap">本年度不可重复申报，请先核对申报记录。</div>':''}</div></div>${hint('示例身份仅供体验，所有操作均不会发起真实申报。')}`
+}
+function materials(){
+ const f=draft()
+ return step(2,'准备申报材料','files','模拟申报')+`<div class="panel"><div class="between"><h3>必需材料</h3><b class="blue">${f.docs.size} / 3</b></div><p style="margin:7px 0 17px">仅使用示例材料，无需上传个人文件。</p>
+ ${mats().map((m,i)=>`<div class="cut between" style="min-height:83px;gap:10px">${f.docs.has(i)?signal(0):icon('file-text',21)}<div class="grow"><b>${m}</b><p style="font-size:12px">${f.docs.has(i)?'示例图片已添加':'JPG、PNG · 10 MB 以内'}</p></div>${btn('doc:'+i,f.docs.has(i)?'移除':'添加示例','link')}</div>`).join('')}</div>
+ ${f.docs.size<3?btn('all',icon('plus',16)+'一键添加剩余示例材料','link gap'):hint('材料已备齐，可进入下一步核对申报信息。')}`
+}
+function review(){
+ return step(3,'核对并提交','files','模拟申报')+`<div class="stack"><div class="panel"><h3>${current().name}</h3><div class="gap cut">${kv(co?'申报企业':'申请人',profile())+kv('申报年度','2026 年')+kv('重复申报','无')+kv('联系电话','138 **** 0000')}</div></div>
+ <div class="panel"><div class="between"><h3>申报材料</h3>${btn('back','修改','link')}</div>${mats().map(m=>'<div class="check">'+signal(0)+m+'</div>').join('')}</div>
+ ${tick('ack','我已核对以上示例资料，了解本次仅模拟申报，不会提交给实际办理机构。',draft().ack)}</div>`
+}
+function external(){
+ return intro('外部办理指引','本服务仅提供办理指引',current().art)+`<div class="stack"><div class="panel"><h3>${current().name}</h3><div class="timeline">${[['备齐申请材料',mats().join('、')],['前往主管部门服务平台','搜索政策名称，核实资格和申报时间。'],['回到这里标记进度','标记后可在「我的申报」查看记录。']].map(([k,v])=>`<div class="node active"><b>${k}</b><p>${v}</p></div>`).join('')}</div></div><div class="notice">${icon('info',18)}本页仅演示外部办理流程，不跳转真实网站。标记进度不代表申报成功。</div></div>`
+}
+function success(){
+ return `<div class="success">${obj('files')}<h1>模拟申报已提交</h1><p>可在「我的申报」中查看办理进度</p></div><div class="panel"><h3>${current().name}</h3><div class="gap cut">${kv('申报编号',records[selected].code)+kv('提交日期',reportDate)+kv('当前状态',tag('待受理'))}</div></div>
+ ${btn('record:'+selected,'查看办理进度','primary block gap2')+btn('home','返回首页','secondary block gap')}${hint('这是演示回执，未向任何机构提交资料。')}`
+}
+function recordList(){
+ return intro('我的申报','查看模拟申报与外部办理记录','files')+'<div class="stack">'+records.map((r,i)=>btn('record:'+i,`<div class="between"><h3>${policies[r.id].name}</h3>${tag(r.stage,r.stage==='已办结'?'gray':'')}</div><p class="gap">${r.date} · ${policies[r.id].external?'外部办理':'模拟申报'}</p><div class="between cut gap" style="padding-top:12px"><small>${r.code}</small><span class="blue">查看进度 ${icon('chevron-right',15)}</span></div>`,'panel')).join('')+'</div>'
+}
+function record(){
+ const r=records[selected],p=policies[r.id],done=r.stage==='已办结'
+ return intro(r.stage,p.name,p.art)+`<div class="stack"><div class="panel"><h3>办理进度</h3><div class="timeline">${(p.external?['已标记前往办理','以外部平台为准']:['已提交',done?'已受理':'待受理',done?'已办结':'待办结']).map((t,i)=>`<div class="node ${done||!i?'active':''}"><b>${t}</b><p>${!i?r.date:done?'模拟流程已完成':p.external?'请在主管部门平台查询办理进度。':i===1?'等待受理后进入审核流程':'以最终审核结果为准'}</p></div>`).join('')}</div></div>
+ <div class="panel">${kv('记录编号',r.code)+kv('申请主体',profile())+kv('办理方式',p.external?'外部办理':'模拟申报')}</div></div>${hint('演示数据仅供体验，不作为实际办理凭证。')}`
+}
+function historyPage(){
+ return intro('匹配记录','复用已有资料，随时重新匹配','files')+'<div class="stack">'+historyList.map(c=>btn('report:'+Number(c),`<div class="row" style="gap:14px">${obj(c?'office':'cap')}<div class="grow"><h3>${role(c)}匹配报告</h3><p>${reportDate} · 通用地区</p><b class="blue">${policies.filter(p=>p.co===c&&!status(p)).length} 项符合条件</b></div>${icon('chevron-right',18)}</div>`,'panel')).join('')+'</div>'
+}
+function guide(){
+ const items=[['怎么找到适合我的政策？','首页选择个人或企业，核对两组示例信息后开始匹配。点击结果可查看每项条件和你的资料。'],['为什么有些政策显示待确认？','部分资料暂不确定。进入政策详情，点击补充资料，确认后重新匹配。'],['两项政策可以同时申请吗？','人才成长与安居支持在本年度只能选一项。其他政策请在申报前核实能否叠加。'],['如何查看申报进度？','在线模拟申报后，在首页进入我的申报。外部办理结果请以实际办理平台为准。'],['我的资料会被保存吗？','这是离线演示。资料只在当前页面临时使用，刷新即重置。请勿填写真实个人或企业信息。']]
+ return intro('使用指南','从匹配到办理，了解关键步骤','files')+'<div class="panel tight">'+items.map(([k,v],i)=>`<details ${i?'':'open'}><summary>${k}${icon('chevron-down',18)}</summary><p>${v}</p></details>`).join('')+'</div>'
+}
+function account(){
+ return intro('我的服务','管理匹配资料和申报记录','files')+'<div class="stack"><div class="panel tight">'+row('report:0','user-round','个人匹配报告')+row('report:1','building-2','企业匹配报告')+'</div><div class="panel tight">'+row('records','clipboard-list','我的申报',records.length+' 项')+row('favorites','star','我的收藏',saved.size+' 项')+row('history','history','匹配记录')+row('guide','circle-help','使用指南')+'</div></div>'
+}
+const prev=()=>btn('back','上一步','secondary')
+const pages={
+ home:['政策智能匹配',home],
+ one:['填写资料',()=>form(1),()=>bar('next',editing===0?'保存修改':'下一步'+icon('arrow-right',19))],
+ two:['填写资料',()=>form(2),()=>bar('next',editing===1?'保存修改':'下一步'+icon('arrow-right',19),editing===1?'':prev())],
+ confirm:['填写资料',confirmInfo,()=>bar('start','开始匹配'+icon('arrow-right',19))],
+ loading:['智能匹配',loading],results:['匹配结果',results],
+ detail:['政策详情',details,detailBar],compare:['政策对比',compare],
+ apply:['在线申报',applyInfo,()=>bar(draft().purpose?'records':'materials',draft().purpose?'查看申报记录':'下一步，准备材料')],
+ materials:['在线申报',materials,()=>bar('validate','下一步，核对信息',prev())],
+ review:['在线申报',review,()=>bar('submit','提交模拟申报',prev())],
+ success:['提交结果',success],external:['政策办理',external,()=>bar('mark','标记已前往办理')],
+ library:['政策库',libraryPage],records:['申报记录',recordList],record:['申报详情',record,()=>bar('detail:'+id,'查看政策详情')],
+ favorites:['我的收藏',()=>intro('收藏的政策','共 '+saved.size+' 项','house')+'<div class="stack">'+([...saved].map(n=>card(policies[n],true)).join('')||empty('暂无收藏','在政策详情中点击星标即可收藏'))+'</div>'],
+ history:['历史报告',historyPage],guide:['帮助中心',guide,()=>bar('home','返回首页')],account:['个人中心',account,()=>bar('home','去匹配政策')]
+}
+function render(y=0){
+ clearTimeout(timer);toast.textContent=''
+ const [title,content,bottom]=pages[route]
+ app.className='page-'+route+(['home','results','detail','record','success','account','loading','history','records','favorites','external'].includes(route)?' sky':'')
+ app.innerHTML=`<nav>${route==='home'?btn('account',icon('user-round',22),'','aria-label="我的服务"'):btn('back',icon('chevron-left',25),'','aria-label="返回"')}<strong>${title}</strong><span class="demo">演示</span></nav><main>${content()}</main>${bottom?bottom():''}`
+ document.title=title+' · 政策智能匹配'
+ window.scrollTo(0,y)
+}
+function go(to,replace=false){
+ if(to==='home'){past=[];editing=-1;query='';library=0}
+ else if(!replace)past.push({route,id,co,editing,selected,y:scrollY})
+ route=to;render()
+}
+function back(){
+ const prev=past.pop()
+ if(!prev)return go('home')
+ ;({route,id,co,editing,selected}=prev);render(prev.y)
+}
+function dispatch(action){
+ const [a,k,v]=action.split(':'),n=Number(k)
+ if(a==='set'&&!(k==='startup'&&v==='1')){for(const input of app.querySelectorAll('input'))if(!input.reportValidity())return}
+ const toggle=(s,x)=>{if(s.has(x))s.delete(x);else s.add(x)}
+ if(['begin','report','detail','record','edit','revise'].includes(a)){
+  past.push({route,id,co,editing,selected,y:scrollY})
+  if(a==='begin'||a==='report'){co=Boolean(n);editing=-1;filter=0;return go(a==='report'?'results':'one',true)}
+  if(a==='record'){selected=n;id=records[n].id;co=current().co;return go('record',true)}
+  if(a==='detail'){id=n;co=current().co;return go('detail',true)}
+  if(a==='revise'){editing=-1;const g=checks(current()).find(c=>c.s).k;return go(groups[co?2:0].includes(g)?'one':'two',true)}
+  editing=n;return go(n?'two':'one',true)
+ }
+ switch(a){
+  case 'back':return back()
+  case 'next':
+   for(const input of app.querySelectorAll('input'))if(!input.reportValidity())return
+   if(editing!==-1)return back()
+   return go(route==='one'?'two':'confirm')
+  case 'set':data[k]=fields[k][1][Number(v)];break
+  case 'start':filter=0;historyList=[co,!co];return go('loading')
+  case 'filter':filter=n;break
+  case 'resolve':
+   data[k]=fields[k][1][Number(v)];filter=status(policies[co?7:3]);render()
+   return tip(filter?'已更新，当前暂不符合条件':'已更新，符合条件的政策增加了 1 项')
+  case 'save':toggle(saved,id);break
+  case 'lib':library=n;break
+  case 'reset':query='';library=0;break
+  case 'purpose':draft().purpose=n;break
+  case 'doc':toggle(draft().docs,n);break
+  case 'all':draft().docs=new Set([0,1,2]);break
+  case 'validate':return draft().docs.size===3?go('review'):tip('请先添加全部示例材料')
+  case 'ack':draft().ack=!draft().ack;break
+  case 'submit':
+  case 'mark':
+   if(a==='submit'&&!draft().ack)return tip('请先勾选资料核对声明')
+   if(conflict(id)||status(current()))return tip('请重新核对申报条件')
+   records.unshift({id,stage:a==='mark'?'已标记':'待受理',date:reportDate,code:'PM2026121500'+records.length})
+   selected=0;past=[];return go(a==='mark'?'record':'success',true)
+  default:if(Object.hasOwn(pages,a))return go(a)
+ }
+ render(scrollY)
+}
+app.addEventListener('click',e=>{const a=e.target.closest('[data-action]');if(a)dispatch(a.dataset.action)})
+app.addEventListener('input',e=>{
+ const t=e.target
+ if(t.id==='query'){query=t.value;document.querySelector('#items').innerHTML=libraryItems()}
+ if(t.dataset.key&&t.validity.valid)data[t.dataset.key]=Number(t.value)
+})
+render()
+</script><!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</body></html>
