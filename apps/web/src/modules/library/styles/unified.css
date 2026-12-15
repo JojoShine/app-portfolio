@@ -80,13 +80,12 @@
   color: var(--lib-muted);
 }
 .library-app .lib-page .lib-profile-brand p { margin-top: 12px; }
-.lib-home .lib-home-return, .lib-services .lib-service-head button {
+.lib-services .lib-service-head button {
   position: absolute;
   inset: 19px var(--mobile-page-gutter) auto auto;
   min-height: 44px;
 }
-.lib-home .lib-home-return { top: calc(19px + env(safe-area-inset-top)); }
-.library-app .lib-page :is(.lib-home-return a, .lib-service-head button, .lib-events-brand button) {
+.library-app .lib-page :is(.lib-service-head button, .lib-events-brand button) {
   font: 14px/22px var(--lib-font-sans);
   color: var(--lib-ink);
 }

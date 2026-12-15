@@ -21,7 +21,7 @@
 }
 .cv-home-top, .cv-home-top > *, .cv-home-region, .cv-home-release,
 .cv-activity-info, .cv-activity-info span, .cv-shortcuts a { display: flex; align-items: center; }
-.cv-home-top { gap: 8px; }
+.cv-home-top { justify-content: flex-end; gap: 8px; }
 .cv-home .cv-home-top > * {
   min-height: var(--mobile-touch-target);
   gap: 4px;
@@ -29,7 +29,6 @@
   font-size: var(--mobile-font-secondary);
   line-height: var(--mobile-leading-secondary);
 }
-.cv-home-return { margin-right: auto; }
 .cv-home-top button + button, .cv-home-top .cv-merchant-link { border-left: 1px solid var(--cv-line); padding-left: 8px; }
 .cv-home .cv-home-top .cv-merchant-link { color: var(--cv-accent-strong); font-weight: 600; }
 .cv-home-brand { width: 168px; margin: 6px 0; }

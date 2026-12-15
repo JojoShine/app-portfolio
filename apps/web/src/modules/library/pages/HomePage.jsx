@@ -1,5 +1,5 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { AppstoreOutline, ContentOutline, LeftOutline, LoopOutline, RightOutline, ScanCodeOutline, SearchOutline } from 'antd-mobile-icons';
+import { useNavigate } from 'react-router-dom';
+import { AppstoreOutline, ContentOutline, LoopOutline, RightOutline, ScanCodeOutline, SearchOutline } from 'antd-mobile-icons';
 import { ArrowRight } from '@phosphor-icons/react';
 import { useLibraryHome } from '../hooks/useCatalogData';
 import AssetImage from '../components/AssetImage';
@@ -11,7 +11,6 @@ export default function HomePage() {
   const query = useLibraryHome();
   const { data } = query;
   return <main className="lib-page lib-home">
-    <nav className="lib-home-return" aria-label="返回应用主页"><Link to="/"><LeftOutline /><span>返回主页</span></Link></nav>
     <section className="lib-hero lib-river">
       <div className="lib-brand-row">
         <LibraryBrand />

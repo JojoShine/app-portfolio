@@ -57,7 +57,6 @@ export function Header({
   const navigate = useNavigate();
   return <header className={`gp-header${home ? ' gp-header--home' : ''}`}>
 {!home && <button className="gp-back" onClick={() => window.history.state?.idx > 0 ? navigate(-1) : navigate('/green-points')} aria-label="返回上一页"><Arrow direction="left" /></button>}
-{home && <Link className="gp-back" to="/" aria-label="返回应用主页"><Arrow direction="left" /></Link>}
 <h1>{title}</h1></header>;
 }
 Header.propTypes = {

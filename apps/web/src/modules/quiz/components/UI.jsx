@@ -23,7 +23,7 @@ export function Icon({ name = 'flag' }) {
 }
 Icon.propTypes = { name: PropTypes.string };
 export function Header({ title, back = '/quiz', home = false }) {
-  return <header className="q-header"><Link to={home ? '/' : back} aria-label={home ? '返回主页' : '返回'}><Icon name="back" /></Link><h1>{title}</h1>{home ? <Link className="q-my" to="/quiz/mine">我的参与</Link> : <span />}</header>;
+  return <header className="q-header">{home ? <span /> : <Link to={back} aria-label="返回"><Icon name="back" /></Link>}<h1>{title}</h1>{home ? <Link className="q-my" to="/quiz/mine">我的参与</Link> : <span />}</header>;
 }
 Header.propTypes = { title: PropTypes.string.isRequired, back: PropTypes.string, home: PropTypes.bool };
 export function Art({ type = 'city', hero = false, source }) {
@@ -43,13 +43,26 @@ BannerTitle.propTypes = { title: PropTypes.string.isRequired, variant: PropTypes
 export function Hero({ event, recommended = false }) {
   // 确认稿中的短宣传语仅替换原始演示文案，不覆盖管理员自定义介绍。
   const descriptions = { '探索身边的知识，发现城市的精彩': '发现身边的城市知识', '生活里的小发现，藏着有趣的大知识': '发现生活中的科学小知识', '走近文化之美，寻找时光中的智慧': '感受中华文化的深厚底蕴', '把安全记在心里，让生活更安心': '学习安全常识，守护美好生活' };
-  const badge = <span className={`q-badge q-status-${eventStatus(event) === '进行中' ? 'active' : eventStatus(event) === '未开始' ? 'upcoming' : 'ended'}`}>{eventStatus(event)}</span>;
+  const status = eventStatus(event);
+  const badge = <span className={`q-badge q-status-${status === '进行中' ? 'active' : status === '未开始' ? 'upcoming' : 'ended'}`}>{status}</span>;
   return <section className={`q-hero${recommended ? ' is-featured' : ''}`}><Art type={event.type} hero source={recommended ? event.thumbnailUrl : event.imageUrl} /><div className="q-hero-copy">{recommended ? <h2>{event.title}</h2> : <BannerTitle title={event.title} />}{!recommended && badge}{recommended ? <p>{event.count}道题 · {event.minutes}分钟</p> : <p>{descriptions[event.description] || event.description}</p>}{recommended && badge}</div></section>;
 }
 Hero.propTypes = { event: PropTypes.object.isRequired, recommended: PropTypes.bool };
 export function Facts({ event, participation = false }) {
-  const topics = { city: '涵盖城市文化、历史、地理等', science: '发现生活中的科学常识', culture: '了解传统文化与历史', safety: '学习日常安全知识' };
-  return <div className="q-highlights"><div><div className="q-fact-value"><img src={questionsIcon} alt="" aria-hidden="true" /><span><strong>{event.count}</strong> 道题</span></div><p>{topics[event.type] || '按活动题目设置'}</p></div><div><div className="q-fact-value"><img src={clockIcon} alt="" aria-hidden="true" /><span><strong>{event.minutes}</strong> 分钟</span></div><p>限时完成</p></div><div><div className="q-fact-value"><img src={trophyIcon} alt="" aria-hidden="true" /><span>{participation ? <>每人限<strong>1</strong>次</> : <>满分<strong>100</strong>分</>}</span></div><p>{participation ? '珍惜每次答题机会' : event.type === 'city' ? '检验你的城市知识储备' : '检验你的知识储备'}</p></div></div>;
+  return <dl className="q-highlights">
+    <div>
+      <dt><img src={questionsIcon} alt="" />题目数量</dt>
+      <dd><strong>{event.count}</strong>道题</dd>
+    </div>
+    <div>
+      <dt><img src={clockIcon} alt="" />答题时间</dt>
+      <dd><strong>{event.minutes}</strong>分钟</dd>
+    </div>
+    <div>
+      <dt><img src={trophyIcon} alt="" />{participation ? '每人限答' : '活动满分'}</dt>
+      <dd><strong>{participation ? 1 : 100}</strong>{participation ? '次' : '分'}</dd>
+    </div>
+  </dl>;
 }
 Facts.propTypes = { event: PropTypes.object.isRequired, participation: PropTypes.bool };
 export function Decoration({ kind = 'trophy', className = '' }) {
@@ -68,7 +81,7 @@ Rules.propTypes = { items: PropTypes.array.isRequired };
 export function ActivityCard({ event }) {
   const status = eventStatus(event);
   const descriptions = { '生活里的小发现，藏着有趣的大知识': '从身边的现象，发现科学的奥秘', '走近文化之美，寻找时光中的智慧': '感受中华文化的深厚底蕴', '把安全记在心里，让生活更安心': '学习安全常识，守护美好生活' };
-  return <Link className="q-activity-card" to={`/quiz/activities/${event.id}`}><Art type={event.type} source={event.thumbnailUrl} /><div className="q-activity-copy"><h3>{event.title}</h3><p className="q-activity-facts">{event.count}道题 · {event.minutes}分钟</p><span className={`q-badge q-status-${status === '进行中' ? 'active' : status === '未开始' ? 'upcoming' : 'ended'}`}>{status}</span><p className="q-activity-description">{descriptions[event.description] || event.description}</p></div><span className="q-chevron"><Icon name="chevron" /></span></Link>;
+  return <Link className="q-activity-card" to={`/quiz/activities/${event.id}`}><Art type={event.type} source={event.thumbnailUrl} /><div className="q-activity-copy"><h3>{event.title}</h3><p className="q-activity-facts">{event.count}道题 · {event.minutes}分钟</p><span className={`q-badge q-status-${status === '进行中' ? 'active' : status === '未开始' ? 'upcoming' : 'ended'}`}>{status}</span><p className="q-activity-description">{descriptions[event.description] || event.description}</p></div></Link>;
 }
 ActivityCard.propTypes = { event: PropTypes.object.isRequired };
 export function Empty({ text = '暂时没有记录' }) { return <div className="q-empty"><Decoration kind="clipboard" /><p>{text}</p><Link to="/quiz">发现更多活动 <Icon name="chevron" /></Link></div>; }

@@ -6,7 +6,6 @@ import {
 } from 'antd-mobile';
 import {
   CheckCircleFill,
-  LeftOutline,
   QuestionCircleOutline,
   RightOutline,
 } from 'antd-mobile-icons';
@@ -52,7 +51,6 @@ export const EnrollmentHomePage = () => {
   return (
     <div className="enrollment-page enrollment-home">
       <header className="enrollment-home__nav">
-        <Link className="enrollment-home__return" to="/"><LeftOutline />返回主页</Link>
         <span>招生报名</span>
         <Link className="enrollment-home__help" to="/enrollment/faq" aria-label="报名帮助"><QuestionCircleOutline /></Link>
       </header>

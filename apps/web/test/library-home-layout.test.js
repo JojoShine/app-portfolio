@@ -60,11 +60,11 @@ test('首页箭头使用图标库并保持搜索与列表的不同用途', () =>
   assert.doesNotMatch(home, /lib-long-arrow/);
 });
 
-test('各页面返回箭头使用统一尺寸和点击区域', () => {
+test('首页不显示外部返回入口，内页保留统一的返回箭头和点击区域', () => {
   assert.match(layout, /className="lib-back-button"/);
   assert.match(css, /\.lib-page-header > \.lib-back-button\s*\{[^}]*width:\s*var\(--lib-touch-target\)[^}]*height:\s*var\(--lib-touch-target\)[^}]*min-height:\s*var\(--lib-touch-target\)/s);
   assert.match(css, /\.lib-page-header > \.lib-back-button svg\s*\{[^}]*width:\s*20px[^}]*height:\s*20px[^}]*flex:\s*0 0 20px/s);
-  assert.match(css, /\.lib-home-return a svg\s*\{[^}]*width:\s*20px[^}]*height:\s*20px/s);
+  assert.doesNotMatch(home, /lib-home-return|to="\/"/);
 });
 
 test('五个主页面共用路由外层的底部导航，内容切换时导航不重建', () => {

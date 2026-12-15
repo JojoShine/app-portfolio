@@ -9,9 +9,6 @@
 .lib-home :where(h1,h2,h3,p,blockquote,small,b) { overflow-wrap: anywhere; }
 .lib-home :where(button,a):focus-visible { outline: 2px solid var(--lib-red); outline-offset: 3px; }
 .lib-home :where(button,a):active { opacity: .75; }
-.lib-home .lib-home-return { position: relative; z-index: 4; display: flex; min-height: var(--mobile-touch-target); align-items: center; }
-.lib-home .lib-home-return a { display: inline-flex; min-height: var(--mobile-touch-target); align-items: center; gap: var(--mobile-space-4); color: var(--lib-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); text-decoration: none; }
-.lib-home .lib-home-return a svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .lib-home > .lib-hero, .lib-home > .lib-quick { width: calc(100% + 2 * var(--mobile-page-gutter)); max-width: none; margin-right: calc(-1 * var(--mobile-page-gutter)); margin-left: calc(-1 * var(--mobile-page-gutter)); }
 .lib-home .lib-hero { display: flex; flex-direction: column; container-type: inline-size; min-height: 400px; background: transparent; }
 .lib-home .lib-brand-row { display: flex; flex-wrap: wrap; align-items: start; gap: var(--mobile-space-8); padding: var(--mobile-space-8) var(--mobile-page-gutter) 0; }
