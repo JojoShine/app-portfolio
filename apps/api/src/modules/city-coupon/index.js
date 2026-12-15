@@ -5,11 +5,13 @@ const rateLimit = require('../../common/middleware/rateLimit');
 const { success } = require('../../common/response');
 const { ValidationError, ConflictError, NotFoundError } = require('../../common/utils/error');
 const db = require('../../config/database');
+const catalogImage = require('../../common/utils/catalogImage');
 const { ENABLE_PUBLIC_DEMO } = require('../../config/env');
 const { offers, shops, schedule, claim, simulate } = require('./campaign');
 
 const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
 const omit = { owner: true };
+routes.get('/assets/:slot', catalogImage('city-coupon'));
 routes.use(requireAuth, (req, res, next) => {
   // 公共演示共用账号，按浏览器隔离券包。正常登录时以认证身份为准。
   const key = ENABLE_PUBLIC_DEMO ? req.get('X-City-Session') : '';

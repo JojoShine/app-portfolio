@@ -15,6 +15,7 @@ import {
   Star,
   User,
 } from '@phosphor-icons/react';
+import { appConfig } from '../../app/config/env';
 import { duration, root, toast, useHome } from './model';
 
 export function Header({ title, action, large, home }) {
@@ -73,16 +74,17 @@ export function Nav() {
   );
 }
 
-export function Pic({ kind = 'people', id, className = '' }) {
-  const n = ['tools', 'icons'].includes(kind) ? 4 : 3;
-  const pos = (i) => (100 * i) / (n - 1) + '%';
-  return (
-    <span
-      aria-hidden="true"
-      className={'hs-pic ' + kind + ' ' + className}
-      style={{ backgroundPosition: pos(id % n) + ' ' + pos(Math.floor(id / n)) }}
-    />
-  );
+export function Pic({ kind = 'worker', id, className = '' }) {
+  let style;
+  if (kind === 'tools' || kind === 'icons') {
+    const pos = (i) => (100 * i) / 3 + '%';
+    style = { backgroundPosition: pos(id % 4) + ' ' + pos(Math.floor(id / 4)) };
+  } else if (kind === 'account') {
+    style = { backgroundPosition: id * 50 + '% center' };
+  } else {
+    style = { backgroundImage: 'url(' + appConfig.apiBaseUrl + root + '/assets/' + kind + '-' + id + ')' };
+  }
+  return <span aria-hidden="true" className={'hs-pic ' + kind + ' ' + className} style={style} />;
 }
 Pic.propTypes = { kind: P.string, id: P.number.isRequired, className: P.string };
 
@@ -208,12 +210,12 @@ export function Tabs({ items, active, choose }) {
   );
 }
 Tabs.propTypes = { items: P.array, active: P.string, choose: P.func };
-export function WorkerLine({ person, children, photo }) {
+export function WorkerLine({ person, children, serviceId }) {
   return (
     <div className="hs-line">
-      <Pic kind={photo == null ? 'people' : 'scene'} id={photo ?? person.id} />
+      <Pic kind={serviceId == null ? 'worker' : 'service'} id={serviceId ?? person.id} />
       <div>{children}</div>
     </div>
   );
 }
-WorkerLine.propTypes = { person: P.object, children: P.node, photo: P.number };
+WorkerLine.propTypes = { person: P.object, children: P.node, serviceId: P.number };

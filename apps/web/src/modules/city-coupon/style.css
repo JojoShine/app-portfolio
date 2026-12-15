@@ -194,10 +194,7 @@ body:has(.cc dialog[open]) { overflow:hidden }
 .cc-strip svg { color:#e65d25; font-size:var(--mobile-font-title); transform:rotate(-10deg) }
 .cc-strip span { border-left:1px dashed #deb889; padding-left:var(--mobile-space-8); line-height:1.1 }
 .cc-strip small { margin-left:auto; font-size:var(--mobile-font-secondary); color:#946444 }
-.cc-photo { background-image:url(./assets/stores.webp); background-size:201% 201%; background-position:left top; border-radius:10px }
-.cc-photo.photo-1 { background-position:right top }
-.cc-photo.photo-2 { background-position:left bottom }
-.cc-photo.photo-3 { background-position:right bottom }
+.cc-photo { background-size:cover; background-position:center; border-radius:10px }
 .cc-shop { position:relative; padding-block:var(--gap) }
 .cc-shop+.cc-shop { border-top:1px solid #f0ece9 }
 .cc-shop>a { display:grid; grid-template-columns:clamp(90px,29%,112px) minmax(0,1fr); gap:var(--mobile-space-12); font-size:var(--mobile-font-secondary) }
@@ -222,8 +219,7 @@ body:has(.cc dialog[open]) { overflow:hidden }
 .cc-store .cc-header:before { content:''; position:absolute; inset:0 0 -24px; z-index:-1; border-top:env(safe-area-inset-top) solid #392013; background:linear-gradient(#241408ba,#24140875 42%,transparent) }
 .cc-store .cc-header .cc-back { left:calc(var(--gap) - 12px) }
 .cc-store .cc-header button:last-child { right:var(--gap) }
-.cc-store>.cc-photo { --cover:clamp(220px,64vw,320px); margin:-52px calc(-1 * var(--gap)) -30px; height:var(--cover); background-size:201% auto; border-radius:0; background-position-y:1% }
-.cc-store>.photo-2,.cc-store>.photo-3 { background-position-y:calc(50% - var(--cover) / 2 - 2px) }
+.cc-store>.cc-photo { margin:-52px calc(-1 * var(--gap)) -30px; height:clamp(220px,64vw,320px); border-radius:0; background-position:top }
 .cc-store .cc-paper,.cc-detail .cc-paper,.cc-result .cc-paper { position:relative; font-size:var(--mobile-font-secondary); margin-inline:0 }
 .cc-store h2 { font-size:var(--mobile-font-section) }
 .cc-store .cc-photo+.cc-paper { border:0; border-radius:20px 20px 0 0; margin-inline:calc(-1 * var(--gap)); padding:var(--mobile-space-20) var(--gap) var(--gap); box-shadow:none }

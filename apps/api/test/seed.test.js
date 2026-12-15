@@ -54,7 +54,7 @@ test('资源初始化失败时不写业务记录，避免产生缺图数据',asy
 });
 
 test('种子入口严格校验模块并去重，默认包含所有已建后端模块', () => {
-  assert.deepEqual(selectModules(), ['policy-match', 'system', 'enrollment', 'library', 'coupon', 'snap-report', 'green-points', 'quiz']);
+  assert.deepEqual(selectModules(), ['policy-match', 'system', 'enrollment', 'library', 'coupon', 'snap-report', 'green-points', 'quiz', 'mahjong', 'home-service', 'city-coupon']);
   assert.deepEqual(selectModules(['coupon', 'coupon']), ['coupon']);
   assert.deepEqual(selectModules(['quiz', 'quiz']), ['quiz']);
   assert.throws(() => selectModules(['constructor']), /未知 seed 模块/);

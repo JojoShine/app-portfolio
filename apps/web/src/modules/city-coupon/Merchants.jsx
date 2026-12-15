@@ -15,6 +15,7 @@ import {
   Ticket,
   Article,
 } from '@phosphor-icons/react';
+import { appConfig } from '../../app/config/env';
 import { clock, distance, navigation, pad, root, status, toast, useCity } from './model';
 import { Header, Card, Empty } from './Shared';
 
@@ -170,7 +171,7 @@ export function Merchants() {
       {list.map((s, i) => (
         <article className="cc-shop" key={s.id}>
           <Link to={root + '/store/' + s.id + '?kind=' + offer.id}>
-            <div className={'cc-photo photo-' + s.photo} />
+            <div className="cc-photo" style={{ backgroundImage: 'url(' + appConfig.apiBaseUrl + '/city-coupon/assets/shop-' + s.id + ')' }} />
             <div>
               <h3>
                 {map && i + 1 + '. '}
@@ -247,7 +248,7 @@ export function Store() {
           </button>
         }
       />
-      <div className={'cc-photo photo-' + s.photo} />
+      <div className="cc-photo" style={{ backgroundImage: 'url(' + appConfig.apiBaseUrl + '/city-coupon/assets/shop-' + s.id + ')' }} />
       <section className="cc-paper">
         <h2>{s.name}</h2>
         <div className="cc-hours">

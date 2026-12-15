@@ -9,6 +9,9 @@ const modules = {
   'snap-report': () => ({ seedData: require('./seed/snap-report').seedSnapReport }),
   'green-points': () => require('./seed/green-points'),
   quiz: () => require('./seed/quiz'),
+  mahjong: () => require('./seed/catalog-images').mahjong(),
+  'home-service': () => require('./seed/catalog-images').homeService(),
+  'city-coupon': () => require('./seed/catalog-images').cityCoupon(),
 };
 
 function selectModules(args = []) {

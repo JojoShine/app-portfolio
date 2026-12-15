@@ -71,7 +71,7 @@ export function Orders() {
         return (
           <section key={o.id} className="hs-card hs-order">
             <Link to={root + dest} className="hs-line">
-              <Pic kind="scene" id={s.photo} />
+              <Pic kind="service" id={s.id} />
               <div>
                 <div className="hs-row">
                   <h3>{s.name}</h3>
@@ -460,7 +460,7 @@ export function Chat() {
       />
       {order && (
         <Link className="hs-card hs-line" to={root + '/order/' + order.id}>
-          <Pic kind="scene" id={services[order.serviceId].photo} />
+          <Pic kind="service" id={order.serviceId} />
           <div>
             <h3>{services[order.serviceId].name}</h3>
             {when(order.start)}
@@ -476,8 +476,8 @@ export function Chat() {
           <div className={'hs-bubble' + (m.own ? ' own' : '')} key={i}>
             <Pic
               className="round"
-              kind={m.own ? 'scene' : person ? 'people' : 'tools'}
-              id={m.own ? 6 : (person?.id ?? 8)}
+              kind={m.own ? 'account' : person ? 'worker' : 'tools'}
+              id={m.own ? 0 : (person?.id ?? 8)}
             />
             <span>{m.text}</span>
           </div>
@@ -597,7 +597,7 @@ export function Feedback() {
     <>
       <Header title={review ? '评价服务' : '申请售后'} />
       <section className="hs-card">
-        <WorkerLine person={w} photo={review ? undefined : s.photo}>
+        <WorkerLine person={w} serviceId={review ? undefined : s.id}>
           <h3>{review ? w.name : s.name}</h3>
           {review ? s.name : w.name} · {money(amount(o))}
         </WorkerLine>

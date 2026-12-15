@@ -214,7 +214,7 @@ export function Home() {
           <section className="hs-card hs-shortcuts">
             {[...categories.slice(0, 4), '全部服务'].map((name, i) => (
               <Link key={name} to={root + '/services?c=' + (i === 4 ? 0 : i)}>
-                <Pic kind="icons" id={i} />
+                <Pic kind={i === 4 ? 'icons' : 'category'} id={i} />
                 {name}
               </Link>
             ))}
@@ -284,7 +284,7 @@ export function Catalog() {
                     {s.id >= 9 && s.id <= 11 ? (
                       <span className="hs-cal">{[7, 30, 90][s.id - 9]}</span>
                     ) : (
-                      <Pic kind="icons" id={s.icon} />
+                      <Pic kind="icon" id={s.id} />
                     )}
                     {s.name}
                   </Link>
@@ -383,7 +383,7 @@ export function Worker() {
         {[s, ...work.filter((v) => v !== s)].slice(0, 2).map((v) => (
           <Link className="hs-line" key={v.id} to={root + '/service/' + v.id + '?w=' + id}>
             <div className="hs-thumb">
-              <Pic kind="scene" id={v.photo} />
+              <Pic kind="service" id={v.id} />
             </div>
             <div>
               <h3>{v.name}</h3>
@@ -430,7 +430,7 @@ export function Worker() {
           </button>
         </div>
         <p className="hs-flex hs-reviewer">
-          <Pic id={2} className="round" />
+          <Pic kind="reviewer" id={0} className="round" />
           李女士{' '}
           <span className="hs-stars">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -470,7 +470,7 @@ export function Service() {
       <div className="hs-service-hero">
         <Header title="服务详情" action={<Options />} />
         <div className="hs-cover" aria-hidden="true">
-          {s.category === 0 ? <div className="hs-cleaning" /> : <Pic kind="scene" id={s.photo} />}
+          <Pic kind={s.category === 0 ? 'cover' : 'service'} id={s.id} />
         </div>
       </div>
       <section className="hs-card hs-detail">
@@ -539,7 +539,7 @@ export function Saved() {
         const w = path.includes('/worker/') ? workers[id] : null;
         return (
           <Link className="hs-card hs-line" key={path} to={path}>
-            <Pic kind={w ? 'people' : 'scene'} id={w?.id ?? services[id].photo} />
+            <Pic kind={w ? 'worker' : 'service'} id={w?.id ?? services[id].id} />
             <div>
               <h3>{w?.name || services[id].name}</h3>
               {w ? <Score person={w} /> : <Price option={services[id].options[0]} />}

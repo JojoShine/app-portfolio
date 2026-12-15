@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { Link, NavLink } from 'react-router-dom';
 import { ActionSheet, Dialog } from 'antd-mobile';
 import { CaretLeft, CaretRight, Check, ClipboardText, FileText, House, User } from '@phosphor-icons/react';
+import { appConfig } from '../../app/config/env';
 import { useMahjong } from './context';
 import { date, dayName } from './time';
 
@@ -22,8 +23,9 @@ export function Nav() {
 }
 
 export function Photo({ room, children }) {
-  return <div className={'mj-photo mj-p' + room.photo}>
-    <span role="img" aria-label={room.name + '包间环境'}/>{children}
+  const src = appConfig.apiBaseUrl + '/mahjong/assets/room-' + room.id;
+  return <div className="mj-photo">
+    <span role="img" aria-label={room.name + '包间环境'} style={{ backgroundImage: 'url(' + src + ')' }}/>{children}
   </div>;
 }
 Photo.propTypes = { room: PropTypes.object.isRequired, children: PropTypes.node };

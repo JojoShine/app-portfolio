@@ -4,8 +4,10 @@ const rateLimit = require('../../common/middleware/rateLimit');
 const { success } = require('../../common/response');
 const { ConflictError, NotFoundError, ValidationError } = require('../../common/utils/error');
 const db = require('../../config/database');
+const catalogImage = require('../../common/utils/catalogImage');
 const { rooms, stores, reservation, change } = require('./booking');
 
+routes.get('/assets/:slot', catalogImage('mahjong'));
 routes.use(requireAuth);
 routes.get('/', async (req, res) => {
   const [busy, orders] = await db.$transaction([

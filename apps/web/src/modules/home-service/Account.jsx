@@ -54,7 +54,7 @@ export function Account() {
         }
       />
       <Link className="hs-line hs-account" to={root + '/profile'}>
-        <Pic kind="scene" id={6} className="round" />
+        <Pic kind="account" id={0} className="round" />
         <div>
           <h2>{profile.name}</h2>
           {profile.phone}
@@ -182,7 +182,7 @@ export function Addresses() {
       />
       <div className="hs-address-banner">
         <h2>管理常用上门地址</h2>
-        <Pic kind="scene" id={8} />
+        <Pic kind="account" id={2} />
       </div>
       {list.map((a) => (
         <section key={a.id} className={'hs-card hs-line hs-place' + (address.id === a.id ? ' chosen' : '')}>
@@ -373,7 +373,7 @@ export function Settings() {
     <>
       <Header title="设置" />
       <Link className="hs-card hs-line" to={root + '/profile'}>
-        <Pic kind="scene" id={6} className="round" />
+        <Pic kind="account" id={0} className="round" />
         <div>
           <h3>{profile.name}</h3>
           {profile.phone}
@@ -474,7 +474,7 @@ export function Login() {
         }
       />
       <div className="hs-auth-banner">
-        <Pic kind="scene" id={7} />
+        <Pic kind="account" id={1} />
         <div>
           <h2>
             <BrandMark />

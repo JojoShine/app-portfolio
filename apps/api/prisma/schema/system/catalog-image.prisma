@@ -1,0 +1,14 @@
+/// 独立应用可更换的业务配图
+model CatalogImage {
+  /// 应用标识
+  app       String   @db.VarChar(40)
+  /// 图片用途和业务编号
+  slot      String   @db.VarChar(64)
+  /// 私有 OSS 对象路径
+  objectKey String   @map("object_key") @db.VarChar(500)
+  /// 最近配置时间
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([app, slot])
+  @@map("catalog_images")
+}

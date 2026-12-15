@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const db = require('../src/config/database');
 
 const moduleTables = [
-  'users', 'files', 'categories', 'apps',
+  'users', 'files', 'categories', 'apps', 'catalog_images',
   'mahjong_bookings',
   'home_service_orders',
   'city_coupons',

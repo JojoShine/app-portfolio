@@ -121,11 +121,8 @@
 .mj-photo>span[role=img] {
   position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
   min-width:100%; height:100%; aspect-ratio:1.5;
-  background-image:url('./assets/rooms.webp'); background-size:200% 200%;
+  background-size:cover; background-position:center;
 }
-.mj-p1>span { background-position:right top; }
-.mj-p2>span { background-position:left bottom; }
-.mj-p3>span { background-position:right bottom; }
 .mj-room .mj-photo { min-height:106px; aspect-ratio:1.5; width:100%; max-height:152px; }
 .mj-tag { position:absolute; background:var(--green); color:white; padding:3px 10px; top:0; left:0; border-bottom-right-radius:10px; font-size:var(--mobile-font-caption); font-weight:600; }
 .mj-tag.taken { background:#655e52; }

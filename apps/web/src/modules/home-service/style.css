@@ -77,9 +77,9 @@
 .hs-fixed>:is(strong,b) { flex: 1 }
 .hs-fixed>button:first-child:not(.hs-btn,.hs-outline) { padding: 0 10px }
 .hs-fixed>button:first-child>svg { font-size: var(--mobile-font-page); margin-right: 5px }
-.hs-pic { display: block; width: 72px; flex: none; aspect-ratio: 1; background-size: 300% 300%; background-repeat: no-repeat; border-radius: 12px }
-.hs-pic.people { background-image: url(./assets/people.webp) }
-.hs-pic.scene { background-image: url(./assets/scene.webp) }
+.hs-pic { display: block; width: 72px; flex: none; aspect-ratio: 1; background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 12px }
+.hs-pic.account { background-image: url(./assets/account.webp); background-size: 300% 100% }
+.hs-pic.icon,.hs-pic.category { mix-blend-mode: multiply }
 .hs-pic.icons,.hs-pic.tools { background-size: 400% 400%; mix-blend-mode: multiply }
 .hs-pic.icons { background-image: url(./assets/icons.webp) }
 .hs-pic.tools { background-image: url(./assets/tools.webp) }
@@ -237,9 +237,8 @@
   width: 100%; position: absolute; top: 50%; transform: translateY(-50%);
   mask-image: linear-gradient(transparent 15%,#000 44%);
 }
-.hs-cleaning {
-  position: absolute; inset: var(--nav-height) 0 0;
-  background: url(./assets/hero.webp) right bottom/142% 300%;
+.hs-cover .hs-pic.cover {
+  inset: var(--nav-height) 0 0; transform: none; aspect-ratio: auto; border-radius: 0;
   /* 仅让背景融入导航区，保留人物头部的轮廓。 */
   mask-image: linear-gradient(transparent,#000 16%),
     radial-gradient(ellipse 6.5% 17% at 64% 14%,#000 76%,transparent);

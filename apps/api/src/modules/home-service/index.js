@@ -5,11 +5,13 @@ const rateLimit = require('../../common/middleware/rateLimit');
 const { success } = require('../../common/response');
 const { ValidationError, ConflictError, NotFoundError } = require('../../common/utils/error');
 const db = require('../../config/database');
+const catalogImage = require('../../common/utils/catalogImage');
 const catalog = require('./catalog');
 const { create, change } = require('./orders');
 
 const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
 const occupied = now => ({ OR: [{ status: { in: ['paid','travel','working'] } }, { status: 'pending', expiresAt: { gt: now } }] });
+routes.get('/assets/:slot', catalogImage('home-service'));
 routes.use(requireAuth, (req, res, next) => {
   // 公共体验账号在不同浏览器间共享，额外隔离各浏览器的订单与优惠券。
   const key = req.get('X-Home-Session');
