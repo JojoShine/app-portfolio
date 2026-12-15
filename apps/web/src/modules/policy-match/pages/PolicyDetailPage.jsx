@@ -3,8 +3,7 @@ import {useCallback,useState} from 'react';
 import {Link,useNavigate,useParams,useSearchParams} from 'react-router-dom';
 import {ProgressCircle} from 'antd-mobile';
 import {StarFill,StarOutline,CheckCircleFill,ExclamationCircleFill,CloseCircleFill,FileOutline,DownOutline,RightOutline,InformationCircleOutline} from 'antd-mobile-icons';
-import {Header,State,Notice} from '../components/UI';
-import hero from '../assets/detail-hero.png';
+import {Header,Hero,State,Notice} from '../components/UI';
 import {usePolicy} from '../components/PolicyContext';
 import useResource from '../hooks/useResource';
 import useAction from '../hooks/useAction';
@@ -20,8 +19,8 @@ export default function PolicyDetailPage(){
   const resource=useResource(useCallback(async()=>{const policy=await policyService.get(id);const favorites=authenticated?await policyService.favorites():[];const result=snapshot&&authenticated?(await matchingService.get(snapshot)).results.find(p=>p.id===id):null;const benefitCheck=authenticated?await getBenefitCheck(id):null;return {policy,result,benefitCheck,saved:favorites.some(f=>f.policyId===id)};},[id,snapshot,authenticated]));
   const data=resource.data;
   const start=()=>action.run(async()=>{if(!authenticated){await login();return;}setSubjectType(data.policy.subjectType);const row=await applicationService.create(id,declared);navigate(applicationPath({...row,channel:row.policy.channel}));});
-  return <><Header title="政策详情" action={<button aria-label={data?.saved?'取消收藏':'收藏政策'} aria-pressed={Boolean(data?.saved)} disabled={action.busy||!data} onClick={()=>action.run(async()=>{if(!authenticated){await login();return;}await policyService.favorite(id,!data.saved);resource.setData({...data,saved:!data.saved});})}>{data?.saved?<StarFill/>:<StarOutline/>}</button>}/><div className="pm-content pm-page-policy-detail"><State {...resource} retry={resource.reload}>{data&&<>
-    <section className="pm-detail-hero" style={{backgroundImage:`url(${hero})`}}><span className="pm-detail-demo">演示政策</span><h1>{data.policy.title}</h1><p>{data.policy.category} · {data.policy.subjectType==='company'?'企业发展支持':'个人成长支持'}</p><span className="pm-detail-audience">适用：{data.policy.subjectType==='company'?'符合条件的企业':'符合条件的个人'}</span></section>
+  return <><Header title="政策详情" back={snapshot?"/policy-match/results/"+snapshot:"/policy-match/policies"} action={<button aria-label={data?.saved?'取消收藏':'收藏政策'} aria-pressed={Boolean(data?.saved)} disabled={action.busy||!data} onClick={()=>action.run(async()=>{if(!authenticated){await login();return;}await policyService.favorite(id,!data.saved);resource.setData({...data,saved:!data.saved});})}>{data?.saved?<StarFill/>:<StarOutline/>}</button>}/><div className="pm-content pm-page-policy-detail"><State {...resource} retry={resource.reload}>{data&&<>
+    <Hero title={data.policy.title} subtitle={data.policy.category+' · '+(data.policy.subjectType==='company'?'企业':'个人')+' · 演示政策'}/>
     <div className="pm-detail-facts"><div><b>{data.policy.benefit}</b><small>支持标准</small></div><div><b>{date(data.policy.endsAt)}</b><small>申报截止</small></div><div><b>{data.policy.channel==='internal'?'站内申报':'外部办理'}</b><small>{data.policy.channel==='internal'?'全程在线办理':'查看办理指引'}</small></div></div>
     {data.result?<>
       <section className="pm-detail-section"><div className="pm-detail-heading"><h2>智能匹配结果</h2><span>演示数据 <InformationCircleOutline/></span></div><div className="pm-result-summary">

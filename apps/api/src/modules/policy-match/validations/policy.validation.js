@@ -42,4 +42,16 @@ function progress(body) {
   return { status: body.status, prepared: body.prepared.map(id), version: version(body.version) };
 }
 function benefitDeclaration(value){return value===undefined?'unknown':['none','received','unknown'].includes(value)?value:fail('享受情况选项不合法');}
-module.exports = { fields, subject, string, version, id, uuid, profile, application, progress, benefitDeclaration };
+function advisor(body) {
+  const message = string(body?.message, 160);
+  if (!message) fail('请输入政策问题');
+  if (/sk-[a-z0-9_-]{12,}|[\w.+-]+@[\w.-]+\.\w+|\d{10,}/i.test(message.replace(/[\s-](?=\d)/g, ''))) {
+    fail('请先移除联系方式、证件号码或密钥');
+  }
+  const subjectType = subject(body.subjectType);
+  if (body.policyId == null && body.field == null) return {message, subjectType};
+  const field = id(body.field);
+  if (!Object.hasOwn(fields[subjectType], field)) fail('无效的政策条件');
+  return {message, subjectType, policyId:id(body.policyId), field};
+}
+module.exports = { fields, subject, string, version, id, uuid, profile, application, progress, benefitDeclaration, advisor };

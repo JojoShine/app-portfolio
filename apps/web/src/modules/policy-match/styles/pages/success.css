@@ -14,19 +14,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(140deg,#d2f0df,#0a7554);
+  background: var(--pm-focus);
   color: white;
-  box-shadow: 0 6px 18px #237c4430;
+  box-shadow: 0 6px 18px #645ad41c;
   margin: 0 auto 22px;
 }
 
 :where(.pm-page-success) .pm-success h1 {
   font-size: 26px;
-  color: var(--pm-green);
+  color: var(--pm-accent);
 }
 
 :where(.pm-page-success) .pm-success p {
   font-size: 13px;
-  color: #798f80;
+  color: var(--pm-muted);
   margin-top: 10px;
 }

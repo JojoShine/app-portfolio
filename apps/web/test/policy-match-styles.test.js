@@ -132,6 +132,8 @@ test('匹配结果页有独立卡片信息层级和固定对比底栏', () => {
   const rules = new Map();
   sheet.walkRules(rule => rules.set(rule.selector, {...rules.get(rule.selector),...Object.fromEntries(rule.nodes.filter(node => node.type === 'decl').map(node => [node.prop,node.value]))}));
   assert.equal(rules.get('.pm-page-results .pm-actionbar')?.position, 'fixed');
+  assert.equal(rules.get('.pm-result-status')?.['flex-wrap'], 'wrap');
+  assert.notEqual(rules.get('.pm-page-results .pm-result-link')?.position, 'absolute');
   assert.equal(rules.get('.pm-page-results .pm-result-facts')?.display, 'grid');
   assert.equal(rules.get('.pm-page-results .pm-result-facts')?.['grid-template-columns'], 'repeat(3,minmax(0,1fr))');
   assert.ok(rules.get('.pm-app .pm-page-results')?.['padding-bottom'].includes('safe-area-inset-bottom'));

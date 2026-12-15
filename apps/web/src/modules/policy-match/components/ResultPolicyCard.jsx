@@ -1,29 +1,59 @@
 import PropTypes from 'prop-types';
+import {useState} from 'react';
 import {Link} from 'react-router-dom';
-import {TeamFill,ShopbagOutline,FileOutline,PayCircleOutline,ClockCircleFill,RightOutline} from 'antd-mobile-icons';
-import {date,eligibility} from '../utils/format';
-import {benefitLabel} from '../utils/format';
+import {DownOutline, RightOutline} from 'antd-mobile-icons';
+import {Icon} from './UI';
+import {benefitLabel, date, eligibility, statuses} from '../utils/format';
 
-export default function ResultPolicyCard({policy,snapshot,selected,selectionFull,onSelect,benefitCheck}) {
-  const to='/policy-match/policies/'+policy.id+'?match='+snapshot;
-  const conditions=policy.explanations||[];
-  const matched=conditions.filter(r=>r.status==='matched').length;
-  const missing=conditions.filter(r=>r.status==='missing').length;
-  const unmatched=conditions.filter(r=>r.status==='unmatched').length;
-  const PolicyIcon=policy.category==='人才'?TeamFill:policy.category==='就业'?ShopbagOutline:FileOutline;
-  return <article className={'pm-result-card'+(selected?' is-selected':'')}>
-    <Link className="pm-result-main" to={to}>
-      <span className="pm-result-icon"><PolicyIcon/></span>
-      <div className="pm-result-copy"><h2>{policy.title}</h2><div className="pm-result-tags"><span>{policy.category}</span><span>{policy.channel==='internal'?'站内申报':'外部办理'}</span></div><p>{policy.description}</p></div>
-      <div className="pm-result-score"><span className={'pm-badge '+policy.eligibility}>{eligibility[policy.eligibility]}</span><strong>{policy.score}<small>%</small></strong><span>匹配度</span></div>
-    </Link>
-    <div className="pm-result-facts">
-      <div><PayCircleOutline/><section><strong>{policy.benefit}</strong><small>资金支持</small></section></div>
-      <div><FileOutline/><section><b>满足 {matched} 项</b><small>{missing?`信息待补 ${missing} 项`:unmatched?`未满足 ${unmatched} 项`:'条件已核对'}</small></section></div>
-      <div><ClockCircleFill/><section><strong>{date(policy.endsAt)}</strong><small>申报截止</small></section></div>
+export default function ResultPolicyCard({policy, snapshot, selected, selectionFull, focused, onSelect, benefitCheck}) {
+  const [expanded, setExpanded] = useState(false);
+  const to = '/policy-match/policies/'+policy.id+'?match='+snapshot;
+  const conditions = policy.explanations || [];
+  const matched = conditions.filter(r=>r.status==='matched').length;
+  const missing = conditions.filter(r=>r.status==='missing');
+  const unmatched = conditions.filter(r=>r.status==='unmatched');
+  const issue = unmatched[0] || missing[0];
+  const existing = benefitCheck?.existing;
+  const blocked = benefitCheck?.blocked;
+  const expired = policy.eligibility==='expired';
+  const decision = policy.eligibility==='potential' ? '待补充' : eligibility[policy.eligibility];
+  const title = <>
+    <span className="pm-result-title"><strong>{policy.title}</strong><b>{policy.benefit}</b></span>
+    <span className="pm-result-meta">{policy.category} · {policy.channel==='internal'?'站内申报':'外部办理'} · {date(policy.endsAt)}截止</span>
+  </>;
+
+  return <article className={'pm-result-card'+(selected?' is-selected':'')+(focused?' is-focused':'')}>
+    {onSelect ? <label className="pm-result-choice">
+      <input type="checkbox" checked={selected} disabled={!selected&&selectionFull} onChange={onSelect} aria-label={'加入对比：'+policy.title}/>
+      <span className="pm-result-main">{title}</span>
+    </label> : <Link className="pm-result-main" to={to}>{title}</Link>}
+    {issue && !expired && <p className="pm-result-hint">{unmatched.length?'未满足':'需确认'} · {issue.label}</p>}
+    <div className="pm-result-status">
+      <button className="pm-result-toggle" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>
+        <span className={'pm-decision '+policy.eligibility}>
+          <Icon name={policy.eligibility==='eligible'?'check':'info'} size={15}/>{decision}
+        </span>
+        {!expired && <span>匹配度 {policy.score}%</span>}
+        <DownOutline/>
+      </button>
+      {(!onSelect || blocked || existing) && <Link className={'pm-result-link'+(blocked?' is-blocked':'')} to={to}>
+        {blocked ? '互斥受限' : existing ? (statuses[existing.status] || '已有记录') : '详情'}<RightOutline/>
+      </Link>}
     </div>
-    <Link className="pm-benefit-tag" to={to}>{benefitLabel(benefitCheck)} · {benefitCheck?.existing?'可查看已有申请':benefitCheck?.blocked?'请先查看冲突记录':'申报前核实享受情况'}</Link>
-    <div className="pm-result-actions"><label><input type="checkbox" checked={selected} disabled={!selected&&selectionFull} onChange={onSelect} aria-label={'加入对比：'+policy.title}/>加入对比</label><Link to={to}>查看判断依据 <RightOutline/></Link></div>
+    {expanded && <div className="pm-result-reason">
+      <div className="pm-result-facts">
+        <span>已满足 <b>{matched}</b></span>
+        <span>待补充 <b>{missing.length}</b></span>
+        <span>未满足 <b>{unmatched.length}</b></span>
+      </div>
+      <p>{benefitLabel(benefitCheck)} · 匹配度仅反映条件满足程度。</p>
+      <Link to={to}>查看逐项依据 <RightOutline/></Link>
+    </div>}
   </article>;
 }
-ResultPolicyCard.propTypes={policy:PropTypes.object.isRequired,snapshot:PropTypes.string.isRequired,selected:PropTypes.bool.isRequired,selectionFull:PropTypes.bool.isRequired,onSelect:PropTypes.func.isRequired,benefitCheck:PropTypes.object};
+
+ResultPolicyCard.propTypes = {
+  policy:PropTypes.object.isRequired, snapshot:PropTypes.string.isRequired,
+  selected:PropTypes.bool, selectionFull:PropTypes.bool, focused:PropTypes.bool,
+  onSelect:PropTypes.func, benefitCheck:PropTypes.object,
+};

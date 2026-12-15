@@ -51,6 +51,8 @@ const env = {
   SNAP_AI_URL: process.env.SNAP_AI_URL || '',
   SNAP_AI_KEY: process.env.SNAP_AI_KEY || '',
   SNAP_AI_MODEL: process.env.SNAP_AI_MODEL || '',
+  DEEPSEEK_API_KEY: process.env.DEEPSEEK_API_KEY?.trim() || '',
+  DEEPSEEK_MODEL: process.env.DEEPSEEK_MODEL?.trim() || 'deepseek-flash',
   AMAP_REST_KEY: process.env.AMAP_REST_KEY || '',
 
   CORS_ORIGINS: (process.env.CORS_ORIGINS || 'http://localhost:5173')

@@ -1,17 +1,17 @@
 .pm-app {
-  --pm-green: #09654e;
-  --pm-focus: #268567;
-  --pm-selected: #e0f1e5;
-  --pm-selected-border: #c3e3cc;
+  --pm-accent: #514ec2;
+  --pm-focus: #514ec2;
+  --pm-selected: #f3f3ff;
+  --pm-selected-border: #b7b5fa;
   --pm-weight-medium: 500;
   --pm-weight-semibold: 600;
   --pm-weight-bold: 700;
-  --pm-ink: #17251f;
-  --pm-muted: #768079;
-  --pm-border: #e6ece7;
-  --pm-background: #f3f7f5;
+  --pm-ink: #15161b;
+  --pm-muted: #696d7b;
+  --pm-border: #e8e9ef;
+  --pm-background: #f7f8fb;
   --pm-surface: #fff;
-  --pm-surface-raised: #fcfefd;
+  --pm-surface-raised: #fff;
   --pm-font-sans: "PingFang SC","Microsoft YaHei",sans-serif;
   --pm-page-gutter: 16px;
   --pm-space-1: 4px;
@@ -24,10 +24,11 @@
   --pm-radius-md: 10px;
   --pm-radius-card: 15px;
   --pm-radius-hero: 18px;
-  --pm-text-xs: 11px;
-  --pm-text-sm: 12px;
-  --pm-text-body: 15px;
-  --pm-text-title: 20px;
-  --pm-text-heading: 29px;
+  --pm-text-xs: var(--mobile-font-caption);
+  --pm-text-sm: var(--mobile-font-caption);
+  --pm-text-body: calc(var(--mobile-font-body) - .0625rem);
+  --pm-text-title: var(--mobile-font-section);
+  --pm-text-heading: var(--mobile-font-page);
+  --pm-text-label: calc(var(--mobile-font-secondary) - .0625rem);
   --pm-touch-target: 48px;
 }

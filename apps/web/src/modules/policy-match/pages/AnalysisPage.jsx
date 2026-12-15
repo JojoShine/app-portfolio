@@ -2,6 +2,7 @@ import '../styles/pages/analysis.css';
 import {useEffect,useRef,useState} from 'react';
 import {useNavigate,useLocation} from 'react-router-dom';
 import {Header,Icon,Notice} from '../components/UI';
+import PolicyWave from '../components/PolicyWave';
 import {usePolicy} from '../components/PolicyContext';
 import {matchingService} from '../services/matching.service';
 import {profileService} from '../services/profile.service';
@@ -13,7 +14,9 @@ export default function AnalysisPage(){
   const [phase,setPhase]=useState(0);
   const [error,setError]=useState('');
   const [attempt,setAttempt]=useState(0);
-  const allowPartial=useLocation().state?.confirmedProfile===subjectType;
+  const {state}=useLocation();
+  const focus=state?.focus;
+  const allowPartial=state?.confirmedProfile===subjectType;
   const subject=subjectType==='personal'?'个人':'企业';
   useEffect(()=>{
     let active=true;
@@ -38,27 +41,20 @@ export default function AnalysisPage(){
           setPhase(2);
           later(()=>{
             setPhase(3);
-            later(()=>navigate('/policy-match/results/'+row.id,{replace:true}),300);
+            later(()=>navigate('/policy-match/results/'+row.id,{replace:true,state:{focus}}),300);
           },300);
         },Math.max(0,1400-(Date.now()-started)));
       }catch(e){if(active)setError(e.message);}
     }
     match();
     return()=>{active=false;timers.forEach(clearTimeout);};
-  },[subjectType,navigate,attempt,allowPartial]);
+  },[subjectType,navigate,attempt,allowPartial,focus]);
 
-  const titles=['正在读取你的画像','正在寻找适合你的政策','正在整理匹配结果','匹配完成'];
-  const steps=['读取主体画像','核对政策条件','整理匹配依据'];
+  const titles=['正在读取你的资料','正在寻找适合你的政策','正在整理匹配结果','匹配完成'];
+  const steps=['读取匹配资料','核对政策条件','整理匹配依据'];
   const descriptions=['使用已保存的'+subject+'资料','逐项核对资格条件与有效期','整理条件解释与重复享受提示'];
   return <><Header title="智能匹配"/><div className={'pm-content pm-page-analysis'+(phase===3||error?' is-settled':'')+(phase===3?' is-complete':'')}>
-    <div className="pm-match-visual" aria-hidden="true">
-      <div className="pm-match-halo"/>
-      <div className="pm-match-orbit"><i/><i/></div>
-      <div className="pm-match-profile"><Icon name={subjectType==='personal'?'user':'company'} size={24}/><span>{subject}画像</span><i/><i/></div>
-      <div className="pm-match-document"><div className="pm-match-document-heading"><Icon name="document" size={20}/><span>政策条件</span></div><div className="pm-match-document-lines"><i/><i/><i/></div><div className="pm-match-scan"/></div>
-      <span className="pm-match-seal"><Icon name={error?'info':phase===3?'check':'search'} size={28}/></span>
-      <span className="pm-match-note"><Icon name="check" size={14}/>逐项核对</span>
-    </div>
+    <PolicyWave/>
     <div className="pm-match-heading" role="status" aria-live="polite" aria-atomic="true">
       <span className="pm-match-eyebrow">{subject}政策匹配</span>
       <h1>{error?'匹配暂未完成':titles[phase]}</h1>

@@ -7,11 +7,11 @@
   gap: 13px;
   align-items: center;
   padding: 17px 0;
-  border-bottom: 1px solid #edf2ee;
+  border-bottom: 1px solid var(--pm-background);
 }
 
 :where(.pm-page-external) .pm-checklist small {
   display: block;
-  color: #7c8d81;
+  color: var(--pm-muted);
   margin-top: 5px;
 }

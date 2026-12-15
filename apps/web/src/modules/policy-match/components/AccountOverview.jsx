@@ -5,13 +5,11 @@ import useSessionStore from '../../../shared/auth/sessionStore';
 import {usePolicy} from './PolicyContext';
 import {Footer} from './UI';
 import {time} from '../utils/format';
-import hero from '../assets/account-hero.png';
 
 export default function AccountOverview({data}){
   const{subjectType,setSubjectType}=usePolicy();
   const name=useSessionStore(state=>state.user?.displayName);
   return <>
-    <section className="pm-account-hero" style={{backgroundImage:`url(${hero})`}}><h1>完善个人资料<br/>获得更精准的政策服务</h1><p>让好政策，主动找到你</p><span>演示数据</span></section>
     <section className="pm-account-identity"><span className="pm-account-avatar"><UserOutline/></span><div><h2>{name?`${Array.from(name)[0]}*`:'我的账户'}</h2><p>当前身份：{subjectType==='personal'?'个人':'企业'}</p></div><button className="pm-account-switch" onClick={()=>setSubjectType(subjectType==='personal'?'company':'personal')}><LoopOutline/>切换身份</button></section>
     <section className="pm-account-section"><div className="pm-account-heading"><h2>画像管理</h2><span>完善资料，精准匹配</span></div><div className="pm-account-profiles">{['personal','company'].map(type=>{
       const profile=data[type];const personal=type==='personal';

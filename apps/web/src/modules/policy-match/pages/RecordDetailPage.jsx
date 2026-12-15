@@ -2,7 +2,6 @@ import '../styles/pages/record-detail.css';
 import {Link,useParams} from 'react-router-dom';
 import {FileOutline,UserOutline,AppOutline,ClockCircleOutline,CheckCircleFill,ExclamationCircleFill,RightOutline,LeftOutline} from 'antd-mobile-icons';
 import {Header,State,Notice} from '../components/UI';
-import hero from '../assets/policy-hero.png';
 import FilePreview from '../components/FilePreview';
 import useApplication from '../hooks/useApplication';
 import {time,statuses} from '../utils/format';
@@ -14,7 +13,7 @@ export default function RecordDetailPage(){
   const missing=row?.policy.materials.filter(m=>m.required&&!row.materials.some(file=>file.code===m.code))||[];
   const submitted=row?.events.find(event=>event.status==='submitted');
   return <><Header title="申报详情" back="/policy-match/records" action={<span className="pm-record-detail-demo">演示数据</span>}/><div className="pm-content pm-page-record-detail"><State {...flow.resource} retry={flow.resource.reload}>{row&&<>
-    <section className="pm-record-detail-hero" style={{backgroundImage:`url(${hero})`}}><div className="pm-record-detail-hero-top"><span>演示数据</span><strong className={'status-'+row.status}>{statuses[row.status]}</strong></div><h1>{row.policy.title}</h1><p>{row.policy.category} · {external?'外部渠道办理':'站内模拟申报'}</p><div className="pm-record-detail-receipt"><small>演示受理编号</small><b>{row.receipt||'尚未提交，暂无编号'}</b></div></section>
+    <section className="pm-record-detail-hero"><div className="pm-record-detail-hero-top"><span>演示数据</span><strong className={'status-'+row.status}>{statuses[row.status]}</strong></div><h1>{row.policy.title}</h1><p>{row.policy.category} · {external?'外部渠道办理':'站内模拟申报'}</p><div className="pm-record-detail-receipt"><small>演示受理编号</small><b>{row.receipt||'尚未提交，暂无编号'}</b></div></section>
     {(editable||external)&&<section className="pm-record-detail-next"><span className="pm-record-detail-next-icon"><FileOutline/></span><div><h2>{external?'查看外部办理指引':row.status==='draft'?'申请尚未提交':missing.length===1?'请补充'+missing[0].name:'请补充申报材料'}</h2><p>{external?'请按指定渠道的要求办理，可自行记录办理进度。':row.status==='draft'?'继续填写申请信息，准备所需材料后提交。':missing.length?'待补充：'+missing.map(m=>m.name).join('、'):'请查看下方进度中的补充要求，核对并更新材料。'}</p></div><Link className="pm-primary" to={'/policy-match/'+(external?'external/':'apply/')+id}>{external?'查看指南':row.status==='draft'?'继续填写':'补充材料'}</Link></section>}
     <section className="pm-record-detail-section"><div className="pm-record-detail-heading"><h2>申请信息</h2><span>演示数据</span></div><div className="pm-record-detail-info">{[
       ['申请人',row.payload.applicant||'尚未填写',UserOutline],

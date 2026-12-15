@@ -1,16 +1,15 @@
 import '../styles/pages/compare.css';
 import {useCallback} from 'react';
 import {Link,useParams,useSearchParams} from 'react-router-dom';
-import {CheckCircleOutline,BankcardOutline,UserOutline,FileOutline,CalendarOutline,SendOutline,TeamFill,ShopbagOutline,LeftOutline} from 'antd-mobile-icons';
-import {Header,State,Notice} from '../components/UI';
+import {CheckCircleOutline,BankcardOutline,UserOutline,FileOutline,CalendarOutline,SendOutline,LeftOutline} from 'antd-mobile-icons';
+import {Header,Hero,State,Notice} from '../components/UI';
 import useResource from '../hooks/useResource';
 import {matchingService} from '../services/matching.service';
 import {date,eligibility} from '../utils/format';
-import hero from '../assets/compare-hero.png';
 import {benefitLabel} from '../utils/format';
 const fields = [
   {key:'stacking',title:'叠加与互斥',hint:'按当前规则核对，与条件匹配分开判断',Icon:CheckCircleOutline,
-    render:p=><><strong>{benefitLabel(p.benefitCheck)}</strong><p>{p.benefitCheck?.description||'规则未配置，需向办理部门核实'}</p><small>{p.benefitCheck?.source||'来源待核实'}</small></>},
+    render:p=><><strong>{benefitLabel(p.benefitCheck)}</strong><details><summary>查看规则</summary><p>{p.benefitCheck?.description||'规则未配置，需向办理部门核实'}</p><small>{p.benefitCheck?.source||'来源待核实'}</small></details></>},
   {key:'match',title:'匹配结论',hint:'根据你的画像信息和政策条件进行匹配',Icon:CheckCircleOutline,
     render:p=><><strong className="pm-compare-score">{p.score}<small>%</small></strong><span className={'pm-badge '+p.eligibility}>{eligibility[p.eligibility]}</span><p>{p.explanations.filter(r=>r.status==='matched').length} 项条件已满足{p.explanations.some(r=>r.status==='missing')?'，仍需补充信息':''}</p></>},
   {key:'benefit',title:'支持内容',hint:'可获得的资金支持和主要扶持内容',Icon:BankcardOutline,
@@ -32,15 +31,13 @@ export default function ComparePage(){
   const resultsUrl='/policy-match/results/'+id;
   return <><Header title="政策对比" back={resultsUrl} action={<span className="pm-compare-demo">演示数据</span>}/>
     <div className="pm-content pm-page-compare">
-      <section className="pm-compare-hero" style={{backgroundImage:`url(${hero})`}}>
-        <h1>两项政策，<br/>逐项看清差异</h1><p>从匹配结论、支持内容到办理方式，<br/>帮你快速做出选择。</p>
-      </section>
+      <Hero title="逐项对比" subtitle="先确认能否同时申报，再看支持标准和条件。"/>
       <State {...resource} retry={resource.reload}>
         {rows.length===2?<>
           <Notice>{exclusive?'这两项政策存在互斥规则，不可重复享受；是否可同时申报及适用周期请核对下方规则。':'未发现已配置的直接互斥关系，不代表可以叠加享受；仍需核实各政策规定。'}</Notice>
           <div className="pm-compare-policies">{rows.map((p,index)=><Link key={p.id} className={`pm-compare-summary is-${index?'b':'a'}`} to={'/policy-match/policies/'+p.id+'?match='+id}>
             <div className="pm-compare-summary-heading"><span className="pm-compare-letter">{index?'B':'A'}</span><div><h2>{p.title}</h2><small>{p.category} · {p.subjectType==='company'?'企业发展':'个人支持'}</small></div></div>
-            <div className="pm-compare-summary-description"><p>{p.description}</p><span className="pm-compare-policy-icon">{p.category==='人才'?<TeamFill/>:<ShopbagOutline/>}</span></div>
+            <div className="pm-compare-amount">{p.benefit}</div>
           </Link>)}</div>
           <div className="pm-compare-table" role="table" aria-label="两项政策逐项对比">
             {fields.map(({key,title,hint,Icon,render})=><section className="pm-compare-row" role="row" key={key}>
