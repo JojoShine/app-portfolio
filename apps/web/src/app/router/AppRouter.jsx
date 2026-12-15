@@ -39,7 +39,8 @@ const DemoNotice = () => {
   const policyMatch = useMatch('/policy-match/*');
   const mahjong = useMatch('/mahjong/*');
   const homeService = useMatch('/home-service/*');
-  if (enrollment || coupon || cityCoupon || library || greenPoints || quiz || policyMatch || mahjong || homeService) return null;
+  const community = useMatch('/smart-community/*');
+  if (community || enrollment || coupon || cityCoupon || library || greenPoints || quiz || policyMatch || mahjong || homeService) return null;
   return <div className="public-demo-notice" role="note">公共演示 · 测试账号数据共享，请勿提交真实信息或敏感材料</div>;
 };
 

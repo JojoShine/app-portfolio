@@ -12,6 +12,7 @@ const categories = [
 ];
 
 const applications = [
+  { id: '159', name: '智慧社区', description: '云栖花园访客通行、物业缴费、报修和邻里生活', icon: 'Home', path: '/smart-community', status: 'active', categoryId: '005', sort: -5 },
   { id: '158', name: '消费券-通用场景', description: '城市好券分时领取、适用商户查询和到店用券', icon: 'Coupon', path: '/city-coupon', status: 'active', categoryId: '002', sort: -4 },
   { id: '157', name: '橙邻到家', description: '家庭保洁、家电清洗与上门服务预约', icon: 'Home', path: '/home-service', status: 'active', categoryId: '009', sort: -3 },
   { id: '156', name: '雀喜自助麻将', description: '包间预约、订单管理、自助开门与续时', icon: 'Shopbag', path: '/mahjong', status: 'active', categoryId: '009', sort: -2 },

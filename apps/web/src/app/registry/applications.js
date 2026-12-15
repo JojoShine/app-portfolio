@@ -38,6 +38,16 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'smart-community', path: '/smart-community', overviewPath: '/showcase/smart-community',
+    load: () => import('../../modules/smart-community'),
+    profile: {
+      logo: 'Home', name: '智慧社区', tagline: '云栖花园，邻里好生活',
+      businessIntroduction: '在手机上管理访客通行、查看物业账单、预约维修，也能和邻居分享闲置物品、报名社区活动。',
+      problemStatement: '首页集中显示待办，方便住户跟进报修和缴费。演示数据仅保存在当前浏览器，请勿填写真实个人信息。',
+      features: ['模拟开门与访客邀请', '模拟缴费、报修与进度查询', '邻里交流、活动报名和失物招领', '房屋认证演示与家庭成员管理'],
+    },
+  },
+  {
     id: 'city-coupon', path: '/city-coupon', overviewPath: '/showcase/city-coupon',
     load: () => import('../../modules/city-coupon'),
     profile: {

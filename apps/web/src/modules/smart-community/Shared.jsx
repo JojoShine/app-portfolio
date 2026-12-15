@@ -1,0 +1,254 @@
+import P from 'prop-types';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CaretLeft, CaretRight, CaretDown, Check, MagnifyingGlass, Bell, Camera, X } from '@phosphor-icons/react';
+import { useCommunity, art, labels, toast } from './model';
+
+export function Header({ title, action, scene = 'view', children, mode = '' }) {
+  const back = useNavigate();
+  const { go } = useCommunity();
+  return (
+    <header className={'y-header ' + mode}>
+      {scene && <img className={'y-scene ' + scene} src={art(scene)} alt="" />}
+      <div className="y-top">
+        {mode === 'main' ? (
+          <h1>{title}</h1>
+        ) : (
+          <>
+            <button
+              type="button"
+              aria-label="返回"
+              onClick={() => (window.history.state?.idx > 0 ? back(-1) : go('', true))}
+            >
+              <CaretLeft size={24} />
+            </button>
+            <h1>{title}</h1>
+          </>
+        )}
+        <div className="y-action">{action}</div>
+      </div>
+      {children}
+    </header>
+  );
+}
+Header.propTypes = { title: P.string, action: P.node, scene: P.string, children: P.node, mode: P.string };
+
+export function Estate() {
+  const { estate, go } = useCommunity();
+  return (
+    <button className="y-inline" onClick={() => go('switch')}>
+      {estate}
+      <CaretDown weight="bold" />
+    </button>
+  );
+}
+export function Inbox() {
+  const { unread, go } = useCommunity();
+  const count = unread.length;
+  return (
+    <button className="y-inbox" aria-label={'消息中心，' + count + '条未读'} onClick={() => go('messages')}>
+      <Bell size={24} />
+      {count > 0 && <i />}
+    </button>
+  );
+}
+export function Grid({ items, onChoose, selected, names, columns = 4 }) {
+  const { go } = useCommunity();
+  return (
+    <div className="y-grid" style={{ gridTemplateColumns: 'repeat(' + columns + ',minmax(0,1fr))' }}>
+      {items.map((key, i) => (
+        <button
+          type="button"
+          key={key}
+          className={selected === key ? 'active' : ''}
+          aria-pressed={selected === undefined ? undefined : selected === key}
+          onClick={() => (onChoose ? onChoose(key, i) : go(key))}
+        >
+          <img src={art(key === 'bill' ? 'bills' : key)} alt="" />
+          <span>{names?.[i] || labels[key]}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+Grid.propTypes = {
+  items: P.array.isRequired,
+  onChoose: P.func,
+  selected: P.string,
+  names: P.array,
+  columns: P.number,
+};
+
+export function Tabs({ items, value, onChange, mode = '' }) {
+  return (
+    <div className={'y-tabs ' + mode}>
+      {items.map((name) => (
+        <button
+          key={name}
+          type="button"
+          aria-pressed={name === value}
+          className={name === value ? 'active' : ''}
+          onClick={() => onChange(name)}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+}
+Tabs.propTypes = { items: P.array.isRequired, value: P.string, onChange: P.func, mode: P.string };
+export function Search({ placeholder, value, onChange }) {
+  return (
+    <label className="y-search">
+      <MagnifyingGlass size={20} />
+      <input type="search" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
+    </label>
+  );
+}
+Search.propTypes = { placeholder: P.string, value: P.string, onChange: P.func };
+
+export function Row({ icon, label, children, onClick }) {
+  const Tag = onClick ? 'button' : 'div';
+  return (
+    <Tag className="y-row" onClick={onClick} {...(onClick ? { type: 'button' } : {})}>
+      {typeof icon === 'string' ? <img src={art(icon)} alt="" /> : icon}
+      <span>{label}</span>
+      <div>{children}</div>
+      {onClick && <CaretRight color="#78817c" />}
+    </Tag>
+  );
+}
+Row.propTypes = { icon: P.node, label: P.node, children: P.node, onClick: P.func };
+export function Empty({ children = '暂无记录' }) {
+  return <p className="y-empty">{children}</p>;
+}
+Empty.propTypes = { children: P.node };
+
+export function Pictures({ images, onChange }) {
+  const [loading, setLoading] = useState(false);
+  async function add(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = '';
+    setLoading(true);
+    try {
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 900 / Math.max(bitmap.width, bitmap.height));
+      canvas.width = bitmap.width * scale;
+      canvas.height = bitmap.height * scale;
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      onChange([...images, canvas.toDataURL('image/webp', 0.8)]);
+    } catch {
+      toast('无法读取图片，请重新选择');
+    } finally {
+      setLoading(false);
+    }
+  }
+  return (
+    <div className="y-pictures">
+      {images.map((src, i) => (
+        <div key={i}>
+          <img src={art(src)} alt={'图片' + (i + 1)} />
+          <button type="button" aria-label="移除图片" onClick={() => onChange(images.filter((_, n) => n !== i))}>
+            <X />
+          </button>
+        </div>
+      ))}
+      {images.length < 3 && (
+        <label>
+          <Camera size={28} />
+          {loading ? '读取中' : '添加图片'}
+          <input type="file" accept="image/*" hidden disabled={loading} onChange={add} />
+        </label>
+      )}
+    </div>
+  );
+}
+Pictures.propTypes = { images: P.array, onChange: P.func };
+
+export function Choice({ label, value, options, onChange }) {
+  const { open, close } = useCommunity();
+  function choose() {
+    open(
+      label,
+      options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          className="y-row y-between y-option"
+          aria-pressed={option === value}
+          onClick={() => {
+            onChange(option);
+            close();
+          }}
+        >
+          {option}
+          {option === value && <Check weight="bold" />}
+        </button>
+      ))
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="y-choice"
+      aria-label={label + '，' + value}
+      aria-haspopup="dialog"
+      onClick={choose}
+    >
+      {value}
+      <CaretDown />
+    </button>
+  );
+}
+Choice.propTypes = { label: P.string, value: P.string, options: P.array, onChange: P.func };
+
+export function Prompt({ fields, onSave, submit = '确认' }) {
+  const { close } = useCommunity();
+  const [error, setError] = useState('');
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const values = Object.fromEntries(new FormData(e.currentTarget));
+        if (Object.values(values).some((v) => !v.trim())) return setError('请填写完整信息');
+        if (onSave(values) !== false) close();
+      }}
+      onInput={() => setError('')}
+    >
+      {fields.map(([name, label, options]) => (
+        <Row key={name} label={label}>
+          {!Array.isArray(options) ? (
+            <input
+              required
+              name={name}
+              aria-label={label}
+              placeholder={'请输入' + label}
+              maxLength={60}
+              {...options}
+            />
+          ) : options.length === 1 ? (
+            <>
+              <input type="hidden" name={name} value={options[0]} />
+              {options[0]}
+            </>
+          ) : (
+            <div className="y-options" role="radiogroup" aria-label={label}>
+              {options.map((x, i) => (
+                <label key={x}>
+                  <input type="radio" name={name} value={x} defaultChecked={i === 0} />
+                  {x}
+                </label>
+              ))}
+            </div>
+          )}
+        </Row>
+      ))}
+      {error && <div role="alert">{error}</div>}
+      <button className="y-primary">{submit}</button>
+    </form>
+  );
+}
+Prompt.propTypes = { fields: P.array, onSave: P.func, submit: P.string };
