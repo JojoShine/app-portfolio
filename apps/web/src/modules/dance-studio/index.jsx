@@ -5,8 +5,8 @@ import {
   CalendarDots,
   User,
   CaretLeft,
-  DotsThree,
-  RadioButton,
+  CaretDown,
+  Gear,
   CheckCircle,
   Phone,
   WechatLogo,
@@ -24,9 +24,9 @@ import Splash from './Splash';
 import './style.css';
 
 const routes = {
-  '': [Home],
-  schedule: [Schedule],
-  me: [Me],
+  '': [Home, venue.name],
+  schedule: [Schedule, '课程预约'],
+  me: [Me, '我的'],
   map: [Studio, '到舞房'],
   film: [Studio, '舞房短片'],
   coaches: [Coaches, '教练团队'],
@@ -115,6 +115,11 @@ export default function DanceStudio() {
     );
     return () => clearTimeout(timer);
   }, [data, save]);
+  useEffect(() => {
+    const previous = document.title;
+    document.title = venue.name;
+    return () => { document.title = previous; };
+  }, []);
   useEffect(() => setMenu(''), [location.key]);
   function go(path = '', replace = false) {
     const cardId = page === 'card' ? id : location.state?.cardId;
@@ -160,7 +165,7 @@ export default function DanceStudio() {
   )
     return <Navigate to={root + '/me'} replace />;
   const [Screen, label] = routes[page];
-  const main = !label;
+  const main = nav.some(([path]) => path === page);
   const subTitle =
     page === 'paid' && item.kind === 'rent'
       ? '租赁成功'
@@ -173,7 +178,6 @@ export default function DanceStudio() {
               ? '租赁详情'
               : { 候补中: '候补详情', 待确认: '等待教练确认', 已退出: '候补详情' }[item.status] || label
             : label;
-  const big = ['rent', 'coaches', 'orders', 'rentals', 'messages', 'rules'].includes(page);
   const close = () => setMenu('');
   return (
     <Dance.Provider
@@ -195,38 +199,35 @@ export default function DanceStudio() {
     >
       {intro && <Splash setVisible={setIntro} />}
       <div className={'ad-app ad-page-' + (page || 'home') + (main ? ' ad-main' : '')}>
-        {!(
-          page === 'confirm' ||
-          (page === 'course' && id !== '1') ||
-          page === 'success' ||
-          page === 'film' ||
-          page === 'map' ||
-          page === 'rule' ||
-          page === 'message'
-        ) && (
-          <header className="ad-brand">
-            <button aria-label={venue.name} className="ad-wordmark" onClick={() => go()}>
-              <StudioMark />
-              <svg viewBox="0 0 145 36" aria-hidden="true">
-                <g transform="translate(8 0) skewX(-12)">
-                  <text y="19" textLength="134" lengthAdjust="spacingAndGlyphs">{venue.name}</text>
-                  <text y="33" textLength="134" lengthAdjust="spacingAndGlyphs">{venue.english}</text>
-                </g>
-              </svg>
-            </button>
-            <button onClick={() => setMenu('选择场馆')}>{venue.city}</button>
-            <div>
-              <button aria-label="更多操作" onClick={() => setMenu(venue.name)}>
-                <DotsThree weight="bold" />
+        {main ? (
+          <header className="ad-primary ad-between">
+            {page === '' ? (
+              <h1 className="ad-wordmark" aria-label={venue.name}>
+                <StudioMark />
+                <svg viewBox="0 0 145 36" aria-hidden="true">
+                  <g transform="translate(8 0) skewX(-12)">
+                    <text y="19" textLength="134" lengthAdjust="spacingAndGlyphs">{venue.name}</text>
+                    <text y="33" textLength="134" lengthAdjust="spacingAndGlyphs">{venue.english}</text>
+                  </g>
+                </svg>
+              </h1>
+            ) : (
+              <h1>{label}</h1>
+            )}
+            {page !== 'me' ? (
+              <button className="ad-inline ad-branch" onClick={() => setMenu('选择场馆')}>
+                <MapPin weight="fill" />
+                {venue.city}
+                <CaretDown weight="bold" />
               </button>
-              <button aria-label="返回应用市场" onClick={() => navigate('/')}>
-                <RadioButton weight="bold" />
+            ) : (
+              <button className="ad-gear" aria-label="设置" onClick={() => setMenu('设置')}>
+                <Gear />
               </button>
-            </div>
+            )}
           </header>
-        )}
-        {!main && (
-          <header className={'ad-bar' + (big ? ' ad-big' : '')}>
+        ) : (
+          <header className="ad-bar">
             <button aria-label="返回" onClick={back}>
               <CaretLeft />
             </button>

@@ -264,7 +264,6 @@ export function Schedule() {
   );
   return (
     <>
-      <h1>课程预约</h1>
       <Tabs list={['团课', '私教']} value={priv} set={tab} />
       {!priv && <Week value={date} set={setDate} />}
       <div className="ad-filters">
