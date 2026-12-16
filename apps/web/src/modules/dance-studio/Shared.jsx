@@ -178,7 +178,7 @@ export function Person({ value, set }) {
           select={(i) => set(people[i])}
           close={() => show(false)}
         >
-          <Row onClick={() => go('child')} label={<strong>＋ 添加孩子</strong>} />
+          <Row onClick={() => go('child')} label={<span className="ad-red">＋ 添加孩子</span>} />
         </Picker>
       )}
     </>
