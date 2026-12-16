@@ -24,6 +24,7 @@ export const coaches = [
     img: 'lin',
     styles: ['Hip Hop', 'Jazz'],
     title: '律动基础',
+    bio: '从基础律动练起，找准节拍和重心。',
     intro:
       '擅长节奏律动与身体控制，教学风格细致有感染力。注重基础打磨与舞感表达，帮助学员建立稳定自信的舞蹈状态。',
   },
@@ -32,6 +33,7 @@ export const coaches = [
     img: 'kiki',
     styles: ['Urban', 'Hip Hop'],
     title: '编舞练习',
+    bio: '逐拍拆解成套编舞，练出动作层次。',
     intro: '擅长编舞与舞台表现，风格兼具力量与细节。注重音乐理解与动作质感，引导学员提升编舞与表达能力。',
   },
 ];

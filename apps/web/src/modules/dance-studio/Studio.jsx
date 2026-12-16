@@ -3,6 +3,7 @@ import P from 'prop-types';
 import {
   CaretRight,
   CaretDown,
+  ArrowUpRight,
   Phone,
   MapPin,
   NavigationArrow,
@@ -123,9 +124,21 @@ export function Home() {
         <ClassRow key={i} lesson={group(today, i)} />
       ))}
       <Heading title="教练团队" action="全部教练" onClick={() => go('coaches')} />
-      <button className="ad-team" onClick={() => go('coaches')}>
-        <img src={art('team')} alt="LIN 和 KIKI 教练" />
-      </button>
+      <div className="ad-team">
+        {coaches.map((coach, i) => (
+          <button key={coach.name} onClick={() => go('coach/' + i)}>
+            <span className="ad-portrait">
+              <img src={art(coach.img)} alt="" />
+              <span className="ad-between">
+                <b>{coach.name}</b>
+                <ArrowUpRight weight="bold" />
+              </span>
+            </span>
+            <b>{coach.styles.join(' · ')}</b>
+            <small>{coach.bio}</small>
+          </button>
+        ))}
+      </div>
       <section className="ad-members">
         <button className="ad-full ad-heading ad-between" aria-label="购买会员卡" onClick={() => go('membership')}>
           <h2>找到你的上课节奏</h2>
@@ -147,7 +160,7 @@ export function Home() {
         </div>
       </section>
       <section className="ad-practice">
-        <Heading title="我们的练习场" action="查看空闲场地" onClick={() => go('rent')} />
+        <Heading title="场地租赁" action="查看空闲场地" onClick={() => go('rent')} />
         <p>跳舞，也在这里相遇。</p>
         <button onClick={() => go('rent')}>
           <img src={art('roomA')} loading="lazy" alt="查看舞房与租赁时段" />
@@ -358,15 +371,14 @@ export function Coaches() {
             <button className="ad-coach" key={i} onClick={() => go('coach/' + i)}>
               <img src={art(c.img)} alt="" />
               <div className="ad-between">
-                <div>
-                  <h2>{c.name}</h2>
-                  {c.styles[0]} · {c.title}
-                </div>
+                <h2>{c.name}</h2>
                 <span className="ad-inline">
                   查看主页
                   <CaretRight />
                 </span>
               </div>
+              <b>{c.styles.join(' · ')} ｜ {c.title}</b>
+              <p>{c.intro}</p>
             </button>
           ) : null,
         )}

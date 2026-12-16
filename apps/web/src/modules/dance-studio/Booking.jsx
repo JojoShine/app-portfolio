@@ -47,11 +47,21 @@ import {
   paidStatus,
   status,
   dateText,
-  address,
+  area,
   venue,
 } from './model';
 import { Heading, Row, Actions, Sheet, Picker, Week, Summary, Person, Stepper, Toggle, Tabs, StudioMark } from './Shared';
 import { Pass, PlanPreview } from './Pass';
+
+function VenueAddressRow() {
+  const { go } = useDance();
+  return (
+    <Row icon={MapPin} label="场馆地址" onClick={() => go('map')}>
+      {area}
+      <span className="ad-street">{venue.park}{venue.room}</span>
+    </Row>
+  );
+}
 
 export function Rent() {
   const { go } = useDance();
@@ -128,9 +138,7 @@ export function Room() {
           木地板
         </span>
       </div>
-      <Row icon={MapPin} label="场馆地址" onClick={() => go('map')}>
-        {address}
-      </Row>
+      <VenueAddressRow />
       <Row icon={FileText} label="租赁须知" onClick={() => go('rule/3')} />
       <Actions>
         <button onClick={() => go('hours/' + id)}>选择时间</button>
@@ -615,9 +623,7 @@ export function Record() {
           !ok &&
           !attended && (
             <>
-              <Row icon={MapPin} label="场馆地址" onClick={() => go('map')}>
-                {address}
-              </Row>
+              <VenueAddressRow />
               <Row label={rent ? '订单号' : '预约编号'}>
                 <button className="ad-inline" onClick={() => copy(b.id)}>
                   {b.id}

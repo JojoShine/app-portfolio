@@ -7,6 +7,7 @@ import {
   Users,
   FileText,
   Bell,
+  CaretDown,
   CaretRight,
   Camera,
   CalendarBlank,
@@ -419,8 +420,9 @@ export function History() {
   const current = records.filter((r) => r.date.startsWith(months[month]));
   return (
     <>
-      <button onClick={() => open(true)}>
-        <h2>{months[month].replace('-', '年')}月 ﹀</h2>
+      <button className="ad-inline ad-history-month" onClick={() => open(true)}>
+        {months[month].replace('-', '年')}月
+        <CaretDown weight="bold" />
       </button>
       <div className="ad-stats">
         <span>
@@ -539,14 +541,6 @@ export function Messages() {
   }
   return (
     <>
-      <button
-        className="ad-read"
-        onClick={() => {
-          if (save({ read: list.map((_, i) => i + 1) })) notify('已全部标为已读');
-        }}
-      >
-        全部已读
-      </button>
       <Tabs list={['全部', '预约提醒', '系统通知']} value={tab} set={set} mode="ad-under" />
       {list.map((msg, i) => {
         const n = list.length - i,

@@ -231,6 +231,16 @@ export default function DanceStudio() {
               <CaretLeft />
             </button>
             <h1>{subTitle}</h1>
+            {page === 'messages' && (
+              <button
+                className="ad-read"
+                onClick={() => {
+                  if (save({ read: data.messages.map((_, i) => i + 1) })) notify('已全部标为已读');
+                }}
+              >
+                全部已读
+              </button>
+            )}
           </header>
         )}
         <Screen key={page + '/' + id + '/' + arg + '/' + extra} />
