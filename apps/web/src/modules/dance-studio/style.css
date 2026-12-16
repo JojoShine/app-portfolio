@@ -78,7 +78,7 @@
 .ad-app nav button{flex:1;display:grid;place-items:center;align-content:center;gap:3px;min-height:64px;font-size:var(--mobile-font-secondary);font-weight:600}
 .ad-app nav svg{width:25px;height:25px}
 .ad-app nav [aria-current],.ad-app .ad-under [aria-pressed=true],.ad-contact svg:first-child{color:var(--red)}
-.ad-location{background:linear-gradient(110deg,#80172b,var(--wine));color:white;min-height:62px;padding:8px var(--edge);font-weight:500;gap:8px}
+.ad-location{background:linear-gradient(115deg,#991c23,#7e141b);color:white;min-height:62px;padding:8px var(--edge);font-weight:500;gap:8px}
 .ad-location h3{font-size:var(--mobile-font-section);white-space:nowrap;padding-right:5%;border-right:1px solid #ffffff59}
 .ad-location span{text-align:left;margin-inline:3% auto;font-size:var(--mobile-font-secondary)}
 .ad-location svg:first-child{width:24px;height:24px}
