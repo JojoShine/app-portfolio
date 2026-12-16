@@ -1,6 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
 import P from 'prop-types';
 import { Link, useNavigate } from 'react-router-dom';
-import { CaretLeft, CaretRight, Ticket, Storefront, MapPin } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, Check, Ticket, Storefront, MapPin, X } from '@phosphor-icons/react';
 import { root, useCity, scope, end, date, clock, status } from './model';
 
 export function Header({ title, home = false, action }) {
@@ -139,3 +140,92 @@ export function Empty({ text }) {
   );
 }
 Empty.propTypes = { text: P.string.isRequired };
+
+export function OptionSheet({ title, options, value, onSelect, onClose }) {
+  const picker = useRef(null);
+  const list = useRef(null);
+  const [active, setActive] = useState(() => Math.max(0, options.findIndex((item) => item.id === value)));
+  useEffect(() => {
+    picker.current.showModal();
+    list.current.focus();
+  }, []);
+  useEffect(() => {
+    list.current.children[active]?.scrollIntoView({ block: 'nearest' });
+  }, [active]);
+
+  function closeSheet() {
+    picker.current.close();
+    onClose();
+  }
+  function choose(id) {
+    closeSheet();
+    onSelect(id);
+  }
+  function handleKey(e) {
+    const count = options.length;
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      if (e.key === 'Home') setActive(0);
+      else if (e.key === 'End') setActive(count - 1);
+      else setActive((active + (e.key === 'ArrowDown' ? 1 : -1) + count) % count);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      choose(options[active].id);
+    }
+  }
+
+  return (
+    <dialog
+      ref={picker}
+      className="cc-shop-sheet"
+      aria-labelledby="cc-picker-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        closeSheet();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) closeSheet();
+      }}
+    >
+      <div>
+        <h2>
+          <span id="cc-picker-title">{title}</span>
+          <button type="button" aria-label="关闭" onClick={closeSheet}>
+            <X />
+          </button>
+        </h2>
+        <ul
+          ref={list}
+          className="cc-options"
+          role="listbox"
+          tabIndex={0}
+          aria-labelledby="cc-picker-title"
+          aria-activedescendant={'cc-shop-option-' + active}
+          onKeyDown={handleKey}
+        >
+          {options.map(({ id, name }, index) => (
+            <li
+              key={id}
+              id={'cc-shop-option-' + index}
+              role="option"
+              aria-selected={id === value}
+              data-active={index === active}
+              onClick={() => choose(id)}
+            >
+              {name}
+              {id === value && <Check weight="bold" aria-hidden="true" />}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </dialog>
+  );
+}
+const optionId = P.oneOfType([P.number, P.string]).isRequired;
+OptionSheet.propTypes = {
+  title: P.string.isRequired,
+  options: P.arrayOf(P.shape({ id: optionId, name: P.string.isRequired })).isRequired,
+  value: optionId,
+  onSelect: P.func.isRequired,
+  onClose: P.func.isRequired,
+};

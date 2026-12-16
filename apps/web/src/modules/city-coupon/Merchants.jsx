@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import P from 'prop-types';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
-import { ActionSheet, Dialog } from 'antd-mobile';
 import {
   CaretDown,
   CaretRight,
+  Clock,
   List,
   MagnifyingGlass,
   MapPin,
@@ -14,10 +15,11 @@ import {
   Export,
   Ticket,
   Article,
+  X,
 } from '@phosphor-icons/react';
 import { appConfig } from '../../app/config/env';
 import { clock, distance, navigation, pad, root, status, toast, useCity } from './model';
-import { Header, Card, Empty } from './Shared';
+import { Header, Card, Empty, OptionSheet } from './Shared';
 
 const areas = ['海安市', '海安街道', '中城街道', '高新区'];
 const zones = [1, 2, 3, 1, 3];
@@ -32,32 +34,64 @@ function open(s, now) {
   const h = Number(clock(now).slice(0, 2));
   return s.open <= h && h < s.close;
 }
-function choose(title, items, select) {
-  ActionSheet.show({
-    popupClassName: 'cc-sheet',
-    extra: title,
-    cancelText: '取消',
-    closeOnAction: true,
-    actions: items.map((text, key) => ({ key, text, onClick: () => select(text) })),
-  });
-}
-function navigate(s) {
-  Dialog.show({
-    className: 'cc-sheet',
-    title: s.name,
-    content: (
-      <div className="cc-guide">
-        <p>海安市{s.address}</p>
-        <small>示例门店，地图按地址搜索</small>
-        <a href={navigation(s)} target="_blank" rel="noreferrer">
-          在高德地图查看
-        </a>
+
+function MerchantDialog({ shop, phone = false, onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    dialog.current.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className="cc-dialog cc-guide"
+      aria-labelledby="cc-guide-title"
+      onClose={onClose}
+    >
+      <h2>
+        <span id="cc-guide-title">{phone ? '电话咨询' : '到店导航'}</span>
+        <button aria-label="关闭" onClick={() => dialog.current.close()}>
+          <X />
+        </button>
+      </h2>
+      <div className="cc-guide-shop">
+        <div className="cc-photo" style={{ backgroundImage: 'url(' + appConfig.apiBaseUrl + '/city-coupon/assets/shop-' + shop.id + ')' }} />
+        <div>
+          <h3>{shop.name}</h3>
+          {phone ? (
+            <span><Clock />营业时间 {pad(shop.open)}:00 – {pad(shop.close)}:00</span>
+          ) : (
+            <span><MapPin weight="fill" />海安市{shop.address}</span>
+          )}
+        </div>
       </div>
-    ),
-    actions: [{ key: 'close', text: '关闭' }],
-    closeOnAction: true,
-  });
+      {phone ? (
+        <>
+          <p>示例门店暂未提供联系电话。</p>
+          <button className="cc-btn" onClick={() => dialog.current.close()}>知道了</button>
+        </>
+      ) : (
+        <>
+          <p>这是示例门店，地图将按地址搜索。</p>
+          <a className="cc-btn" href={navigation(shop)} target="_blank" rel="noreferrer">
+            <NavigationArrow weight="fill" />
+            在高德地图查看
+          </a>
+        </>
+      )}
+    </dialog>
+  );
 }
+MerchantDialog.propTypes = {
+  shop: P.shape({
+    id: P.number.isRequired,
+    name: P.string.isRequired,
+    address: P.string.isRequired,
+    open: P.number.isRequired,
+    close: P.number.isRequired,
+  }).isRequired,
+  phone: P.bool,
+  onClose: P.func.isRequired,
+};
 
 export function Merchants() {
   const { shops, offers, now } = useCity();
@@ -68,6 +102,8 @@ export function Merchants() {
   const sort = params.get('sort') || '距离优先';
   const map = params.has('map');
   const [q, setQuery] = useState('');
+  const [filter, setFilter] = useState(null);
+  const [destination, setDestination] = useState(null);
   function set(key, value) {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
@@ -75,6 +111,16 @@ export function Merchants() {
     setParams(next, { replace: true });
   }
   const eligible = shops.filter((s) => s.kinds.includes(offer.id));
+  const filters = [
+    { key: 'area', title: '所在区域', value: area, items: areas },
+    {
+      key: 'category',
+      title: '商户分类',
+      value: category,
+      items: ['全部分类', ...new Set(eligible.map((s) => s.category))],
+    },
+    { key: 'sort', title: '排序方式', value: sort, items: ['距离优先', '营业优先'] },
+  ];
   const list = eligible.filter(
     (s) =>
       (s.name + s.address).includes(q.trim()) &&
@@ -119,32 +165,27 @@ export function Merchants() {
         </label>
       </div>
       <div className="cc-filters">
-        <button
-          className={area !== areas[0] ? 'is-filtered' : ''}
-          onClick={() => choose('所在区域', areas, (s) => set('area', s))}
-        >
-          {area}
-          <CaretDown />
-        </button>
-        <button
-          className={category !== '全部分类' ? 'is-filtered' : ''}
-          onClick={() =>
-            choose('商户分类', ['全部分类', ...new Set(eligible.map((s) => s.category))], (s) =>
-              set('category', s),
-            )
-          }
-        >
-          {category}
-          <CaretDown />
-        </button>
-        <button
-          className={sort !== '距离优先' ? 'is-filtered' : ''}
-          onClick={() => choose('排序方式', ['距离优先', '营业优先'], (s) => set('sort', s))}
-        >
-          {sort}
-          <CaretDown />
-        </button>
+        {filters.map((item) => (
+          <button
+            key={item.key}
+            className={item.value !== item.items[0] ? 'is-filtered' : ''}
+            aria-haspopup="dialog"
+            onClick={() => setFilter(item)}
+          >
+            {item.value}
+            <CaretDown />
+          </button>
+        ))}
       </div>
+      {filter && (
+        <OptionSheet
+          title={filter.title}
+          options={filter.items.map((name) => ({ id: name, name }))}
+          value={filter.value}
+          onSelect={(value) => set(filter.key, value)}
+          onClose={() => setFilter(null)}
+        />
+      )}
       <div className="cc-strip">
         <Ticket weight="fill" />
         <b>{offer.category}消费券</b>
@@ -189,12 +230,13 @@ export function Merchants() {
               <span>可用{offer.category}券</span>
             </div>
           </Link>
-          <button aria-label={'导航至' + s.name} onClick={() => navigate(s)}>
+          <button aria-label={'导航至' + s.name} onClick={() => setDestination(s)}>
             <NavigationArrow weight="fill" />
             导航
           </button>
         </article>
       ))}
+      {destination && <MerchantDialog shop={destination} onClose={() => setDestination(null)} />}
       {!list.length && (
         <>
           <Empty text="未找到符合条件的商户" />
@@ -216,6 +258,7 @@ export function Merchants() {
 export function Store() {
   const { shops, offers, tickets, now } = useCity();
   const { id } = useParams();
+  const [guide, setGuide] = useState(null);
   const [params] = useSearchParams();
   const s = shops.find((shop) => String(shop.id) === id);
   if (!s) return <Navigate to={root + '/merchants'} replace />;
@@ -262,46 +305,35 @@ export function Store() {
           <span>{distance(s)}</span>
         </p>
         <div className="cc-pair">
-          <button
-            className="cc-btn cc-outline"
-            onClick={() =>
-              Dialog.alert({
-                className: 'cc-sheet',
-                title: '电话咨询',
-                content:
-                  '当前为示例门店，暂未提供联系电话。营业时间为 ' +
-                  pad(s.open) +
-                  ':00 至 ' +
-                  pad(s.close) +
-                  ':00。',
-                confirmText: '知道了',
-              })
-            }
-          >
+          <button className="cc-btn cc-outline" onClick={() => setGuide('phone')}>
             <Phone />
             电话咨询
           </button>
-          <button className="cc-btn cc-outline" onClick={() => navigate(s)}>
+          <button className="cc-btn cc-outline" onClick={() => setGuide('map')}>
             <NavigationArrow />
             到店导航
           </button>
         </div>
       </section>
-      <section className="cc-paper">
+      {guide && <MerchantDialog shop={s} phone={guide === 'phone'} onClose={() => setGuide(null)} />}
+      <section className="cc-store-tickets">
         <h3>本店可用券</h3>
-        {cards.length
-          ? cards.map((t) => <Card key={t.id} offer={offers[t.kind]} ticket={t} shop={s.id} />)
-          : s.kinds.map((k) => (
-              <Card
-                key={k}
-                offer={offers[k]}
-                action={
-                  <Link className="cc-btn" to={root + (k ? '?category=' + offers[k].category : '')}>
-                    去领券
-                  </Link>
-                }
-              />
-            ))}
+        <div className="cc-list">
+          {cards.length
+            ? cards.map((t) => <Card key={t.id} offer={offers[t.kind]} ticket={t} shop={s.id} footer />)
+            : s.kinds.map((k) => (
+                <Card
+                  key={k}
+                  offer={offers[k]}
+                  footer
+                  action={
+                    <Link className="cc-btn" to={root + (k ? '?category=' + offers[k].category : '')}>
+                      去领券
+                    </Link>
+                  }
+                />
+              ))}
+        </div>
       </section>
       <section className="cc-paper">
         <h3>用券提示</h3>请在收银台结账前出示消费券，确认优惠金额后再付款。

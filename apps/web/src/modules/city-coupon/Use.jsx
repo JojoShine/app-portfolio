@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowClockwise, CaretRight, Info, X } from '@phosphor-icons/react';
+import { ArrowClockwise, CaretDown, CaretRight, Info, Storefront, X } from '@phosphor-icons/react';
 import QRCode from 'qrcode';
 import { clock, date, end, money, root, scope, status, toast, useCity } from './model';
-import { Header, ShopLink } from './Shared';
+import { Header, OptionSheet, ShopLink } from './Shared';
 
 function useTicket() {
   const { id } = useParams();
@@ -83,6 +83,8 @@ export function Code() {
   const [shop, setShop] = useState(
     () => eligible.find((s) => String(s.id) === params.get('shop'))?.id ?? eligible[0]?.id,
   );
+  const [pickingShop, setPickingShop] = useState(false);
+  const selected = eligible.find((s) => s.id === shop);
   const [price, setPrice] = useState(() => String((o?.minimum || 0) + 18));
   const [qr, setQr] = useState('');
   const [start, setStart] = useState(now);
@@ -167,29 +169,45 @@ export function Code() {
               <X />
             </button>
           </h2>
-          <label>
-            适用商户
-            <select value={shop} onChange={(e) => setShop(Number(e.target.value))}>
-              {eligible.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <label id="cc-shop-label" htmlFor="cc-shop-picker">适用商户</label>
+          <div className="cc-field">
+            <Storefront aria-hidden="true" />
+            <button
+              id="cc-shop-picker"
+              type="button"
+              aria-haspopup="dialog"
+              aria-labelledby="cc-shop-label cc-shop-picker"
+              disabled={!eligible.length}
+              onClick={() => setPickingShop(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  setPickingShop(true);
+                }
+              }}
+            >
+              {selected?.name}
+            </button>
+            <CaretDown aria-hidden="true" />
+          </div>
           <label>
             消费金额（元）
-            <input
-              value={price}
-              inputMode="decimal"
-              maxLength={9}
-              onChange={(e) => {
-                setInvalid('');
-                setPrice(e.target.value);
-              }}
-            />
+            <span className="cc-field">
+              <span aria-hidden="true">¥</span>
+              <input
+                value={price}
+                inputMode="decimal"
+                maxLength={9}
+                aria-invalid={!!invalid}
+                aria-describedby={invalid ? 'cc-price-error' : undefined}
+                onChange={(e) => {
+                  setInvalid('');
+                  setPrice(e.target.value);
+                }}
+              />
+            </span>
           </label>
-          {invalid && <p role="alert">{invalid}</p>}
+          {invalid && <p id="cc-price-error" role="alert">{invalid}</p>}
           <p>
             满{o.minimum}减{o.value}，确认后此券将标为已使用。仅供体验，不产生实际扣款。
           </p>
@@ -198,6 +216,15 @@ export function Code() {
           </button>
         </form>
       </dialog>
+      {pickingShop && (
+        <OptionSheet
+          title="选择适用商户"
+          options={eligible}
+          value={shop}
+          onSelect={setShop}
+          onClose={() => setPickingShop(false)}
+        />
+      )}
     </div>
   );
 }
