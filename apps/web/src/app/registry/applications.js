@@ -38,6 +38,16 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'dance-studio', path: '/dance-studio', overviewPath: '/showcase/dance-studio',
+    load: () => import('../../modules/dance-studio'),
+    profile: {
+      logo: 'MusicNotes', name: '舞房预约', tagline: '零拍舞蹈工作室',
+      businessIntroduction: '查看虚构场馆星轨店的课表，预约团课、私教或租用舞房，管理会员卡和签到记录。',
+      problemStatement: '演示日期为 2026 年 11 月 29 日。预约、支付、签到和通知均为模拟，记录仅保存在本机，请勿填写真实个人信息。',
+      features: ['团课筛选、预约与候补', '私教选时与模拟支付', '舞房分时租赁', '家庭学员与会员卡管理'],
+    },
+  },
+  {
     id: 'rental', path: '/rental', overviewPath: '/showcase/rental',
     load: () => import('../../modules/rental'),
     profile: {

@@ -12,6 +12,7 @@ const categories = [
 ];
 
 const applications = [
+  { id: '162', name: '舞房预约', description: '零拍舞蹈工作室团课、私教预约和舞房租赁演示', icon: 'MusicNotes', path: '/dance-studio', status: 'active', categoryId: '009', sort: -8 },
   { id: '161', name: '租房服务', description: '海安找房、预约看房、在线签约与租后服务', icon: 'Key', path: '/rental', status: 'active', categoryId: '009', sort: -7 },
   { id: '160', name: '急救手册', description: '成人急救速查、现场处理步骤和 120 呼救指南', icon: 'FirstAidKit', path: '/first-aid', status: 'active', categoryId: '007', sort: -6 },
   { id: '159', name: '智慧社区', description: '云栖花园访客通行、物业缴费、报修和邻里生活', icon: 'Home', path: '/smart-community', status: 'active', categoryId: '005', sort: -5 },

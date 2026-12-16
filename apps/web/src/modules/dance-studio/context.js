@@ -1,0 +1,14 @@
+import { createContext, useContext } from 'react';
+import { Toast } from 'antd-mobile';
+export const Dance = createContext(null);
+export const useDance = () => useContext(Dance);
+export const art = (name) => new URL(`./assets/${name}.webp`, import.meta.url).href;
+export const notify = (content) => Toast.show({ content, duration: 1800 });
+export async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    notify('已复制');
+  } catch {
+    notify(text);
+  }
+}
