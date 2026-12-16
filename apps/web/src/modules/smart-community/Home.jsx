@@ -14,50 +14,69 @@ import {
   ChatCircle,
   NavigationArrow,
 } from '@phosphor-icons/react';
-import { Header, Inbox, Estate, Grid, Search, Empty, Row } from './Shared';
+import { Header, Inbox, Estate, Grid, Search, Empty, Row, ChoiceList } from './Shared';
 import { initial, estates } from './state';
 import { art, background, events, labels, groups, shortcuts, useCommunity, postsFor, toast } from './model';
 
-function Tasks() {
-  const { data, go } = useCommunity();
-  const active = data.repairs.filter((r) => r.status !== '已取消');
-  return (
-    <div className="y-tasks">
-      {!data.paid && (
-        <button style={background('invoice')} onClick={() => go('bills')}>
-          <b>12月物业费</b>
-          <strong>¥ 268.00</strong>
-          <span className="y-chip">
-            去缴费 <CaretRight weight="bold" />
-          </span>
-        </button>
-      )}
-      {active.map((r) => (
-        <button key={r.id} style={background('tools')} onClick={() => go('progress/' + r.id)}>
-          <b className="y-line">{r.title}</b>
-          <small>{r.status}</small>
-          <span className="y-chip">
-            查看进度 <CaretRight weight="bold" />
-          </span>
-        </button>
-      ))}
-      {!active.length && data.paid && <Empty>待办已全部完成</Empty>}
-    </div>
-  );
+function pendingTasks({ paid, repairs }) {
+  const tasks = [];
+  if (!paid) {
+    tasks.push({
+      path: 'bills',
+      title: '12月物业费',
+      amount: '¥ 268.00',
+      detail: '12月31日截止',
+      action: '去缴费',
+    });
+  }
+  for (const repair of repairs) {
+    if (repair.status === '已取消') continue;
+    tasks.push({
+      path: 'progress/' + repair.id,
+      title: repair.title,
+      status: repair.status,
+      detail: repair.created,
+      action: '查看进度',
+    });
+  }
+  return tasks;
 }
 export function Todos() {
+  const { data, go } = useCommunity();
+  const tasks = pendingTasks(data);
   return (
     <>
       <Header title="我的待办" />
-      <Tasks />
+      {tasks.length ? (
+        <ul className="y-card y-todo-list">
+          {tasks.map(({ path, title, amount, status, detail, action }) => (
+            <li key={path}>
+              <Row
+                icon={amount ? 'bills' : 'repair'}
+                label={
+                  <>
+                    <b>{title}</b>
+                    <small>{amount || status} · {detail}</small>
+                  </>
+                }
+                onClick={() => go(path)}
+              >
+                <span className="y-link">{action}</span>
+              </Row>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Empty>待办已全部完成</Empty>
+      )}
     </>
   );
 }
 export function Home() {
-  const { state, data, save, go, open, close, gates } = useCommunity();
+  const { state, data, save, go, open, gates } = useCommunity();
   const [index, setIndex] = useState(0);
   const event = events[index];
-  const count = Number(!data.paid) + data.repairs.filter((r) => r.status !== '已取消').length;
+  const tasks = pendingTasks(data);
 
   return (
     <div className="y-home">
@@ -79,25 +98,16 @@ export function Home() {
           </button>
           <button
             className="y-chip"
+            aria-haspopup="dialog"
             onClick={() =>
               open(
                 '选择门禁',
-                gates.map((g) => (
-                  <Row
-                    key={g}
-                    label={g}
-                    onClick={() => {
-                      if (save({ gate: g })) close();
-                    }}
-                  >
-                    {data.gate === g && <Check />}
-                  </Row>
-                ))
+                <ChoiceList options={gates} value={data.gate} onChange={(gate) => save({ gate })} />
               )
             }
           >
             {data.gate.length > 3 ? '单元门' : data.gate}
-            <CaretDown />
+            <CaretDown className="y-caret" weight="bold" aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -112,14 +122,25 @@ export function Home() {
       </section>
       <div className="y-heading">
         <h2>
-          我的待办 <i>{count}</i>
+          我的待办 <i>{tasks.length}</i>
         </h2>
         <button onClick={() => go('todos')}>
           全部
           <CaretRight />
         </button>
       </div>
-      <Tasks />
+      <div className="y-tasks">
+        {tasks.map(({ path, title, amount, status, action }) => (
+          <button key={path} style={background(amount ? 'invoice' : 'tools')} onClick={() => go(path)}>
+            <b className="y-line">{title}</b>
+            {amount ? <strong>{amount}</strong> : <small>{status}</small>}
+            <span className="y-chip">
+              {action} <CaretRight weight="bold" />
+            </span>
+          </button>
+        ))}
+        {!tasks.length && <Empty>待办已全部完成</Empty>}
+      </div>
       <div className="y-heading">
         <h2>社区活动</h2>
         <button onClick={() => go('events')}>

@@ -122,7 +122,7 @@ export function Bill() {
       <section className="y-card">
         <h3>支付方式</h3>
         <Row icon={<CheckCircle weight="fill" />} label="微信支付（模拟）">
-          {paid ? '已支付' : '已选择'}
+          <small className="y-meta">{paid ? '已支付' : '已选择'}</small>
         </Row>
       </section>
       {paid ? (
@@ -244,12 +244,12 @@ export function Repairs() {
             label={
               <>
                 <b>{r.title}</b>
-                <small>{r.created}</small>
+                <small className="y-meta">{r.created}</small>
               </>
             }
             onClick={() => go('progress/' + r.id)}
           >
-            {r.status}
+            <small className="y-meta">{r.status}</small>
           </Row>
         ))}
         {!data.repairs.length && <Empty />}
@@ -361,7 +361,7 @@ export function Contact() {
       messages.length ? (
         messages.map((message, i) => (
           <section key={i} className="y-contact-message">
-            <small>{message.time}</small>
+            <small className="y-meta">{message.time}</small>
             <p>{message.text}</p>
           </section>
         ))
@@ -449,7 +449,7 @@ export function Feedback() {
               {x.kind} · {x.topic} · 已提交
             </b>
             <p>{x.text}</p>
-            <small>
+            <small className="y-meta">
               {x.location} · {x.time} {x.anonymous ? '匿名' : ''}
             </small>
             <div className="y-pictures">

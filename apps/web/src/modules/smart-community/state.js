@@ -35,16 +35,7 @@ export function area(first) {
     posts: [],
     liked: [],
     comments: {},
-    draft: first
-      ? {
-          text: '有几盆薄荷长得很旺，想分给喜欢养花的邻居，南门自取。',
-          images: ['pot', 'mint'],
-          topic: '邻里分享',
-          visibility: '本小区居民',
-          place: '云栖花园 · 南门',
-          allow: true,
-        }
-      : null,
+    draft: null,
     members: first
       ? [
           { name: '陈女士', phone: '136****6820', avatar: 'ali', active: true, access: true },
@@ -58,12 +49,23 @@ export function area(first) {
   };
 }
 
+// Older versions persisted the sample with unrelated changes, including likes.
+function isSampleDraft(draft) {
+  return draft?.text === '有几盆薄荷长得很旺，想分给喜欢养花的邻居，南门自取。' &&
+    draft.images?.length === 2 && draft.images[0] === 'pot' && draft.images[1] === 'mint' &&
+    draft.topic === '邻里分享' && draft.visibility === '本小区居民' &&
+    draft.place === '云栖花园 · 南门' && draft.allow === true;
+}
+
 export function currentHome(state) {
   const { estate, homes, areas } = state;
   const room = homes[estate];
   const homeId = estate + '·' + room;
   const building = room.replace(/\d+室$/, '');
-  const data = areas[homeId] || area(estate === initial.estate && room === initial.homes[estate]);
+  const saved = areas[homeId];
+  const data = isSampleDraft(saved?.draft)
+    ? { ...saved, draft: null }
+    : saved || area(estate === initial.estate && room === initial.homes[estate]);
   const unread = [0, 1].filter((i) => (i === 1 || data.repairs.length) && !data.read.includes(i));
   return { estate, room, building, data, homeId, unread };
 }

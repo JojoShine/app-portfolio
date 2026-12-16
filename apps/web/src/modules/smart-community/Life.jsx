@@ -4,14 +4,17 @@ import {
   MagnifyingGlass,
   MapPin,
   Calendar,
+  CaretRight,
   Users,
   Share,
   ThumbsUp,
   ChatCircle,
   ShareFat,
   Hash,
+  Plus,
+  Trash,
 } from '@phosphor-icons/react';
-import { Header, Tabs, Search, Empty, Row, Pictures, Choice } from './Shared';
+import { Header, Tabs, Search, Empty, Row, Picture, Pictures, Choice } from './Shared';
 import { root, art, events, useCommunity, share, postsFor, toast, now } from './model';
 
 const notices = [
@@ -138,7 +141,9 @@ export function Events() {
               <Users />
               {e.count + Number(e.joined)}/{e.limit}人
             </small>
-            <span className="y-pill">{e.ended ? '已结束' : e.joined ? '已报名' : '去报名'} 〉</span>
+            <span className={e.ended || e.joined ? 'y-event-status' : 'y-pill'}>
+              {e.ended ? '已结束' : e.joined ? '已报名' : '去报名'} <CaretRight weight="bold" />
+            </span>
           </div>
         </button>
       ))}
@@ -229,7 +234,7 @@ export function Detail() {
 }
 const topics = ['邻里分享', '邻里互助', '闲置交易', '失物招领'];
 export function Circle() {
-  const { data, go, tab, save, open, confirm } = useCommunity();
+  const { data, estate, go, tab, save, open, confirm } = useCommunity();
   const mine = tab === 'mine';
   const [query] = useSearchParams();
   const [filter, setFilter] = useState('最新');
@@ -242,37 +247,46 @@ export function Circle() {
         mode={mine ? '' : 'main'}
         scene={mine ? 'postSky' : 'lane'}
         action={
-          <button className="y-pill" onClick={() => go('publish')}>
-            ＋ 发布
+          <button className="y-pill y-compose" onClick={() => go('publish')}>
+            <Plus weight="bold" />发布
           </button>
         }
-      />
-      {!mine && <Tabs items={['最新', ...topics.slice(1)]} value={filter} onChange={setFilter} />}
+      >
+        {!mine && <div className="y-post-estate"><MapPin weight="fill" />{estate}</div>}
+      </Header>
+      {!mine && <Tabs mode="y-circle-tabs" items={['最新', ...topics.slice(1)]} value={filter} onChange={setFilter} />}
       {list.map((p) => {
         const liked = data.liked.includes(p.id);
         const comments = data.comments[p.id] || [];
         return (
           <article key={p.id} className="y-card y-post">
-            <div className="y-inline">
+            <header>
               <img className="y-avatar" src={art(p.avatar)} alt="" />
               <div>
-                <b>{p.author}</b> <small>{p.time}</small>
-                <br />
-                <em>{p.topic}</em>
+                <b>{p.author}</b>
+                <small>{p.time}</small>
               </div>
-            </div>
+              <em><Hash weight="bold" />{p.topic}</em>
+            </header>
             <div className="y-post-body">
-              <p>{p.text}</p>
               <div className="y-images">
-                {p.images.map((src, n) => (
-                  <button key={n} onClick={() => open('查看图片', <img src={art(src)} alt="动态配图" />, 'center')}>
-                    <img src={art(src)} alt="动态配图" />
-                  </button>
-                ))}
+                {p.images.map((src, n) => {
+                  const photo = <Picture src={src} alt="动态配图" />;
+                  return (
+                    <button key={n} onClick={() => open('查看图片', photo, 'center')}>
+                      {photo}
+                    </button>
+                  );
+                })}
               </div>
-              <small>
-                {p.place} {p.visibility}
-              </small>
+              <p>{p.text}</p>
+              {(p.place || p.visibility) && (
+                <small>
+                  {p.place && <><MapPin />{p.place}</>}
+                  {p.place && p.visibility && ' · '}
+                  {p.visibility}
+                </small>
+              )}
             </div>
             <div className="y-post-actions">
               <button
@@ -286,7 +300,11 @@ export function Circle() {
                 {p.likes + Number(liked)}
               </button>
               {p.allow !== false && (
-                <button aria-label="评论" onClick={() => setComment(comment === p.id ? null : p.id)}>
+                <button
+                  aria-label="评论"
+                  aria-expanded={comment === p.id}
+                  onClick={() => setComment(comment === p.id ? null : p.id)}
+                >
                   <ChatCircle />
                   {p.replies + comments.length}
                 </button>
@@ -299,19 +317,19 @@ export function Circle() {
                     )
                   }
                 >
-                  删除
+                  <Trash />删除
                 </button>
               ) : (
                 <button aria-label="分享动态" onClick={() => share(p.author + '：' + p.text)}>
-                  <ShareFat />
+                  <ShareFat />分享
                 </button>
               )}
             </div>
             {p.allow !== false && comment === p.id && (
-              <>
-                <small>{p.replies > 0 && '以下为本机新增评论'}</small>
+              <div className="y-comments">
+                {p.replies > 0 && <small>以下为本机新增评论</small>}
                 {comments.map((c, n) => (
-                  <p key={n}>我：{c}</p>
+                  <p key={n}><b>我：</b>{c}</p>
                 ))}
                 <form
                   className="y-flex"
@@ -322,10 +340,10 @@ export function Circle() {
                       e.currentTarget.reset();
                   }}
                 >
-                  <input name="comment" placeholder="写评论…" required maxLength={150} />
+                  <input name="comment" aria-label="写评论" placeholder="写评论…" required maxLength={150} />
                   <button className="y-pill">发送</button>
                 </form>
-              </>
+              </div>
             )}
           </article>
         );
@@ -335,14 +353,14 @@ export function Circle() {
   );
 }
 export function Publish() {
-  const { data, state, estate, save, go } = useCommunity();
+  const { data, state, save, go } = useCommunity();
   const [draft, setDraft] = useState(
     data.draft || {
       text: '',
       images: [],
       topic: topics[0],
       visibility: '本小区居民',
-      place: estate + ' · 南门',
+      place: '',
       allow: true,
     }
   );
@@ -380,13 +398,15 @@ export function Publish() {
           </button>
         }
       />
-      <div className="y-inline">
-        <img className="y-avatar" src={art('lin')} alt="" />
-        <b>{state.name}</b>
-        <em>已认证</em>
-      </div>
-      <section className="y-card">
+      <section className="y-card y-post-editor">
+        <header>
+          <img className="y-avatar" src={art('lin')} alt="" />
+          <b>{state.name}</b>
+          <em>已认证</em>
+          <small>{draft.text.length} / 500</small>
+        </header>
         <textarea
+          aria-label="动态内容"
           value={draft.text}
           onChange={(e) => update({ text: e.target.value })}
           placeholder="和邻居分享新鲜事…"
@@ -399,7 +419,13 @@ export function Publish() {
           <Choice label="选择话题" value={draft.topic} options={topics} onChange={(topic) => update({ topic })} />
         </Row>
         <Row icon={<MapPin />} label="所在位置">
-          <input value={draft.place} maxLength={32} onChange={(e) => update({ place: e.target.value })} />
+          <input
+            aria-label="所在位置"
+            placeholder="选填"
+            value={draft.place}
+            maxLength={32}
+            onChange={(e) => update({ place: e.target.value })}
+          />
         </Row>
         <Row icon={<Users />} label="谁可以看">
           <Choice

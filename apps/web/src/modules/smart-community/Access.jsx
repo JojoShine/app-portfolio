@@ -48,7 +48,7 @@ export function Door() {
         <LockOpen size={52} weight="bold" />
         {opened ? '模拟已开门' : '点击开门'}
       </button>
-      <p className="y-center">● {data.gate} · 设备在线（演示）</p>
+      <p className="y-center">{data.gate} · 设备在线（演示）</p>
       <section className="y-card">
         <h3>选择门禁</h3>
         {gates.map((v, i) => (
@@ -81,10 +81,10 @@ export function History() {
       <section className="y-card">
         {data.history.map((h, i) => (
           <Row key={i} label={h.gate + ' · 模拟开门'}>
-            {h.time}
+            <small className="y-meta">{h.time}</small>
           </Row>
         ))}
-        {!data.history.length && <Empty />}
+        {!data.history.length && <Empty>暂无通行记录</Empty>}
       </section>
     </>
   );
@@ -216,10 +216,10 @@ export function Visits() {
       <section className="y-card">
         {data.visits.map((v) => (
           <Row key={v.id} label={v.name + '等' + v.count + '人'} onClick={() => go('pass/' + v.id)}>
-            {v.date} · {visitorStatus(v)}
+            <small className="y-meta">{v.date} · {visitorStatus(v)}</small>
           </Row>
         ))}
-        {!data.visits.length && <Empty />}
+        {!data.visits.length && <Empty>暂无邀请记录</Empty>}
       </section>
       <button className="y-primary" onClick={() => go('invite')}>
         访客邀请

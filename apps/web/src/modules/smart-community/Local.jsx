@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { NavigationArrow, Phone, Package, MagnifyingGlass, Clock, Copy, MapPin } from '@phosphor-icons/react';
+import { NavigationArrow, Phone, Package, MagnifyingGlass, Clock, Copy, MapPin, Plus, Star } from '@phosphor-icons/react';
 import { Header, Grid, Search, Tabs, Empty, Estate, Prompt, Choice, Row } from './Shared';
 import { art, useCommunity, toast, now } from './model';
 
@@ -106,7 +106,7 @@ export function Shops() {
         />
       </section>
       <Tabs items={['综合排序', '距离最近', '营业中']} value={sort} onChange={setSort} mode="chips" />
-      <section className="y-card">
+      <section className="y-card y-shops">
         {list.map(([name, img, , service, score, dist, address, hours]) => (
           <button
             key={name}
@@ -115,12 +115,14 @@ export function Shops() {
               open(
                 name,
                 <>
-                  <img className="y-cover" src={art(img)} alt="" />
-                  <p>主营服务：{service}</p>
-                  <p>
-                    {address} · 距小区 {dist}m
-                  </p>
-                  <p>营业时间 {hours}</p>
+                  <div className="y-shop-detail">
+                    <img src={art(img)} alt="" />
+                    <div>
+                      <b>{service}</b>
+                      <p>{address} · 距小区 {dist}m</p>
+                      <p>营业时间 {hours}</p>
+                    </div>
+                  </div>
                   <small>演示商户，暂不提供真实电话或地图导航。</small>
                 </>
               )
@@ -129,10 +131,11 @@ export function Shops() {
             <img src={art(img)} alt="" />
             <div>
               <h3>{name}</h3>
-              <small>
-                <b className="y-orange">★ {score}分</b> {dist}m
+              <small className="y-shop-meta">
+                <b className="y-rating"><Star weight="fill" />{score}分</b>
+                <span>{dist}m</span>
               </small>
-              <small>主营服务：{service}</small>
+              <small>{service}</small>
             </div>
             {dist < 400 ? <NavigationArrow weight="fill" /> : <Phone weight="fill" />}
           </button>
@@ -186,14 +189,14 @@ export function Sale() {
         scene="saleSky"
         action={
           <button className="y-chip" onClick={publish}>
-            ＋ 发布
+            <Plus weight="bold" />发布
           </button>
         }
       />
       <Search placeholder="搜索小区闲置" value={q} onChange={setQ} />
       <section className="y-card y-categories">
         {['services', 'furniture', 'computer', 'baby', 'reading'].map((icon, i) => (
-          <button key={i} className={type === kinds[i] ? 'active' : ''} onClick={() => setType(kinds[i])}>
+          <button key={i} aria-pressed={type === kinds[i]} className={type === kinds[i] ? 'active' : ''} onClick={() => setType(kinds[i])}>
             <img src={art(icon)} alt="" />
             {kinds[i]}
           </button>
@@ -315,7 +318,7 @@ export function Lost() {
       <Search placeholder="搜索物品关键词，如“钥匙”“水杯”" value={q} onChange={setQ} />
       <div className="y-flex y-lost">
         {['招领启事', '寻物启事'].map((k, i) => (
-          <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>
+          <button key={k} aria-pressed={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>
             {i ? <MagnifyingGlass /> : <Package />}
             {k}
           </button>
@@ -370,7 +373,7 @@ export function Lost() {
       {!list.length && <Empty>暂无启事</Empty>}
       <p className="y-center">认领时请说明物品特征。</p>
       <button className="y-primary" onClick={publish}>
-        ＋ 发布启事
+        <Plus weight="bold" />发布启事
       </button>
     </>
   );

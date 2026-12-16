@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Gear, Headset, Chats, CheckCircle, CaretRight } from '@phosphor-icons/react';
+import { ArrowsLeftRight, Gear, Headset, Chats, CheckCircle, CaretRight, Plus } from '@phosphor-icons/react';
 import { estates } from './state';
 import { art, background, useCommunity, toast, mask, phonePattern } from './model';
 import { Header, Estate, Row, Grid, Inbox, Prompt, Tabs, Empty, Choice } from './Shared';
@@ -52,7 +52,7 @@ export function Me() {
           }
         >
           <button className="y-chip" onClick={() => go('switch')}>
-            切换小区 ⇄
+            切换小区 <ArrowsLeftRight />
           </button>
         </Row>
       </section>
@@ -340,14 +340,14 @@ export function Family() {
         <Row icon="bills" label="账单代缴" onClick={() => permissions('pay', '账单代缴')} />
       </section>
       <button className="y-primary" onClick={invite}>
-        ＋ 邀请家人
+        <Plus weight="bold" />邀请家人
       </button>
     </>
   );
 }
 
 export function Messages() {
-  const { data, save, go, estate, room } = useCommunity();
+  const { data, save, go, estate, room, unread } = useCommunity();
   const [filter, setFilter] = useState(-1);
   const repair = data.repairs[0];
   const items = [
@@ -365,39 +365,39 @@ export function Messages() {
       data.paid ? '物业缴费成功' : '物业缴费提醒',
       data.paid ? '12月物业费已缴清。' : '12月物业费268.00元，请于31日前缴纳。',
       'bills',
-      'list',
+      'billArt',
       '09:00',
       0,
       'bill',
       '查看账单',
     ],
-    ['周末邻里市集开放报名', '12月19日，中央草坪见。', 'shops', 'tent', '昨天', 1, 'event/0'],
-    ['房屋认证通过', estate + room + '。', 'house', 'block', '12月10日', 2, 'house'],
+    ['周末邻里市集开放报名', '12月19日，中央草坪见。', 'shops', 'tent', '昨天', 1, 'event/0', '活动详情'],
+    ['房屋认证通过', estate + room + '。', 'house', 'block', '12月10日', 2, 'house', '查看认证'],
   ];
   return (
     <>
       <Header
         title="消息中心"
-        mode="tall"
+        mode="y-inbox-header"
         scene="sky"
         action={
           <button
-            className="y-chip"
+            disabled={!unread.length}
             onClick={() => {
               if (save({ read: [0, 1] })) toast('已全部标为已读');
             }}
           >
-            <CheckCircle />
+            <CheckCircle weight={unread.length ? 'regular' : 'fill'} />
             全部已读
           </button>
         }
       />
-      <section className="y-card">
+      <section className="y-card y-inbox-types" aria-label="消息分类">
         <Grid
           columns={3}
           items={['notices', 'feedback', 'services']}
           names={['物业通知', '互动消息', '系统消息']}
-          selected={['notices', 'feedback', 'services'][filter]}
+          selected={['notices', 'feedback', 'services'][filter] || ''}
           onChoose={(_, i) => setFilter(filter === i ? -1 : i)}
         />
       </section>
@@ -410,21 +410,21 @@ export function Messages() {
               className="y-card y-message"
               style={background(image)}
               onClick={() => {
-                if (i < 2 && !data.read.includes(i)) save({ read: [...data.read, i] });
+                if (unread.includes(i)) save({ read: [...data.read, i] });
                 go(path);
               }}
             >
-              <img src={art(icon)} alt="" />
+              <span className="y-message-icon">
+                <img src={art(icon)} alt="" />
+                {unread.includes(i) && <span role="img" aria-label="未读" />}
+              </span>
               <div>
                 <div className="y-between">
                   <b>{title}</b>
-                  <small>
-                    {i < 2 && !data.read.includes(i) && <span className="y-orange">● </span>}
-                    {time}
-                  </small>
+                  <small>{time}</small>
                 </div>
                 <p>{desc}</p>
-                {action && <span className="y-pill">{action} 〉</span>}
+                <span className="y-message-link">{action}<CaretRight weight="bold" /></span>
               </div>
             </button>
           )

@@ -1,7 +1,7 @@
 import P from 'prop-types';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CaretLeft, CaretRight, CaretDown, Check, MagnifyingGlass, Bell, Camera, X } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, CaretDown, Check, MagnifyingGlass, Bell, Camera, Tray, X } from '@phosphor-icons/react';
 import { useCommunity, art, labels, toast } from './model';
 
 export function Header({ title, action, scene = 'view', children, mode = '' }) {
@@ -38,7 +38,7 @@ export function Estate() {
   return (
     <button className="y-inline" onClick={() => go('switch')}>
       {estate}
-      <CaretDown weight="bold" />
+      <CaretDown className="y-caret" weight="bold" aria-hidden="true" />
     </button>
   );
 }
@@ -120,9 +120,16 @@ export function Row({ icon, label, children, onClick }) {
 }
 Row.propTypes = { icon: P.node, label: P.node, children: P.node, onClick: P.func };
 export function Empty({ children = '暂无记录' }) {
-  return <p className="y-empty">{children}</p>;
+  return <p className="y-empty"><Tray aria-hidden="true" />{children}</p>;
 }
 Empty.propTypes = { children: P.node };
+
+export function Picture({ src, alt }) {
+  const image = <img src={art(src)} alt={alt} />;
+  // The two sample thumbnails include a remove icon in their top edge.
+  return src === 'pot' || src === 'mint' ? <span className="y-plant-photo">{image}</span> : image;
+}
+Picture.propTypes = { src: P.string.isRequired, alt: P.string.isRequired };
 
 export function Pictures({ images, onChange }) {
   const [loading, setLoading] = useState(false);
@@ -150,7 +157,7 @@ export function Pictures({ images, onChange }) {
     <div className="y-pictures">
       {images.map((src, i) => (
         <div key={i}>
-          <img src={art(src)} alt={'图片' + (i + 1)} />
+          <Picture src={src} alt={'图片' + (i + 1)} />
           <button type="button" aria-label="移除图片" onClick={() => onChange(images.filter((_, n) => n !== i))}>
             <X />
           </button>
@@ -168,38 +175,37 @@ export function Pictures({ images, onChange }) {
 }
 Pictures.propTypes = { images: P.array, onChange: P.func };
 
+export function ChoiceList({ value, options, onChange }) {
+  const { close } = useCommunity();
+  return options.map((option) => (
+    <button
+      key={option}
+      type="button"
+      className="y-option"
+      aria-pressed={option === value}
+      onClick={() => {
+        if (onChange(option) !== false) close();
+      }}
+    >
+      {option}
+      {option === value && <Check weight="bold" />}
+    </button>
+  ));
+}
+ChoiceList.propTypes = { value: P.string, options: P.arrayOf(P.string), onChange: P.func };
+
 export function Choice({ label, value, options, onChange }) {
-  const { open, close } = useCommunity();
-  function choose() {
-    open(
-      label,
-      options.map((option) => (
-        <button
-          key={option}
-          type="button"
-          className="y-row y-between y-option"
-          aria-pressed={option === value}
-          onClick={() => {
-            onChange(option);
-            close();
-          }}
-        >
-          {option}
-          {option === value && <Check weight="bold" />}
-        </button>
-      ))
-    );
-  }
+  const { open } = useCommunity();
   return (
     <button
       type="button"
       className="y-choice"
       aria-label={label + '，' + value}
       aria-haspopup="dialog"
-      onClick={choose}
+      onClick={() => open(label, <ChoiceList value={value} options={options} onChange={onChange} />)}
     >
       {value}
-      <CaretDown />
+      <CaretDown className="y-caret" aria-hidden="true" />
     </button>
   );
 }

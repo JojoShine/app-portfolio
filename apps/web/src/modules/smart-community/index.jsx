@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { X } from '@phosphor-icons/react';
 import useSessionStore from '../../shared/auth/sessionStore';
@@ -91,7 +91,7 @@ export default function SmartCommunity() {
   useEffect(() => {
     setModal(null);
   }, [pathname, search]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!modal) return;
     const el = dialog.current;
     el.showModal();
@@ -170,13 +170,13 @@ export default function SmartCommunity() {
             }}
             aria-label={modal.title}
           >
-            <div className="y-between">
+            <header className="y-dialog-head">
               <h2>{modal.title}</h2>
               <button aria-label="关闭" onClick={close}>
-                <X size={24} />
+                <X />
               </button>
-            </div>
-            {modal.body}
+            </header>
+            {typeof modal.body === 'string' ? <p>{modal.body}</p> : modal.body}
           </dialog>
         )}
       </div>

@@ -3,6 +3,25 @@ import assert from 'node:assert/strict';
 import { acceptsPlateKey, plateCode, validPlate } from '../src/modules/smart-community/plate.js';
 import { initial, currentHome, updateHome, visitorStatus } from '../src/modules/smart-community/state.js';
 
+test('发布页忽略旧版示例草稿，保留用户编辑过的草稿及其他本机数据', () => {
+  assert.equal(currentHome(initial).data.draft, null);
+  const sample = {
+    text: '有几盆薄荷长得很旺，想分给喜欢养花的邻居，南门自取。',
+    images: ['pot', 'mint'],
+    topic: '邻里分享',
+    visibility: '本小区居民',
+    place: '云栖花园 · 南门',
+    allow: true,
+  };
+  const old = updateHome(initial, { draft: sample, liked: ['keys'] });
+  assert.equal(currentHome(old).data.draft, null);
+  assert.deepEqual(currentHome(old).data.liked, ['keys']);
+  for (const change of [{ text: '自留草稿' }, { images: [] }, { place: '' }, { allow: false }, { visibility: '仅自己' }, { topic: '闲置交易' }]) {
+    const draft = { ...sample, ...change };
+    assert.deepEqual(currentHome(updateHome(old, { draft })).data.draft, draft);
+  }
+});
+
 test('切换小区和重新认证房号时，账单、通行记录和成员按房屋隔离', () => {
   const start = currentHome(initial);
   assert.equal(start.building, '3栋1单元');

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import P from 'prop-types';
 import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { date, formatDate, useCommunity } from './model';
@@ -109,7 +109,8 @@ function TimeWheel({ unit, value, onChange }) {
   const wheel = useRef(null);
   const count = unit === '时' ? 24 : 60;
   const initial = useRef(Number(value));
-  useLayoutEffect(() => {
+  // The wheel has no measurable rows until the parent calls showModal().
+  useEffect(() => {
     const list = wheel.current;
     list.scrollTop = initial.current * list.firstChild.offsetHeight;
   }, []);
