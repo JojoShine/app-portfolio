@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Toast } from 'antd-mobile';
-import { House } from '@phosphor-icons/react';
+import { FirstAidKit, House } from '@phosphor-icons/react';
 import {
   CheckShieldOutline,
   ContentOutline,
@@ -18,6 +18,7 @@ import { applicationModules, resolveApplicationAddress } from '../../../app/regi
 import './application-overview.css';
 
 const LOGOS = {
+  FirstAidKit,
   BookOpen: FileOutline,
   Content: ContentOutline,
   Coupon: CouponOutline,

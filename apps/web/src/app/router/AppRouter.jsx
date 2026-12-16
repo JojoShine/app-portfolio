@@ -44,24 +44,26 @@ const DemoNotice = () => {
   return <div className="public-demo-notice" role="note">公共演示 · 测试账号数据共享，请勿提交真实信息或敏感材料</div>;
 };
 
-const AppRouter = () => {
+const ApplicationRoutes = () => {
+  // 静态手册不读取用户数据，演示服务不可用时也能直接查询。
+  const handbook = !!useMatch('/first-aid/*');
   const [sessionReady, setSessionReady] = useState(!appConfig.useMockApi && !appConfig.publicDemo);
   const [sessionError, setSessionError] = useState('');
 
   useEffect(() => {
-    if (!appConfig.useMockApi && !appConfig.publicDemo) return;
+    if (handbook || sessionReady) return;
     const session = appConfig.publicDemo ? identityCapability.ensureLocalSession() : identityCapability.ensureDevelopmentUser();
     session.catch(error => { setSessionError(error.message); })
       .finally(() => setSessionReady(true));
-  }, []);
+  }, [handbook, sessionReady]);
 
-  if (!sessionReady) return <ApplicationShell><RouteLoading /></ApplicationShell>;
-  if (sessionError) return <ApplicationShell><ErrorBlock title={appConfig.publicDemo ? '演示登录暂不可用' : '本地登录暂不可用'} description={sessionError} /><button type="button" onClick={() => window.location.reload()}>重新尝试</button></ApplicationShell>;
+  if (!handbook && !sessionReady) return <ApplicationShell><RouteLoading /></ApplicationShell>;
+  if (!handbook && sessionError) return <ApplicationShell><ErrorBlock title={appConfig.publicDemo ? '演示登录暂不可用' : '本地登录暂不可用'} description={sessionError} /><button type="button" onClick={() => window.location.reload()}>重新尝试</button></ApplicationShell>;
 
-  return <BrowserRouter basename={appConfig.routerBaseName}>
+  return <>
     <ScrollToTop />
     <ApplicationShell>
-      {appConfig.publicDemo && <DemoNotice />}
+      {!handbook && appConfig.publicDemo && <DemoNotice />}
       <Suspense fallback={<RouteLoading />}>
         <Routes>
           <Route path="/" element={<CatalogPage />} />
@@ -73,7 +75,9 @@ const AppRouter = () => {
         </Routes>
       </Suspense>
     </ApplicationShell>
-  </BrowserRouter>;
+  </>;
 };
 
-export default AppRouter;
+export default function AppRouter() {
+  return <BrowserRouter basename={appConfig.routerBaseName}><ApplicationRoutes /></BrowserRouter>;
+}

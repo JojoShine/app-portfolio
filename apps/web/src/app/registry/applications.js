@@ -38,6 +38,16 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'first-aid', path: '/first-aid', overviewPath: '/showcase/first-aid',
+    load: () => import('../../modules/first-aid'),
+    profile: {
+      logo: 'FirstAidKit', name: '急救手册', tagline: '成人急救，按症状和意外情况速查',
+      businessIntroduction: '查找成人常见急症与意外的现场处理步骤、危险信号和急救指南原文。',
+      problemStatement: '面向中国大陆公众，紧急情况请立即拨打 120，按调度员指引施救。本手册不能替代专业救治或实操培训。',
+      features: ['六项紧急速查', '按症状和场景搜索', '处理步骤朗读和本机收藏', '120 呼救指南与逐条资料来源'],
+    },
+  },
+  {
     id: 'smart-community', path: '/smart-community', overviewPath: '/showcase/smart-community',
     load: () => import('../../modules/smart-community'),
     profile: {
