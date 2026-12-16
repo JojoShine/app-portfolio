@@ -19,6 +19,14 @@ function imageSeed(app, entries) {
   };
 }
 
+exports.rental = () => {
+  // One independent slot per listing and album position, even for shared demo photos.
+  const albums = [[1, 10, 8, 9], [2, 5, 8, 6], [3, 2, 8, 9], [4, 1, 8, 2],
+    [6, 3, 8, 10], [7, 6, 8, 2], [5, 9, 8, 6]];
+  return imageSeed('rental', albums.flatMap((photos, i) =>
+    photos.map((file, j) => [`room-${i + 1}${j + 1}`, `room-${file}`])));
+};
+
 exports.mahjong = () => {
   const { rooms } = require('../../src/modules/mahjong/booking');
   return imageSeed('mahjong', rooms.map(r => [`room-${r.id}`, `room-${r.photo}`]));

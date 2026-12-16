@@ -38,6 +38,16 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'rental', path: '/rental', overviewPath: '/showcase/rental',
+    load: () => import('../../modules/rental'),
+    profile: {
+      logo: 'Key', name: '租房服务', tagline: '在海安，安个家',
+      businessIntroduction: '按区域、预算和户型挑选房源，预约看房，核对费用和租赁合同。',
+      problemStatement: '租客端演示，房源、身份、签名和款项均为模拟数据。记录只保存在当前浏览器，请勿输入真实个人信息。',
+      features: ['列表与地图找房', '预约看房与改约', '模拟签约与合同 PDF 下载', '租金账单、维修报事与续退租'],
+    },
+  },
+  {
     id: 'first-aid', path: '/first-aid', overviewPath: '/showcase/first-aid',
     load: () => import('../../modules/first-aid'),
     profile: {

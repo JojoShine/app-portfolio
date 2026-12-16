@@ -12,6 +12,7 @@ const modules = {
   mahjong: () => require('./seed/catalog-images').mahjong(),
   'home-service': () => require('./seed/catalog-images').homeService(),
   'city-coupon': () => require('./seed/catalog-images').cityCoupon(),
+  rental: () => require('./seed/catalog-images').rental(),
 };
 
 function selectModules(args = []) {

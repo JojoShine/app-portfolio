@@ -18,10 +18,12 @@ test('业务图按应用和条目独立绑定，只上传去重后的业务原�
     },
   };
   const options = { assetStore: { uploadFile: ({ objectKey }) => uploads.push(objectKey) } };
-  await runSeeds(prisma, ['mahjong', 'home-service', 'city-coupon'], options);
+  await runSeeds(prisma, ['mahjong', 'home-service', 'city-coupon', 'rental'], options);
   assert.equal(uploads.length, new Set(uploads).size);
-  assert.equal(uploads.length, 37);
-  assert.equal(rows.size, 72);
+  assert.equal(uploads.length, 47);
+  assert.equal(rows.size, 100);
+  assert.equal(rows.get('rental/room-11').objectKey, 'rental/catalog/room-1.webp');
+  assert.equal(rows.get('rental/room-74').objectKey, 'rental/catalog/room-6.webp');
   for (const row of rows.values()) {
     assert(uploads.includes(row.objectKey));
     assert.match(row.objectKey, /\/catalog\/(?:room|worker|service|icon|shop|cleaning)(?:-\d+)?\.webp$/);

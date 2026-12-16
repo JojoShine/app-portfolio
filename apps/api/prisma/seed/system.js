@@ -10,6 +10,7 @@ const categoryRows = [
 ];
 
 const appRows = [
+  ['161', '租房服务', '海安找房、预约看房、在线签约与租后服务', 'Key', '/rental', 'active', '009', -5],
   ['160', '急救手册', '成人急救速查、现场处理步骤和 120 呼救指南', 'FirstAidKit', '/first-aid', 'active', '007', -4],
   ['159', '智慧社区', '云栖花园访客通行、物业缴费、报修和邻里生活', 'Home', '/smart-community', 'active', '005', -3],
   ['158', '消费券-通用场景', '城市好券分时领取、适用商户查询和到店用券', 'Coupon', '/city-coupon', 'active', '002', -2],
@@ -21,7 +22,7 @@ const appRows = [
   ['125', '消费券-专项场景', '覆盖消费券发放、领取、查看与核销的全流程服务', 'Coupon', '/coupon', 'active', '002', 4],
   ['116', '招生报名', '幼儿园入学、幼升小和小升初报名服务', 'GraduationCap', '/enrollment', 'active', '004', 5],
   ['155', '政策智能匹配', '根据个人与企业情况智能匹配可申报政策', 'Zap', '/policy-match', 'active', '008', 7],
-].sort((left, right) => left[7] - right[7]).map((row, index) => [...row.slice(0, 7), index - 4]);
+].sort((left, right) => left[7] - right[7]).map((row, index) => [...row.slice(0, 7), index - 5]);
 
 async function seedSystem(prisma) {
   for (const [id, name, sort] of categoryRows) {

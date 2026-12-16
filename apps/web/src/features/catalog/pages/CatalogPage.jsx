@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SearchBar, Toast } from 'antd-mobile';
-import { FirstAidKit, House } from '@phosphor-icons/react';
+import { FirstAidKit, House, Key } from '@phosphor-icons/react';
 import {
   AppOutline, AppstoreOutline, BankcardOutline, CheckShieldOutline, CollectMoneyOutline,
   ContentOutline, CouponOutline, EnvironmentOutline, FileOutline, FillinOutline, MoreOutline,
@@ -20,6 +20,7 @@ import { appService, categoryService } from '../services';
 const ALL_CATEGORIES = 'all';
 const ICON_COMPONENTS = {
   FirstAidKit,
+  Key,
   BookOpen: FileOutline, Briefcase: ShopbagOutline, Building2: BankcardOutline,
   DollarSign: CollectMoneyOutline, Content: ContentOutline, Coupon: CouponOutline,
   Fillin: FillinOutline, GraduationCap: FillinOutline, Home: House,

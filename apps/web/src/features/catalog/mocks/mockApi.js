@@ -12,6 +12,7 @@ const categories = [
 ];
 
 const applications = [
+  { id: '161', name: '租房服务', description: '海安找房、预约看房、在线签约与租后服务', icon: 'Key', path: '/rental', status: 'active', categoryId: '009', sort: -7 },
   { id: '160', name: '急救手册', description: '成人急救速查、现场处理步骤和 120 呼救指南', icon: 'FirstAidKit', path: '/first-aid', status: 'active', categoryId: '007', sort: -6 },
   { id: '159', name: '智慧社区', description: '云栖花园访客通行、物业缴费、报修和邻里生活', icon: 'Home', path: '/smart-community', status: 'active', categoryId: '005', sort: -5 },
   { id: '158', name: '消费券-通用场景', description: '城市好券分时领取、适用商户查询和到店用券', icon: 'Coupon', path: '/city-coupon', status: 'active', categoryId: '002', sort: -4 },

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" preserveAspectRatio="none">
+<defs>
+ <pattern id="buildings" width="54" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(-11)">
+  <rect width="54" height="50" fill="#fdfdfb"/>
+  <path d="M2 2h32v13H2zm35 0h15v30H37zM2 18h12v30H2zm15 0h17v14H17zm0 17h35v13H17z" fill="#edeeec"/>
+ </pattern>
+ <pattern id="streets" width="122" height="114" patternUnits="userSpaceOnUse" patternTransform="rotate(-11)">
+ <path stroke="#fff" stroke-width="12" d="M0 0h122v114H0z" fill="none"/>
+ </pattern>
+</defs>
+<rect width="400" height="700" fill="url(#buildings)"/>
+<path fill="#d9edac" d="M315 91l78-12 5 44-38 20-38-14zM9 352l96-17 8 39-45 9 5 24-57 13zM235 543l59-11 17 89-60 12zM131 68l35-11 8 46-30 7z"/>
+<rect width="400" height="700" fill="url(#streets)"/>
+<path fill="none" stroke="#fff" stroke-width="10" d="M-10 120L242 70l68 375L400 424M-12 305l235-43 54 239L32 555M180 0l83 300-290 55M102 685L44 428l321-70"/>
+<path fill="none" stroke="#97d9f5" stroke-width="45" d="M-30 58Q-35 174 86 233T182 371Q158 462 340 517T407 715"/>
+<path fill="none" stroke="#ffecb3" stroke-width="10" d="M-15 270L127 139 451 161M49 704L87 440 420 343M279-10L241 178 273 322 374 507 107 725"/>
+<path fill="none" stroke="#fff" stroke-width="7" d="M97-10L42 122l-6 42 141 164 169-41L400 68M-10 610l153-83 197-89 50 248"/>
+</svg>

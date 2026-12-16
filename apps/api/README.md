@@ -42,7 +42,7 @@ npm run db:seed:policy-match
 - 随手拍：仅在 `demo-snap-report` 身份下创建一条虚构记录，供列表和详情演示。照片关系为空，不伪造上传文件或 AI 识别；完整提交链路需自行上传真实可用图片。
 - 通用答题：初始化活动、题目、演示排行和活动配图；成功插画、回顾插画、默认头像图集随前端发布。
 - 积分商城：初始化商品、活动、优惠券配置及业务图片；积分卡背景和固定生活方式横幅随前端发布。
-- 雀喜自助麻将、橙邻到家、消费券通用场景的配图可用 `node prisma/seed.js mahjong home-service city-coupon` 单独初始化。若部署指定了 `SEED_MODULES`，需包含这三个模块。固定横幅、默认头像、导航和工具图标、地图与券面装饰随前端发布。
+- 雀喜自助麻将、橙邻到家、消费券通用场景、租房服务的配图可用 `node prisma/seed.js mahjong home-service city-coupon rental` 单独初始化。若部署指定了 `SEED_MODULES`，需包含这四个模块。固定横幅、默认头像、导航和工具图标、地图与券面装饰随前端发布。
 
 ### 更换业务配图
 
@@ -51,6 +51,7 @@ npm run db:seed:policy-match
 | 应用 | 配图位置 |
 | --- | --- |
 | `mahjong` | `room-包间编号` |
+| `rental` | `room-房源编号相册序号`，例如 `room-11` 是房源 1 的第 1 张图（封面） |
 | `city-coupon` | `shop-商户编号` |
 | `home-service` | `worker-人员编号`、`service-项目编号`、`cover-保洁项目编号`、`icon-项目编号`、`category-分类编号`、`reviewer-0`（示例评价头像） |
 
