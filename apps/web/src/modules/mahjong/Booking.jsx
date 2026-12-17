@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowsOutSimple, CalendarBlank, CaretDown, CheckCircle, Fan, Snowflake, Storefront, Users, WechatLogo, WifiHigh } from '@phosphor-icons/react';
-import { Dialog } from 'antd-mobile';
+import { CalendarBlank, CaretDown, CheckCircle, Fan, Snowflake, Storefront, Users, WechatLogo, WifiHigh } from '@phosphor-icons/react';
 import { useMahjong } from './context';
-import { clock, date, dayName, durations, free, HOUR, interval, slots, weekday } from './time';
-import { Agreement, DatePicker, Header, Photo, Price, RoomLine } from './UI';
+import { blockedReason, bookedPeriods, clock, date, dayName, durations, free, HOUR, interval, slots, weekday } from './time';
+import { Agreement, DatePicker, Header, Price, RoomCover, RoomLine } from './UI';
 
 export function Booking() {
   const { rooms, busy, now, days, day, setDay } = useMahjong();
@@ -16,12 +15,14 @@ export function Booking() {
   const [all, showAll] = useState(false);
   if (!room) return <Navigate to="/mahjong" replace/>;
   const times = slots(day, now);
+  const periods = bookedPeriods(busy, room.id, day, now);
   const startOf = t => t === 'now' ? now : t;
   const canBook = (t, length) => free(busy, room.id, startOf(t), length);
-  const first = times.find(t => canBook(t, 2));
+  const first = times.find(t => canBook(t, durations[0]));
   const time = choice?.day === day ? choice.time : first;
-  const hours = choice?.day === day ? choice.hours : (first != null && canBook(first, 4) ? 4 : 2);
-  const valid = times.includes(time) && canBook(time, hours);
+  const hours = choice?.day === day ? choice.hours : (first != null && canBook(first, 4) ? 4 : durations[0]);
+  const hasStart = times.includes(time) && canBook(time, durations[0]);
+  const valid = hasStart && canBook(time, hours);
   const index = Math.max(times.indexOf(first) - 1, times.indexOf(time) - 7);
   const from = Math.max(0, Math.min(index, times.length - 8));
   const shown = all ? times : times.slice(from, from + 8);
@@ -31,13 +32,11 @@ export function Booking() {
     setDay(d);
   }
   function selectTime(t) {
-    setChoice({ day, time: t, hours: canBook(t, hours) ? hours : 2 });
+    setChoice({ day, time: t, hours: canBook(t, hours) ? hours : durations[0] });
   }
   return <div className="mj-book">
     <Header title="包间预订"/>
-    <button className="mj-cover" aria-label="查看包间大图" onClick={() => Dialog.alert({
-      className: 'mj-dialog', content: <div className="mj-lightbox"><Photo room={room}/></div>, confirmText: '关闭',
-    })}><Photo room={room}><ArrowsOutSimple weight="bold"/></Photo></button>
+    <RoomCover room={room}/>
     <section className="mj-card mj-room-info">
       <div className="mj-row"><h2>{room.name} · {room.type}</h2><Price hourly amount={room.rate}/></div>
       <div className="mj-facilities"><span><Users/>{room.seats}人间</span><span><Snowflake/>{room.feature}</span>
@@ -55,13 +54,22 @@ export function Booking() {
         {times.length > 8 && <button className="mj-more" aria-expanded={all} onClick={() => showAll(!all)}>
           {all ? '收起时段' : '全部时段'}<CaretDown/></button>}
       </div>
-      <div className="mj-options">
-        {shown.map(t => <button key={t} disabled={!canBook(t, 2)} aria-pressed={time === t}
-          onClick={() => selectTime(t)}>{t === 'now' ? '立即' : clock(t)}</button>)}
+      {periods.length > 0 && <div className="mj-booked">
+        <span>已订时段</span>
+        <div>{periods.map(period => <span key={period}>{period}</span>)}</div>
+      </div>}
+      <div className="mj-options mj-starts">
+        {shown.map(t => {
+          const reason = blockedReason(busy, room.id, startOf(t));
+          return <button key={t} disabled={!!reason} aria-pressed={time === t && !reason} onClick={() => selectTime(t)}>
+            {t === 'now' ? '立即' : clock(t)}
+            {reason && <small>{reason}</small>}
+          </button>;
+        })}
       </div>
       <h3>预订时长</h3>
       <div className="mj-options">
-        {durations.map(n => <button key={n} disabled={time == null || !canBook(time, n)} aria-pressed={hours === n && valid}
+        {durations.map(n => <button key={n} disabled={!hasStart || !canBook(time, n)} aria-pressed={hours === n && valid}
           onClick={() => setChoice({ time, hours: n, day })}>{n}小时</button>)}
       </div>
     </section>

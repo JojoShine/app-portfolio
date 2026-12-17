@@ -1,7 +1,8 @@
+import { useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link, NavLink } from 'react-router-dom';
-import { ActionSheet, Dialog } from 'antd-mobile';
-import { CaretLeft, CaretRight, Check, ClipboardText, FileText, House, User } from '@phosphor-icons/react';
+import { ActionSheet, Dialog, ImageViewer } from 'antd-mobile';
+import { ArrowsOutSimple, CaretLeft, CaretRight, Check, ClipboardText, FileText, House, User, X } from '@phosphor-icons/react';
 import { appConfig } from '../../app/config/env';
 import { useMahjong } from './context';
 import { date, dayName } from './time';
@@ -22,13 +23,36 @@ export function Nav() {
   </nav>;
 }
 
+function roomPhotoUrl(room) {
+  return appConfig.apiBaseUrl + '/mahjong/assets/room-' + room.id;
+}
+
 export function Photo({ room, children }) {
-  const src = appConfig.apiBaseUrl + '/mahjong/assets/room-' + room.id;
+  const src = roomPhotoUrl(room);
   return <div className="mj-photo">
     <span role="img" aria-label={room.name + '包间环境'} style={{ backgroundImage: 'url(' + src + ')' }}/>{children}
   </div>;
 }
 Photo.propTypes = { room: PropTypes.object.isRequired, children: PropTypes.node };
+
+export function RoomCover({ room }) {
+  const [visible, setVisible] = useState(false);
+  const cover = useRef(null);
+  const close = () => setVisible(false);
+  return <>
+    <button ref={cover} className="mj-cover" aria-label="查看包间大图" onClick={() => setVisible(true)}>
+      <Photo room={room}><ArrowsOutSimple weight="bold"/></Photo>
+    </button>
+    <ImageViewer image={roomPhotoUrl(room)} visible={visible} onClose={close}
+      getContainer={document.body} classNames={{ mask: 'mj-viewer' }}
+      afterClose={() => cover.current?.focus({ preventScroll: true })}
+      imageRender={(src, { ref }) => <img ref={ref} src={src} alt={room.name + '包间环境'} draggable={false}/>}
+      renderFooter={() => <button className="mj-viewer-close" aria-label="关闭大图" autoFocus
+        onClick={close} onKeyDown={e => { if (e.key === 'Escape') close(); }}><X size={24}/></button>}
+    />
+  </>;
+}
+RoomCover.propTypes = { room: PropTypes.object.isRequired };
 
 export function Price({ amount, hourly }) {
   return <span className="mj-price">¥<b>{amount}</b>{hourly && '/小时'}</span>;

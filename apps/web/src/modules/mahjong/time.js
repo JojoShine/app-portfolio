@@ -29,6 +29,25 @@ export function free(busy, roomId, start, hours) {
   return !busy.some(b => b.roomId === roomId && b.start < start + hours * HOUR && b.end > start);
 }
 
+export function bookedPeriods(busy, roomId, day, now) {
+  const tomorrow = day + DAY;
+  // 23 点后仍可立即开台，需覆盖最长预约可能遇到的次日订单。
+  const latestEnd = Math.max(tomorrow - HOUR, now) + Math.max(...durations) * HOUR;
+  return busy.filter(b => b.roomId === roomId && b.end > Math.max(day, now) && b.start < latestEnd)
+    .sort((a, b) => a.start - b.start)
+    .map(({ start, end }) => {
+      const from = Math.max(start, day);
+      return (from >= tomorrow ? '次日 ' : '') + clock(from) + '–' +
+        (midnight(from) !== midnight(end) ? '次日 ' : '') + clock(end);
+    });
+}
+
+export function blockedReason(busy, roomId, start) {
+  if (free(busy, roomId, start, durations[0])) return '';
+  return busy.some(b => b.roomId === roomId && b.start <= start && start < b.end)
+    ? '已预订' : `不足${durations[0]}小时`;
+}
+
 // 午后聚焦今天剩下的半天，其余日期展示全天。色块只表示占用，整段仍按最短时长校验。
 export function availability(day, now, busy, roomId) {
   const startHour = day === midnight(now) && now >= day + 12 * HOUR ? 12 : 0;
