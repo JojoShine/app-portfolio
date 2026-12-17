@@ -31,3 +31,12 @@ test('同一续时请求不能重复扣时，累计时长有限制', () => {
   assert.throws(() => change(updated, 'extend', request, now));
   assert.throws(() => change({ ...order, startsAt: new Date(now - 20 * hour) }, 'extend', request, now));
 });
+
+test('仅已领取的新人券可抵扣，客户端不能修改优惠金额', () => {
+  const request = { ...input, discount: 100, useWelcomeCoupon: true };
+  assert.equal(reservation({ ...input, discount: 100 }, now).discount, 0);
+  assert.throws(() => reservation(request, now), /先领取/);
+  assert.throws(() => reservation({ ...request, useWelcomeCoupon: 'true' }, now, true), /是否使用/);
+  assert.equal(reservation(request, now, true).discount, 20);
+  assert.equal(reservation({ ...request, useWelcomeCoupon: false }, now, true).discount, 0);
+});

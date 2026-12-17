@@ -76,7 +76,7 @@ export function Booking() {
 }
 
 export function Checkout() {
-  const { rooms, stores, now, save, saving, busy } = useMahjong();
+  const { rooms, stores, now, save, saving, busy, welcome } = useMahjong();
   const { state } = useLocation();
   const navigate = useNavigate();
   const [agree, setAgree] = useState(false);
@@ -84,14 +84,15 @@ export function Checkout() {
   if (!room || !durations.includes(state.hours)) return <Navigate to="/mahjong" replace/>;
   const { hours, startsAt } = state;
   const store = stores.find(s => s.id === room.store);
-  const amount = room.rate * hours;
+  const discount = welcome?.claimed && !welcome.used ? welcome.amount : 0;
+  const amount = room.rate * hours - discount;
   const start = startsAt === 'now' ? now : startsAt;
   const end = start + hours * HOUR;
   const valid = start >= now && free(busy, room.id, start, hours);
   const back = '/mahjong/rooms/' + room.id;
   async function pay() {
     if (!valid) return navigate(back, { replace: true });
-    const order = await save('', { roomId: room.id, startsAt, hours });
+    const order = await save('', { roomId: room.id, startsAt, hours, useWelcomeCoupon: discount > 0 });
     if (order) navigate('/mahjong/orders/' + order.id, { replace: true });
   }
   return <div className="mj-checkout">
@@ -108,7 +109,8 @@ export function Checkout() {
     <section className="mj-card mj-bill">
       <h2>费用明细</h2>
       <div className="mj-row">包间费用<span>¥{room.rate} × {hours}小时</span></div>
-      <div className="mj-row">优惠券<span className="mj-sub">暂无可用</span></div>
+      <div className="mj-row">{discount ? <>新人包间抵扣券<span className="mj-green">−¥{discount}</span></> :
+        <>优惠券<span className="mj-sub">暂无可用</span></>}</div>
       <div className="mj-row">应付金额<Price amount={amount}/></div>
     </section>
     <div className="mj-card mj-row mj-method"><WechatLogo weight="fill" size={34}/>微信支付<span>模拟</span><CheckCircle weight="fill" size={25}/></div>

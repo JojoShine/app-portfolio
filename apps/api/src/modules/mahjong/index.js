@@ -5,19 +5,21 @@ const { success } = require('../../common/response');
 const { ConflictError, NotFoundError, ValidationError } = require('../../common/utils/error');
 const db = require('../../config/database');
 const catalogImage = require('../../common/utils/catalogImage');
-const { rooms, stores, reservation, change } = require('./booking');
+const { rooms, stores, reservation, change, welcomeAmount } = require('./booking');
 
 routes.get('/assets/:slot', catalogImage('mahjong'));
 routes.use(requireAuth);
 routes.get('/', async (req, res) => {
-  const [busy, orders] = await db.$transaction([
+  const [busy, orders, coupon] = await db.$transaction([
     db.mahjongBooking.findMany({
       where: { cancelledAt: null, endsAt: { gt: new Date() } },
       select: { roomId: true, startsAt: true, endsAt: true },
     }),
     db.mahjongBooking.findMany({ where: { userId: req.user.id }, orderBy: { createdAt: 'desc' } }),
+    db.mahjongWelcomeCoupon.findUnique({ where: { userId: req.user.id } }),
   ]);
-  res.json(success({ stores, rooms, busy, orders, now: Date.now() }));
+  const welcome = { amount: welcomeAmount, claimed: !!coupon, used: orders.some(o => o.discount > 0 && !o.cancelledAt) };
+  res.json(success({ stores, rooms, busy, orders, welcome, now: Date.now() }));
 });
 
 async function lockRoom(tx, roomId) {
@@ -34,13 +36,27 @@ async function checkFree(tx, roomId, start, end) {
 }
 
 routes.use(rateLimit(30, 60000));
+routes.post('/welcome', async (req, res) => {
+  const userId = req.user.id;
+  await db.mahjongWelcomeCoupon.upsert({ where: { userId }, create: { userId }, update: {} });
+  res.json(success({ amount: welcomeAmount }));
+});
+
 routes.post('/orders', async (req, res) => {
-  const { roomId } = reservation(req.body, Date.now());
+  const userId = req.user.id;
+  const coupon = req.body?.useWelcomeCoupon === true && await db.mahjongWelcomeCoupon.findUnique({ where: { userId } });
+  const { roomId } = reservation(req.body, Date.now(), !!coupon);
   const order = await db.$transaction(async tx => {
     await lockRoom(tx, roomId);
-    const data = reservation(req.body, Date.now());
+    const data = reservation(req.body, Date.now(), !!coupon);
     await checkFree(tx, roomId, data.startsAt, data.endsAt);
-    return tx.mahjongBooking.create({ data: { ...data, userId: req.user.id } });
+    try {
+      return await tx.mahjongBooking.create({ data: { ...data, userId } });
+    } catch (error) {
+      // 不同包间的锁互不阻塞，跨房间重复抵扣由数据库唯一索引兜底。
+      if (data.discount && error.code === 'P2002') throw new ConflictError('新人券已使用，请重新确认订单');
+      throw error;
+    }
   });
   res.json(success(order));
 });

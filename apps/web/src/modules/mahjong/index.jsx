@@ -56,6 +56,23 @@ export default function MahjongApp() {
     };
   }, [refresh, pathname]);
 
+  async function claimWelcome() {
+    if (lock.current) return;
+    lock.current = true;
+    setSaving(true);
+    try {
+      await api.post('/mahjong/welcome', {}, { networkOnly: true });
+      setData(prev => ({ ...prev, welcome: { ...prev.welcome, claimed: true } }));
+      await refresh();
+      return true;
+    } catch (e) {
+      Toast.show(e.message);
+    } finally {
+      lock.current = false;
+      setSaving(false);
+    }
+  }
+
   async function save(path, body) {
     if (lock.current) return;
     lock.current = true;
@@ -79,7 +96,7 @@ export default function MahjongApp() {
     {error && <button className="mj-btn" onClick={refresh}>重新加载</button>}</div>;
   const days = Array.from({ length: 5 }, (_, i) => midnight(now) + DAY * i);
   const value = { ...data, now, days, day: days.includes(selected) ? selected : days[0], setDay,
-    store: data.stores.find(s => s.id === storeId), setStore, save, saving };
+    store: data.stores.find(s => s.id === storeId), setStore, save, saving, claimWelcome };
   return <MahjongContext.Provider value={value}>
     <div className="mj-app">
       {error && <button className="mj-warning" onClick={refresh}>数据更新失败，点击重试</button>}

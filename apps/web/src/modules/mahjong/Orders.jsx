@@ -32,7 +32,7 @@ export function Orders() {
         <div className="mj-room-line"><Photo room={room}/>
           <div><h3>{room.name} · {room.type}</h3><p>{interval(order.start, order.end, now)}</p></div>
         </div>
-        <div className="mj-row mj-order-bottom"><span>{hours}小时 <Price amount={order.rate * hours}/></span>
+        <div className="mj-row mj-order-bottom"><span>{hours}小时 <Price amount={order.rate * hours - (order.discount || 0)}/></span>
           {state === '使用中' ? <span className="mj-btn">自助开门</span> : <span className="mj-order-link">查看详情<CaretRight/></span>}
         </div>
       </Link>;
@@ -102,7 +102,8 @@ export function OrderDetail() {
       <div className="mj-room-line"><Photo room={room}/><div>{store.address}<p>{store.guide}</p></div></div>
     </div>
     <div className="mj-card mj-bill">
-      <div className="mj-row">订单金额（模拟）<Price amount={hours * order.rate}/></div>
+      {order.discount > 0 && <div className="mj-row">新人包间抵扣券<span className="mj-green">−¥{order.discount}</span></div>}
+      <div className="mj-row">订单金额（模拟）<Price amount={hours * order.rate - (order.discount || 0)}/></div>
       <p className="mj-sub">订单编号 {order.id}</p>
       {waiting && (order.start - now >= HOUR / 2 ? <button disabled={saving} onClick={cancel}>取消预约</button> :
         <p className="mj-sub">距开始不足 30 分钟，无法取消</p>)}

@@ -15,7 +15,13 @@ const rooms = [
   { id: 23, store: 2, name: '揽月', type: '豪华间', seats: 6, feature: '休闲沙发', rate: 56, photo: 2 },
 ];
 
-function reservation(input, now) {
+const welcomeAmount = 20;
+
+function reservation(input, now, claimed = false) {
+  if (input?.useWelcomeCoupon !== undefined && typeof input.useWelcomeCoupon !== 'boolean') {
+    throw new ValidationError('请选择是否使用新人券');
+  }
+  if (input?.useWelcomeCoupon && !claimed) throw new ConflictError('请先领取新人券');
   const room = rooms.find(r => r.id === input?.roomId);
   if (!room || ![2, 3, 4, 6].includes(input.hours)) throw new ValidationError('请选择包间和预订时长');
   const midnight = Math.floor((now + 8 * HOUR) / DAY) * DAY - 8 * HOUR;
@@ -24,7 +30,8 @@ function reservation(input, now) {
       (input.startsAt !== 'now' && start % HOUR !== 0)) {
     throw new ValidationError('请选择未来五天内的可用时段');
   }
-  return { roomId: room.id, rate: room.rate, startsAt: new Date(start), endsAt: new Date(start + input.hours * HOUR) };
+  return { roomId: room.id, rate: room.rate, discount: input.useWelcomeCoupon ? welcomeAmount : 0,
+    startsAt: new Date(start), endsAt: new Date(start + input.hours * HOUR) };
 }
 
 function change(order, action, input, now) {
@@ -42,4 +49,4 @@ function change(order, action, input, now) {
   return { endsAt: new Date(end) };
 }
 
-module.exports = { rooms, stores, reservation, change };
+module.exports = { rooms, stores, reservation, change, welcomeAmount };

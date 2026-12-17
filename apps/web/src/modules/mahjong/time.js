@@ -28,3 +28,18 @@ export function slots(day, now) {
 export function free(busy, roomId, start, hours) {
   return !busy.some(b => b.roomId === roomId && b.start < start + hours * HOUR && b.end > start);
 }
+
+// 午后聚焦今天剩下的半天，其余日期展示全天。色块只表示占用，整段仍按最短时长校验。
+export function availability(day, now, busy, roomId) {
+  const startHour = day === midnight(now) && now >= day + 12 * HOUR ? 12 : 0;
+  const step = startHour ? 0.5 : 1;
+  const labels = Array.from({ length: 5 }, (_, i) => pad(startHour + i * 6 * step) + ':00');
+  const segments = Array.from({ length: 24 }, (_, i) => {
+    const start = day + (startHour + i * step) * HOUR;
+    const end = start + step * HOUR;
+    if (end <= now) return 'past';
+    const from = Math.max(start, now);
+    return free(busy, roomId, from, (end - from) / HOUR) ? 'free' : 'busy';
+  });
+  return { labels, segments };
+}

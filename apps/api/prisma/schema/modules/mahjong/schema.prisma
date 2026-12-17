@@ -8,6 +8,8 @@ model MahjongBooking {
   roomId Int
   /// 下单时每小时单价（元）
   rate Int
+  /// 下单时新人券抵扣金额（元）
+  discount Int @default(0)
   /// 入场时间
   startsAt DateTime @db.Timestamptz(3)
   /// 离场时间（含续时）
@@ -22,4 +24,14 @@ model MahjongBooking {
   @@index([userId, createdAt])
   @@index([roomId, endsAt])
   @@map("mahjong_bookings")
+}
+
+/// 雀喜新人券领取记录
+model MahjongWelcomeCoupon {
+  /// 领取人
+  userId String @id @db.VarChar(255)
+  /// 领取时间
+  claimedAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@map("mahjong_welcome_coupons")
 }
