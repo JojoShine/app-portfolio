@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { CalendarOutline, ContentOutline, LeftOutline, UnorderedListOutline, UserOutline } from 'antd-mobile-icons';
 import useSessionStore from '../../../shared/auth/sessionStore';
+import wordmark from '../assets/home-wordmark.webp';
 import { createTabData, prepareTab } from '../hooks/tabData';
 
 function HomeIcon() {
@@ -20,8 +21,12 @@ const tabs = [
   ['我的', '/library/profile', UserOutline],
 ];
 
-export function LibraryBrand({ wordmark }) {
-  return <div className="lib-brand"><span className="lib-brand-mark" aria-hidden="true" /><span className="lib-brand-copy"><strong>{wordmark ? <img src={wordmark} alt="书香海安" /> : '书香海安'}</strong><small>海安市图书馆</small></span></div>;
+export function LibraryWordmark() {
+  return <img src={wordmark} alt="书香海安" className="lib-wordmark" />;
+}
+
+export function LibraryBrand() {
+  return <div className="lib-brand"><span className="lib-brand-mark" aria-hidden="true" /><span className="lib-brand-copy"><strong><LibraryWordmark /></strong><small>海安市图书馆</small></span></div>;
 }
 
 export function LibraryTabs() {
@@ -81,7 +86,6 @@ export function PageState({ loading, error, onRetry }) {
   return null;
 }
 
-LibraryBrand.propTypes = { wordmark: PropTypes.string };
 PageHeader.propTypes = { title: PropTypes.string.isRequired, action: PropTypes.node };
 PersonalPageHeader.propTypes = { title: PropTypes.string.isRequired, action: PropTypes.node };
 PageState.propTypes = { loading: PropTypes.bool, error: PropTypes.string, onRetry: PropTypes.func };

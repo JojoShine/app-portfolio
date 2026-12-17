@@ -17,8 +17,8 @@ test('底部导航首页使用房屋轮廓图标', () => {
 
 test('首页保留朱砂快捷图标，行楷题字带有可读的馆名', () => {
   assert.match(css, /\.library-app \.lib-home \.lib-quick button svg\s*\{[^}]*color:\s*var\(--lib-red\)/s);
-  assert.match(home, /home-wordmark\.webp/);
-  assert.match(home, /<LibraryBrand wordmark=\{wordmark\}/);
+  assert.match(layout, /home-wordmark\.webp/);
+  assert.match(layout, /<strong><LibraryWordmark \/><\/strong>/);
   assert.match(layout, /<img src=\{wordmark\} alt="书香海安"/);
 });
 
@@ -102,11 +102,16 @@ test('首页业务字号使用项目变量', () => {
 test('五个主Tab统一使用同一品牌组件，消息集中在我的', () => {
   for (const page of ['Home', 'Catalog', 'Services', 'Events', 'Profile']) {
     const source = readFileSync(new URL(`../src/modules/library/pages/${page}Page.jsx`, import.meta.url), 'utf8');
-    assert.match(source, /<LibraryBrand(?: wordmark=\{wordmark\})? \/>/, page);
+    assert.match(source, /<LibraryBrand \/>/, page);
     assert.match(source, /lib-river/, page);
   }
-  assert.match(layout, /function LibraryBrand\(\{ wordmark \}\)/);
+  assert.match(layout, /function LibraryBrand\(\)/);
   const profile = readFileSync(new URL('../src/modules/library/pages/ProfilePage.jsx', import.meta.url), 'utf8');
   assert.match(profile, /navigate\('\/library\/messages'\)/);
   assert.match(profile, /profile.counts.unreadMessages/);
+});
+
+test('图书预约页左上角复用首页行楷字标', () => {
+  const reservations = readFileSync(new URL('../src/modules/library/pages/BookReservationsPage.jsx', import.meta.url), 'utf8');
+  assert.match(reservations, /<h2><LibraryWordmark \/><\/h2>/);
 });

@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { AppstoreOutline, ContentOutline, LoopOutline, RightOutline, ScanCodeOutline, SearchOutline } from 'antd-mobile-icons';
 import { ArrowRight } from '@phosphor-icons/react';
-import wordmark from '../assets/home-wordmark.webp';
 import { useLibraryHome } from '../hooks/useCatalogData';
 import AssetImage from '../components/AssetImage';
 import { LibraryBrand, PageState } from '../components/LibraryLayout';
@@ -14,7 +13,7 @@ export default function HomePage() {
   return <main className="lib-page lib-home">
     <section className="lib-hero lib-river">
       <div className="lib-brand-row">
-        <LibraryBrand wordmark={wordmark} />
+        <LibraryBrand />
       </div>
       <div className="lib-hero-copy"><h1>在阅读中<br /><span>遇见更好的海安</span></h1><p>书页翻动，<br />城市也在向前。</p></div>
       <button className="lib-search-entry" type="button" onClick={() => navigate('/library/catalog')}><SearchOutline /><span>搜索书名、作者或 ISBN</span><ArrowRight className="lib-search-arrow" /></button>

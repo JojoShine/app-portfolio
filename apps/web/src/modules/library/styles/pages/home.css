@@ -13,8 +13,6 @@
 .lib-home .lib-hero { display: flex; flex-direction: column; container-type: inline-size; min-height: 400px; background: transparent; }
 .lib-home .lib-brand-row { display: flex; flex-wrap: wrap; align-items: start; gap: var(--mobile-space-8); padding: var(--mobile-space-8) var(--mobile-page-gutter) 0; }
 .lib-home .lib-brand-row > .lib-brand { flex: 1 1 10rem; }
-.lib-home .lib-brand strong { width: fit-content; background: var(--lib-paper); transform: translateX(-5%); }
-.lib-home .lib-brand strong img { display: block; width: 7.5rem; height: 2.25rem; mix-blend-mode: multiply; }
 .lib-home .lib-hero-copy { width: 100%; padding: var(--mobile-space-24) 0 var(--mobile-space-24) var(--mobile-space-24); }
 .lib-home .lib-hero-copy h1 { max-width: 8em; font-family: var(--lib-font-serif); font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); font-weight: 600; letter-spacing: normal; }
 .lib-home .lib-hero-copy h1 span { white-space: normal; }
