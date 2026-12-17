@@ -76,7 +76,7 @@ export function Rent() {
           <div className="ad-between">
             <button onClick={() => go('room/' + i)}>
               <h2>{r.name}</h2>
-              {r.area}㎡ · {r.max}人
+              <small>{r.area}㎡ · {r.max}人</small>
             </button>
             <span>
               <strong>¥{r.price}</strong> / 小时
@@ -191,9 +191,9 @@ export function Slots() {
       {times.map((list, i) => {
         const Icon = [SunHorizon, Sun, Moon][i];
         return (
-          <div key={i}>
+          <div className="ad-period" key={i}>
             <h3 className="ad-inline">
-              {!rent && <Icon />}
+              <Icon />
               {['上午', '下午', '晚上'][i]}
             </h3>
             <div className={'ad-grid ' + (rent ? '' : 'ad-three')}>
@@ -267,18 +267,6 @@ export function Confirm() {
   return (
     <>
       <Summary item={b} detail={!rent} />
-      {priv && (
-        <>
-          <Row icon={CalendarBlank} label="上课时间">
-            {dateText(arg)}
-            <br />
-            {range(b)}
-          </Row>
-          <Row icon={MapPin} label="上课场地">
-            B教室
-          </Row>
-        </>
-      )}
       {rent ? (
         <Row label="联系人" onClick={() => open('联系人')}>
           {person}
@@ -483,7 +471,7 @@ export function Reservations() {
   );
   return (
     <>
-      <Tabs mode={rent ? '' : 'ad-under'} list={list} value={tab} set={set} />
+      <Tabs mode="ad-under" list={list} value={tab} set={set} />
       {records.map((r) => (
         <button
           className="ad-entry"
@@ -492,19 +480,15 @@ export function Reservations() {
             go((r.status === '待支付' ? 'order/' : r.status === '已签到' ? 'attendance/' : 'record/') + r.id)
           }
         >
-          {!rent && <h3>{dateText(r.date).split(' ')[0]}</h3>}
           <div className="ad-line">
             <img src={art(picture(r))} alt="" />
             <div>
               <b>{rent ? rooms[r.room].name : title(r)}</b>
-              <p>
-                {rent ? dateText(r.date) : coaches[r.coach].name + ' · '}
-                {rent && <br />}
-                {range(r)}
-              </p>
+              <p>{dateText(r.date)}</p>
+              <p>{!rent && coaches[r.coach].name + ' · '}{range(r)}</p>
               {rent && <strong>¥{amount(r)}</strong>}
             </div>
-            <span className="ad-badge">{status(r)}</span>
+            <span className="ad-badge" data-active={active(r)}>{status(r)}</span>
             <CaretRight />
           </div>
         </button>
@@ -551,7 +535,7 @@ export function Record() {
       {rent ? (
         <>
           <img className="ad-room-photo" src={art(picture(b))} alt="" />
-          <Heading title={rooms[b.room].name} action={<span className="ad-badge">{b.status}</span>} />
+          <Heading title={rooms[b.room].name} action={<span className="ad-badge" data-active={active(b)}>{b.status}</span>} />
           <Row icon={CalendarBlank} label={dateText(b.date)} />
           <Row icon={Clock} label={range(b)} />
           <Row icon={Users} label="使用人数">
@@ -560,9 +544,8 @@ export function Record() {
         </>
       ) : attended && !done ? (
         <>
-          <h2 className="ad-stamp">✓ 已签到</h2>
-          <img src={art(picture(b))} alt="" />
-          <Heading title={title(b)} />
+          <img className="ad-room-photo" src={art(picture(b))} alt="" />
+          <Heading title={title(b)} action={<span className="ad-badge ad-inline"><CheckCircle weight="fill" />已签到</span>} />
           <Row label="课程时间">
             {md(b.date)} {range(b)}
           </Row>
@@ -573,11 +556,11 @@ export function Record() {
           <>
             <Summary item={b} detail />
             {!ok && !pending && !queue && !done && (
-              <div className="ad-notice">
-                {b.status}
+              <Row label="预约状态">
+                <span className="ad-badge" data-active={active(b)}>{b.status}</span>
                 {b.status === '已取消' && b.refund && ' · 已模拟退款 ¥' + amount(b)}
                 {b.charged && b.status === '已取消' && ' · 1 次已退回' + card.name}
-              </div>
+              </Row>
             )}
           </>
         )}
@@ -732,12 +715,12 @@ export function Orders() {
   );
   return (
     <>
-      <Tabs list={options} value={tab} set={set} />
+      <Tabs mode="ad-under" list={options} value={tab} set={set} />
       {records.map((b) => (
         <div className="ad-order-row" key={b.id}>
           <button className="ad-line" onClick={() => go('order/' + b.id)}>
             {b.kind === 'card' ? (
-              <span className="ad-mini">
+              <span className="ad-mini" data-plan={b.planId}>
                 <StudioMark />
               </span>
             ) : (
@@ -750,7 +733,7 @@ export function Orders() {
               </p>
               <strong>¥{amount(b)}</strong>
             </div>
-            <span className="ad-badge">{paidStatus(b)}</span>
+            <span className="ad-badge" data-active={b.status === '待支付'}>{paidStatus(b)}</span>
           </button>
           {b.status === '待支付' && (
             <button className="ad-btn" onClick={() => go('pay/' + b.id)}>

@@ -11,6 +11,7 @@ const terms = (p) =>
   (p.validDays === null ? '不限期' : p.validDays + ' 天');
 
 const categories = ['all', 'limited', 'unlimited'];
+const planIds = new Map(Object.entries(plans).map(([id, plan]) => [plan.name, id]));
 
 export function Membership() {
   const { state } = useLocation();
@@ -69,7 +70,7 @@ Plans.propTypes = { type: P.string };
 export function PlanPreview({ plan, status }) {
   const end = expiry({ ...plan, start: today });
   return (
-    <section className="ad-pass ad-preview">
+    <section className="ad-pass ad-preview" data-plan={planIds.get(plan.name)}>
       <div className="ad-between">
         <h1>{plan.name}</h1>
         <small>{venue.branch}</small>
@@ -140,7 +141,7 @@ export function Pass({ card, all, issue, details }) {
   const sameName = data.cards.some((c) => c.id !== card.id && c.name === card.name);
   const held = data.records.filter((r) => r.cardId === card.id && r.charged && r.status === '已预约').length;
   return (
-    <div className={'ad-pass' + (reason ? ' expired' : '')}>
+    <div className={'ad-pass' + (reason ? ' expired' : '')} data-plan={planIds.get(card.name)}>
       <div className="ad-between">
         <h1>{card.name}</h1>
         {all || details ? (

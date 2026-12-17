@@ -24,6 +24,16 @@ export function StudioMark() {
     </svg>
   );
 }
+export function Avatar({ src, name }) {
+  if (src) return <img className="ad-avatar" src={src} alt="" />;
+  return (
+    <span className="ad-avatar ad-initial" aria-hidden="true">
+      {Array.from(name.trim()).at(-1) || <User />}
+    </span>
+  );
+}
+Avatar.propTypes = { src: P.string, name: P.string.isRequired };
+
 export function Heading({ title, action, onClick }) {
   return (
     <div className="ad-between ad-heading">
@@ -46,7 +56,7 @@ export function Row({ icon: Icon, label, children, onClick }) {
   return (
     <Tag className="ad-row" onClick={onClick}>
       {Icon && <Icon />}
-      <b>{label}</b>
+      <b className={children != null && typeof label === 'string' ? 'ad-muted' : undefined}>{label}</b>
       <div>{children}</div>
       {onClick && <CaretRight />}
     </Tag>
@@ -170,7 +180,7 @@ export function Person({ value, set }) {
           name="选择上课人"
           items={people.map((p, i) => (
             <span key={i} className="ad-inline">
-              <img className="ad-avatar" src={(i ? data.kids[i - 1] : data).avatar || art('avatar')} alt="" />
+              <Avatar src={(i ? data.kids[i - 1] : data).avatar} name={p} />
               {p}（{i ? '孩子' : '本人'}）
             </span>
           ))}

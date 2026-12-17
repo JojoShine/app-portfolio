@@ -104,21 +104,20 @@ export function Home() {
           舞房短片
         </span>
       </button>
-      <button className="ad-bleed ad-location" onClick={() => go('map')}>
-        <MapPin weight="bold" />
-        <h3>到舞房</h3>
-        <span>
-          {area}
-          <br />
-          {venue.park}{venue.room}
-        </span>
-        <CaretRight weight="bold" />
-      </button>
-      <button className="ad-contact" onClick={() => setMenu('联系舞房')}>
-        <Phone weight="fill" />
-        <b>联系舞房</b>
-        <CaretRight weight="bold" />
-      </button>
+      <div className="ad-between ad-venue-links">
+        <button className="ad-location" aria-label={`到舞房，${address}`} onClick={() => go('map')}>
+          <MapPin weight="fill" />
+          <span className="ad-address">
+            {venue.park} {venue.room}
+            <small>{area}</small>
+          </span>
+          <CaretRight weight="bold" />
+        </button>
+        <button className="ad-contact" onClick={() => setMenu('联系舞房')}>
+          <Phone weight="fill" />
+          联系舞房
+        </button>
+      </div>
       <Heading title="今日课程" action="完整课表" onClick={() => go('schedule')} />
       {[0, 1].map((i) => (
         <ClassRow key={i} lesson={group(today, i)} />
@@ -368,12 +367,11 @@ export function Coaches() {
         {coaches.map((c, i) =>
           !style || c.styles.includes(styles[style]) ? (
             <button className="ad-coach" key={i} onClick={() => go('coach/' + i)}>
-              <img src={art(c.img)} alt="" />
-              <div className="ad-between">
-                <h2>{c.name}</h2>
-                <span className="ad-inline">
-                  查看主页
-                  <CaretRight />
+              <div className="ad-portrait">
+                <img src={art(c.img)} alt="" />
+                <span className="ad-between">
+                  <b>{c.name}</b>
+                  <span className="ad-inline">查看主页 <ArrowUpRight weight="bold" /></span>
                 </span>
               </div>
               <b>{c.styles.join(' · ')} ｜ {c.title}</b>
@@ -389,8 +387,10 @@ export function Coaches() {
   return (
     <>
       <img className="ad-bleed ad-coach-photo" src={art(c.img)} alt={c.name} />
-      <h1>{c.name}</h1>
-      <b>{c.styles.join(' / ')}</b>
+      <div className="ad-between ad-coach-title">
+        <h1>{c.name}</h1>
+        <b>{c.styles.join(' · ')}</b>
+      </div>
       <p className="ad-copy">{c.intro}</p>
       <Heading title="近期团课" />
       {[today, add(today, i ? 4 : 3)].map((d) => (
@@ -489,7 +489,7 @@ export function Course() {
         </span>
       </Row>
       <Heading title="课程介绍" />
-      <p>{c.intro}</p>
+      <p className="ad-copy">{c.intro}</p>
       {full && (
         <div className="ad-notice">
           <Users />

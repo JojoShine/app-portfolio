@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import P from 'prop-types';
 import {
   ClipboardText,
@@ -14,7 +14,7 @@ import {
   CreditCard,
   WechatLogo,
 } from '@phosphor-icons/react';
-import { useDance, art, notify } from './context';
+import { useDance, notify } from './context';
 import {
   venue,
   coaches,
@@ -30,7 +30,7 @@ import {
   expiry,
 } from './model';
 import { Pass, Plans } from './Pass';
-import { Actions, Row, Tabs, Heading, Sheet, Picker, CourseTime, Summary, Toggle } from './Shared';
+import { Actions, Avatar, Row, Tabs, Heading, Sheet, Picker, CourseTime, Summary, Toggle } from './Shared';
 
 const services = [
   ['orders', '我的订单', ClipboardText],
@@ -50,7 +50,7 @@ export function Me() {
   return (
     <>
       <button className="ad-user ad-between" onClick={() => go('profile')}>
-        <img className="ad-avatar" src={data.avatar || art('avatar')} alt="" />
+        <Avatar src={data.avatar} name={data.name} />
         <h3>{data.name}</h3>
         <span className="ad-inline">
           个人资料
@@ -74,7 +74,7 @@ export function Me() {
             <b>{title(r)}</b>
             <p>{coaches[r.coach].name} · 60分钟</p>
           </div>
-          <span className={r.status === '已预约' ? 'ad-red' : ''}>{status(r)}</span>
+          <span className="ad-badge" data-active={active(r)}>{status(r)}</span>
         </button>
       ))}
       {!next.length && <p className="ad-empty">近期暂无预约</p>}
@@ -91,7 +91,7 @@ export function Me() {
   );
 }
 
-function Photo({ src, set }) {
+function Photo({ src, name, set }) {
   async function upload(file) {
     if (!file) return;
     try {
@@ -110,7 +110,7 @@ function Photo({ src, set }) {
   }
   return (
     <label className="ad-photo">
-      <img className="ad-avatar" src={src || art('avatar')} alt="" />
+      <Avatar src={src} name={name} />
       <Camera weight="fill" />
       <input
         type="file"
@@ -122,7 +122,7 @@ function Photo({ src, set }) {
     </label>
   );
 }
-Photo.propTypes = { src: P.string, set: P.func };
+Photo.propTypes = { src: P.string, name: P.string, set: P.func };
 
 function Birthday({ value, set, close }) {
   const [year, y] = useState(Number(value.slice(0, 4)) || 2018);
@@ -130,21 +130,23 @@ function Birthday({ value, set, close }) {
   const [day, d] = useState(Number(value.slice(8)) || 1);
   const max = new Date(year, month, 0).getDate();
   const result = year + '-' + pad(month) + '-' + pad(Math.min(day, max));
+  const columns = useRef(null);
+  useLayoutEffect(() => {
+    // The picker has no measurable height until Sheet opens its dialog.
+    for (const column of columns.current.children) {
+      const selected = column.querySelector('[aria-pressed="true"]');
+      if (selected) column.scrollTop = selected.offsetTop - (column.clientHeight - selected.offsetHeight) / 2;
+    }
+  }, [result]);
   return (
     <Sheet title="出生日期" close={close}>
-      <div className="ad-birth">
+      <div className="ad-birth" ref={columns}>
         {[
           [year, y, 127, 1900, '年'],
           [month, m, 12, 1, '月'],
           [Math.min(day, max), d, max, 1, '日'],
         ].map(([v, select, count, base, unit]) => (
-          <div
-            key={unit}
-            onFocus={(e) => e.target.scrollIntoView({ block: 'nearest' })}
-            ref={(el) => {
-              if (el) el.scrollTop = (v - base) * 42 - 84;
-            }}
-          >
+          <div key={unit} onFocus={(e) => e.target.scrollIntoView({ block: 'nearest' })}>
             {Array.from({ length: count }, (_, i) => (
               <button key={i} aria-pressed={base + i === v} onClick={() => select(base + i)}>
                 {base + i}
@@ -196,7 +198,7 @@ export function Profile() {
     <>
       <div className={kid ? 'ad-center' : 'ad-row'}>
         {!kid && <b>头像</b>}
-        <Photo src={avatar} set={photo} />
+        <Photo src={avatar} name={name} set={photo} />
       </div>
       <Row label={kid ? '孩子姓名' : '昵称'}>
         <input
@@ -258,7 +260,7 @@ export function Children() {
           key={i}
           label={
             <span className="ad-inline">
-              <img className="ad-avatar" src={k.avatar || art('avatar')} alt="" />
+              <Avatar src={k.avatar} name={k.name} />
               <span>
                 {k.name}
                 <br />
