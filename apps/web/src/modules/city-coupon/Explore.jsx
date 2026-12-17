@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Bell, CaretRight, CaretDown, X } from '@phosphor-icons/react';
 import { appConfig } from '../../app/config/env';
-import { Banner, Card, Empty, ShopLink } from './Shared';
+import { Banner, Card, Empty, OptionSheet, ShopLink } from './Shared';
 import { clock, date, end, month, pad, root, selectedBatch, status, toast, useCity } from './model';
 
 const categories = ['全部', '餐饮', '零售', '文旅', '商超'];
@@ -227,9 +227,12 @@ function samples(now, used) {
   }));
 }
 
+const monthLabel = (id) => id.replace('-', '年') + '月';
+
 export function Wallet() {
   const { tickets, now, offers } = useCity();
   const [params, setParams] = useSearchParams();
+  const [choosingMonth, setChoosingMonth] = useState(false);
   const tabs = ['待使用', '已使用', '已过期'];
   const tab = tabs.includes(params.get('tab')) ? params.get('tab') : tabs[0];
   const available = tickets
@@ -262,21 +265,28 @@ export function Wallet() {
       </nav>
       {tab !== tabs[0] && selected && (
         <div className="cc-month">
-          <label>
-            {selected.replace('-', '年')}月<CaretDown weight="fill" />
-            <select
-              aria-label="记录月份"
-              value={selected}
-              onChange={(e) => setParams({ tab, month: e.target.value }, { replace: true })}
+          {months.length > 1 ? (
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={choosingMonth}
+              onClick={() => setChoosingMonth(true)}
             >
-              {months.map((m) => (
-                <option key={m} value={m}>
-                  {m.replace('-', '年')}月
-                </option>
-              ))}
-            </select>
-          </label>
+              {monthLabel(selected)}<CaretDown aria-hidden="true" />
+            </button>
+          ) : (
+            <span>{monthLabel(selected)}</span>
+          )}
           {example && <small>往期示例</small>}
+          {choosingMonth && months.length > 1 && (
+            <OptionSheet
+              title="选择记录月份"
+              options={months.map((id) => ({ id, name: monthLabel(id) }))}
+              value={selected}
+              onSelect={(id) => setParams({ tab, month: id }, { replace: true })}
+              onClose={() => setChoosingMonth(false)}
+            />
+          )}
         </div>
       )}
       <div className="cc-list">
@@ -292,7 +302,6 @@ export function Wallet() {
             去领券
             <CaretRight />
           </span>
-          <div className="cc-icon gift" />
         </Link>
       ) : tab === '已使用' && list.length ? (
         <p className="cc-note">没有更多记录了</p>

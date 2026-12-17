@@ -17,6 +17,14 @@ test('模拟核销的商户和金额字段共用高度与自定义聚焦样式',
   assert.ok(css.some(rule => rule.selector === '.cc-field :is(input,button):focus'));
 });
 
+test('券包只有一个月份时显示文本，多个记录月份沿用底部选择面板', () => {
+  const wallet = read('Explore.jsx').split('export function Wallet()')[1];
+  assert.doesNotMatch(wallet, /<select\b/);
+  assert.match(wallet, /months.length > 1 \? \(\s*<button/);
+  assert.match(wallet, /<span>\{monthLabel\(selected\)\}<\/span>/);
+  assert.match(wallet, /<OptionSheet[\s\S]*?value=\{selected\}[\s\S]*?setParams\(\{ tab, month: id \}/);
+});
+
 test('模拟核销从底部弹出商户列表，并标识当前选中的商户', () => {
   const code = read('Use.jsx');
   assert.doesNotMatch(code, /<select\b/);

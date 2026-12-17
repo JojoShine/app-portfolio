@@ -50,6 +50,7 @@ export function Card({ offer: o, ticket: t, action, remaining, footer, shop }) {
   const { now, shops } = useCity();
   const state = t && status(t, now);
   const merchant = shops[t?.shop];
+  const taken = remaining == null ? null : Math.max(0, o.quota - remaining);
   const history = state && state !== '待使用';
   const subtitle = !t
     ? scope(o)
@@ -60,7 +61,16 @@ export function Card({ offer: o, ticket: t, action, remaining, footer, shop }) {
         : '有效期至 ' + end(t.expiresAt);
   const detail = t && !t.sample ? root + '/ticket/' + t.id : root + '/merchants?kind=' + o.id;
   return (
-    <article className="cc-card">
+    <article className="cc-card" data-kind={o.category}>
+      {footer && (
+        <svg className="cc-foil" viewBox="0 0 360 154" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="var(--ticket-bg)" fillRule="evenodd" strokeWidth=".8"
+            d="M-2 -2H362V156H-2Z M12 1H110a10 10 0 0 0 20 0H348Q349 11 359 12V142Q349 143 348 153H130a10 10 0 0 0-20 0H12Q11 143 1 142V12Q11 11 12 1Z"/>
+          <path fill="none" strokeWidth=".5" opacity=".85"
+            d="M15 4H107a13.5 13.5 0 0 0 26 0H345Q347 13 356 15V139Q347 141 345 150H133a13.5 13.5 0 0 0-26 0H15Q13 141 4 139V15Q13 13 15 4Z"/>
+          <path d="M120 16V119" strokeDasharray="3 3" strokeWidth=".7"/>
+        </svg>
+      )}
       <div className="cc-row">
         <Link className="cc-face" to={detail}>
           <strong>
@@ -72,8 +82,12 @@ export function Card({ offer: o, ticket: t, action, remaining, footer, shop }) {
         <Link className="cc-copy" to={detail}>
           <h3>{o.category}消费券</h3>
           <span>{subtitle}</span>
-          {remaining != null && (
-            <progress max={o.quota} value={remaining} aria-label={'剩余' + remaining + '张'} />
+          {taken != null && (
+            <>
+              <progress max={o.quota} value={taken} aria-label={'已抢' + taken + '张'} />
+              {taken ? <small>已抢 <b>{Math.floor(taken * 100 / o.quota) || '<1'}%</b></small>
+                : <small>限量 <b>{o.quota}</b> 张</small>}
+            </>
           )}
         </Link>
         {history ? (
@@ -103,7 +117,7 @@ export function Card({ offer: o, ticket: t, action, remaining, footer, shop }) {
               {merchant.name}
             </>
           ) : (
-            '适用商户'
+            <><MapPin weight="fill" />适用商户</>
           )}
           <CaretRight />
         </Link>
