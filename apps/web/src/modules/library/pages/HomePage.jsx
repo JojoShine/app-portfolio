@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { AppstoreOutline, ContentOutline, LoopOutline, RightOutline, ScanCodeOutline, SearchOutline } from 'antd-mobile-icons';
 import { ArrowRight } from '@phosphor-icons/react';
+import wordmark from '../assets/home-wordmark.webp';
 import { useLibraryHome } from '../hooks/useCatalogData';
 import AssetImage from '../components/AssetImage';
 import { LibraryBrand, PageState } from '../components/LibraryLayout';
@@ -13,7 +14,7 @@ export default function HomePage() {
   return <main className="lib-page lib-home">
     <section className="lib-hero lib-river">
       <div className="lib-brand-row">
-        <LibraryBrand />
+        <LibraryBrand wordmark={wordmark} />
       </div>
       <div className="lib-hero-copy"><h1>在阅读中<br /><span>遇见更好的海安</span></h1><p>书页翻动，<br />城市也在向前。</p></div>
       <button className="lib-search-entry" type="button" onClick={() => navigate('/library/catalog')}><SearchOutline /><span>搜索书名、作者或 ISBN</span><ArrowRight className="lib-search-arrow" /></button>
@@ -32,9 +33,44 @@ export default function HomePage() {
         <span className="lib-reminder-ticket"><span>借阅提醒</span><RightOutline /></span>
       </button>
       <div className="lib-home-grid">
-        <section className="lib-featured-book"><div className="lib-section-heading"><h2>今日一书</h2><button aria-label="查看全部馆藏" onClick={() => navigate('/library/catalog')}><span>全部</span><RightOutline className="lib-chevron" /></button></div><div className="lib-book-editorial"><AssetImage remote={data.featuredBook?.coverUrl} alt={data.featuredBook?.title || '推荐图书'} /><div className="lib-book-editorial-copy"><h3>{data.featuredBook?.title}</h3><p>{data.featuredBook?.author} 著</p></div><blockquote>{data.featuredBook?.description}</blockquote><small>01 / 365</small></div></section>
-        <section className="lib-community"><button className="lib-community-visual" type="button" onClick={() => navigate('/library/reading-plan')}><AssetImage fallback="homeCommunity" alt="海安共读湖景" /><div className="lib-community-copy"><h2>海安共读</h2><p>在书中，<br />遇见同频的你</p><RightOutline className="lib-community-link-icon" aria-hidden="true" /></div></button>
-          <div className="lib-event-peek"><div className="lib-event-heading"><h3>近期活动</h3><button type="button" aria-label="查看全部阅读活动" onClick={() => navigate('/library/events')}><span>全部</span><RightOutline className="lib-chevron" /></button></div>{data.events[0] && <button onClick={() => navigate(`/library/events/${data.events[0].id}`)}><AssetImage remote={data.events[0].coverUrl} alt={data.events[0].title} /><span><b>{data.events[0].title}</b><small>{formatLibraryDateTime(data.events[0].startsAt)}<br />{data.events[0].branchName}</small></span></button>}</div>
+        <section className="lib-featured-book">
+          <div className="lib-section-heading">
+            <h2>今日一书</h2>
+            <button type="button" aria-label="查看全部馆藏" onClick={() => navigate('/library/catalog')}>
+              全部<RightOutline className="lib-chevron" />
+            </button>
+          </div>
+          {data.featuredBook && <div className="lib-book-editorial">
+            <AssetImage remote={data.featuredBook.coverUrl} alt={data.featuredBook.title} />
+            <div className="lib-book-editorial-copy">
+              <h3>{data.featuredBook.title}</h3>
+              <p>{data.featuredBook.author} 著</p>
+              <blockquote>{data.featuredBook.description}</blockquote>
+            </div>
+          </div>}
+        </section>
+        <button className="lib-community-visual" type="button" onClick={() => navigate('/library/reading-plan')}>
+          <AssetImage fallback="homeCommunity" alt="" />
+          <span className="lib-community-copy">
+            <strong>海安共读</strong>
+            <span>在书中，遇见同频的你</span>
+          </span>
+        </button>
+        <section className="lib-event-peek">
+          <div className="lib-section-heading">
+            <h2>近期活动</h2>
+            <button type="button" aria-label="查看全部阅读活动" onClick={() => navigate('/library/events')}>
+              全部<RightOutline className="lib-chevron" />
+            </button>
+          </div>
+          {data.events[0] && <button type="button" onClick={() => navigate(`/library/events/${data.events[0].id}`)}>
+            <AssetImage remote={data.events[0].coverUrl} alt="" />
+            <span>
+              <b>{data.events[0].title}</b>
+              <small>{formatLibraryDateTime(data.events[0].startsAt)}{data.events[0].branchName && <> · {data.events[0].branchName}</>}</small>
+            </span>
+            <RightOutline className="lib-chevron" />
+          </button>}
         </section>
       </div>
     </>}

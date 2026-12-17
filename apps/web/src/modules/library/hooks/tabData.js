@@ -1,7 +1,7 @@
 import { appConfig } from '../../../app/config/env';
 import { getBooks, getEvents, getHome, getLoans, getProfile } from '../services/library.service';
 import readerCard from '../assets/profile-reader-card.png';
-import homeCommunity from '../assets/home-community-compact-approved.webp';
+import homeCommunity from '../assets/home-community-ink.webp';
 
 export const getDefaultCatalog = () => getBooks({ sort: 'relevance' });
 const cover = (book) => book?.coverUrl && appConfig.apiBaseUrl + book.coverUrl;

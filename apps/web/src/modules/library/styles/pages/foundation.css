@@ -28,28 +28,15 @@
 .lib-reminder b { font-family: "Songti SC", serif; font-size: 16px; }
 .lib-reminder em { color: var(--lib-red); font-size: 22px; font-style: normal; }
 .lib-reminder small { margin-top: 6px; overflow: hidden; color: var(--lib-muted); text-overflow: ellipsis; white-space: nowrap; }
-.lib-home-grid { display: grid; min-width: 0; margin-top: 26px; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .lib-section-heading { display: flex; align-items: center; justify-content: space-between; }
-.lib-section-heading h2, .lib-community h2 { position: relative; margin: 0; padding-left: 12px; font-size: 21px; }
-.lib-section-heading h2::before, .lib-community h2::before { position: absolute; top: 3px; bottom: 3px; left: 0; width: 3px; background: var(--lib-red); content: ""; }
+.lib-section-heading h2 { position: relative; margin: 0; padding-left: 12px; font-size: 21px; }
+.lib-section-heading h2::before { position: absolute; top: 3px; bottom: 3px; left: 0; width: 3px; background: var(--lib-red); content: ""; }
 .lib-section-heading button { padding: 0; color: var(--lib-muted); font-size: 13px; }
 .lib-book-editorial { display: grid; margin-top: 16px; grid-template-columns: 105px minmax(0,1fr); gap: 18px; }
 .lib-book-editorial > img { width: 105px; aspect-ratio: 2/3; object-fit: cover; border-radius: 1px; box-shadow: -3px 1px 0 rgba(111,99,83,.28), 6px 9px 14px rgba(62,48,34,.24); transform: perspective(400px) rotateY(1deg); transform-origin: left center; }
 .lib-book-editorial h3 { margin: 2px 0 4px; font-size: 23px; }
 .lib-book-editorial p { margin: 0; color: var(--lib-muted); }
 .lib-book-editorial blockquote { margin: 28px 0 10px; color: var(--lib-muted); font-family: "Songti SC", serif; font-size: 14px; line-height: 1.75; }
-.lib-book-editorial small { color: var(--lib-red); font-family: monospace; }
-.lib-community { min-width: 0; overflow: hidden; }
-.lib-community > button { display: flex; width: 100%; padding: 0; align-items: center; justify-content: space-between; text-align: left; }
-.lib-community > button p { margin: 5px 0 0 12px; color: var(--lib-muted); }
-.lib-community > button span { padding-right: 2px; font-size: 22px; }
-.lib-community > img { display: block; width: 100%; height: 145px; margin-top: 13px; object-fit: cover; border-radius: 10px; }
-.lib-event-peek { margin-top: 18px; border-top: 1px solid var(--lib-edge); }
-.lib-event-peek h3 { margin: 14px 0 6px; font-size: 18px; }
-.lib-event-peek button { display: grid; width: 100%; padding: 6px 0; grid-template-columns: 86px minmax(0,1fr); gap: 12px; text-align: left; }
-.lib-event-peek img { width: 86px; height: 56px; object-fit: cover; }
-.lib-event-peek b, .lib-event-peek small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lib-event-peek small { margin-top: 6px; color: var(--lib-muted); }
 
 /* Catalog */
 .lib-catalog-head { padding: 8px 0 18px; }
@@ -232,7 +219,6 @@
 @media (min-width: 620px) {
   .lib-page { padding-right: 28px; padding-left: 28px; }
   .lib-hero { margin-right: -28px; margin-left: -28px; }
-  .lib-home-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 32px; }
   .lib-quick { margin-right: -28px; margin-left: -28px; padding-right: 24px; padding-left: 24px; }
   .lib-event-cover, .lib-branch-image { width: calc(100% + 56px); margin-right: -28px; margin-left: -28px; }
 }

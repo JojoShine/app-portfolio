@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import postcss from 'postcss';
 
-const css = ['shell.css', 'pages/foundation.css', 'pages/home.css', 'responsive.css']
+const css = ['shell.css', 'pages/foundation.css', 'pages/home.css', 'responsive.css', 'unified.css']
   .map((file) => readFileSync(new URL(`../src/modules/library/styles/${file}`, import.meta.url), 'utf8')).join('\n');
 const home = readFileSync(new URL('../src/modules/library/pages/HomePage.jsx', import.meta.url), 'utf8');
 const assets = readFileSync(new URL('../src/modules/library/components/AssetImage.jsx', import.meta.url), 'utf8');
@@ -15,8 +15,11 @@ test('底部导航首页使用房屋轮廓图标', () => {
   assert.doesNotMatch(layout, /AppOutline/);
 });
 
-test('首页借阅码使用深墨色并与其余朱砂图标区分', () => {
-  assert.match(css, /\.lib-quick button:first-child svg\s*\{[^}]*color:\s*var\(--lib-ink\)/s);
+test('首页保留朱砂快捷图标，行楷题字带有可读的馆名', () => {
+  assert.match(css, /\.library-app \.lib-home \.lib-quick button svg\s*\{[^}]*color:\s*var\(--lib-red\)/s);
+  assert.match(home, /home-wordmark\.webp/);
+  assert.match(home, /<LibraryBrand wordmark=\{wordmark\}/);
+  assert.match(layout, /<img src=\{wordmark\} alt="书香海安"/);
 });
 
 test('首页提醒卡保留连续边框，与快捷区之间不重复画线', () => {
@@ -29,19 +32,21 @@ test('首页提醒卡保留连续边框，与快捷区之间不重复画线', ()
   assert.match(css, /\.lib-home \.lib-reminder\s*\{[^}]*border: 1px solid var\(--lib-edge\)/);
 });
 
-test('双栏内容自然撑高且活动区保留查看全部入口', () => {
-  assert.match(css, /\.lib-home \.lib-home-grid\s*\{[^}]*height:\s*auto/s);
+test('首页按今日一书、海安共读、近期活动的顺序通栏展示，活动保留两个入口', () => {
+  assert.match(css, /\.lib-home \.lib-home-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(home, /今日一书[\s\S]*lib-book-editorial-copy[\s\S]*<blockquote>[\s\S]*海安共读[\s\S]*近期活动/);
+  assert.doesNotMatch(home, /01 \/ 365/);
   assert.match(css, /\.lib-home \.lib-event-peek b, \.lib-home \.lib-event-peek small\s*\{[^}]*white-space:\s*normal/s);
-  assert.match(home, /className="lib-event-heading"/);
   assert.match(home, /navigate\('\/library\/events'\)/);
+  assert.match(home, /\/library\/events\/\$\{data.events\[0\].id\}/);
 });
 
-test('海安共读保留湖景和精简文案，允许文字撑高', () => {
-  assert.match(assets, /home-community-compact-approved\.webp/);
-  assert.match(home, /className="lib-community-visual"[^>]*>[\s\S]*fallback="homeCommunity"[\s\S]*海安共读[\s\S]*在书中，[\s\S]*遇见同频的你/);
-  assert.doesNotMatch(home, /lib-community-quote/);
-  assert.match(css, /\.lib-community-visual\s*\{[^}]*height:\s*auto[^}]*overflow:\s*hidden/s);
-  assert.doesNotMatch(css, /\.lib-community > \.lib-community-visual\s*\{[^}]*box-shadow:/s);
+test('海安共读使用水墨横幅，文字可换行且独立于背景', () => {
+  const tabs = readFileSync(new URL('../src/modules/library/hooks/tabData.js', import.meta.url), 'utf8');
+  for (const source of [assets, tabs]) assert.match(source, /home-community-ink\.webp/);
+  assert.match(home, /lib-community-visual[\s\S]*\/library\/reading-plan[\s\S]*fallback="homeCommunity"[\s\S]*海安共读[\s\S]*在书中，遇见同频的你/);
+  assert.match(css, /\.lib-community-visual\s*\{[^}]*min-height:[^}]*overflow:\s*hidden/s);
+  assert.doesNotMatch(css, /\.lib-community-visual\s*\{[^}]*(?:box-shadow|(?<!-)height):/s);
   assert.match(css, /\.lib-community-visual > img\s*\{[^}]*position:\s*absolute[^}]*width:\s*100%[^}]*height:\s*100%/s);
 });
 
@@ -77,10 +82,9 @@ test('五个主页面共用路由外层的底部导航，内容切换时导航�
   assert.doesNotMatch(home, /<BottomNav/);
 });
 
-test('首页使用公共江景与双栏内容，活动时间不显示秒', () => {
+test('首页使用公共江景，活动时间不显示秒', () => {
   assert.match(home, /className="lib-hero lib-river"/);
   assert.doesNotMatch(home, /<clipPath/);
-  assert.match(css, /\.lib-home \.lib-home-grid\s*\{[^}]*height:\s*auto[^}]*grid-template-columns:\s*minmax\(0,\.95fr\) minmax\(0,1\.05fr\)/s);
   assert.match(home, /formatLibraryDateTime\(data.events\[0\].startsAt\)/);
   assert.doesNotMatch(home, /toLocaleString/);
   assert.match(css, /\.lib-home \.lib-search-entry span\s*\{[^}]*font-size:\s*var\(--mobile-font-body\)/s);
@@ -98,10 +102,10 @@ test('首页业务字号使用项目变量', () => {
 test('五个主Tab统一使用同一品牌组件，消息集中在我的', () => {
   for (const page of ['Home', 'Catalog', 'Services', 'Events', 'Profile']) {
     const source = readFileSync(new URL(`../src/modules/library/pages/${page}Page.jsx`, import.meta.url), 'utf8');
-    assert.match(source, /<LibraryBrand \/>/, page);
+    assert.match(source, /<LibraryBrand(?: wordmark=\{wordmark\})? \/>/, page);
     assert.match(source, /lib-river/, page);
   }
-  assert.match(layout, /function LibraryBrand\(\)/);
+  assert.match(layout, /function LibraryBrand\(\{ wordmark \}\)/);
   const profile = readFileSync(new URL('../src/modules/library/pages/ProfilePage.jsx', import.meta.url), 'utf8');
   assert.match(profile, /navigate\('\/library\/messages'\)/);
   assert.match(profile, /profile.counts.unreadMessages/);
