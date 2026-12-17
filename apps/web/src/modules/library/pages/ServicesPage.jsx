@@ -40,7 +40,7 @@ export default function ServicesPage() {
     {query.data?.map((loan) => <article className="lib-loan" key={loan.id}>
       <AssetImage remote={loan.book.coverUrl} fallback={loan.book.title.includes('长安') ? 'changan' : 'ditan'} alt={`${loan.book.title}封面`} />
       <div><h2>{loan.book.title}</h2><p>{loan.book.author} 著</p><code>索书号：{loan.callNumber}</code><p>馆藏地：{loan.book.title.includes('长安') ? '二楼 文学区' : '三楼 人文社科区'}</p>{loan.canRenew ? <><strong><CalendarOutline /> {daysUntil(loan.dueAt)} 天后到期</strong><small>到期日期：{formatLibraryDate(loan.dueAt)}</small></> : <><strong className="is-muted lib-loan-renewal-status">不可续借</strong><small className="lib-loan-renewal-reason">原因：{loan.renewalReason || '当前状态暂不支持续借'}</small></>}</div>
-      <button disabled={!loan.canRenew} onClick={() => renew(loan.id)}>{loan.canRenew ? '续借' : '不可续借'}</button>
+      {loan.canRenew && <button onClick={() => renew(loan.id)}>续借</button>}
       <p className="lib-loan-excerpt">{excerpts[loan.book.title] || loan.book.description}</p>
     </article>)}
     <button className="lib-view-all" onClick={() => navigate('/library/reservations')}>查看全部借阅 <RightOutline /></button>

@@ -8,14 +8,14 @@
 .lib-seat-masthead { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--mobile-space-8); width: calc(100% + 2 * var(--mobile-page-gutter)); max-width: none; margin: 0 calc(-1 * var(--mobile-page-gutter)); padding: var(--mobile-space-16) var(--mobile-space-24) var(--mobile-space-20); }
 .lib-seat-masthead h2 { grid-column: 1 / -1; margin: 0; font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); font-weight: 600; }
 .lib-seat-masthead p { margin: 0; align-self: start; color: #686258; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
-.lib-seat-controls { margin: var(--mobile-space-8) 0 0; padding: var(--mobile-space-12); border: 1px solid #97846c29; border-radius: 8px; background: #ffffff47; }
+.lib-seat-controls { margin: var(--mobile-space-8) 0 0; padding: var(--mobile-space-4) var(--mobile-space-12) var(--mobile-space-12); border: 1px solid var(--lib-edge); border-radius: var(--lib-radius-md); background: var(--lib-sheet); }
 .lib-seat-controls button { display: flex; min-width: 0; min-height: var(--mobile-touch-target); align-items: center; gap: var(--mobile-space-8); color: #302b25; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); white-space: normal; }
 .lib-seat-controls > button { width: 100%; padding: var(--mobile-space-8); border: 0; text-align: left; }
 .lib-seat-controls button > span { min-width: 0; }
-.lib-seat-controls button > svg:first-child { flex: 0 0 20px; width: 20px; height: 20px; }
-.lib-seat-controls button > svg:last-child { flex: 0 0 12px; width: 12px; height: 12px; color: #686258; }
-.lib-seat-controls > div { display: flex; flex-wrap: wrap; margin-top: var(--mobile-space-12); gap: var(--mobile-space-12); }
-.lib-seat-controls > div button { flex: 1 1 8rem; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); justify-content: space-between; padding: var(--mobile-space-12) var(--mobile-space-8); gap: var(--mobile-space-8); border: 1px solid #97846c2e; border-radius: 6px; }
+.lib-seat-controls button > svg:first-child { flex: 0 0 18px; width: 18px; height: 18px; color: var(--lib-red); }
+.lib-seat-controls button > svg:last-child { flex: 0 0 12px; width: 12px; height: 12px; color: #686258; margin-left: auto; }
+.lib-seat-controls > div { display: flex; flex-wrap: wrap; margin-top: var(--mobile-space-4); gap: var(--mobile-space-8); }
+.lib-seat-controls > div button { flex: 1 1 8rem; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-body); justify-content: space-between; padding: var(--mobile-space-12) var(--mobile-space-8); gap: var(--mobile-space-8); border: 0; border-radius: 6px; background: var(--lib-paper); }
 .lib-seat-controls > div button:last-child { flex-basis: 100%; text-align: left; }
 .lib-seat-controls > div button:last-child > span { flex: 1; }
 .lib-seat-title { display: flex; flex-wrap: wrap; min-height: 52px; margin-top: var(--mobile-space-16); padding: var(--mobile-space-12) 0; align-items: center; justify-content: space-between; gap: var(--mobile-space-8); border-top: 1px solid var(--lib-edge); border-bottom: 1px solid var(--lib-edge); }
@@ -71,7 +71,7 @@
 .lib-seat-picker { --adm-color-primary: var(--lib-red); left: 0; right: 0; width: 100%; box-sizing: border-box; border-radius: 14px 14px 0 0; background: var(--lib-sheet); font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 .lib-seat-picker section { padding: var(--mobile-space-20) var(--mobile-space-20) calc(var(--mobile-space-24) + env(safe-area-inset-bottom)); max-height: 80dvh; overflow-y: auto; }
 .lib-seat-picker header { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-12); margin-bottom: var(--mobile-space-16); }
-.lib-seat-picker h2 { margin: 0; font-family: var(--lib-font-sans); font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); }
+.lib-seat-picker h2 { margin: 0; font-family: var(--lib-font-serif); font-size: var(--mobile-font-section); line-height: var(--mobile-leading-section); }
 .lib-seat-picker header button { flex-shrink: 0; min-width: var(--mobile-touch-target); min-height: var(--mobile-touch-target); padding: var(--mobile-space-8); background: none; border: 0; color: #686258; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 .lib-seat-picker .adm-radio { padding: var(--mobile-space-16) 0; border-bottom: 1px solid #e4dcd0; --font-size: var(--mobile-font-body); }
 .lib-seat-picker .adm-radio small { display: block; margin-top: var(--mobile-space-4); color: #686258; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }

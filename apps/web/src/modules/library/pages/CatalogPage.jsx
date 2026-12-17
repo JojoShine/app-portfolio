@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Popup, Radio } from 'antd-mobile';
-import { CloseCircleFill, DownOutline, RightOutline, SearchOutline } from 'antd-mobile-icons';
+import { ContentOutline, CloseCircleFill, DownOutline, RightOutline, SearchOutline } from 'antd-mobile-icons';
 import { ArrowRight } from '@phosphor-icons/react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLibraryBooks, useLibraryBranches } from '../hooks/useCatalogData';
@@ -89,6 +89,11 @@ export default function CatalogPage() {
     <PageState loading={query.loading && !query.data} error={query.error} onRetry={query.reload} />
     {query.data && <section className="lib-book-list" aria-busy={query.loading}>
       <div className="lib-result-count"><p>共 <b>{query.data.total}</b> 条馆藏</p></div>
+      {!query.loading && !query.error && query.data.items.length === 0 && <section className="lib-personal-empty" role="status">
+        <ContentOutline aria-hidden="true" /><h2>没有找到相符的图书</h2>
+        <p>试试其他书名、作者或筛选条件。</p>
+        {params.size > 0 && <button type="button" onClick={() => setParams({})}>查看全部馆藏</button>}
+      </section>}
       {query.data.items.map((book) => <button key={book.id} className="lib-book-row" onClick={() => navigate(`/library/books/${book.id}`)}>
         <div className="lib-book-cover"><AssetImage remote={book.coverUrl} fallback="humanWorld" alt={`${book.title}封面`} /></div>
         <span className="lib-catalog-book-copy"><span className="lib-catalog-book-heading"><h2>{book.title}</h2><b className={book.availableCopies ? 'is-available' : 'is-unavailable'}>{book.availableCopies ? <>可借 <em>{book.availableCopies}</em> 册</> : '已借出 · 可预约'}</b></span><p>{book.author} 著</p><p className="lib-book-summary">{book.description}</p></span>

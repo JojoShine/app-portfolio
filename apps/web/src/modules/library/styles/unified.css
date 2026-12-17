@@ -69,8 +69,8 @@
 .library-app .lib-page:is(.lib-services, .lib-profile, .lib-login) { padding-inline: var(--mobile-page-gutter); }
 .library-app .lib-page .lib-events-head { width: 100%; margin: 0; }
 .library-app .lib-page :is(.lib-catalog-title, .lib-events-title, .lib-service-head) h1 {
-  margin: 20px 0 4px;
-  font: 600 var(--mobile-font-hero)/1.3 var(--lib-font-serif);
+  margin: var(--mobile-space-24) 0 var(--mobile-space-4);
+  font: 600 var(--mobile-font-page)/1.3 var(--lib-font-serif);
   letter-spacing: .035em;
 }
 .library-app .lib-page :is(.lib-catalog-title p, .lib-events-title p, .lib-service-subtitle, .lib-profile-brand p) {
@@ -147,9 +147,9 @@
 .lib-page .lib-personal-empty button { min-height: 44px; border-radius: 24px; }
 .lib-page .lib-personal-empty > svg { color: var(--lib-red); }
 .lib-page .lib-message-tabs { margin: 0 0 10px; padding: 0; gap: 0; }
-.lib-page .lib-message-tabs button { min-height: 48px; position: relative; font-size: 15px; }
-.lib-page .lib-message-tabs button.is-active { color: var(--lib-ink); font-weight: 600; background: transparent; box-shadow: none; }
-.lib-page .lib-message-tabs button.is-active::after { content: ""; position: absolute; bottom: 0; left: 25%; width: 50%; height: 2px; background: var(--lib-red); }
+.lib-page .lib-message-tabs button { min-height: 48px; position: relative; font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); }
+.lib-page .lib-message-tabs button.is-active { color: var(--lib-red); font-weight: 600; background: transparent; box-shadow: none; }
+.lib-page .lib-message-tabs button.is-active::after { content: ""; position: absolute; bottom: -1px; left: calc(50% - .75rem); width: 1.5rem; height: 2px; background: var(--lib-red); }
 .lib-page .lib-message-list { border: 0; }
 
 .lib-page .lib-detail-actions, .lib-page .lib-event-enroll {

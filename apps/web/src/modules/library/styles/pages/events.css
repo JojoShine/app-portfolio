@@ -19,13 +19,13 @@
 .lib-event-detail .lib-event-header-actions { display: flex; }
 .lib-event-detail .lib-event-header-actions button { display: grid; place-items: center; min-width: var(--mobile-touch-target); min-height: var(--mobile-touch-target); padding: 0; color: #302b24; }
 .lib-event-detail .lib-event-header-actions button[aria-pressed="true"] { color: #91432e; }
-.lib-event-detail .lib-event-header-actions svg { width: 24px; height: 24px; flex: 0 0 24px; }
+.lib-event-detail .lib-event-header-actions svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .lib-event-detail .lib-event-art { position: relative; isolation: isolate; width: calc(100% + 2 * var(--mobile-page-gutter)); max-width: none; height: auto; margin: 0 calc(-1 * var(--mobile-page-gutter)); }
 .lib-event-detail .lib-event-cover.is-photo { display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 1.5; margin: 0; object-fit: cover; object-position: center; mask-image: linear-gradient(to bottom,#000 80%,transparent); }
 .lib-event-detail .lib-event-title { position: relative; isolation: isolate; z-index: 2; margin: calc(-1 * var(--mobile-space-16)) 0 0; padding: 0 var(--mobile-space-24) var(--mobile-space-24); }
 .lib-event-detail .lib-event-title small { color: #61594d; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .lib-event-detail .lib-event-title h1 { margin: var(--mobile-space-8) 0 var(--mobile-space-12); color: var(--lib-ink); font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); font-weight: 600; letter-spacing: normal; }
-.lib-event-detail .lib-event-title > i { display: block; width: 62px; height: 2px; margin-bottom: var(--mobile-space-12); background: #a34f38; }
+.lib-event-detail .lib-event-title > i { display: block; width: 32px; height: 1px; margin-bottom: var(--mobile-space-12); background: #a34f38; }
 .lib-event-detail .lib-event-title p { margin: 0; color: #686258; font-family: var(--lib-font-sans); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 .lib-event-detail .lib-event-meta { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); margin: 0; padding: var(--mobile-space-12) 0 var(--mobile-space-20); gap: var(--mobile-space-16); border-top: 0; border-bottom: 1px solid var(--lib-edge); }
 .lib-event-detail .lib-event-meta > span { display: flex; min-width: 0; align-items: baseline; gap: var(--mobile-space-12); color: #302b24; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
@@ -47,11 +47,9 @@
 .lib-event-detail .lib-event-enroll { position: fixed; bottom: 0; left: 0; right: 0; z-index: 3; padding: var(--mobile-space-16) var(--mobile-page-gutter) calc(var(--mobile-space-16) + env(safe-area-inset-bottom)); background: #f4f0e8; }
 .lib-event-detail .lib-event-enroll button { width: 100%; min-height: var(--mobile-action-height); padding: var(--mobile-space-12); border-radius: 11px; background: #a34f38; color: #fff8ed; font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); letter-spacing: normal; }
 .lib-event-detail .lib-event-enroll button:disabled { opacity: .6; }
-.lib-event-detail .lib-dialog { font-family: var(--lib-font-sans); }
 .lib-event-detail .lib-dialog-paper { padding: var(--mobile-space-20); }
 .lib-event-detail .lib-dialog-eyebrow { color: #686258; font-size: var(--mobile-font-caption); line-height: var(--mobile-leading-caption); letter-spacing: normal; }
 .lib-event-detail .lib-dialog button.lib-dialog-close { flex-basis: var(--mobile-touch-target); width: var(--mobile-touch-target); min-height: var(--mobile-touch-target); margin: 0; }
-.lib-event-detail .lib-dialog h2 { font-family: var(--lib-font-sans); font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); letter-spacing: normal; }
 .lib-event-detail .lib-dialog-content { color: #686258; font-size: var(--mobile-font-body); line-height: var(--mobile-leading-reading); }
 .lib-event-detail .lib-dialog footer button { min-height: var(--mobile-action-height); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
 
@@ -88,12 +86,12 @@
   height: 24px;
   margin-left: 6px;
   padding: 0 0 0 12px;
-  border-left: 1px solid #bfb5a880;
+  position: relative;
   align-items: center;
   justify-content: space-between;
   gap: 7px;
   color: #645b50;
-  font-size: 13px;
+  font-size: var(--mobile-font-secondary);
 }
 .lib-event-tabs .lib-event-period svg { width: 10px; height: 10px; flex: 0 0 10px; }
 .lib-event-period[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -219,7 +217,7 @@
   margin-top: 6px;
   color: #564e47;
   font-family: "Songti SC", "STSong", serif;
-  font-size: 11px;
+  font-size: var(--mobile-font-caption);
   font-weight: 400;
   line-height: 1.5;
   font-style: normal;
@@ -342,8 +340,6 @@
 }
 .lib-event-list > button:not(.is-featured) time > em {
   margin-top: 5px;
-  font-family: "Songti SC", "STSong", serif;
-  font-size: 11px;
 }
 .lib-event-list > button:not(.is-featured) .lib-event-copy {
   display: grid;
@@ -460,3 +456,18 @@
 .lib-events-footer { height: auto; min-height: 46px; gap: 8px 16px; flex-wrap: wrap; padding: 10px 0; }
 
 .lib-event-list > button:not(.is-featured) .lib-event-copy > small > span { white-space: normal; line-height: 1.4; }
+
+.lib-events .lib-personal-empty::before {
+  content: "";
+  width: min(100%, 16rem);
+  aspect-ratio: 2 / 1;
+  margin-bottom: var(--mobile-space-12);
+  background: url('../../assets/service-library-sketch.png') center / contain no-repeat;
+  mix-blend-mode: multiply;
+}
+.lib-event-tabs .lib-event-period::before { content: ""; position: absolute; left: 0; height: 1rem; border-left: 1px solid var(--lib-edge); }
+.lib-event-categories button { flex-shrink: 0; }
+.lib-event-list .lib-event-copy > small { color: var(--lib-muted); }
+.lib-event-list .lib-event-copy :is(small, strong) { font-family: var(--lib-font-sans); }
+.lib-event-list > button:not(.is-featured) .lib-event-copy strong { border: 0; background: transparent; padding-inline: 0; }
+.lib-event-list > button:not(.is-featured) > img { border-radius: var(--mobile-space-4); }

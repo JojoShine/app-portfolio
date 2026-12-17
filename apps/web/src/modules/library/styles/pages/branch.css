@@ -4,12 +4,12 @@
 .lib-branch-hero::after { position: absolute; z-index: -1; top: 0; right: 0; left: 0; height: 112px; pointer-events: none; background: linear-gradient(to bottom, var(--lib-paper) 45%, transparent); content: ""; }
 .lib-branch .lib-page-header { position: relative; z-index: 2; min-height: 58px; padding: 0 18px; }
 .lib-branch-image { position: absolute; z-index: -2; top: 34px; right: 0; left: 0; width: 100%; height: 244px; margin: 0; object-fit: cover; object-position: center 44%; }
-.lib-branch-card { margin: -20px 0 0; padding: 20px 18px 18px; background: var(--lib-sheet); border-color: rgba(145,126,100,.25); border-radius: 18px; box-shadow: 0 10px 26px rgba(72,56,36,.1); }
+.lib-branch-card { margin: -20px 0 0; padding: 20px 18px 18px; background: var(--lib-sheet); border-color: rgba(145,126,100,.25); border-radius: var(--lib-radius-md); box-shadow: 0 3px 10px #4935190d; }
 .lib-branch-card header { gap: 14px; }
 .lib-branch-card header > div { min-width: 0; }
 .lib-branch-card header > div > small { display: block; margin: 0 0 4px; padding: 0; color: var(--lib-faint); font-size: 12px; letter-spacing: .16em; background: transparent; }
 .lib-branch-card h1 { overflow: hidden; margin: 0; font-size: clamp(21px, 6.3vw, 26px); line-height: 1.3; overflow-wrap: anywhere; }
-.lib-branch-card em { flex: 0 0 auto; padding: 7px 11px; font-size: 13px; border-radius: 9px; }
+.lib-branch-card em { flex: 0 0 auto; padding: var(--mobile-space-4) var(--mobile-space-8); font-size: var(--mobile-font-caption); border-radius: var(--mobile-space-4); background: #ebf2eb; color: var(--lib-green); }
 .lib-branch-meta { display: grid; margin-top: 16px; padding-top: 13px; gap: 12px; border-top: 1px solid rgba(145,126,100,.2); }
 .lib-branch-card .lib-branch-meta p { display: grid; margin: 0; grid-template-columns: 24px minmax(0,1fr); align-items: center; gap: 10px; font-size: 14px; line-height: 1.4; }
 .lib-branch-card .lib-branch-meta p svg { width: 21px; height: 21px; }
@@ -21,14 +21,14 @@
 .lib-branch-section-head > span { color: var(--lib-faint); font-family: "Songti SC",serif; font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
 .lib-branch-section-head > button { display: flex; min-height: 32px; padding: 0; align-items: center; gap: 4px; color: var(--lib-muted); font-size: 12px; }
 .lib-branch-section-head > button svg { width: 13px; height: 13px; }
-.lib-floor-services h2, .lib-facilities h2, .lib-branch-recent h2 { position: relative; margin: 0; padding-left: 13px; font-size: 23px; line-height: 1.2; border-left: 0; }
+.lib-floor-services h2, .lib-facilities h2, .lib-branch-recent h2 { position: relative; margin: 0; padding-left: 13px; font-size: var(--mobile-font-section); line-height: 1.2; border-left: 0; }
 .lib-floor-services h2::before, .lib-facilities h2::before, .lib-branch-recent h2::before { position: absolute; top: 2px; bottom: 2px; left: 0; width: 3px; background: var(--lib-red); content: ""; }
-.lib-floor-services button { min-height: 72px; margin-bottom: 8px; grid-template-columns: 58px minmax(0,1fr) 28px; background: var(--lib-sheet); border-color: rgba(145,126,100,.24); border-radius: 12px; box-shadow: 0 3px 10px rgba(72,56,36,.04); }
-.lib-floor-services button > b { font-size: 23px; background: linear-gradient(155deg, #b35b46, #9f4938); }
-.lib-floor-services span { min-width: 0; padding: 0 13px; }
+.lib-floor-services button { min-height: 72px; margin-bottom: 8px; grid-template-columns: 58px minmax(0,1fr) 28px; background: var(--lib-sheet); border-color: rgba(145,126,100,.24); border-radius: var(--lib-radius-sm); box-shadow: none; }
+.lib-floor-services button > b { font-size: var(--mobile-font-section); background: #a444300b; color: var(--lib-red); border-right: 1px solid var(--lib-edge); }
+.lib-floor-services span { min-width: 0; padding: var(--mobile-space-8) var(--mobile-space-12); }
 .lib-floor-services strong { overflow: hidden; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
-.lib-floor-services small { overflow: hidden; margin-top: 5px; padding: 0; color: var(--lib-muted); font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; background: transparent; }
-.lib-floor-services button > svg { width: 18px; height: 18px; color: var(--lib-muted); }
+.lib-floor-services small { overflow: hidden; margin-top: 5px; padding: 0; color: var(--lib-muted); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; background: transparent; }
+.lib-floor-services button > svg { width: 14px; height: 14px; color: var(--lib-muted); }
 .lib-facilities > div { display: grid; padding: 17px 0 15px; grid-template-columns: repeat(4,minmax(0,1fr)); border-top: 1px solid rgba(145,126,100,.22); border-bottom: 1px solid rgba(145,126,100,.22); }
 .lib-facilities span { min-width: 0; padding: 2px 4px; gap: 5px; border-color: rgba(145,126,100,.2); }
 .lib-facility-icon { display: grid; width: 36px; height: 36px; color: var(--lib-red); place-items: center; }

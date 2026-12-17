@@ -19,18 +19,18 @@
 .lib-reader-strip { position: relative; display: grid; min-height: 92px; grid-template-columns: 31px minmax(0,1fr) auto 91px; gap: 12px; }
 .lib-reader-strip > svg { width: 29px; height: 29px; }
 .lib-reader-strip b { font-family: "Songti SC",serif; font-size: 16px; }
-.lib-reader-strip small { font-size: 11px; }
-.lib-reader-strip em { align-self: start; margin-top: 23px; padding: 5px 10px; font-size: 12px; border: 1px solid rgba(72,100,87,.24); border-radius: 8px; transform: translateX(-30px); }
+.lib-reader-strip small { font-size: var(--mobile-font-caption); }
+.lib-reader-strip em { align-self: start; margin-top: 23px; padding: 5px 10px; font-size: 12px; border: 0; border-radius: var(--mobile-space-4); transform: translateX(-30px); background: #eaf1e9; }
 .lib-reader-signature { min-width: 0; margin: 0; padding-left: 10px; overflow: hidden; color: #aaa197; font-family: Georgia,serif; font-size: 11px; line-height: 1.7; letter-spacing: .32em; border-left: 1px solid var(--lib-edge); }
 .lib-reader-signature small { display: block; margin-top: 5px; font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
 .lib-loan { height: 190px; min-height: 190px; padding: 8px 0 7px; grid-template-columns: 108px minmax(0,1fr) 92px; grid-template-rows: 150px 20px; align-items: center; column-gap: 18px; row-gap: 4px; }
-.lib-loan > img { width: 108px; height: 150px; object-fit: cover; border-radius: 2px; box-shadow: -3px 1px 0 rgba(111,99,83,.2), 6px 8px 14px rgba(62,48,34,.2); transform: perspective(420px) rotateY(1deg); transform-origin: left center; }
+.lib-loan > img { width: 108px; height: 150px; object-fit: cover; border-radius: 2px; box-shadow: var(--lib-book-shadow); transform: perspective(420px) rotateY(1deg); transform-origin: left center; }
 .lib-loan > div { min-width: 0; }
 .lib-loan h2 { margin-bottom: 5px; font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: .01em; }
 .lib-loan p, .lib-loan code, .lib-loan small { margin-bottom: 5px; font-size: 12px; }
 .lib-loan strong { margin: 9px 0 4px; font-size: 15px; white-space: nowrap; }
 .lib-loan strong.is-muted { margin-top: 11px; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 14px; font-weight: 600; line-height: 1.5; white-space: normal; }
-.lib-loan-renewal-reason { display: block; margin-top: 2px; color: #8e776c; line-height: 1.45; }
+.lib-loan-renewal-reason { display: block; margin-top: var(--mobile-space-4); color: #8e776c; line-height: 1.45; }
 .lib-loan > button { min-width: 92px; height: 43px; padding: 0 9px; font-family: "Songti SC",serif; font-size: 16px; border-radius: 8px; }
 .lib-loan-excerpt { grid-column: 1 / -1; margin: 0 !important; padding-top: 3px; color: var(--lib-muted) !important; font-family: var(--lib-font-serif); font-size: 13px !important; border-top: 0; }
 .lib-view-all { min-height: 54px; margin: 0; gap: 5px; font-family: "Songti SC",serif; font-size: 15px; border-bottom: 1px solid var(--lib-edge) !important; }
@@ -52,3 +52,24 @@
 .lib-service-links small { display: block; margin-top: 4px; color: var(--lib-muted); font-size: 13px; line-height: 20px; }
 
 .lib-page.lib-services { padding-right: var(--mobile-page-gutter); padding-left: var(--mobile-page-gutter); }
+
+.lib-services .lib-loan > div:has(.lib-loan-renewal-status) { grid-column: 2 / -1; }
+.lib-services .lib-loan :is(p, code, small) {
+  font-size: var(--mobile-font-secondary);
+  line-height: var(--mobile-leading-secondary);
+  margin-bottom: var(--mobile-space-2);
+  overflow-wrap: anywhere;
+}
+.lib-services .lib-loan code { font-family: var(--lib-font-sans); font-variant-numeric: tabular-nums; }
+.lib-services .lib-loan .lib-loan-renewal-status {
+  display: inline-block;
+  margin: var(--mobile-space-8) 0 0;
+  font-family: var(--lib-font-sans);
+  font-size: var(--mobile-font-caption);
+  font-weight: 500;
+  color: var(--lib-red);
+  background: #a4443010;
+  padding: var(--mobile-space-2) var(--mobile-space-8);
+  border-radius: var(--mobile-space-4);
+}
+.lib-services .lib-loan .lib-loan-renewal-reason { color: var(--lib-muted); margin-bottom: 0; }

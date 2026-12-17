@@ -1,21 +1,31 @@
 /* Library-owned dialog: no third-party modal surface or button styles. */
-dialog.lib-dialog { position: fixed; inset: 0; box-sizing: border-box; width: calc(100% - 40px); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid #ded5c5; border-radius: 12px; background: #f6f2e9; color: #302b25; box-shadow: 0 18px 70px #211b1733; font-family: "Songti SC", "STSong", serif; }
+dialog.lib-dialog { position: fixed; inset: 0; box-sizing: border-box; width: calc(100% - 2 * var(--mobile-page-gutter)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--lib-edge); border-radius: 12px; background: #f6f2e9; color: #302b25; box-shadow: 0 6px 24px #39271c1c; font-family: var(--lib-font-sans); }
 .lib-dialog::backdrop { background: #26211970; backdrop-filter: blur(2px); }
-.lib-dialog-paper { position: relative; isolation: isolate; padding: 22px 24px 24px; }
+.lib-dialog-paper { position: relative; isolation: isolate; padding: var(--mobile-space-20); }
 .lib-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.lib-dialog-eyebrow { color: #a39682; font-size: 11px; letter-spacing: .12em; }
+.lib-dialog-eyebrow { color: var(--lib-muted); font-size: var(--mobile-font-caption); letter-spacing: .12em; font-family: var(--lib-font-serif); }
 .lib-dialog button { font: inherit; cursor: pointer; }
-.lib-dialog button.lib-dialog-close { display: grid; place-items: center; flex: 0 0 36px; width: 36px; min-height: 36px; margin: -8px -9px -8px 0; padding: 0; border: 0; background: transparent; color: #938774; }
+.lib-dialog button.lib-dialog-close { display: grid; place-items: center; flex: 0 0 var(--mobile-touch-target); width: var(--mobile-touch-target); min-height: var(--mobile-touch-target); margin: -8px -9px -8px 0; padding: 0; border: 0; background: transparent; color: var(--lib-muted); }
 .lib-dialog-close svg { width: 18px; height: 18px; }
-.lib-dialog h2 { margin: 21px 0 16px; font-size: 25px; font-weight: 600; line-height: 1.4; letter-spacing: .05em; }
-.lib-dialog-content { max-height: 48dvh; overflow: auto; overscroll-behavior: contain; color: #746a5c; font-size: 15px; line-height: 1.85; overflow-wrap: anywhere; }
+.lib-dialog h2 { margin: var(--mobile-space-12) 0 var(--mobile-space-16); font-size: var(--mobile-font-section); font-weight: 600; line-height: 1.4; letter-spacing: .05em; font-family: var(--lib-font-serif); color: var(--lib-ink); }
+.lib-dialog-content { max-height: 48dvh; overflow: auto; overscroll-behavior: contain; color: var(--lib-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-body); overflow-wrap: anywhere; }
 .lib-dialog-content p { margin: 0 0 12px; }
 .lib-dialog-content p:last-child { margin-bottom: 0; }
 .lib-dialog-content h3 { margin: 0 0 12px; color: #302b25; font-size: 19px; font-weight: 500; }
-.lib-dialog-notice { padding: 10px 12px; border-left: 2px solid #ad573f; background: #a34f380a; color: #a34f38; }
-.lib-dialog footer { display: flex; gap: 12px; margin-top: 25px; }
-.lib-dialog footer button { flex: 1; min-height: 45px; padding: 10px 8px; border-radius: 7px; font-size: 16px; line-height: 1.5; }
-.lib-dialog button.lib-dialog-primary { border: 1px solid #a34f38; background: #a34f38; color: #fff8ed; }
-.lib-dialog button.lib-dialog-secondary { border: 1px solid #b5a38b70; background: transparent; color: #7c6750; }
+.lib-dialog-notice { padding: 10px 12px; border-left: 2px solid #ad573f; background: var(--lib-red)0a; color: var(--lib-red); }
+.lib-dialog footer { display: flex; gap: var(--mobile-space-12); margin-top: var(--mobile-space-20); }
+.lib-dialog footer button { flex: 1; min-height: var(--mobile-touch-target); padding: 10px 8px; border-radius: var(--lib-radius-sm); font-size: var(--mobile-font-body); line-height: 1.5; }
+.lib-dialog button.lib-dialog-primary { border: 1px solid var(--lib-red); background: var(--lib-red); color: #fff8ed; }
+.lib-dialog button.lib-dialog-secondary { border: 1px solid #b5a38b70; background: transparent; color: var(--lib-muted); }
 .lib-dialog button:disabled { cursor: wait; opacity: .5; }
 .lib-dialog button:focus-visible { outline: 2px solid #ad573f; outline-offset: 3px; }
+
+.library-app :is(.lib-seat-picker, .lib-catalog-filter-sheet) {
+  --adm-color-primary: var(--lib-red);
+  max-width: 760px;
+  margin-inline: auto;
+  border-radius: var(--mobile-space-16) var(--mobile-space-16) 0 0;
+  background: var(--lib-sheet);
+}
+.library-app :is(.lib-seat-picker, .lib-catalog-filter-sheet) header button { font-size: var(--mobile-font-secondary); }
+.library-app :is(.lib-seat-picker, .lib-catalog-filter-sheet) .adm-radio-icon { width: 20px; height: 20px; }

@@ -29,7 +29,7 @@ export default function EventsPage() {
   </header>
     <nav className="lib-event-tabs" aria-label="活动分类"><div className="lib-event-categories">{categories.map((item) => <button key={item} aria-pressed={category === item} className={category === item ? 'is-active' : ''} onClick={() => setCategory(item)}>{item}</button>)}</div><button className="lib-event-period" aria-label="筛选活动日期" aria-haspopup="dialog" aria-expanded={periodOpen} onClick={() => { setDraftPeriod(period); setPeriodOpen(true); }}>{periods.find((item) => item.value === period).label}<DownOutline /></button></nav><PageState {...query} onRetry={query.reload} />
     {!query.loading && !query.error && query.data && events.length === 0 && <section className="lib-personal-empty" role="status">
-      <CalendarOutline /><h2>暂无符合条件的活动</h2>
+      <h2>暂无符合条件的活动</h2>
       <p>试试其他分类，或调整活动日期。</p>
       <button type="button" onClick={() => { setDraftPeriod(period); setPeriodOpen(true); }}>选择活动日期</button>
     </section>}

@@ -29,12 +29,12 @@
 .lib-message-icon img { width: 31px; height: 31px; object-fit: contain; filter: grayscale(1) sepia(.35); mix-blend-mode: multiply; }
 .is-unread .lib-message-icon { color: #a6533f; background: #eddfd4b3; }
 .lib-message-copy { min-width: 0; }
-.lib-message-row-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
-.lib-messages .lib-message-list h2 { margin: 0; font-size: clamp(17px,4.4vw,21px); line-height: 1.4; font-weight: 600; }
-.lib-messages .lib-message-list time { flex: 0 0 auto; font-family: inherit; font-size: 12px; line-height: 1.5; color: #80776b; white-space: nowrap; }
-.lib-messages .lib-message-list p { display: block; overflow: visible; font-size: 15px; color: #73695d; line-height: 1.65; white-space: normal; }
+.lib-message-row-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 var(--mobile-space-4); flex-wrap: wrap; row-gap: var(--mobile-space-2); }
+.lib-messages .lib-message-list h2 { margin: 0; font-size: var(--mobile-font-title); line-height: 1.4; font-weight: 600; }
+.lib-messages .lib-message-list time { flex: 0 0 auto; font-family: var(--lib-font-sans); font-size: 12px; line-height: 1.5; color: var(--lib-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lib-messages .lib-message-list p { display: block; overflow: visible; font-size: var(--mobile-font-secondary); color: var(--lib-muted); line-height: var(--mobile-leading-secondary); white-space: normal; font-family: var(--lib-font-sans); }
 .lib-messages .lib-message-list > button > svg.lib-message-chevron { width: 10px; height: 15px; padding: 0; margin: 25px 0 0; border-radius: 0; background: none; color: #82786a; box-sizing: border-box; }
-.lib-message-bookmark { position: absolute; top: 0; left: -7px; width: 10px; height: 18px; background: #a6533f; clip-path: polygon(0 0,100% 0,100% 100%,50% 74%,0 100%); }
+.lib-message-bookmark { position: absolute; top: 0; left: var(--mobile-space-4); width: 8px; height: 14px; background: #a6533f; clip-path: polygon(0 0,100% 0,100% 100%,50% 74%,0 100%); }
 .lib-message-footer {
   width: calc(100% + 2 * var(--mobile-page-gutter));
   max-width: none;

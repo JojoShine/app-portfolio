@@ -11,6 +11,7 @@
   --lib-red-wash: #ead8d1;
   --lib-amber: #8a642b;
   --lib-green: #486457;
+  --lib-book-shadow: -2px 1px 0 #6f635326, 2px 4px 8px #4935191c;
   --lib-page-gutter: var(--mobile-page-gutter);
   --lib-touch-target: 44px;
   --lib-radius-sm: 8px;

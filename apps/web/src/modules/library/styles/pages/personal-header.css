@@ -3,11 +3,10 @@
   width: calc(100% + 2 * var(--mobile-page-gutter));
   margin: 0 calc(-1 * var(--mobile-page-gutter));
   padding: 0 var(--mobile-page-gutter);
-  min-height: 112px;
+  min-height: 6rem;
 }
-.library-app .lib-personal-page-hero::after {
-  height: min(82px, 25vw);
-  background-position: right 78%;
-  mask-image: linear-gradient(transparent, #000 45% 78%, transparent), linear-gradient(to right, transparent, #000 44%);
-  mask-composite: intersect;
+.library-app .lib-page .lib-personal-page-hero::after {
+  height: 100%;
+  background: url('../../assets/personal-subpage-header.png') right 75% / cover no-repeat;
+  mask-image: linear-gradient(transparent 26%, #000 66% 80%, transparent);
 }

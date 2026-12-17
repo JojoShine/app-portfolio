@@ -24,6 +24,7 @@ export default function BookDetailPage() {
   const synopsis = isChangan && (book.description || '').length < 40
     ? '大唐天宝年间，一枚小小的荔枝，牵动了帝国的权力、人情与命运。作者以马伯庸一贯的历史想象与现实关照，讲述了一个关于忠诚、选择与生存的故事。在盛世的背面，是无数普通人的辛酸与智慧。'
     : book?.description;
+  const canExpand = synopsis?.length > 32;
   const reserve = async () => { if (submitting) return; setSubmitting(true); try { const branch = book.holdings.find((item) => item.availableCopies === 0)?.branchId || book.holdings[0]?.branchId; await createBookReservation({ bookId: book.id, pickupBranchId: branch }); Toast.show('预约成功'); } catch (error) { Toast.show(error.message); } finally { setSubmitting(false); } };
   return <main className="lib-page lib-detail">
     <PageHeader title="图书详情" action={
@@ -36,15 +37,16 @@ export default function BookDetailPage() {
         <div className="lib-detail-book-info">
           <h1>{book.title}</h1>
           <p className="lib-detail-author">{book.author} 著</p>
-          <p className="lib-detail-publication">{book.publisher} / {book.publishedYear}年出版</p>
+          <p className="lib-detail-publication">{book.publisher}<br />{book.publishedYear} 年出版</p>
           <i aria-hidden="true" />
-          <blockquote>{isChangan ? <>一骑红尘妃子笑，<br />无人知是荔枝来。</> : book.description}</blockquote>
+          {isChangan ? <blockquote>一骑红尘妃子笑，<br />无人知是荔枝来。</blockquote> :
+            <p className="lib-detail-availability">全馆可借 <b>{book.holdings.reduce((sum, item) => sum + item.availableCopies, 0)}</b> 册</p>}
         </div>
         <div className="lib-detail-scene" aria-hidden="true" />
       </div></section>
       <section className="lib-detail-section lib-detail-intro">
-        <header><h2>内容简介</h2><button type="button" className="lib-detail-expand" aria-expanded={expanded} aria-controls="book-synopsis" onClick={() => setExpanded(!expanded)}>{expanded ? '收起' : '展开'}<DownOutline /></button></header>
-        <p id="book-synopsis" className={expanded ? 'is-expanded' : ''}>{synopsis}</p>
+        <header><h2>内容简介</h2>{canExpand && <button type="button" className="lib-detail-expand" aria-expanded={expanded} aria-controls="book-synopsis" onClick={() => setExpanded(!expanded)}>{expanded ? '收起' : '展开'}<DownOutline /></button>}</header>
+        <p id="book-synopsis" className={expanded || !canExpand ? 'is-expanded' : ''}>{synopsis}</p>
       </section>
       <section className="lib-detail-section lib-holdings">
         <header><h2>馆藏分布</h2><span>{book.holdings.length}家馆藏</span></header>
