@@ -10,6 +10,8 @@ const categoryRows = [
 ];
 
 const appRows = [
+  ['166', '洗车养护', '附近门店比价、养车预约、排队与取车服务', 'CarProfile', '/car-care', 'active', '009', -10],
+  ['165', '幸福食堂', '社区食堂配餐、预约取餐、配送与助老补贴服务', 'BowlFood', '/canteen', 'active', '009', -9],
   ['164', '动场', '海安运动场馆预订、约球、私教与赛事报名', 'Basketball', '/sports', 'active', '009', -8],
   ['163', '宠物生活服务', '爪邻 · 洗护、喂养、寄养、遛狗与接送预约', 'PawPrint', '/pet-service', 'active', '009', -7],
   ['162', '舞房预约', '零拍舞蹈工作室团课、私教预约和舞房租赁演示', 'MusicNotes', '/dance-studio', 'active', '009', -6],
@@ -25,7 +27,7 @@ const appRows = [
   ['125', '消费券-专项场景', '覆盖消费券发放、领取、查看与核销的全流程服务', 'Coupon', '/coupon', 'active', '002', 4],
   ['116', '招生报名', '幼儿园入学、幼升小和小升初报名服务', 'GraduationCap', '/enrollment', 'active', '004', 5],
   ['155', '政策智能匹配', '根据个人与企业情况智能匹配可申报政策', 'Zap', '/policy-match', 'active', '008', 7],
-].sort((left, right) => left[7] - right[7]).map((row, index) => [...row.slice(0, 7), index - 8]);
+].sort((left, right) => left[7] - right[7]).map((row, index) => [...row.slice(0, 7), index - 10]);
 
 async function seedSystem(prisma) {
   for (const [id, name, sort] of categoryRows) {

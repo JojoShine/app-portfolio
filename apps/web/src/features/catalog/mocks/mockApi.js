@@ -12,6 +12,8 @@ const categories = [
 ];
 
 const applications = [
+  { id: '166', name: '洗车养护', description: '附近门店比价、养车预约、排队与取车服务', icon: 'CarProfile', path: '/car-care', status: 'active', categoryId: '009', sort: -12 },
+  { id: '165', name: '幸福食堂', description: '社区食堂配餐、预约取餐、配送与助老补贴服务', icon: 'BowlFood', path: '/canteen', status: 'active', categoryId: '009', sort: -11 },
   { id: '164', name: '动场', description: '海安运动场馆预订、约球、私教与赛事报名', icon: 'Basketball', path: '/sports', status: 'active', categoryId: '009', sort: -10 },
   { id: '163', name: '宠物生活服务', description: '爪邻 · 洗护、喂养、寄养、遛狗与接送预约', icon: 'PawPrint', path: '/pet-service', status: 'active', categoryId: '009', sort: -9 },
   { id: '162', name: '舞房预约', description: '零拍舞蹈工作室团课、私教预约和舞房租赁演示', icon: 'MusicNotes', path: '/dance-studio', status: 'active', categoryId: '009', sort: -8 },

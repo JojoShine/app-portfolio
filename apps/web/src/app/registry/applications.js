@@ -38,6 +38,26 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'car-care', path: '/car-care', overviewPath: '/showcase/car-care',
+    load: () => import('../../modules/car-care'),
+    profile: {
+      logo: 'CarProfile', name: '洗车养护', tagline: '找好店，少等候',
+      businessIntroduction: '查看海安附近门店的价格与等候时间，预约洗车、保养、美容和轮胎服务，到店签到后跟进施工并验收取车。',
+      problemStatement: '本机演示，位置、门店、库存、支付与核销均为模拟。请使用示例车辆和联系方式。',
+      features: ['地图找店与同项对比', '分时预约与即时排队', '电子工单与取车验收', '车辆档案和养护提醒'],
+    },
+  },
+  {
+    id: 'canteen', path: '/canteen', overviewPath: '/showcase/canteen',
+    load: () => import('../../modules/canteen'),
+    profile: {
+      logo: 'BowlFood', name: '幸福食堂', tagline: '家门口的热乎饭',
+      businessIntroduction: '选择附近社区食堂，自选配餐或订套餐，预约堂食、自提、送餐到家，也能为家人点餐。',
+      problemStatement: '本机演示，订单、支付、配送和补贴均为模拟。请勿提交真实个人资料。',
+      features: ['自选配餐与套餐', '堂食、自提和配送', '家人代订与助老补贴', '大字关怀和语音读菜单'],
+    },
+  },
+  {
     id: 'sports', path: '/sports', overviewPath: '/showcase/sports',
     load: () => import('../../modules/sports'),
     profile: {
