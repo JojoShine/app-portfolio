@@ -24,7 +24,6 @@
 .prefill-photo { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--mobile-space-8); min-height: 116px; border: 1px dashed #bfcacb; border-radius: 8px; color: #617781; background: #f5f7f6; cursor: pointer; overflow: hidden; }
 .prefill-photo > svg { font-size: 30px; }
 .prefill-photo > span { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }
-.prefill-photo > img { width: 100%; height: 105px; object-fit: contain; }
 .prefill-photo input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
 .prefill-choice { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: var(--mobile-space-8); align-items: center; min-height: 52px; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); border-top: 1px solid #edf0ed; }
 .prefill-choice > div { display: flex; gap: var(--mobile-space-12); }
@@ -67,12 +66,13 @@ html:has(.prefill-page) { scrollbar-width: none; }
 .prefill-photo-guide { color: #526e79; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .prefill-photo-guide strong { color: #12343e; font-size: var(--mobile-font-body); font-weight: var(--mobile-weight-medium); }
 .prefill-photo-guide p { margin-top: var(--mobile-space-4); }
-.prefill-photo { flex: none; width: 90px; min-height: 120px; color: #21645f; background: #f1f6f2; border-color: #9bbcb3; }
-.prefill-photo > img { height: 112px; }
-.prefill-photo.prefill-photo--uploaded { height: 120px; padding: 0; gap: 0; border: 0; background: transparent; overflow: visible; cursor: default; }
-.prefill-photo--uploaded > img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
-.prefill-page .prefill-photo__remove { position: absolute; top: -6px; right: -6px; display: grid; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #526e79; place-items: center; }
-.prefill-photo__remove svg { width: 22px; height: 22px; background: #fffefc; border-radius: 50%; }
+.prefill-photo { --photo-height: 120px; flex: none; width: 90px; min-height: var(--photo-height); color: #21645f; background: #f1f6f2; border-color: #9bbcb3; }
+.prefill-photo.prefill-photo--uploaded { padding: 0; border: 0; background: transparent; overflow: visible; cursor: default; }
+.prefill-photo__preview { position: relative; max-width: 100%; }
+.prefill-photo__preview img { display: block; max-width: 100%; max-height: var(--photo-height); border-radius: 8px; }
+.prefill-page .prefill-photo__remove { position: absolute; top: -6px; right: -6px; display: grid; width: var(--mobile-touch-target); height: var(--mobile-touch-target); padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; place-items: center; }
+.prefill-photo__remove svg { box-sizing: border-box; width: 22px; height: 22px; padding: 3px; border: 1px solid rgb(255 255 255 / 80%); border-radius: 50%; background: rgb(18 52 62 / 80%); }
+.prefill-photo__remove:active svg { background: #12343e; }
 .prefill-field, .prefill-student .prefill-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mobile-space-8); min-height: 0; margin: 0 0 var(--mobile-space-16); border: 0; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .prefill-field:last-child, .prefill-student .prefill-field:last-child { margin-bottom: 0; }
 .prefill-field input { min-height: 46px; padding: var(--mobile-space-12) var(--mobile-space-12); font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); border-radius: 8px; }
@@ -88,4 +88,4 @@ html:has(.prefill-page) { scrollbar-width: none; }
 .prefill-heading::after { width: min(36%, 150px); height: 100%; opacity: .85; mask-image: linear-gradient(transparent, #000 12% 80%, transparent); }
 .prefill-heading p { max-width: 66%; overflow-wrap: anywhere; }
 .prefill-field input:focus { border-color: #145558; box-shadow: 0 0 0 1px #145558; }
-.prefill-page .prefill-photo:focus-within { outline: 2px solid #145558; outline-offset: 2px; }
+.prefill-page .prefill-photo:has(input:focus-visible) { outline: 2px solid #145558; outline-offset: 2px; }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Popup } from 'antd-mobile';
-import { AddOutline, LeftOutline, CheckCircleFill, CloseCircleFill, InformationCircleOutline } from 'antd-mobile-icons';
+import { AddOutline, LeftOutline, CheckCircleFill, CloseOutline, InformationCircleOutline } from 'antd-mobile-icons';
 import { fileCapability, identityCapability } from '../../../shared/capabilities';
 import { getStage, getPrefillQuestions, summarizeMatches } from '../domain/constants';
 import enrollmentService from '../services';
@@ -136,9 +136,11 @@ export const PreprocessPage = () => {
       <fieldset disabled={busy} className="prefill-fields">
         <section className="prefill-section"><h2>学生信息</h2><div className="prefill-student">
           {photo ? <div className="prefill-photo prefill-photo--uploaded">
-            {preview && <img src={preview} alt="学生证件照预览" />}
-            <button className="prefill-photo__remove" type="button" aria-label="删除学生证件照" disabled={busy} onClick={removePhoto}><CloseCircleFill /></button>
-          </div> : <label className="prefill-photo"><AddOutline /><span>上传照片</span><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="学生证件照" onChange={(event) => { const file = event.target.files?.[0]; if (!file) return; if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) { showEnrollmentToast('请选择10MB以内的JPG、PNG或WebP图片'); event.target.value = ''; return; } setPhoto(file); setMatched(null); }} /></label>}
+            <div className="prefill-photo__preview">
+              {preview && <img src={preview} alt="学生证件照预览" />}
+              <button className="prefill-photo__remove" type="button" aria-label="删除学生证件照" disabled={busy} onClick={removePhoto}><CloseOutline aria-hidden="true" /></button>
+            </div>
+          </div> : <label className="prefill-photo"><AddOutline /><span>上传照片</span><input type="file" title="" accept="image/jpeg,image/png,image/webp" aria-label="学生证件照" onChange={(event) => { const file = event.target.files?.[0]; if (!file) return; if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) { showEnrollmentToast('请选择10MB以内的JPG、PNG或WebP图片'); event.target.value = ''; return; } setPhoto(file); setMatched(null); }} /></label>}
           <div className="prefill-photo-guide"><strong>学生证件照</strong><p>近期正面免冠照</p><p>JPG、PNG 或 WebP<br />不超过 10 MB</p></div>
         </div>
           {field('name', '学生姓名', '请输入姓名')}

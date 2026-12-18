@@ -50,6 +50,9 @@ importers:
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@18.3.1)(react@18.3.1)
+      '@vant/area-data':
+        specifier: 2.2.0
+        version: 2.2.0
       antd-mobile:
         specifier: ^5.42.3
         version: 5.42.3(react-dom@18.3.1)(react@18.3.1)
@@ -1414,6 +1417,10 @@ packages:
     dependencies:
       '@use-gesture/core': 10.3.0
       react: 18.3.1
+    dev: false
+
+  /@vant/area-data@2.2.0:
+    resolution: {integrity: sha512-H1payEoXLnUqTNPdt2zftv0yoZBP8AZF69XntMqqGOn5LGtuaZ/VeRXQnJLiBPgGuHs2sXPgZ4gUVGp4Cg154w==}
     dev: false
 
   /@vitejs/plugin-react@4.7.0(vite@6.4.3):

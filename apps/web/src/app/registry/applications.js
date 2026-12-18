@@ -38,6 +38,26 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'sports', path: '/sports', overviewPath: '/showcase/sports',
+    load: () => import('../../modules/sports'),
+    profile: {
+      logo: 'Basketball', name: '动场', tagline: '下班了，上场吧！',
+      businessIntroduction: '探索海安运动场馆，发起或加入附近球局，预约教练、报名赛事，与同城伙伴一起运动。',
+      problemStatement: '本机体验版，场地、支付、消息、审核与导航均为模拟。请使用示例身份信息。',
+      features: ['场馆选时与惠券抵扣', '组局、审核与 AA 分摊', '私教预约与赛事报名', '运动课程与本地社群'],
+    },
+  },
+  {
+    id: 'pet-service', path: '/pet-service', overviewPath: '/showcase/pet-service',
+    load: () => import('../../modules/pet-service'),
+    profile: {
+      logo: 'PawPrint', name: '宠物生活服务', tagline: '爪邻 · 陪伴每一天',
+      businessIntroduction: '为猫狗预约洗护美容、上门喂养、寄养、遛狗与接送，查看服务动态和照护报告。',
+      problemStatement: '订单、支付、退款与服务进度均为模拟。数据仅保存在本机，请勿填写真实地址、联系方式或入户密码。',
+      features: ['切换宠物与管理档案', '五项服务预约', '交接确认、报告与评价', '照护日历与提醒'],
+    },
+  },
+  {
     id: 'dance-studio', path: '/dance-studio', overviewPath: '/showcase/dance-studio',
     load: () => import('../../modules/dance-studio'),
     profile: {

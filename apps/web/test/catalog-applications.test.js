@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { catalogMockApiAdapter } from '../src/features/catalog/mocks/mockApi.js';
 
 const expectedNames = [
-  '舞房预约', '租房服务',
+  '动场', '宠物生活服务', '舞房预约', '租房服务',
   '急救手册', '智慧社区', '消费券-通用场景', '橙邻到家', '雀喜自助麻将', '政策智能匹配', '图书馆服务', '通用答题', '积分商城', '消费券-专项场景', '招生报名',
 ];
 
@@ -14,7 +14,7 @@ test('应用目录只保留已完成的可体验应用', async () => {
 
   assert.deepEqual(applications.map(({ name }) => name), expectedNames);
   assert.equal(applications.length, expectedNames.length);
-  assert.deepEqual(applications.slice(0, 7).map(app => app.path), ['/dance-studio', '/rental', '/first-aid', '/smart-community', '/city-coupon', '/home-service', '/mahjong']);
+  assert.deepEqual(applications.slice(0, 9).map(app => app.path), ['/sports', '/pet-service', '/dance-studio', '/rental', '/first-aid', '/smart-community', '/city-coupon', '/home-service', '/mahjong']);
   assert.equal(applications.find(app => app.name === '消费券-专项场景').path, '/coupon');
 });
 

@@ -12,6 +12,8 @@ const categories = [
 ];
 
 const applications = [
+  { id: '164', name: '动场', description: '海安运动场馆预订、约球、私教与赛事报名', icon: 'Basketball', path: '/sports', status: 'active', categoryId: '009', sort: -10 },
+  { id: '163', name: '宠物生活服务', description: '爪邻 · 洗护、喂养、寄养、遛狗与接送预约', icon: 'PawPrint', path: '/pet-service', status: 'active', categoryId: '009', sort: -9 },
   { id: '162', name: '舞房预约', description: '零拍舞蹈工作室团课、私教预约和舞房租赁演示', icon: 'MusicNotes', path: '/dance-studio', status: 'active', categoryId: '009', sort: -8 },
   { id: '161', name: '租房服务', description: '海安找房、预约看房、在线签约与租后服务', icon: 'Key', path: '/rental', status: 'active', categoryId: '009', sort: -7 },
   { id: '160', name: '急救手册', description: '成人急救速查、现场处理步骤和 120 呼救指南', icon: 'FirstAidKit', path: '/first-aid', status: 'active', categoryId: '007', sort: -6 },
