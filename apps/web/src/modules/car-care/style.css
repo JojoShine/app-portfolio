@@ -1264,12 +1264,9 @@ body:has(.ac dialog[open]) {
   & .featured img {
     margin: 0;
     width: 100%;
-    height: clamp(96px, 15.5dvh, 165px);
+    height: auto;
     border-radius: 0;
     max-width: none;
-  }
-  & .featured img[src*='/blue-bay'] {
-    object-position: 50% 30%;
   }
   & .featured h2 {
     font-size: var(--mobile-font-section);
@@ -2001,12 +1998,6 @@ body:has(.ac dialog[open]) {
     & .marker[aria-pressed='true'] {
       font-size: var(--mobile-font-caption);
       padding: 4px 9px;
-    }
-    & .featured img {
-      height: clamp(74px, 12dvh, 94px);
-    }
-    & .featured img[src*='/blue-bay'] {
-      height: clamp(74px, min(27vw, 14dvh), 120px);
     }
     & .featured .waits,
     & .featured .book-line {

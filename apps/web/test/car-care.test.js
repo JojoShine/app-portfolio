@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import postcss from 'postcss';
 import {
   available,
   conflict,
@@ -14,6 +16,15 @@ import {
 
 const car = initial().cars[0];
 const other = { ...car, plate: '苏F·12345' };
+
+test('首页门店大图在各屏幕尺寸下均按原图比例展示', () => {
+  const css = readFileSync(new URL('../src/modules/car-care/style.css', import.meta.url), 'utf8');
+  const heights = [];
+  postcss.parse(css).walkRules(/\.featured img/, (rule) => {
+    rule.walkDecls('height', (decl) => heights.push(decl.value));
+  });
+  assert.deepEqual(heights, ['auto']);
+});
 
 test('洗车加项、保养配件及按条安装使用同一报价', () => {
   const wash = { ...draft(car), add: [0, 1] };
