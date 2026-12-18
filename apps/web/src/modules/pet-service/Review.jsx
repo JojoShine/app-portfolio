@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
@@ -105,7 +106,7 @@ export function Review() {
           <div className="row photos">
             {photos.map((p, i) => (
               <button key={i} aria-label="删除照片" onClick={() => set(photos.filter((_, j) => i !== j))}>
-                <img src={p} alt="评价照片" />
+                <AppImage src={p} alt="评价照片" />
                 <Icon name="x" size={16} />
               </button>
             ))}
@@ -162,7 +163,7 @@ export function Success() {
           {!!photos.length && (
             <div className="row photos">
               {photos.map((p, i) => (
-                <img key={i} alt="评价照片" src={p} />
+                <AppImage key={i} alt="评价照片" src={p} />
               ))}
             </div>
           )}

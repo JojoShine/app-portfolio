@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
@@ -6,11 +7,6 @@ import useSessionStore from '../../../shared/auth/sessionStore';
 import { useLibraryProfile } from '../hooks/useReaderData';
 import { LibraryBrand, PageState } from '../components/LibraryLayout';
 import LibraryDialog from '../components/LibraryDialog';
-import profileReaderCard from '../assets/profile-reader-card.png';
-
-const profileArtwork = {
-  '--profile-card-art': `url("${profileReaderCard}")`,
-};
 
 function BooksIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h4v18H3zM8 2h4v19H8zM14 4l4-1 4 17-4 1z" /></svg>;
@@ -45,7 +41,7 @@ export default function ProfilePage() {
     return () => { active = false; };
   }, [readerCodeOpen, profile?.cardNumber]);
   if (!hasReaderSession) return <main className="lib-page lib-profile"><header className="lib-profile-brand lib-river"><LibraryBrand /><p>登录后绑定读者证，使用借阅与预约服务</p></header><section className="lib-guest"><UserOutline /><h2>游客模式</h2><p>馆藏和活动可以直接浏览，办理业务时需要登录。</p><button onClick={() => navigate('/library/login')}>登录并绑定读者证</button></section></main>;
-  return <main className="lib-page lib-profile" style={profileArtwork}>
+  return <main className="lib-page lib-profile">
     <header className="lib-profile-brand lib-river"><LibraryBrand /><p>阅读，让江海更美好</p></header>
     <PageState {...query} onRetry={query.reload} />
     {profile && <>
@@ -79,7 +75,7 @@ export default function ProfilePage() {
     <LibraryDialog open={readerCodeOpen} variant="reader-code" title="我的借阅码" confirmText="收起借阅码" onClose={() => setReaderCodeOpen(false)}>
       <section className="lib-reader-code" aria-live="polite">
         <p>借阅图书时，请将二维码对准自助借还设备或出示给工作人员。</p>
-        <div>{readerCode ? <img src={readerCode} alt="读者证借阅二维码" /> : <span>{readerCodeError || '正在生成借阅码…'}</span>}</div>
+        <div>{readerCode ? <AppImage src={readerCode} alt="读者证借阅二维码" /> : <span>{readerCodeError || '正在生成借阅码…'}</span>}</div>
         <small>读者证号</small><strong>{profile?.cardNumber}</strong>
       </section>
     </LibraryDialog>

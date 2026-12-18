@@ -462,7 +462,7 @@
   width: min(100%, 16rem);
   aspect-ratio: 2 / 1;
   margin-bottom: var(--mobile-space-12);
-  background: url('../../assets/service-library-sketch.png') center / contain no-repeat;
+  background: artwork(library-service-library-sketch) center / contain no-repeat;
   mix-blend-mode: multiply;
 }
 .lib-event-tabs .lib-event-period::before { content: ""; position: absolute; left: 0; height: 1rem; border-left: 1px solid var(--lib-edge); }

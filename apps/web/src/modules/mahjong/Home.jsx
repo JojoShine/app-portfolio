@@ -1,3 +1,5 @@
+import AppImage from '../../shared/components/AppImage';
+import { artworkUrl } from '../../shared/utils/image';
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ActionSheet, Toast } from 'antd-mobile';
@@ -5,7 +7,8 @@ import { CalendarBlank, CaretDown, CaretRight, Check, MapPin, Shower, User, Wind
 import { useMahjong } from './context';
 import { availability, date, dayName, free, slots, status } from './time';
 import { DatePicker, Nav, Photo, Price, StoreGuide, Support } from './UI';
-import hero from './assets/sparrow.webp';
+
+const hero = artworkUrl('mahjong-sparrow');
 
 export default function Home() {
   const { stores, store, setStore, rooms, now, orders, day, busy, welcome, claimWelcome, saving } = useMahjong();
@@ -27,7 +30,7 @@ export default function Home() {
   }
   return <div className="mj-home mj-with-nav">
     <h1 className="mj-brand"><i aria-hidden="true">發</i>雀喜自助麻将</h1>
-    <img className="mj-hero" src={hero} alt="好手气，开一局！"/>
+    <AppImage className="mj-hero" src={hero} alt="好手气，开一局！" loading="eager"/>
     <section className="mj-card mj-store">
       <div className="mj-row">
         <button onClick={chooseStore}>{store.name}<CaretDown size={16} weight="bold"/></button>

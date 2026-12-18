@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState } from 'react';
 import { Star, Plus, Check, CaretRight, Trophy, CreditCard, NavigationArrow } from '@phosphor-icons/react';
 import { useSport, tell, src } from './context';
@@ -694,7 +695,7 @@ export function Review() {
         />
         {photo ? (
           <button onClick={() => attach('')}>
-            <img className="thumb" src={photo} alt="移除图片" /> 移除
+            <AppImage className="thumb" src={photo} alt="移除图片" /> 移除
           </button>
         ) : (
           <label className="soft">
@@ -774,7 +775,7 @@ export function EventPass() {
       {cert ? (
         <div className="certificate card">
           <div className="event-cover">
-            <img src={src(x.cover)} alt="" />
+            <AppImage src={src(x.cover)} alt="" />
             <mark>动场 · {x.sport}</mark>
             <h2>{x.name}</h2>
           </div>
@@ -819,7 +820,7 @@ export function EventPass() {
             <>
               <section className="card certificate">
                 <div className="event-cover">
-                  <img src={src(x.cover)} alt="" />
+                  <AppImage src={src(x.cover)} alt="" />
                   <mark>模拟成绩</mark>
                   <h2>{x.name}</h2>
                 </div>

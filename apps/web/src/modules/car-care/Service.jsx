@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState } from 'react';
 import { Heart, CheckCircle, Circle, Clock, CaretUp, CaretRight } from '@phosphor-icons/react';
 import { useAuto, pic, say, toggle } from './context';
@@ -193,7 +194,7 @@ export default function Service() {
             aria-pressed={d.item === j.i}
             onClick={() => edit({ item: j.i, add: [] })}
           >
-            <img src={pic(j.img)} />
+            <AppImage src={pic(j.img)} alt="" />
             <div>
               <div className="between">
                 <strong>{j.name}</strong>
@@ -424,8 +425,8 @@ export default function Service() {
           <h3>施工过程</h3>
           <div className="photos">
             {['wipe', 'polish'].map((x, i) => (
-              <button key={x} onClick={() => open('施工照片', <img className="preview" src={pic(x)} />)}>
-                <img src={pic(x)} />
+              <button key={x} onClick={() => open('施工照片', <AppImage className="preview" src={pic(x)} alt="照片预览" loading="eager" />)}>
+                <AppImage src={pic(x)} alt="施工照片" />
                 {i ? '漆面养护' : '清洁准备'}
               </button>
             ))}

@@ -18,6 +18,7 @@ const modules = {
   sports: () => require('./seed/catalog-images').sports(),
   'pet-service': () => require('./seed/catalog-images').petService(),
   'dance-studio': () => require('./seed/catalog-images').danceStudio(),
+  artwork: () => require('./seed/catalog-images').artwork(),
 };
 
 function selectModules(args = []) {

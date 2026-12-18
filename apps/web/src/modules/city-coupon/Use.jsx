@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowClockwise, CaretDown, CaretRight, Info, Storefront, X } from '@phosphor-icons/react';
@@ -143,7 +144,7 @@ export function Code() {
           <div className="cc-qr">
             {qr && (
               <>
-                <img src={qr} alt="示意券码" />
+                <AppImage src={qr} alt="示意券码" />
                 <b>券</b>
               </>
             )}

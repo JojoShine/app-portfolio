@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { Toast } from 'antd-mobile';
-import { catalogImageUrl } from '../../app/config/env';
+import { catalogImageUrl } from '../../shared/utils/image';
 export const Dance = createContext(null);
 export const useDance = () => useContext(Dance);
 export const art = (name) => catalogImageUrl('dance-studio', name);

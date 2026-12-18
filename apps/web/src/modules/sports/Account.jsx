@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useEffect, useState } from 'react';
 import {
   GearSix,
@@ -67,7 +68,7 @@ export function Account() {
       <>
         <Top title="运动名片" />
         <div className="profile-cover">
-          <img src={src('girl')} alt="" />
+          <AppImage src={src('girl')} alt="" />
           <div>
             <mark>运动搭子</mark>
             <h1>{profile.name}</h1>
@@ -173,7 +174,7 @@ export function Account() {
             )
             .map(([t, s, p, img], i) => (
               <button key={i} className="line row" onClick={() => go(p)}>
-                <img className="avatar" src={src(img)} alt="" />
+                <AppImage className="avatar" src={src(img)} alt="" />
                 <span className="grow">
                   <strong>{t}</strong>
                   <small>{s}</small>
@@ -190,7 +191,7 @@ export function Account() {
     <>
       <div className="line profile">
         <button className="line grow" onClick={() => go('profile')}>
-          <img src={src('user')} alt="" />
+          <AppImage src={src('user')} alt="" />
           <div>
             <h1>{profile.name}</h1>
             <small>海安 · {profile.sport.split('、')[0]}爱好者</small>

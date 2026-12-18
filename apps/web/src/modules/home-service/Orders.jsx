@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
@@ -542,7 +543,7 @@ function Evidence({ files }) {
   return (
     <div className="hs-files">
       {urls.map((url) => (
-        <img alt="提交的图片" key={url} src={url} />
+        <AppImage alt="提交的图片" key={url} src={url} />
       ))}
     </div>
   );
@@ -685,7 +686,7 @@ export function Feedback() {
                 add(pictures.filter((v) => v !== p));
               }}
             >
-              <img src={p.url} alt="待提交图片" />
+              <AppImage src={p.url} alt="待提交图片" />
               <X />
             </button>
           ))}

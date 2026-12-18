@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
@@ -22,7 +23,7 @@ const tabs = [
 ];
 
 export function LibraryWordmark() {
-  return <img src={wordmark} alt="书香海安" className="lib-wordmark" />;
+  return <AppImage src={wordmark} alt="书香海安" className="lib-wordmark" />;
 }
 
 export function LibraryBrand() {

@@ -11,6 +11,7 @@ test('业务图按应用和条目独立绑定，只上传去重后的业务原�
   const prisma = {
     $transaction: fn => fn(prisma),
     catalogImage: {
+      findUnique: ({ where }) => rows.get(where.app_slot.app + '/' + where.app_slot.slot),
       upsert({ where, create, update }) {
         const key = where.app_slot.app + '/' + where.app_slot.slot;
         rows.set(key, rows.has(key) ? { ...rows.get(key), ...update } : { ...create });
@@ -26,7 +27,7 @@ test('业务图按应用和条目独立绑定，只上传去重后的业务原�
   assert.equal(rows.get('rental/room-74').objectKey, 'rental/catalog/room-6.webp');
   for (const row of rows.values()) {
     assert(uploads.includes(row.objectKey));
-    assert.match(row.objectKey, /\/catalog\/(?:room|worker|service|icon|shop|cleaning)(?:-\d+)?\.webp$/);
+    assert.match(row.objectKey, /\/catalog\/(?:room|worker|service|icon|shop|cleaning)(?:-\d+)?(?:-v2)?\.webp$/);
   }
   const first = rows.get('mahjong/room-11');
   assert.equal(first.objectKey, rows.get('mahjong/room-22').objectKey);
@@ -75,10 +76,11 @@ test('三个应用能展示已初始化的业务图，业务接口仍要求认�
   }
 });
 
-test('五个应用的业务图片可按名称读取，前端装饰资源未公开', async t => {
+test('业务图片及大幅插画可按名称读取，本地图标未公开', async t => {
   const images = {
-    'car-care': ['oil', 'blue-bay', 'worker'],
-    canteen: ['beef', 'store'],
+    'car-care': ['oil', 'blue-bay', 'worker', 'city'],
+    canteen: ['beef', 'store', 'chef'],
+    artwork: ['coupon-detail-banner', 'enrollment-schedule', 'library-ink-landscape'],
     sports: ['t0', 'event-poster'],
     'pet-service': ['12', 'bath'],
     'dance-studio': ['roomA', 'class'],
@@ -97,4 +99,25 @@ test('五个应用的业务图片可按名称读取，前端装饰资源未公�
     }
     assert.equal((await fetch(base + 'brand')).status, 404);
   }
+});
+
+test('展示图清单只返回本应用的配图绑定，不暴露用户文件或其他应用的对象', async t => {
+  const prefix = 'image-test-' + require('node:crypto').randomInt(1e9) + '-';
+  const appName = 'car-care';
+  const data = [
+    ['oil', 'car-care/catalog/oil.webp'],
+    ['user', 'image/user.webp'],
+    ['wrong', 'canteen/catalog/box.webp'],
+    ['unsafe', 'car-care/catalog/../private.webp'],
+  ].map(([name, objectKey]) => ({ app: appName, slot: prefix + name, objectKey }));
+  await db.catalogImage.createMany({ data });
+  t.after(() => db.catalogImage.deleteMany({ where: { app: appName, slot: { in: data.map(row => row.slot) } } }));
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  t.after(() => server.close());
+  const base = 'http://127.0.0.1:' + server.address().port + '/api/display-images/';
+  const result = await (await fetch(base + 'car-care')).json();
+  assert.equal(result.data[prefix + 'oil'], 'car-care/catalog/oil.webp');
+  for (const name of ['user', 'wrong', 'unsafe']) assert.equal(result.data[prefix + name], undefined);
+  assert.equal((await fetch(base + 'image')).status, 404);
 });

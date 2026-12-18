@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState, useEffect, useRef } from 'react';
 import P from 'prop-types';
 import {
@@ -278,7 +279,7 @@ function Doc({ text }) {
   const { lease, go } = useRental();
   return (
     <button className="rt-document" onClick={() => go('preview/' + lease.id)}>
-      <img alt="" src={art('paper')} />
+      <AppImage alt="" src={art('paper')} />
       <div>
         <b>房屋租赁合同</b>
         <p>{text || lease.id}</p>
@@ -353,7 +354,7 @@ export function Preview() {
             <p>{body}</p>
           </section>
         ))}
-        {page === 5 && c.signature && <img src={c.signature} alt="承租方示例签名" />}
+        {page === 5 && c.signature && <AppImage src={c.signature} alt="承租方示例签名" />}
         <hr />
         <center>
           第 {page + 1} 页 / 共 {doc.length} 页

@@ -23,7 +23,7 @@
   width: min(51cqw, 222px);
   aspect-ratio: 408 / 230;
   z-index: -1;
-  background: url('../../assets/records-banner.png') center / contain no-repeat;
+  background: artwork(coupon-records-banner) center / contain no-repeat;
   mask-image: linear-gradient(90deg, transparent 34%, black 68%), linear-gradient(transparent, black 20%, black 72%, transparent);
   mask-composite: intersect;
   mix-blend-mode: multiply;

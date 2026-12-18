@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useEffect, useState } from 'react';
 import P from 'prop-types';
 import QRCode from 'qrcode';
@@ -391,7 +392,7 @@ function Pass({ order }) {
       .then(set)
       .catch(() => say('取餐码生成失败'));
   }, [order.id, order.code]);
-  return code && <img className="qr" src={code} alt="模拟取餐二维码" />;
+  return code && <AppImage className="qr" src={code} alt="模拟取餐二维码" />;
 }
 Pass.propTypes = { order: P.object };
 export function ReceiptPage() {
@@ -420,7 +421,7 @@ export function ReceiptPage() {
       <>
         <Top>支付结果</Top>
         <div className="centered">
-          <img className="illustration" src={pic(art)} alt="" />
+          <AppImage className="illustration" src={pic(art)} alt="" />
           <h2>
             <CheckCircle weight="fill" className="red" /> 支付成功
           </h2>
@@ -667,7 +668,7 @@ function Preview({ file }) {
     set(url);
     return () => URL.revokeObjectURL(url);
   }, [file]);
-  return src ? <img src={src} alt="附件预览" /> : null;
+  return src ? <AppImage src={src} alt="附件预览" /> : null;
 }
 Preview.propTypes = { file: P.object.isRequired };
 export function Feedback() {
@@ -684,7 +685,7 @@ export function Feedback() {
       <>
         <Top>评价结果</Top>
         <div className="centered">
-          <img className="illustration" src={pic('chef')} alt="" />
+          <AppImage className="illustration" src={pic('chef')} alt="" />
           <h2>谢谢你的评价</h2>
           <p>你的反馈让这顿饭更美好</p>
         </div>

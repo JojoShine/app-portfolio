@@ -1,10 +1,10 @@
 import { createContext, useContext, useRef } from 'react';
 import { Toast } from 'antd-mobile';
-import { catalogImageUrl } from '../../app/config/env';
+import { catalogImageUrl } from '../../shared/utils/image';
 export const Paw = createContext(null);
 export const usePaw = () => useContext(Paw);
 export const tell = (content) => Toast.show({ content, duration: 1800 });
-export const photoFiles = import.meta.glob('./assets/*.webp', { eager: true, import: 'default' });
+const photoFiles = import.meta.glob('./assets/{shampoo,waiting}.webp', { eager: true, import: 'default' });
 export const src = (id) => photoFiles['./assets/' + id + '.webp'] ?? catalogImageUrl('pet-service', id);
 
 export function useSwipe(count, set) {

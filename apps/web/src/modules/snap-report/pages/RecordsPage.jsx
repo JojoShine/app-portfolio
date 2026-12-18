@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import PropTypes from 'prop-types';
 import { ImageViewer, Tabs } from 'antd-mobile';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -9,7 +10,7 @@ import { displayTime } from '../utils/report';
 
 function PrivatePhoto({ id, preview = false }) {
   const { url, error } = usePhotoUrl(id);
-  return url ? (preview ? <button className="snap-record-photo" onClick={() => ImageViewer.show({ image: url })}><img src={url} alt="上报现场照片，点击放大" /></button> : <img className="snap-record-thumbnail" src={url} alt="上报现场" />)
+  return url ? (preview ? <button className="snap-record-photo" onClick={() => ImageViewer.show({ image: url })}><AppImage src={url} alt="上报现场照片，点击放大" /></button> : <AppImage className="snap-record-thumbnail" src={url} alt="上报现场" />)
     : <span className="snap-record-placeholder">{error ? '照片未加载' : '加载中'}</span>;
 }
 PrivatePhoto.propTypes = { id: PropTypes.string.isRequired, preview: PropTypes.bool };

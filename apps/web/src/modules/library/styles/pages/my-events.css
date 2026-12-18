@@ -24,7 +24,7 @@
 .lib-event-checkin-code span { font-size: 13px; }
 .lib-dialog-event-registration { overflow-x: hidden; }
 .lib-dialog-event-registration .lib-dialog-paper { overflow: hidden; }
-.lib-dialog-event-registration .lib-dialog-paper::after { position: absolute; z-index: 0; top: 104px; right: -52px; width: 340px; height: 230px; pointer-events: none; background: url('../../assets/library-ink-landscape.png') right bottom / contain no-repeat; opacity: .18; mix-blend-mode: multiply; content: ""; -webkit-mask-image: linear-gradient(135deg,transparent 4%,#000 48%,transparent 100%); mask-image: linear-gradient(135deg,transparent 4%,#000 48%,transparent 100%); }
+.lib-dialog-event-registration .lib-dialog-paper::after { position: absolute; z-index: 0; top: 104px; right: -52px; width: 340px; height: 230px; pointer-events: none; background: artwork(library-ink-landscape) right bottom / contain no-repeat; opacity: .18; mix-blend-mode: multiply; content: ""; -webkit-mask-image: linear-gradient(135deg,transparent 4%,#000 48%,transparent 100%); mask-image: linear-gradient(135deg,transparent 4%,#000 48%,transparent 100%); }
 .lib-dialog-event-registration .lib-dialog-paper > * { position: relative; z-index: 1; }
 @media (max-width: 390px) {
   .lib-messages .lib-message-list > button { grid-template-columns: 46px minmax(0,1fr) 8px; gap: 11px; }

@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useState } from 'react';
 import { icons } from './icons';
@@ -82,7 +83,7 @@ export function Home() {
     <>
       <div className="paw-cover" {...swipe}>
         {heroes.map((h, i) => (
-          <img className="paw-scene" src={src(h)} key={h} alt="" aria-hidden={i !== slide} />
+          <AppImage className="paw-scene" src={src(h)} key={h} alt="" aria-hidden={i !== slide} />
         ))}
         <div className="between">
           <strong className="row">
@@ -152,7 +153,7 @@ export function Home() {
             })
           }
         >
-          <img src={src('shampoo')} alt="" />
+          <AppImage src={src('shampoo')} alt="" />
           <div className="grow">
             <h3>{reminder?.title || (latest ? '本次洗护已完成' : '该给' + pet.name + '洗澡啦')}</h3>
             <small>

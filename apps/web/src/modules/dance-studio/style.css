@@ -249,7 +249,7 @@
 .ad-page-pay:has(.ad-preview) .ad-result{padding:16px 0 12px}
 .ad-membership-cover{
  display:grid;align-content:center;gap:8px;padding:14px var(--edge);min-height:clamp(132px,34vw,184px);color:var(--paper);
- background:linear-gradient(90deg,#19100f 24%,#2c100fc9 36%,transparent 66%),var(--class-photo) right 12%/77% auto no-repeat,#19100f
+ background:linear-gradient(90deg,#19100f 24%,#2c100fc9 36%,transparent 66%),var(--image-url) right 12%/77% auto no-repeat,#19100f
 }
 .ad-membership-cover h2{font-family:ADHeavy,sans-serif;font-size:var(--mobile-font-hero);line-height:1.14;transform:skew(-8deg);padding-left:6px}
 .ad-membership-cover span{font:800 var(--mobile-font-body)/1 ADNumber,sans-serif;letter-spacing:.06em;color:#ffd7c1}

@@ -22,7 +22,7 @@ function isolatedDatabase() {
       const table = tables.get(model);
       const key = JSON.stringify(where);
       if (Object.keys(update).length) {
-        const allowed = { quizActivity: ['imageAssetId', 'thumbnailAssetId'], greenPointsAsset: ['objectKey', 'mimeType'], greenPointsProduct: ['name', 'imageAssetId', 'spec', 'description', 'usage'], greenPointsActivity: ['title', 'description', 'imageAssetId'] };
+        const allowed = { catalogImage: ['objectKey'], libraryBook: ['coverPath'], libraryEvent: ['coverPath'], libraryBranch: ['imagePath'], quizActivity: ['imageAssetId', 'thumbnailAssetId'], greenPointsAsset: ['objectKey', 'mimeType'], greenPointsProduct: ['name', 'imageAssetId', 'spec', 'description', 'usage'], greenPointsActivity: ['title', 'description', 'imageAssetId'] };
         assert.ok(allowed[model]);
         assert.ok(Object.keys(update).every((field) => allowed[model].includes(field)));
         if (table.has(key)) Object.assign(table.get(key), structuredClone(update));
@@ -54,7 +54,7 @@ test('资源初始化失败时不写业务记录，避免产生缺图数据',asy
 });
 
 test('种子入口严格校验模块并去重，默认包含所有已建后端模块', () => {
-  assert.deepEqual(selectModules(), ['policy-match', 'system', 'enrollment', 'library', 'coupon', 'snap-report', 'green-points', 'quiz', 'mahjong', 'home-service', 'city-coupon', 'rental', 'car-care', 'canteen', 'sports', 'pet-service', 'dance-studio']);
+  assert.deepEqual(selectModules(), ['policy-match', 'system', 'enrollment', 'library', 'coupon', 'snap-report', 'green-points', 'quiz', 'mahjong', 'home-service', 'city-coupon', 'rental', 'car-care', 'canteen', 'sports', 'pet-service', 'dance-studio', 'artwork']);
   assert.deepEqual(selectModules(['coupon', 'coupon']), ['coupon']);
   assert.deepEqual(selectModules(['quiz', 'quiz']), ['quiz']);
   assert.throws(() => selectModules(['constructor']), /未知 seed 模块/);
@@ -110,8 +110,8 @@ for (const module of selectModules()) {
     if (module === 'library') {
       assert.equal(uploads.length, 10);
       assert.deepEqual(uploads.slice(0, 2), [
-        { objectKey: 'library/reading-circle.png', filename: 'reading-circle.png', mimeType: 'image/png' },
-        { objectKey: 'library/branch-interior.png', filename: 'branch-interior.png', mimeType: 'image/png' },
+        { objectKey: 'library/reading-circle.webp', filename: 'reading-circle.webp', mimeType: 'image/webp' },
+        { objectKey: 'library/branch-interior.webp', filename: 'branch-interior.webp', mimeType: 'image/webp' },
       ]);
     }
     if (module === 'snap-report') {
@@ -180,4 +180,24 @@ test('答题插画升级只替换旧版默认图，保留自定义图片和活�
   assert.equal(product.price, 999);
   assert.equal(activity.imageAssetId, 'activity-checkin');
   assert.equal(activity.bonus, 42);
+});
+
+test('压缩版只更新仍指向默认原图的绑定，保留手动换图', async () => {
+  const { database, tables } = isolatedDatabase();
+  const modules = ['library', 'dance-studio'];
+  const options = { assetStore: isolatedAssetStore().store };
+  await runSeeds(database, modules, options);
+  const [first, second] = tables.get('libraryBook').values();
+  first.coverPath = 'library/book-human-world.png';
+  second.coverPath = 'library/custom.png';
+  const images = [...tables.get('catalogImage').values()];
+  const door = images.find(row => row.slot === 'image-door');
+  const room = images.find(row => row.slot === 'image-roomA');
+  door.objectKey = 'dance-studio/catalog/door.webp';
+  room.objectKey = 'dance-studio/catalog/custom.webp';
+  await runSeeds(database, modules, options);
+  assert.equal(first.coverPath, 'library/book-human-world.webp');
+  assert.equal(second.coverPath, 'library/custom.png');
+  assert.equal(door.objectKey, 'dance-studio/catalog/door-v2.webp');
+  assert.equal(room.objectKey, 'dance-studio/catalog/custom.webp');
 });

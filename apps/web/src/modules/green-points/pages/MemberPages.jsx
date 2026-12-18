@@ -1,5 +1,6 @@
+import AppImage from '../../../shared/components/AppImage';
+import { artworkUrl } from '../../../shared/utils/image';
 import { useState } from 'react';
-import couponHero from '../assets/home-editorial-approved.webp';
 import { DeleteOutline, EditSOutline } from 'antd-mobile-icons';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Arrow, Header, Icon, Tabs, Empty, ProductCard, Rules } from '../components/UI';
@@ -10,6 +11,8 @@ import { submitSupport } from '../services/support.service';
 import { toggleFavorite } from '../services/collection.service';
 import { SupportForm, FeedbackList } from '../components/SupportContent';
 
+const couponHero = artworkUrl('green-points-home-editorial');
+
 export function CouponsPage() {
   const { data, reload } = useMallContext();
   const [params] = useSearchParams();
@@ -17,7 +20,7 @@ export function CouponsPage() {
   const [busy, setBusy] = useState(''), [message, setMessage] = useState('');
   const coupons = tab === '领券中心' ? data.coupons : data.wallet.filter(c => tab === '已使用' ? c.usedBy : tab === '已过期' ? !c.usedBy && c.expiresAt <= Date.now() : !c.usedBy && c.expiresAt > Date.now());
   const claim = async id => { setBusy(id); try { await claimCoupon(id); await reload(); setMessage('领取成功，兑换时可选择抵扣'); } catch(e) { setMessage(e.message); } finally { setBusy(''); } };
-  return <><Header title="领券与券包" /><div className="gp-content"><section className="gp-editorial-banner gp-coupon-hero"><img src={couponHero} alt="" /><div><h2>积分抵扣券</h2><p>先领券，兑换更划算</p></div></section><Tabs items={['领券中心', '可使用', '已使用', '已过期']} value={tab} onChange={setTab} />{message && <p className="gp-feedback" role="status">{message}</p>}{coupons.map(c => { const claimed = data.wallet.some(w => w.id === c.id); return <section className="gp-coupon" key={c.id}><div className="gp-coupon-value"><strong>{c.amount}</strong><span>积分抵扣</span></div><div><h3>{c.title}</h3><p>满{c.minimum}积分可用</p><small>{c.expiresAt ? `有效期至 ${dateText(c.expiresAt).split(' ')[0]}` : `领取后${c.days}天有效`}</small></div>{tab === '领券中心' ? <button disabled={Boolean(busy) || claimed} onClick={() => claim(c.id)}>{claimed ? '已领取' : '领取'}</button> : tab === '可使用' ? <Link to="/green-points/products">去使用</Link> : <span>{tab}</span>}</section>; })}{!coupons.length && <Empty icon="ticket" text="这里还没有抵扣券"><button className="gp-button" onClick={() => setTab('领券中心')}>去领券</button></Empty>}<section className="gp-panel"><h2>用券小贴士</h2><Rules items={['每张券限领一次，每笔兑换可使用一张', '使用门槛按商品总积分计算，不可叠加', '取消实物订单时退还实扣积分和抵扣券；券有效期不延长']} /></section></div></>;
+  return <><Header title="领券与券包" /><div className="gp-content"><section className="gp-editorial-banner gp-coupon-hero"><AppImage src={couponHero} alt="" loading="eager" /><div><h2>积分抵扣券</h2><p>先领券，兑换更划算</p></div></section><Tabs items={['领券中心', '可使用', '已使用', '已过期']} value={tab} onChange={setTab} />{message && <p className="gp-feedback" role="status">{message}</p>}{coupons.map(c => { const claimed = data.wallet.some(w => w.id === c.id); return <section className="gp-coupon" key={c.id}><div className="gp-coupon-value"><strong>{c.amount}</strong><span>积分抵扣</span></div><div><h3>{c.title}</h3><p>满{c.minimum}积分可用</p><small>{c.expiresAt ? `有效期至 ${dateText(c.expiresAt).split(' ')[0]}` : `领取后${c.days}天有效`}</small></div>{tab === '领券中心' ? <button disabled={Boolean(busy) || claimed} onClick={() => claim(c.id)}>{claimed ? '已领取' : '领取'}</button> : tab === '可使用' ? <Link to="/green-points/products">去使用</Link> : <span>{tab}</span>}</section>; })}{!coupons.length && <Empty icon="ticket" text="这里还没有抵扣券"><button className="gp-button" onClick={() => setTab('领券中心')}>去领券</button></Empty>}<section className="gp-panel"><h2>用券小贴士</h2><Rules items={['每张券限领一次，每笔兑换可使用一张', '使用门槛按商品总积分计算，不可叠加', '取消实物订单时退还实扣积分和抵扣券；券有效期不延长']} /></section></div></>;
 }
 export function CollectionPage() {
   const { data, reload } = useMallContext();

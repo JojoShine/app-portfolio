@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState, useEffect } from 'react';
 import {
   CaretRight,
@@ -115,7 +116,7 @@ export function Classes() {
     <>
       <Top title={x.steps[index]} />
       <div className="player">
-        <img src={src(x.photo)} alt="" />
+        <AppImage src={src(x.photo)} alt="" />
         <button
           aria-label={play ? '暂停' : '开始计时'}
           onClick={() => {
@@ -263,7 +264,7 @@ export function Community() {
                 key={key}
                 onClick={() => pick(photo === key ? '' : key)}
               >
-                <img src={src(key)} alt="选择配图" />
+                <AppImage src={src(key)} alt="选择配图" />
               </button>
             ))}
           </div>
@@ -316,7 +317,7 @@ export function Community() {
         <section className="card">
           {['阿杰 · 理事人', '小满', '大林', '小宇', state.profile.name].map((name, i) => (
             <div className="line row" key={i}>
-              <img className="avatar" src={src('a' + i)} alt="" />
+              <AppImage className="avatar" src={src('a' + i)} alt="" />
               {name}
             </div>
           ))}
@@ -325,7 +326,7 @@ export function Community() {
         <>
           <section className="card">
             <div className="line">
-              <img className="avatar" src={src('a0')} alt="" />
+              <AppImage className="avatar" src={src('a0')} alt="" />
               <div className="grow">
                 <strong>阿杰</strong>
                 <small>社群理事人</small>
@@ -341,11 +342,11 @@ export function Community() {
           ].map((p) => (
             <section className="card" key={p.id}>
               <div className="line">
-                <img className="avatar" src={src(p.id === x.id ? 'a1' : 'user')} alt="" />
+                <AppImage className="avatar" src={src(p.id === x.id ? 'a1' : 'user')} alt="" />
                 <strong>{p.id === x.id ? '小满' : state.profile.name}</strong>
               </div>
               <p>{p.content}</p>
-              {p.photo && <img className="post-img" src={src(p.photo)} alt="动态配图" />}
+              {p.photo && <AppImage className="post-img" src={src(p.photo)} alt="动态配图" />}
               <div className="spread">
                 <small>{p.place || '# ' + x.sport + '日常'}</small>
                 <button
@@ -594,7 +595,7 @@ export function MapPage() {
             <>
               <section className="card">
                 <Card compact x={v} sub={v.address} />
-                <img className="post-img" src={src(v.cover)} alt={v.name} />
+                <AppImage className="post-img" src={src(v.cover)} alt={v.name} />
                 营业时间 08:00–22:00
                 <hr />
                 <Facilities value={v.facilities} />

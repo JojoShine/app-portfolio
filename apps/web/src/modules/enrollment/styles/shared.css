@@ -450,14 +450,6 @@
   opacity: .82;
   mix-blend-mode: lighten;
 }
-.gov-hero--home {
-  min-height: 252px;
-  padding: 0;
-  background: #1264df url('../assets/enrollment-home-hero.png') center top / 100% auto no-repeat;
-}
-.gov-hero--home::before,
-.gov-hero--home .gov-hero__copy,
-.gov-hero--home .gov-hero__illustration { display: none; }
 .gov-hero--compact {
   min-height: 150px;
   padding: var(--mobile-space-24) var(--mobile-space-20);
@@ -548,7 +540,7 @@
 .fixed-action-bar > .adm-button:first-child:not(:last-child) { flex: 0 1 44%; }
 .fixed-action-bar > .adm-button:last-child:not(:first-child) { flex: 0 1 56%; }
 .enrollment-page { min-height: 100dvh; }
-.enrollment-page.edit-page--paper:is(.service-page, .public-query-page, .application-detail-page, .policy-page) { padding-bottom: env(safe-area-inset-bottom); background-color: #fafbf9; background-image: linear-gradient(rgb(250 251 249 / 86%), rgb(250 251 249 / 86%)), url('../assets/form-paper-cool.png'); background-size: 480px 480px; }
+.enrollment-page.edit-page--paper:is(.service-page, .public-query-page, .application-detail-page, .policy-page) { padding-bottom: env(safe-area-inset-bottom); background-color: #fafbf9; background-image: linear-gradient(rgb(250 251 249 / 86%), rgb(250 251 249 / 86%)), url('../assets/form-paper-cool.webp'); background-size: 480px 480px; }
 .edit-page--paper .service-paper-heading { min-height: 142px; padding: var(--mobile-space-24) var(--mobile-space-20) var(--mobile-space-32); }
 .edit-page--paper .service-paper-heading h1 { max-width: 100%; font-size: var(--mobile-font-page); line-height: var(--mobile-leading-page); }
 .edit-page--paper:is(.service-page, .public-query-page, .policy-page) > .enrollment-content { padding: 0 var(--mobile-space-20) var(--mobile-space-24); }
@@ -593,7 +585,7 @@
 .enrollment-dialog .adm-dialog-body:not(.adm-dialog-with-image) {
   padding: var(--mobile-space-20);
   color: var(--adm-color-text);
-  background: linear-gradient(rgb(250 251 249 / 86%), rgb(250 251 249 / 86%)), url('../assets/form-paper-cool.png');
+  background: linear-gradient(rgb(250 251 249 / 86%), rgb(250 251 249 / 86%)), url('../assets/form-paper-cool.webp');
   background-size: cover;
   border: 1px solid var(--adm-color-border);
 }

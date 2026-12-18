@@ -15,24 +15,32 @@ const ids = {
   eventLocal: '770e8400-e29b-41d4-a716-446655440303',
 };
 
-const upsert = (model, id, data) => model.upsert({ where: { id }, update: {}, create: { id, ...data } });
+async function upsert(model, id, data) {
+  const update = {};
+  const field = data.coverPath ? 'coverPath' : 'imagePath';
+  if (data[field]) {
+    const current = await model.findUnique({ where: { id } });
+    if (current?.[field] === data[field].replace('.webp', '.png')) update[field] = data[field];
+  }
+  return model.upsert({ where: { id }, update, create: { id, ...data } });
+}
 
 async function seedLibrary(prisma) {
   await upsert(prisma.libraryBranch, ids.branchMain, {
     name: '海安市图书馆', address: '海安市中坝南路示例地址', phone: '0513-00000000',
     openingHours: '09:00–20:30', status: 'open', sort: 1,
-    facilities: ['自助借还', '无障碍席', '饮水', '母婴室'], imagePath: 'library/branch-interior.png',
+    facilities: ['自助借还', '无障碍席', '饮水', '母婴室'], imagePath: 'library/branch-interior.webp',
   });
   await upsert(prisma.libraryBranch, ids.branchSouth, {
     name: '城南图书分馆', address: '海安市城南示例地址', phone: '0513-00000001',
     openingHours: '09:30–19:00', status: 'open', sort: 2,
-    facilities: ['少儿阅读', '自习空间'], imagePath: 'library/branch-interior.png',
+    facilities: ['少儿阅读', '自习空间'], imagePath: 'library/branch-interior.webp',
   });
 
   const books = [
-    [ids.bookHuman, '人间草木', '汪曾祺', '中国现代文学', '9787000000001', '在草木虫鱼与寻常日子里，发现生活温柔的底色。', 'book-human-world.png', 98],
-    [ids.bookChangan, '长安的荔枝', '马伯庸', '历史小说', '9787000000002', '一骑红尘妃子笑，无人知是荔枝来。', 'book-changan.png', 96],
-    [ids.bookDitan, '我与地坛', '史铁生', '中国文学', '9787000000003', '在寂静的地坛里，与自己和生命相遇。', 'book-ditan.png', 95],
+    [ids.bookHuman, '人间草木', '汪曾祺', '中国现代文学', '9787000000001', '在草木虫鱼与寻常日子里，发现生活温柔的底色。', 'book-human-world.webp', 98],
+    [ids.bookChangan, '长安的荔枝', '马伯庸', '历史小说', '9787000000002', '一骑红尘妃子笑，无人知是荔枝来。', 'book-changan.webp', 96],
+    [ids.bookDitan, '我与地坛', '史铁生', '中国文学', '9787000000003', '在寂静的地坛里，与自己和生命相遇。', 'book-ditan.webp', 95],
   ];
   for (const [id, title, author, category, isbn, description, cover, popularity] of books) {
     await upsert(prisma.libraryBook, id, {
@@ -106,7 +114,7 @@ async function seedLibrary(prisma) {
     await upsert(prisma.libraryEvent, id, {
       branchId: ids.branchMain, title, summary, description: summary, category, startsAt: start,
       endsAt: new Date(start.getTime() + 2 * 3600000), registrationEndsAt: new Date(start.getTime() - 3600000),
-      capacity: 30, ageGroup, status: 'published', coverPath: 'library/reading-circle.png',
+      capacity: 30, ageGroup, status: 'published', coverPath: 'library/reading-circle.webp',
       agenda: ['共读分享', '主题交流', '自由讨论', '活动总结'], notice: '请按时到场，保持安静阅读。',
     });
   }
@@ -139,7 +147,7 @@ async function seedLibrary(prisma) {
 async function seedLibraryAssets(assetStore) {
   const sourceDir = path.resolve(__dirname, 'assets/library');
   for (const [objectKey, filename] of assets) {
-    await assetStore.uploadFile({ objectKey, sourcePath: path.join(sourceDir, filename), mimeType: 'image/png' });
+    await assetStore.uploadFile({ objectKey, sourcePath: path.join(sourceDir, filename), mimeType: 'image/webp' });
   }
 }
 
@@ -147,9 +155,9 @@ module.exports = { seedData: seedLibrary, seedAssets: seedLibraryAssets };
 const path = require('node:path');
 
 const assets = [
-  ['library/reading-circle.png', 'reading-circle.png'],
-  ['library/branch-interior.png', 'branch-interior.png'],
-  ['library/book-human-world.png', 'book-human-world.png'],
-  ['library/book-changan.png', 'book-changan.png'],
-  ['library/book-ditan.png', 'book-ditan.png'],
+  ['library/reading-circle.webp', 'reading-circle.webp'],
+  ['library/branch-interior.webp', 'branch-interior.webp'],
+  ['library/book-human-world.webp', 'book-human-world.webp'],
+  ['library/book-changan.webp', 'book-changan.webp'],
+  ['library/book-ditan.webp', 'book-ditan.webp'],
 ];

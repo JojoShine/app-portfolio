@@ -1,12 +1,16 @@
+import AppImage from '../../../shared/components/AppImage';
+import { artworkUrl } from '../../../shared/utils/image';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle } from '@phosphor-icons/react';
 import { Arrow, Header, Icon, Tabs, Empty } from '../components/UI';
 import { useMallContext, dateText } from '../components/MallContext';
-import homeBanner from '../assets/home-editorial-approved.webp';
 import { CheckInCalendar, CompletedOrder, MemberAvatar } from '../components/MemberIcons';
 import { checkIn } from '../services/account.service';
 import { checkInSummary } from '../utils/rules';
+
+const homeBanner = artworkUrl('green-points-home-editorial');
+
 export function CheckInPage() {
   const {
     data,
@@ -141,7 +145,7 @@ export function MePage() {
         <Link className="gp-me-reminder" to="/green-points/orders"><Icon name="clock" /><span>{pendingCount ? `有 ${pendingCount} 笔兑换待领取、收货或使用` : '好物兑换后，可在这里查看进度'}</span><Arrow /></Link>
       </section>
       <section className="gp-panel gp-me-services"><div className="gp-section-heading"><h2>我的服务</h2><span>兑换前后，都有照应</span></div><div className="gp-me-service-grid">{[['pin', '收货地址', '管理配送信息', 'addresses'], ['tag', '领券中心', '兑换好物更划算', 'coupons'], ['support', '客服与售后', '问题反馈与记录', 'support'], ['calendar', '每日签到', signed ? '今日已签到' : '积攒每日小奖励', 'check-in'], ['record', '积分明细', '查看积分收支', 'points'], ['leaf', '规则与帮助', '了解兑换与使用', 'help']].map(([icon, label, detail, path]) => <Link key={path} to={`/green-points/${path}`}><span className="gp-me-service-icon"><Icon name={icon} /></span><div><b>{label}</b><small>{detail}</small></div><Arrow /></Link>)}</div></section>
-      <Link className="gp-editorial-banner gp-me-banner" to="/green-points/products"><img src={homeBanner} alt="" /><div><h2>青禾好物</h2><p>让每一分都有好去处</p></div></Link>
+      <Link className="gp-editorial-banner gp-me-banner" to="/green-points/products"><AppImage src={homeBanner} alt="" loading="eager" /><div><h2>青禾好物</h2><p>让每一分都有好去处</p></div></Link>
     </div>
   </>;
 }

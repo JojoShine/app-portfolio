@@ -225,5 +225,5 @@ exports.media = async (path) => {
   if (!path.startsWith('library/')) throw new ForbiddenError('文件路径不可访问');
   await storage.ensurePrivateBucket();
   const stream = await storage.getObject(path);
-  return { stream, contentType: path.endsWith('.png') ? 'image/png' : 'image/jpeg' };
+  return { stream, contentType: path.endsWith('.webp') ? 'image/webp' : path.endsWith('.png') ? 'image/png' : 'image/jpeg' };
 };

@@ -1,5 +1,6 @@
 const OSS = require('ali-oss');
 const env = require('./env');
+const { isDisplayImage } = require('../common/utils/displayImages');
 const {ApiError, NotFoundError, ServiceUnavailableError} = require('../common/utils/error');
 
 // 数据库只保存 objectKey；更换应用服务器不改变对象地址或文件权限。
@@ -58,7 +59,7 @@ function createOssStorage(settings, factory = options => new OSS(options)) {
       try {
         await getClient().put(key, sourcePath, {
           mime: mimeType,
-          headers: {'x-oss-object-acl': 'private', 'x-oss-forbid-overwrite': 'true'},
+          headers: {'x-oss-object-acl': isDisplayImage(key) && mimeType === 'image/webp' ? 'public-read' : 'private', 'x-oss-forbid-overwrite': 'true'},
         });
       } catch (error) {
         if (error.code === 'FileAlreadyExists') return false;

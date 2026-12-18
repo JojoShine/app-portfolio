@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -40,7 +41,7 @@ import { PropertyEditForm } from '../components/PropertyEditForm';
 const StudentPhoto = () => {
   const { files, error } = useMaterialFiles('student_photo');
   const hasPhoto = useEnrollmentStore((state) => state.serverMaterials.some((item) => item.itemCode === 'student_photo'));
-  return files[0] ? <img src={files[0].url} alt="学生证件照" /> : <span>{error || (hasPhoto ? '正在加载证件照…' : '尚未上传证件照')}</span>;
+  return files[0] ? <AppImage src={files[0].url} alt="学生证件照" /> : <span>{error || (hasPhoto ? '正在加载证件照…' : '尚未上传证件照')}</span>;
 };
 
 const studentRows = (student) => [

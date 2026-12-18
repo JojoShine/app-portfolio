@@ -1,9 +1,12 @@
+import AppImage from '../../../shared/components/AppImage';
+import { artworkUrl } from '../../../shared/utils/image';
 import { useLayoutEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { NavBar } from 'antd-mobile';
 import { ContentOutline, LeftOutline, RightOutline } from 'antd-mobile-icons';
-import enrollmentSchoolHero from '../assets/enrollment-school-hero.png';
+
+const enrollmentSchoolHero = artworkUrl('enrollment-school-hero');
 
 export const EnrollmentLayout = ({ children }) => {
   const containerRef = useRef(null);
@@ -68,7 +71,7 @@ export const GovHero = ({ eyebrow = '', title, subtitle, compact = false, visual
       <h1>{title}</h1>
       <p>{subtitle}</p>
     </div>
-    <img className="gov-hero__illustration" src={enrollmentSchoolHero} alt="" aria-hidden="true" />
+    <AppImage className="gov-hero__illustration" src={enrollmentSchoolHero} alt="" aria-hidden="true" loading="eager" />
   </section>
 );
 

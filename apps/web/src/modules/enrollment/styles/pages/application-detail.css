@@ -10,7 +10,7 @@
 }
 .detail-status::after {
   content: ''; position: absolute; inset: 0 0 0 auto; width: min(33%, 8rem); z-index: -1;
-  background: url('../../assets/prefill-books.png') right bottom / contain no-repeat;
+  background: url('../../assets/prefill-books.webp') right bottom / contain no-repeat;
   mask-image: linear-gradient(to right, transparent, #000 55%); opacity: .65;
 }
 .application-detail-page .detail-status--draft, .application-detail-page .detail-status--returned { color: #864d20; background: #f8efe0; }

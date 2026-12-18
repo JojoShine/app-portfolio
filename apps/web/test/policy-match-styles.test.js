@@ -96,7 +96,7 @@ test('申报记录提供真实统计、搜索和状态对应的操作入口', ()
   assert.ok(page.includes('没有找到相关记录'));
   assert.ok(card.includes("editable?'apply/':external&&!finished?'external/':'records/'"));
   assert.ok(card.includes('row.materials||[]'));
-  assert.ok(existsSync(new URL('assets/records-hero.png',base)));
+  assert.ok(page.includes('<Header title="申报记录"'));
 });
 
 test('政策详情有固定全宽申报栏和底部安全留白', () => {
@@ -124,7 +124,7 @@ test('政策对比使用两张摘要卡和三列对齐布局，材料状态不�
   const page = readFileSync(new URL('pages/ComparePage.jsx', base), 'utf8');
   assert.ok(page.includes('准备状态以申报记录为准'));
   assert.ok(!page.includes('材料已齐全'));
-  assert.ok(existsSync(new URL('assets/compare-hero.png', base)));
+  assert.ok(page.includes('<Header title="政策对比"'));
 });
 
 test('匹配结果页有独立卡片信息层级和固定对比底栏', () => {

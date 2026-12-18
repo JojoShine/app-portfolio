@@ -21,7 +21,7 @@
   min-height: 156px;
   margin: 0;
   padding: var(--mobile-space-32) var(--mobile-space-24);
-  background: #1269e7 url('../../assets/reference/hero-policy-art.png') right center / auto 100% no-repeat;
+  background: #1269e7 artwork(enrollment-hero-policy-art) right center / auto 100% no-repeat;
   border-radius: 0;
 }
 .gov-hero--policy .gov-hero__copy { width: 54%; }
@@ -51,7 +51,7 @@
   display: block;
   width: auto;
   height: auto;
-  background: url('../../assets/reference/hero-policy-art.png') right center / auto 100% no-repeat;
+  background: artwork(enrollment-hero-policy-art) right center / auto 100% no-repeat;
   border: 0;
   border-radius: 0;
   content: '';
@@ -67,7 +67,7 @@
   min-height: 156px;
   margin: 0;
   padding: var(--mobile-space-32) var(--mobile-space-24);
-  background: #1269e7 url('../../assets/reference/hero-policy-art.png') right center / auto 100% no-repeat;
+  background: #1269e7 artwork(enrollment-hero-policy-art) right center / auto 100% no-repeat;
   border-radius: 0;
 }
 .policy-page > .gov-hero--policy .gov-hero__copy { width: 54%; }

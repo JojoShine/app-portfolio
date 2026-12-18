@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useMatch } from 'react-router-dom';
 import { DotLoading, ErrorBlock } from 'antd-mobile';
 import { appConfig } from '../config/env';
+import { loadDisplayImages } from '../../shared/utils/image';
 import { applicationModules } from '../registry/applications';
 import ApplicationShell from '../layouts/ApplicationShell';
 import CatalogPage from '../../features/catalog/pages/CatalogPage';
@@ -10,7 +11,10 @@ import { identityCapability } from '../../shared/capabilities/identity';
 
 const registeredRoutes = applicationModules.map((application) => ({
   ...application,
-  Component: lazy(application.load),
+  Component: lazy(async () => {
+    const [page] = await Promise.all([application.load(), loadDisplayImages(application.id)]);
+    return page;
+  }),
 }));
 
 const RouteLoading = () => (

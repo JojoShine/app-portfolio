@@ -1,10 +1,14 @@
+import AppImage from '../../../shared/components/AppImage';
+import { artworkUrl } from '../../../shared/utils/image';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Header, Icon, Empty } from '../components/UI';
 import { useQuiz } from '../components/QuizContext';
 import { answerQuestion, nextQuestion } from '../services/participation.service';
 import { duration, typeName } from '../utils/format';
-import answerMasthead from '../assets/answer-masthead-approved.webp';
+
+const answerMasthead = artworkUrl('quiz-answer-masthead');
+
 export default function AnswerPage() {
   const { id } = useParams(), { data, update, reload } = useQuiz(), navigate = useNavigate();
   const event = data.events.find(e => e.id === id), a = event?.attempt;
@@ -45,7 +49,7 @@ export default function AnswerPage() {
   };
   if (!event || !a) return <><Header title="答题挑战" back={`/quiz/activities/${id}`} /><Empty text="请从活动详情开始挑战" /></>;
   const locked = Boolean(response) || a.status === 'completed' || now >= a.deadline;
-  return <div className="q-answer-shell"><div className="q-answer-masthead"><img src={answerMasthead} width={853} height={309} alt="" aria-hidden="true" /><Header title={event.title} back={`/quiz/activities/${id}`} /></div><main className="q-content q-answer"><section className="q-progress"><div><span>第 <strong>{index + 1}</strong> / {event.count} 题</span><span className={`q-timer${a.deadline - now < 60000 ? ' q-urgent' : ''}`} role="timer" aria-label="剩余时间"><Icon name="clock" /> {duration(Math.ceil((a.deadline - now) / 1000))}</span></div><div className="q-progress-track"><progress aria-label={`当前第${index + 1}题，已答${a.answers.length}题`} max={event.count} value={index + 1} /><span>{Math.round((index + 1) / event.count * 100)}%</span></div></section><section className="q-question"><div className="q-question-meta"><span className="q-type">{typeName(q.type)} · {Number((100 / event.count).toFixed(2))}分</span>
+  return <div className="q-answer-shell"><div className="q-answer-masthead"><AppImage src={answerMasthead} width={853} height={309} alt="" aria-hidden="true" loading="eager" /><Header title={event.title} back={`/quiz/activities/${id}`} /></div><main className="q-content q-answer"><section className="q-progress"><div><span>第 <strong>{index + 1}</strong> / {event.count} 题</span><span className={`q-timer${a.deadline - now < 60000 ? ' q-urgent' : ''}`} role="timer" aria-label="剩余时间"><Icon name="clock" /> {duration(Math.ceil((a.deadline - now) / 1000))}</span></div><div className="q-progress-track"><progress aria-label={`当前第${index + 1}题，已答${a.answers.length}题`} max={event.count} value={index + 1} /><span>{Math.round((index + 1) / event.count * 100)}%</span></div></section><section className="q-question"><div className="q-question-meta"><span className="q-type">{typeName(q.type)} · {Number((100 / event.count).toFixed(2))}分</span>
       {q.type === 'multi' && !response && <span className="q-selection" aria-live="polite">已选 {choices.length} 项</span>}
     </div><h2>{q.title}</h2><div className={`q-options${q.type === 'multi' && !response ? ' q-multiple' : ''}`}>{q.options.map((option, i) => {
     const correct = response && q.correct.includes(i), wrong = response && response.choices.includes(i) && !correct;

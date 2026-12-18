@@ -43,3 +43,22 @@ test('公共桶和关闭的存储拒绝读写，缺失对象使用标准404',asy
   const missing=createOssStorage(settings,()=>({getBucketACL:async()=>({acl:'private'}),getStream:async()=>{throw Object.assign(new Error('missing'),{code:'NoSuchKey'});}}));
   await assert.rejects(missing.getObject('missing'),error=>error.statusCode===404&&error.code===1002);
 });
+
+test('仅新建的展示图可匿名读，用户上传始终私有，不能通过路径越界', async () => {
+  const acl = {};
+  const store = createOssStorage(settings, () => ({
+    getBucketACL: async () => ({ acl: 'private' }),
+    head: async () => { throw Object.assign(new Error('missing'), { code: 'NoSuchKey' }); },
+    put: async (key, data, options) => { acl[key] = options.headers['x-oss-object-acl']; },
+  }));
+  for (const key of ['artwork/catalog/campus.webp', 'quiz/city.webp', 'library/book.webp', 'car-care/catalog/oil.webp']) {
+    await store.putFileIfMissing(key, '/seed', 'image/webp');
+    assert.equal(acl[key], 'public-read');
+  }
+  for (const key of ['image/file.webp', 'library/../file.webp', 'image/catalog/file.webp', 'car-care/private.webp']) {
+    await store.putFileIfMissing(key, '/seed', 'image/webp');
+    assert.equal(acl[key], 'private');
+  }
+  await store.putObject('quiz/city.webp', Buffer.from('user file'), 'image/webp');
+  assert.equal(acl['quiz/city.webp'], 'private');
+});

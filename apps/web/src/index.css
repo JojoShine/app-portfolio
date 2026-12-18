@@ -1,4 +1,5 @@
 @import './shared/styles/mobile-design.css';
+@import './shared/styles/images.css';
 
 @tailwind base;
 @tailwind components;

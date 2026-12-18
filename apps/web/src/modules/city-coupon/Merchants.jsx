@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useEffect, useRef, useState } from 'react';
 import P from 'prop-types';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
@@ -17,7 +18,7 @@ import {
   Article,
   X,
 } from '@phosphor-icons/react';
-import { appConfig } from '../../app/config/env';
+import { catalogSlotUrl } from '../../shared/utils/image';
 import { clock, distance, navigation, pad, root, status, toast, useCity } from './model';
 import { Header, Card, Empty, OptionSheet } from './Shared';
 
@@ -54,7 +55,7 @@ function MerchantDialog({ shop, phone = false, onClose }) {
         </button>
       </h2>
       <div className="cc-guide-shop">
-        <div className="cc-photo" style={{ backgroundImage: 'url(' + appConfig.apiBaseUrl + '/city-coupon/assets/shop-' + shop.id + ')' }} />
+        <AppImage className="cc-photo" src={catalogSlotUrl('city-coupon', 'shop-' + shop.id)} alt={shop.name + '门店照片'} />
         <div>
           <h3>{shop.name}</h3>
           {phone ? (
@@ -212,7 +213,7 @@ export function Merchants() {
       {list.map((s, i) => (
         <article className="cc-shop" key={s.id}>
           <Link to={root + '/store/' + s.id + '?kind=' + offer.id}>
-            <div className="cc-photo" style={{ backgroundImage: 'url(' + appConfig.apiBaseUrl + '/city-coupon/assets/shop-' + s.id + ')' }} />
+            <AppImage className="cc-photo" src={catalogSlotUrl('city-coupon', 'shop-' + s.id)} alt={s.name + '门店照片'} />
             <div>
               <h3>
                 {map && i + 1 + '. '}
@@ -291,7 +292,7 @@ export function Store() {
           </button>
         }
       />
-      <div className="cc-photo" style={{ backgroundImage: 'url(' + appConfig.apiBaseUrl + '/city-coupon/assets/shop-' + s.id + ')' }} />
+      <AppImage className="cc-photo" src={catalogSlotUrl('city-coupon', 'shop-' + s.id)} alt={s.name + '门店照片'} loading="eager" />
       <section className="cc-paper">
         <h2>{s.name}</h2>
         <div className="cc-hours">

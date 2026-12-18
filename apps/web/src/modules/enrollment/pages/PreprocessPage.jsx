@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Popup } from 'antd-mobile';
@@ -137,7 +138,7 @@ export const PreprocessPage = () => {
         <section className="prefill-section"><h2>学生信息</h2><div className="prefill-student">
           {photo ? <div className="prefill-photo prefill-photo--uploaded">
             <div className="prefill-photo__preview">
-              {preview && <img src={preview} alt="学生证件照预览" />}
+              {preview && <AppImage src={preview} alt="学生证件照预览" />}
               <button className="prefill-photo__remove" type="button" aria-label="删除学生证件照" disabled={busy} onClick={removePhoto}><CloseOutline aria-hidden="true" /></button>
             </div>
           </div> : <label className="prefill-photo"><AddOutline /><span>上传照片</span><input type="file" title="" accept="image/jpeg,image/png,image/webp" aria-label="学生证件照" onChange={(event) => { const file = event.target.files?.[0]; if (!file) return; if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) { showEnrollmentToast('请选择10MB以内的JPG、PNG或WebP图片'); event.target.value = ''; return; } setPhoto(file); setMatched(null); }} /></label>}

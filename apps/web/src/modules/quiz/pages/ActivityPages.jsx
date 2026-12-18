@@ -1,17 +1,21 @@
+import AppImage from '../../../shared/components/AppImage';
+import { artworkUrl } from '../../../shared/utils/image';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuiz } from '../components/QuizContext';
 import { Header, Hero, Facts, Icon, ActivityCard, Rules, Empty, Filters } from '../components/UI';
 import { eventStatus } from '../utils/format';
 import { startChallenge } from '../services/participation.service';
-import homePoster from '../assets/home-poster-approved.webp';
-import homeMasthead from '../assets/home-masthead-approved.webp';
 import independentArt from '../assets/detail-rule-independent-approved.webp';
 import onceArt from '../assets/detail-rule-once-approved.webp';
 import optionsArt from '../assets/detail-rule-options-approved.webp';
 import calendarIcon from '../assets/detail-icon-calendar-approved.webp';
 import rulesIcon from '../assets/detail-icon-rules-approved.webp';
 import noticeIcon from '../assets/detail-icon-notice-approved.webp';
+
+const homeMasthead = artworkUrl('quiz-home-masthead');
+const homePoster = artworkUrl('quiz-home-poster');
+
 const participationRules = [
   ['独立完成挑战', '退出页面后计时仍会继续。', independentArt],
   ['每人限答 1 次', '可在限时内返回继续答题。', onceArt],
@@ -26,10 +30,10 @@ export function HomePage() {
   const destination = attempt ? (attempt.status === 'completed' ? '/result' : '/answer') : '';
   return <div className="q-home-shell">
     <section className="q-home-masthead" aria-labelledby="quiz-home-poster-heading">
-      <img className="q-home-masthead-art" src={homeMasthead} width={853} height={508} alt="生活里的小发现，藏着有趣的大知识" {...{ fetchpriority: 'high' }} />
+      <AppImage className="q-home-masthead-art" src={homeMasthead} width={853} height={508} alt="生活里的小发现，藏着有趣的大知识" {...{ fetchpriority: 'high' }} loading="eager" />
       <Header title="趣味答题" home />
       <h2 id="quiz-home-poster-heading" className="q-sr-only">一起发现知识的乐趣</h2>
-      <img className="q-home-poster-art" src={homePoster} width={853} height={412} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <AppImage className="q-home-poster-art" src={homePoster} width={853} height={412} alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </section>
     <main className="q-content q-home">
       {featured && <section className="q-feature">
@@ -75,12 +79,12 @@ export function ActivityPage() {
     <main className={`q-content q-activity-detail${error ? ' has-error' : ''}`}>
       <Facts event={event} />
       <section className="q-time-row">
-        <h2><img src={calendarIcon} alt="" aria-hidden="true" />活动时间</h2>
+        <h2><AppImage src={calendarIcon} alt="" aria-hidden="true" />活动时间</h2>
         <Link to={`/quiz/activities/${id}/ranking`}>查看排行榜<Icon name="chevron" /></Link>
         <p>{activityDate(event.start)} — {activityDate(event.end)}</p>
       </section>
-      <section className="q-section q-detail-participation"><h2>参与方式</h2><ol className="q-detail-rule-list">{participationRules.map(([title, description, image], index) => <li key={title}><span className="q-detail-rule-number">{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div><img src={image} alt="" aria-hidden="true" /></li>)}</ol></section>
-      <section className="q-section q-detail-rules"><details className="q-more-rules"><summary><img src={rulesIcon} alt="" aria-hidden="true" /><span><strong>计分规则</strong><small>满分 100 分，答错不扣分。</small></span><Icon name="down" /></summary><Rules items={['答对自动下一题，答错查看反馈后继续', '多选需全部选对才得分，判定后不能修改', '完成后查看得分、用时和答案回顾']} /></details><p className="q-notice"><img src={noticeIcon} alt="" aria-hidden="true" />倒计时或活动结束时自动交卷。</p></section>
+      <section className="q-section q-detail-participation"><h2>参与方式</h2><ol className="q-detail-rule-list">{participationRules.map(([title, description, image], index) => <li key={title}><span className="q-detail-rule-number">{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div><AppImage src={image} alt="" aria-hidden="true" /></li>)}</ol></section>
+      <section className="q-section q-detail-rules"><details className="q-more-rules"><summary><AppImage src={rulesIcon} alt="" aria-hidden="true" /><span><strong>计分规则</strong><small>满分 100 分，答错不扣分。</small></span><Icon name="down" /></summary><Rules items={['答对自动下一题，答错查看反馈后继续', '多选需全部选对才得分，判定后不能修改', '完成后查看得分、用时和答案回顾']} /></details><p className="q-notice"><AppImage src={noticeIcon} alt="" aria-hidden="true" />倒计时或活动结束时自动交卷。</p></section>
     </main>
     <footer className="q-activity-action" ref={actionRef}><p className="q-notice">{a ? a.status === 'completed' ? '本次挑战已完成，看看你的收获' : '倒计时仍在继续，请及时完成' : status === '进行中' ? '开始后计时，每人限答 1 次' : status === '未开始' ? '活动还未开始，届时再来挑战' : '活动已结束，期待下次相遇'}</p>{error && <p role="alert" className="q-error">{error}</p>}<button className="q-button" disabled={busy || (!a && status !== '进行中')} onClick={start}>{busy ? '正在准备…' : a ? a.status === 'completed' ? '查看结果' : '继续答题' : status === '进行中' ? '开始答题' : status}<Icon name="arrow" /></button></footer>
   </div>;

@@ -1,8 +1,14 @@
 const path = require('node:path');
 
+// 已发布的对象不可覆盖，压缩版使用新键，只升级仍指向原默认图的绑定。
+const compressed = new Set(['car-care/blue-bay', 'city-coupon/shop-1', 'dance-studio/door', 'dance-studio/roomA', 'dance-studio/studio']);
+
 // 默认图可以共用对象，每个业务条目的绑定独立，重复初始化不重置换过的图片。
 function imageSeed(app, entries) {
-  const bindings = entries.map(([slot, file]) => ({ app, slot, objectKey: `${app}/catalog/${file}.webp` }));
+  const bindings = entries.map(([slot, file]) => {
+    const suffix = compressed.has(app + '/' + file) ? '-v2' : '';
+    return { app, slot, objectKey: `${app}/catalog/${file}${suffix}.webp` };
+  });
   return {
     async seedAssets(store) {
       for (const objectKey of new Set(bindings.map(row => row.objectKey))) {
@@ -13,7 +19,13 @@ function imageSeed(app, entries) {
     async seedData(tx) {
       for (const row of bindings) {
         const { app, slot } = row;
-        await tx.catalogImage.upsert({ where: { app_slot: { app, slot } }, update: {}, create: row });
+        const where = { app_slot: { app, slot } };
+        const update = {};
+        if (row.objectKey.endsWith('-v2.webp')) {
+          const current = await tx.catalogImage.findUnique({ where });
+          if (current?.objectKey === row.objectKey.replace('-v2.webp', '.webp')) update.objectKey = row.objectKey;
+        }
+        await tx.catalogImage.upsert({ where, update, create: row });
       }
     },
   };
@@ -57,11 +69,12 @@ function namedImages(app, names) {
 }
 
 exports.carCare = () => namedImages('car-care', [
-  'blue-bay', 'blue', 'clean', 'cloth', 'filter', 'green', 'inside', 'oil', 'pair',
+  'city', 'blue-bay', 'blue', 'clean', 'cloth', 'filter', 'green', 'inside', 'oil', 'pair',
   'polish', 'scratch', 'store', 'tech', 'tire', 'wash', 'water', 'wheel', 'wipe',
   'worker',
 ]);
 exports.canteen = () => namedImages('canteen', [
+  'box', 'chef', 'elder', 'rider',
   'beef', 'chicken', 'egg', 'fish', 'greens', 'meal', 'pork', 'potato', 'rice',
   'soup', 'store', 'tofu',
 ]);
@@ -80,4 +93,28 @@ exports.petService = () => namedImages('pet-service', [
 exports.danceStudio = () => namedImages('dance-studio', [
   'class', 'door', 'kiki', 'lesson', 'lin', 'lobby', 'poster', 'roomA', 'roomB',
   'studio', 'team',
+]);
+
+exports.artwork = () => namedImages('artwork', [
+  'city-coupon-envelope', 'city-coupon-etchings', 'city-coupon-hero',
+  'city-coupon-wallet-gift', 'coupon-activity-footer', 'coupon-activity-hero-paper',
+  'coupon-detail-banner', 'coupon-detail-footer', 'coupon-home-activity-matched',
+  'coupon-home-banner-continuous', 'coupon-home-banner-matched', 'coupon-home-footer',
+  'coupon-home-merchants-matched', 'coupon-home-rules-matched', 'coupon-home-wallet-matched',
+  'coupon-merchant-food', 'coupon-merchant-shop', 'coupon-merchants-map-interactive',
+  'coupon-pending-list-footer', 'coupon-records-banner', 'coupon-scan-landscape',
+  'coupon-scan-top', 'coupon-store-round', 'enrollment-district-chaoyang',
+  'enrollment-district-qinghe', 'enrollment-district', 'enrollment-faq',
+  'enrollment-guide', 'enrollment-hero-category-art', 'enrollment-hero-category-complete',
+  'enrollment-hero-policy-art', 'enrollment-hero-public-art', 'enrollment-home-campus',
+  'enrollment-policies', 'enrollment-property-degree', 'enrollment-schedule',
+  'enrollment-school-hero', 'enrollment-school-selection', 'green-points-home-editorial',
+  'green-points-theme-city', 'green-points-theme-media', 'home-service-hero',
+  'library-hero-v4', 'library-home-community-ink', 'library-ink-landscape',
+  'library-personal-subpage-header', 'library-profile-header', 'library-profile-reader-card',
+  'library-service-library-sketch', 'mahjong-sparrow', 'pet-service-11',
+  'quiz-answer-masthead', 'quiz-home-masthead', 'quiz-home-poster',
+  'quiz-mine-masthead', 'quiz-ranking-masthead', 'quiz-result-masthead',
+  'quiz-review-masthead', 'quiz-sky-city-background', 'quiz-sky-explorer',
+  'quiz-sky-participant', 'quiz-sky-trophy', 'rental-hero',
 ]);

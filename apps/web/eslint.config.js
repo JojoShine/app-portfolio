@@ -35,4 +35,21 @@ export default [
       ],
     },
   },
+  {
+    files: ['src/**/*.{js,jsx}'],
+    ignores: ['src/modules/smart-community/**', 'src/shared/components/AppImage/index.jsx'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        { selector: "JSXOpeningElement[name.name='img']", message: '请使用共享组件 AppImage。' },
+        {
+          selector: 'Property:matches([key.name=/^background(Image|Size|Position[XY]?)?$/], [key.value=/^background(Image|Size|Position[XY]?)?$/])',
+          message: '背景样式请写入 CSS，动态图片使用 imageBackground 传入 CSS 变量。',
+        },
+      ],
+      'no-restricted-imports': ['error', { patterns: [{
+        group: ['**/prisma/seed/assets/**', '**/references/**'],
+        message: '业务图片请通过共享图片工具读取，禁止打包种子资源和参考图。',
+      }] }],
+    },
+  },
 ]

@@ -35,9 +35,10 @@ body:has(.paw-app dialog[open]){overflow:hidden}
 .paw-app .content{padding:12px 14px}
 .paw-app>.content:first-child{padding-top:22px}
 .paw-app .panel{border-radius:18px;padding:var(--mobile-card-padding);background:white;box-shadow:0 1px 3px #1e3c2608,inset 0 0 0 1px #243c1f06}
-.paw-app .paw-img{flex-shrink:0;width:100%;aspect-ratio:1.9;object-fit:cover;border-radius:12px}
+.paw-app .paw-img.sized{width:var(--photo-size);height:var(--photo-size)}
+.paw-app .paw-img{flex-shrink:0;width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;border-radius:12px}
 .paw-app .round{border-radius:50%}
-.paw-app .nature{background:linear-gradient(105deg,#f2f6e1ed 2%,#f2f6e1bc 48%,#f2f6e132 100%),url('./assets/11.webp') center 36%/cover;border-radius:16px}
+.paw-app .nature{background:linear-gradient(105deg,#f2f6e1ed 2%,#f2f6e1bc 48%,#f2f6e132 100%),artwork(pet-service-11) center 36%/cover;border-radius:16px}
 .paw-app>.nature,.paw-app>.paw-wait{border-radius:0 0 14px 14px;margin-top:calc(-1 * env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 .paw-app .paw-pet{padding:14px 16px}
 .paw-app .paw-pet img,.paw-app .avatar img,.paw-app .intro img{outline:2px solid #fffdfaeb;box-shadow:0 2px 6px #18392314}

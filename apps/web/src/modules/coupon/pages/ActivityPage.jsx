@@ -29,7 +29,7 @@ export default function ActivityPage() {
     finally { setBusy(false); }
   }
   const activity = state.data;
-  return <div className="cv-activity-page"><PageHeader title="活动详情" /><svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}><defs><filter id={inkFilterId} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4.252 -14.304 -1.444 0 19.2" /><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><DataState {...state} />
+  return <div className="cv-activity-page"><PageHeader title="活动详情" /><svg width="0" height="0" aria-hidden="true" className="cv-filter-defs"><defs><filter id={inkFilterId} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4.252 -14.304 -1.444 0 19.2" /><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><DataState {...state} />
     {activity && <>
       <div className="cv-page-padding">
         <section className="cv-activity-hero">
@@ -42,7 +42,7 @@ export default function ActivityPage() {
           <div><time dateTime={activity.startsAt}>{formatDate.format(new Date(activity.startsAt))}</time> 至 <time dateTime={activity.endsAt}>{formatDate.format(new Date(activity.endsAt))}</time></div>
         </div>}
         {(activity.batchRows?.length || activity.batches?.length) > 0 && <section className="cv-paper-panel cv-batches">
-          <header><h2><Artwork name="activity-batch-icon" style={{ filter: `url(#${inkFilterId})` }} />发放批次</h2></header>
+          <header><h2><Artwork name="activity-batch-icon" className="cv-filtered" style={{ '--cv-art-filter': `url(#${inkFilterId})` }} />发放批次</h2></header>
           {activity.batchRows?.length ? activity.batchRows.map((batch) => <div className="cv-batch" key={batch.name}>
             <i /><strong>{batch.name}</strong><span>{batch.date}</span>
             <b className={batch.stock === '已抢光' ? 'is-muted' : batch.stock === '库存紧张' ? 'is-limited' : ''}>{batch.stock}</b>

@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { Navigate } from 'react-router-dom';
 import { useState } from 'react';
 import { CalendarBlank, Clock, CheckCircle, Circle } from '@phosphor-icons/react';
@@ -246,7 +247,7 @@ export default function Booking() {
       <>
         <Top>门店排队</Top>
         <section>
-          <img className="cover" src={pic(a.img)} />
+          <AppImage className="cover" src={pic(a.img)} alt="门店照片" loading="eager" />
           <h2>{a.name}</h2>
           <small>
             {a.address} · {a.distance} m

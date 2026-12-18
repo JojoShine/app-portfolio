@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useLayoutEffect, useRef, useState } from 'react';
 import P from 'prop-types';
 import {
@@ -25,7 +26,7 @@ export function StudioMark() {
   );
 }
 export function Avatar({ src, name }) {
-  if (src) return <img className="ad-avatar" src={src} alt="" />;
+  if (src) return <AppImage className="ad-avatar" src={src} alt="" />;
   return (
     <span className="ad-avatar ad-initial" aria-hidden="true">
       {Array.from(name.trim()).at(-1) || <User />}
@@ -200,7 +201,7 @@ export function Summary({ item: b, detail = false }) {
   const rent = b.kind === 'rent';
   return (
     <div className="ad-summary">
-      <img src={art(picture(b))} alt="" />
+      <AppImage src={art(picture(b))} alt="" />
       <div>
         <h3>{rent ? rooms[b.room].name : title(b)}</h3>
         {!rent && (

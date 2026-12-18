@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
@@ -235,7 +236,7 @@ export function OrderPage() {
 </div>
 </section>
 {!shipping && !(physical && o.status === 'completed') && <section className="gp-panel gp-credential">
-<h2>{physical ? '提货凭证' : '电子凭证'}</h2>{valid ? <>{physical ? qr ? <img src={qr} className="gp-qr" alt="演示提货二维码" /> : <p>正在准备二维码…</p> : <ProductArt product={o.product} className="gp-ticket" />}<small>演示凭证</small>
+<h2>{physical ? '提货凭证' : '电子凭证'}</h2>{valid ? <>{physical ? qr ? <AppImage src={qr} className="gp-qr" alt="演示提货二维码" /> : <p>正在准备二维码…</p> : <ProductArt product={o.product} className="gp-ticket" />}<small>演示凭证</small>
 <div className="gp-code-row"><span>{physical ? '提货码' : '兑换码'}</span><strong className="gp-code">{o.code.match(/.{1,4}/g).join(' ')}</strong><button onClick={copy} aria-label={physical ? '复制提货码' : '复制兑换码'}><Icon name="copy" /></button></div><p>{physical ? '到店出示二维码或提货码' : '使用时出示兑换码'}</p>
 </> : <div className="gp-invalid">
 <Icon name="record" />

@@ -1,3 +1,5 @@
+import AppImage from '../../shared/components/AppImage';
+import { imageBackground } from '../../shared/utils/image';
 import { useEffect, useRef, useState } from 'react';
 import P from 'prop-types';
 import {
@@ -82,7 +84,7 @@ export function Shop({ shop: a, large = false }) {
           go('store');
         }}
       >
-        <img src={pic(a.img)} alt="" />
+        <AppImage src={pic(a.img)} alt="" />
         <div>
           <h2>{a.name}</h2>
           <Meta shop={a} />
@@ -174,7 +176,7 @@ function CityMap({ shops, selected, choose }) {
     ),
     [x, y] = pins[index];
   return (
-    <div className="city-map" style={{ backgroundImage: 'url(' + pic('city') + ')' }}>
+    <div className="city-map image-background" style={imageBackground(pic('city'))}>
       {shops.length > 0 && (
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {['white', '#04c7ac'].map((color, i) => (
@@ -239,7 +241,7 @@ function Nearby() {
       <div className="discovery">
         {map && <CityMap shops={shops} selected={featured?.id} choose={(shop) => edit({ shop })} />}
         <div className="brand-row">
-          <img src={pic('brand')} alt="洗车养护" />
+          <AppImage src={pic('brand')} alt="洗车养护" />
           <button onClick={() => go('location')}>
             {['海安', '体育中心', '文化广场', '海安站'][s.location]} <CaretDown size={13} weight="bold" />
           </button>
@@ -400,8 +402,8 @@ function Reviews() {
             {t}
             <div className="photos">
               {pics.map((url) => (
-                <button key={url} onClick={() => open('实拍照片', <img className="preview" src={url} />)}>
-                  <img src={url} />
+                <button key={url} onClick={() => open('实拍照片', <AppImage className="preview" src={url} alt="照片预览" loading="eager" />)}>
+                  <AppImage src={url} alt="照片预览" />
                 </button>
               ))}
             </div>
@@ -565,7 +567,7 @@ export default function Discover() {
         <section className="comparison">
           {choices.map((b) => (
             <div key={b.id}>
-              <img src={pic(b.img)} />
+              <AppImage src={pic(b.img)} alt="" />
               <b>{b.name.split(' · ')[0]}</b>
               <strong className="money">¥{b.prices[k]}</strong>
               <small>预计等候</small>
@@ -609,7 +611,7 @@ export default function Discover() {
         门店详情
       </Top>
       <section className="shop-card">
-        <img className="cover" src={pic(a.img)} />
+        <AppImage className="cover" src={pic(a.img)} alt="门店照片" loading="eager" />
         <div className="between">
           <h2>{a.name}</h2>
           <em className={a.open ? '' : 'muted'}>{a.open ? '营业中' : '休息中'}</em>

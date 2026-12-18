@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useEffect, useRef, useState } from 'react';
 import { DatePickerView } from 'antd-mobile';
@@ -25,10 +26,10 @@ export function Icon({ name, size = 19, fill = false }) {
 }
 export function Photo({ id, size, round = false, alt = '' }) {
   return (
-    <img
-      className={'paw-img' + (round ? ' round' : '')}
+    <AppImage
+      className={'paw-img' + (round ? ' round' : '') + (size ? ' sized' : '')}
       alt={alt}
-      style={size ? { width: size, height: size } : undefined}
+      style={size ? { '--photo-size': size + 'px' } : undefined}
       data-image={id}
       src={src(id)}
     />
@@ -314,7 +315,7 @@ export function Gallery({ images }) {
         <button className="paw-dismiss" aria-label="关闭预览" onClick={() => ref.current.close()}>
           <Icon name="x" size={20} />
         </button>
-        <img key={images[index]} src={src(images[index])} alt="服务照片" />
+        <AppImage key={images[index]} src={src(images[index])} alt="服务照片" />
         <div className="row centered">
           <button aria-label="上一张" onClick={() => move(-1)}>
             <Icon name="back" />

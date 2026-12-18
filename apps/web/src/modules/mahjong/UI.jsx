@@ -1,9 +1,10 @@
+import AppImage from '../../shared/components/AppImage';
 import { useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link, NavLink } from 'react-router-dom';
 import { ActionSheet, Dialog, ImageViewer } from 'antd-mobile';
 import { ArrowsOutSimple, CaretLeft, CaretRight, Check, ClipboardText, FileText, House, User, X } from '@phosphor-icons/react';
-import { appConfig } from '../../app/config/env';
+import { catalogSlotUrl } from '../../shared/utils/image';
 import { useMahjong } from './context';
 import { date, dayName } from './time';
 
@@ -24,13 +25,13 @@ export function Nav() {
 }
 
 function roomPhotoUrl(room) {
-  return appConfig.apiBaseUrl + '/mahjong/assets/room-' + room.id;
+  return catalogSlotUrl('mahjong', 'room-' + room.id);
 }
 
 export function Photo({ room, children }) {
   const src = roomPhotoUrl(room);
   return <div className="mj-photo">
-    <span role="img" aria-label={room.name + '包间环境'} style={{ backgroundImage: 'url(' + src + ')' }}/>{children}
+    <AppImage className="image-cover" src={src} alt={room.name + '包间环境'} />{children}
   </div>;
 }
 Photo.propTypes = { room: PropTypes.object.isRequired, children: PropTypes.node };
@@ -46,7 +47,7 @@ export function RoomCover({ room }) {
     <ImageViewer image={roomPhotoUrl(room)} visible={visible} onClose={close}
       getContainer={document.body} classNames={{ mask: 'mj-viewer' }}
       afterClose={() => cover.current?.focus({ preventScroll: true })}
-      imageRender={(src, { ref }) => <img ref={ref} src={src} alt={room.name + '包间环境'} draggable={false}/>}
+      imageRender={(src, { ref }) => <AppImage ref={ref} src={src} alt={room.name + '包间环境'} draggable={false} loading="eager"/>}
       renderFooter={() => <button className="mj-viewer-close" aria-label="关闭大图" autoFocus
         onClick={close} onKeyDown={e => { if (e.key === 'Escape') close(); }}><X size={24}/></button>}
     />

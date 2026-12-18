@@ -23,7 +23,7 @@
 }
 .fa-hero::before {
   content:''; position:absolute; z-index:-1; inset:0 0 auto;
-  background:linear-gradient(transparent 72%,#f8f6f4 100%), url(./photos.jpg) var(--x) var(--y)/302% 303%;
+  background:linear-gradient(transparent 72%,#f8f6f4 100%), url(./photos.webp) var(--x) var(--y)/302% 303%;
   aspect-ratio:1.6;
 }
 .fa-burn { --x:50% }
@@ -87,7 +87,7 @@
 .fa-group { margin-bottom:var(--mobile-space-16); padding:var(--mobile-space-8) var(--mobile-space-12) var(--mobile-space-12) }
 .fa-group h3 button { width:100%; justify-content:flex-start; gap:var(--mobile-space-12); font-size:var(--mobile-font-section) }
 .fa-group h3 svg { margin-left:auto; margin-right:var(--mobile-space-4); font-size:var(--mobile-font-title); color:var(--muted) }
-.fa-group h3 i { width:84px; aspect-ratio:5/3; background:url(./groups.jpg) center top/100% 500% no-repeat }
+.fa-group h3 i { width:84px; aspect-ratio:5/3; background:url(./groups.webp) center var(--sprite-y, 0%)/100% 500% no-repeat }
 .fa-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--mobile-space-8); margin-top:var(--mobile-space-8) }
 .fa-links a,.fa-list a { justify-content:space-between; min-height:52px; gap:var(--mobile-space-4); font-weight:600 }
 .fa-links a { border:1px solid #f1e9e2; background:#fcfaf8; border-radius:12px; padding:var(--mobile-space-8) var(--mobile-space-12) }

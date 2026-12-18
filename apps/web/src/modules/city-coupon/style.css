@@ -56,14 +56,14 @@
 .cc-header svg { stroke-width:2 }
 .cc-header button[aria-label="分享商户"] { justify-content:flex-end; width:var(--mobile-touch-target) }
 .cc-hero { margin:0 calc(-1 * var(--gap)); position:relative; isolation:isolate; color:white; padding:0 var(--gap); background:#c91c19 }
-.cc-hero:before,.cc-detail:before,.cc-code:before { content:''; position:absolute; inset:0; pointer-events:none; z-index:-1; background:url(./assets/hero.webp) center bottom / 100% 100% no-repeat }
+.cc-hero:before,.cc-detail:before,.cc-code:before { content:''; position:absolute; inset:0; pointer-events:none; z-index:-1; background:artwork(city-coupon-hero) center bottom / 100% 100% no-repeat }
 .cc-hero:before { top:calc(10px + env(safe-area-inset-top)); bottom:14px; mask-image:linear-gradient(transparent,#000 12%) }
 .cc-wallet:before { top:calc(16px + env(safe-area-inset-top)) }
 .cc-pitch { padding:3% 0 17% 2%; text-shadow:0 1px 3px #89160952 }
 .cc-pitch strong { display:block; width:fit-content; font-family:"Songti SC",STSong,serif; font-size:var(--mobile-font-number); font-weight:900; letter-spacing:.03em; color:#ffedbd; line-height:1.24; transform:skew(-7deg); transform-origin:left bottom; -webkit-text-stroke:.4px #fff4d8 }
 .cc-pitch p { font-size:var(--mobile-font-title); margin-top:6px }
 .cc-center { background:#a0040b; min-height:calc(min(69vw,359px) + env(safe-area-inset-top)); overflow:hidden }
-.cc-center:before { top:calc(1.5rem + env(safe-area-inset-top)); bottom:0; background-image:url(./assets/envelope.webp); mask-image:linear-gradient(transparent,#000 9%) }
+.cc-center:before { top:calc(1.5rem + env(safe-area-inset-top)); bottom:0; background-image:artwork(city-coupon-envelope); mask-image:linear-gradient(transparent,#000 9%) }
 .cc-center:after { content:''; position:absolute; inset:auto -6% -1px; height:11%; background:var(--ticket-bg); clip-path:polygon(0 27%,15% 52%,34% 85%,49% 95%,64% 85%,79% 56%,100% 0,100% 100%,0 100%) }
 .cc-center .cc-pitch { padding:3% 0 7% 2%; position:relative; z-index:1 }
 .cc-center .cc-pitch strong {
@@ -124,7 +124,7 @@
 /* 券纸上沿和底部建筑分层定位，为不同长度的商户名留白。 */
 .cc-list .cc-card::before,.cc-list .cc-card::after {
   content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit;
-  background:url(./assets/etchings.webp) center var(--scene,0%) / 100% 302% no-repeat;
+  background:artwork(city-coupon-etchings) center var(--scene,0%) / 100% 302% no-repeat;
 }
 .cc-list .cc-card::before { mask-image:linear-gradient(#000,transparent 48%) }
 .cc-list .cc-card::after { top:29%; mask-image:linear-gradient(transparent 34%,#000 60%) }
@@ -203,7 +203,7 @@
   gap:var(--mobile-space-12); aspect-ratio:3; width:calc(100% + var(--mobile-space-16));
   margin:var(--mobile-space-20) calc(-1 * var(--mobile-space-8)) 0;
   padding:0 0 2% 5%; border-radius:var(--mobile-space-16);
-  background:#ffedcf url(./assets/wallet-gift.webp) center / 100% 100% no-repeat;
+  background:#ffedcf artwork(city-coupon-wallet-gift) center / 100% 100% no-repeat;
   box-shadow:inset 0 0 0 1px #d3872c30; color:#941e10;
 }
 .cc-gift h2 {
@@ -268,11 +268,11 @@ body:has(.cc dialog[open]) { overflow:hidden }
 .cc-strip svg { color:#e65d25; font-size:var(--mobile-font-title); transform:rotate(-10deg) }
 .cc-strip span { border-left:1px dashed #deb889; padding-left:var(--mobile-space-8); line-height:1.1 }
 .cc-strip small { margin-left:auto; font-size:var(--mobile-font-secondary); color:#946444 }
-.cc-photo { background-size:cover; background-position:center; border-radius:10px }
+.cc-photo { display:block; object-fit:cover; border-radius:10px }
 .cc-shop { position:relative; padding-block:var(--gap) }
 .cc-shop+.cc-shop { border-top:1px solid #f0ece9 }
 .cc-shop>a { display:grid; grid-template-columns:clamp(90px,29%,112px) minmax(0,1fr); gap:var(--mobile-space-12); font-size:var(--mobile-font-secondary) }
-.cc-shop>a>div+div { display:grid; align-content:space-between; gap:3px; min-width:0 }
+.cc-shop>a>.cc-photo+div { display:grid; align-content:space-between; gap:3px; min-width:0 }
 .cc-shop .cc-photo { aspect-ratio:1; width:100%; align-self:center; border-radius:12px }
 .cc-shop h3 { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
 .cc-shop p { color:#706764; display:flex; align-items:center; gap:4px }
@@ -302,7 +302,7 @@ body:has(.cc dialog[open]) { overflow:hidden }
 .cc-store .cc-header:before { content:''; position:absolute; inset:0 0 -24px; z-index:-1; border-top:env(safe-area-inset-top) solid #392013; background:linear-gradient(#241408ba,#24140875 42%,transparent) }
 .cc-store .cc-header .cc-back { left:calc(var(--gap) - 12px) }
 .cc-store .cc-header button:last-child { right:var(--gap) }
-.cc-store>.cc-photo { margin:-52px calc(-1 * var(--gap)) -30px; height:clamp(220px,64vw,320px); border-radius:0; background-position:top }
+.cc-store>.cc-photo { width:calc(100% + 2 * var(--gap)); max-width:none; margin:-52px calc(-1 * var(--gap)) -30px; height:clamp(220px,64vw,320px); border-radius:0; object-position:top }
 .cc-store .cc-paper,.cc-detail .cc-paper,.cc-result .cc-paper { position:relative; font-size:var(--mobile-font-secondary); margin-inline:0 }
 .cc-store h2 { font-size:var(--mobile-font-section) }
 .cc-store .cc-photo+.cc-paper { border:0; border-radius:20px 20px 0 0; margin-inline:calc(-1 * var(--gap)); padding:var(--mobile-space-20) var(--gap) var(--gap); box-shadow:none }

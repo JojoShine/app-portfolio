@@ -14,7 +14,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url('../../assets/home-banner-matched.png') right bottom / max(100%, 398px) auto no-repeat;
+  background: artwork(coupon-home-banner-matched) right bottom / max(100%, 398px) auto no-repeat;
   mix-blend-mode: multiply;
   mask-image: linear-gradient(transparent 12%, black 42%, black 86%, transparent), linear-gradient(90deg,transparent 36%,black 62%);
   mask-composite: intersect;
@@ -78,14 +78,14 @@
   mix-blend-mode: multiply;
 }
 .cv-activity-card::before {
-  --art: url('../../assets/home-banner-continuous.png');
+  --art: artwork(coupon-home-banner-continuous);
   background-size: auto 126%;
   background-position: right bottom;
   mask-image: linear-gradient(transparent, #000 34%, #000 62%, transparent 77%), linear-gradient(to right, transparent 46%, #000 74%);
   mask-composite: intersect;
 }
 .cv-activity-card[data-category="餐饮"]::before {
-  --art: url('../../assets/home-activity-matched.png');
+  --art: artwork(coupon-home-activity-matched);
   background-size: max(100%, 328px) auto;
   background-position: right 51%;
   mask-image: linear-gradient(transparent 3%, #000 38%, #000 62%, transparent 82%), radial-gradient(ellipse 100% 30% at 0 76%, transparent 71%, black 96%);
@@ -101,9 +101,9 @@
 .cv-activity-info svg { color: var(--cv-accent); }
 .cv-home .cv-primary { border: none; min-height: 48px; border-radius: 12px; background: linear-gradient(110deg,#e45920,#ca3a10); font-size: var(--mobile-font-title); font-weight: 600; letter-spacing: .06em; }
 .cv-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.cv-shortcuts a { --art: url('../../assets/home-merchants-matched.png'); padding: 12px 8px 12px 34%; justify-content: space-between; min-height: 84px; }
-.cv-shortcuts a:last-child { --art: url('../../assets/home-rules-matched.png'); }
-.cv-shortcuts a:first-child { --art: url('../../assets/home-wallet-matched.png'); grid-row: span 2; align-items: end; padding: 12px; }
+.cv-shortcuts a { --art: artwork(coupon-home-merchants-matched); padding: 12px 8px 12px 34%; justify-content: space-between; min-height: 84px; }
+.cv-shortcuts a:last-child { --art: artwork(coupon-home-rules-matched); }
+.cv-shortcuts a:first-child { --art: artwork(coupon-home-wallet-matched); grid-row: span 2; align-items: end; padding: 12px; }
 .cv-shortcuts a:first-child::before { background-position: center top; background-size: 100% auto; mask-image: linear-gradient(#000 45%,transparent 78%); }
 .cv-shortcuts strong, .cv-shortcuts span { display: block; }
 .cv-shortcuts strong { font-size: var(--mobile-font-body); }

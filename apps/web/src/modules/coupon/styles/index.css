@@ -57,7 +57,7 @@
   bottom: 0;
   width: min(34%, 114px);
   height: 64px;
-  background: url('../assets/records-banner.png') right center / auto 100% no-repeat;
+  background: artwork(coupon-records-banner) right center / auto 100% no-repeat;
   mask-image: linear-gradient(90deg, transparent 12%, black 42%), linear-gradient(transparent, black 24%, black 68%, transparent);
   mask-composite: intersect;
   mix-blend-mode: multiply;

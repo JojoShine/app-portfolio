@@ -1,5 +1,5 @@
 .adm-popup-body:has(.cv-record-date-picker) { max-width:none; margin-inline: auto; left: 0; right: 0; border-radius: 20px 20px 0 0; overflow: hidden; background: var(--cv-bg); }
-.cv-record-date-picker { --adm-color-primary: var(--cv-accent); --background-color: var(--cv-bg); background: var(--cv-bg) url('../../assets/paper.png'); color: var(--cv-ink); }
+.cv-record-date-picker { --adm-color-primary: var(--cv-accent); --background-color: var(--cv-bg); background: var(--cv-bg) url('../../assets/paper.webp'); color: var(--cv-ink); }
 .cv-record-date-picker .adm-picker-header { padding: var(--mobile-space-12) var(--mobile-space-12); }
 .cv-record-date-picker .adm-picker-header-title { font-weight: var(--mobile-weight-semibold); }
 .cv-record-periods, .cv-record-search, .cv-date-range button, .cv-record-list:not(:empty) {

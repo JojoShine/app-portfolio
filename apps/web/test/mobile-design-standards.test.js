@@ -22,14 +22,14 @@ test('答题采用晴空插画，参与记录底部探索入口不复用记录�
   const quiz = join(web, 'src/modules/quiz');
   const css = readFileSync(join(quiz, 'quiz.css'), 'utf8');
   const records = readFileSync(join(quiz, 'pages/RecordPages.jsx'), 'utf8');
-  assert.match(css, /sky-city-background\.webp/);
+  assert.match(css, /artwork\(quiz-sky-city-background\)/);
   assert.match(records, /className="q-explore-link"/);
   assert.match(css, /\.q-explore-link\s*\{[^}]*background:\s*transparent/s);
 });
 
 test('答题首页顶部使用用户确认稿原画，不再重新拼字或重绘人物', () => {
   const page = readFileSync(join(web, 'src/modules/quiz/pages/ActivityPages.jsx'), 'utf8');
-  assert.match(page, /home-poster-approved\.webp/);
+  assert.match(page, /artworkUrl\('quiz-home-poster'\)/);
   assert.match(page, /width=\{853\} height=\{412\}/);
   assert.doesNotMatch(page, /className="q-home-welcome"/);
 });
@@ -37,7 +37,7 @@ test('答题首页顶部使用用户确认稿原画，不再重新拼字或重�
 test('答题首页导航沉浸于同一幅原画，推荐卡保留拱弧和标题级差', () => {
   const css = readFileSync(join(web, 'src/modules/quiz/quiz.css'), 'utf8');
   const page = readFileSync(join(web, 'src/modules/quiz/pages/ActivityPages.jsx'), 'utf8');
-  assert.match(page, /home-masthead-approved\.webp/);
+  assert.match(page, /artworkUrl\('quiz-home-masthead'\)/);
   assert.match(css, /\.q-home-masthead\s*>\s*\.q-header\s*\{[^}]*position:\s*absolute[^}]*background:\s*transparent/s);
   assert.match(css, /\.q-feature\s*\{[^}]*border-radius:\s*50%\s+50%/s);
   assert.match(css, /\.q-home\s+\.q-section-title\s*>\s*h2\s*\{[^}]*font-size:\s*var\(--mobile-font-section\)[^}]*font-weight:\s*700/s);

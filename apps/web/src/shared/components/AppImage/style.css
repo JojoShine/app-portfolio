@@ -1,0 +1,4 @@
+img[data-image-fallback] {
+  background-color: #f1f2f3;
+  object-fit: contain;
+}

@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useEffect, useRef } from 'react';
 import {
@@ -99,7 +100,7 @@ export function Faces({ count = 3 }) {
   return (
     <span className="faces">
       {Array.from({ length: Math.min(count, 6) }, (_, i) => (
-        <img src={src('a' + i)} key={i} alt="" />
+        <AppImage src={src('a' + i)} key={i} alt="" />
       ))}
     </span>
   );
@@ -143,7 +144,7 @@ Favorite.propTypes = { item: P.object.isRequired, label: P.bool };
 export function Hero({ item, tag, sub }) {
   return (
     <div className="hero" data-kind={item.id[0]}>
-      <img src={src(item.id === 't0' ? 'coach' : item.cover || item.photo)} alt="" />
+      <AppImage src={src(item.id === 't0' ? 'coach' : item.cover || item.photo)} alt="" />
       <Top>
         <Favorite item={item} />
         <button aria-label="分享" onClick={() => share('info/' + item.id)}>
@@ -163,12 +164,12 @@ export function Promo({ photo, tag, title, sub, onClick }) {
   if (photo?.endsWith('-poster'))
     return (
       <button className="poster" onClick={onClick}>
-        <img src={src(photo)} alt={tag + '，' + title + '，' + sub} />
+        <AppImage src={src(photo)} alt={tag + '，' + title + '，' + sub} />
       </button>
     );
   return (
     <button className="promo" data-photo={photo} onClick={onClick}>
-      <img src={src(photo)} alt="" />
+      <AppImage src={src(photo)} alt="" />
       <div>
         <mark>{tag}</mark>
         <h1>{title}</h1>
@@ -262,7 +263,7 @@ export function Card({ x, compact = false, onClick, action, sub }) {
       className={'card listing ' + (compact ? 'brief' : 'type-' + k) + (!view ? ' home-item' : '')}
       onClick={onClick || (() => go('info/' + x.id))}
     >
-      <img src={src(x.photo)} alt="" />
+      <AppImage src={src(x.photo)} alt="" />
       <div className="grow">
         <div className="listing-head">
           <strong>{x.name}</strong>

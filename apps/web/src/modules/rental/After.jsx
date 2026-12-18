@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import {
@@ -313,7 +314,7 @@ export function Repair() {
         <div className="rt-photos">
           {images.map((src, i) => (
             <button key={i} aria-label="删除图片" onClick={() => update(images.filter((_, n) => n !== i))}>
-              <img src={src} alt="报修照片" />
+              <AppImage src={src} alt="报修照片" />
               <X />
             </button>
           ))}
@@ -403,8 +404,8 @@ export function Progress() {
         <p>{r.text}</p>
         <div className="rt-photos">
           {r.images.map((src, i) => (
-            <button key={i} onClick={() => open('报修图片', <img alt="报修图片" src={src} />)}>
-              <img src={src} alt="报修图片" />
+            <button key={i} onClick={() => open('报修图片', <AppImage alt="报修图片" src={src} />)}>
+              <AppImage src={src} alt="报修图片" />
             </button>
           ))}
         </div>

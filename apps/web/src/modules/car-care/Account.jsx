@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState } from 'react';
 import { DatePickerView } from 'antd-mobile';
 import P from 'prop-types';
@@ -420,7 +421,7 @@ export default function Account() {
     <>
       <Top>帮助中心</Top>
       <section>
-        <img className="cover" src={pic(a.img)} />
+        <AppImage className="cover" src={pic(a.img)} alt="门店照片" loading="eager" />
         <h3>{a.name}</h3>
         <div className="actions">
           <Contact shop={a.id} />

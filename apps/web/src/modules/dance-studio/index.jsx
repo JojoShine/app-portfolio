@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation, useParams, Navigate } from 'react-router-dom';
 import {
@@ -267,7 +268,7 @@ export default function DanceStudio() {
               <>
                 <p>当前城市 · {venue.city}（演示）</p>
                 <div className="ad-summary ad-venue">
-                  <img src={art('roomA')} alt="" />
+                  <AppImage src={art('roomA')} alt="" />
                   <div>
                     <h3>{venue.name}</h3>
                     <p>{venue.branch}</p>

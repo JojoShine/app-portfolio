@@ -47,8 +47,7 @@
   bottom: 0;
   width: calc(460 * var(--art-unit));
   height: calc(328 * var(--art-unit));
-  background: url('../../assets/property-degree-approved.png') right calc(-91 * var(--art-unit)) no-repeat;
-  background-size: calc(853 * var(--art-unit)) calc(1844 * var(--art-unit));
+  background: artwork(enrollment-property-degree) center / 100% 100% no-repeat;
   mask-image: linear-gradient(to right, transparent, #000 9%), linear-gradient(transparent, #000 7% 93%, transparent);
   mask-composite: intersect;
   pointer-events: none;

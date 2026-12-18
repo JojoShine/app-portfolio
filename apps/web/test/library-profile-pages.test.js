@@ -39,7 +39,7 @@ test('借阅码入口生成二维码并通过专用弹窗展示', () => {
   assert.match(profile, /<LibraryDialog open=\{readerCodeOpen\} variant="reader-code"/);
   assert.match(profile, /onClick=\{\(\) => setReaderCodeOpen\(true\)\}/);
   assert.match(home, /navigate\('\/library\/profile\?readerCode=1'\)/);
-  assert.match(css, /\.lib-dialog-reader-code \.lib-dialog-paper::after\s*\{[^}]*library-ink-landscape\.png[^}]*opacity:\s*\.16[^}]*mask-image:/s);
+  assert.match(css, /\.lib-dialog-reader-code \.lib-dialog-paper::after\s*\{[^}]*artwork\(library-ink-landscape\)[^}]*opacity:\s*\.16[^}]*mask-image:/s);
   assert.match(css, /\.lib-dialog-reader-code\s*\{[^}]*overflow-x:\s*hidden/s);
   assert.match(css, /\.lib-dialog-reader-code \.lib-dialog-paper::after\s*\{[^}]*right:\s*0[^}]*left:\s*0/s);
 });

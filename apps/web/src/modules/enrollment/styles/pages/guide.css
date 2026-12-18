@@ -116,8 +116,8 @@
 
 /* Only the seven watercolor vignettes from the 738 × 2131 reference. */
 .guide-hero::after, .guide-art {
-  background: url('../../assets/guide-approved.png') no-repeat;
-  background-size: calc(738 * var(--guide-unit)) calc(2131 * var(--guide-unit));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   mask-image: linear-gradient(to right, transparent, #000 5% 95%, transparent),
     linear-gradient(transparent, #000 5% 95%, transparent);
   mask-composite: intersect;
@@ -130,7 +130,7 @@
   bottom: 0;
   width: calc(421 * var(--guide-unit));
   height: calc(288 * var(--guide-unit));
-  background-position: right calc(-36 * var(--guide-unit));
+  background-image: artwork(enrollment-guide);
   clip-path: polygon(0 11%, 33% 11%, 33% 0, 100% 0, 100% 100%, 0 100%);
 }
 .guide-art {
@@ -139,14 +139,13 @@
   width: calc(350 * var(--guide-unit));
   height: calc(var(--height) * var(--guide-unit));
   margin: calc(-18 * var(--guide-unit)) -8px 0 -2px;
-  background-position: calc(var(--x) * var(--guide-unit)) calc(var(--y) * var(--guide-unit));
 }
-.guide-art[data-art="school"]    { --x: -374; --y: -420; --height: 266; }
-.guide-art[data-art="policy"]    { --x: -375; --y: -700; --height: 288; }
-.guide-art[data-art="consent"]   { --x: -380; --y: -993; --height: 289; }
-.guide-art[data-art="materials"] { --x: -383; --y: -1283; --height: 242; }
-.guide-art[data-art="submit"]    { --x: -377; --y: -1550; --height: 259; }
-.guide-art[data-art="result"]    { --x: -373; --y: -1820; --height: 262; }
+.guide-art[data-art="school"]    { background-image: url('../../assets/guide-school.webp'); --height: 266; }
+.guide-art[data-art="policy"]    { background-image: url('../../assets/guide-policy.webp'); --height: 288; }
+.guide-art[data-art="consent"]   { background-image: url('../../assets/guide-consent.webp'); --height: 289; }
+.guide-art[data-art="materials"] { background-image: url('../../assets/guide-materials.webp'); --height: 242; }
+.guide-art[data-art="submit"]    { background-image: url('../../assets/guide-submit.webp'); --height: 259; }
+.guide-art[data-art="result"]    { background-image: url('../../assets/guide-result.webp'); --height: 262; }
 
 @container (max-width: 379px) {
   .guide-hero h1 { font-size: var(--mobile-font-display); letter-spacing: .02em; }
@@ -182,7 +181,7 @@
   right: 0;
   width: 4.1em;
   height: .36em;
-  background: url('../../assets/guide-business-approved.png') 59.7% 18.95% / 330% auto no-repeat;
+  background: url('../../assets/guide-underline.webp') center / 100% 100% no-repeat;
 }
 .business-guide section { padding-block: var(--mobile-space-16); }
 .business-guide section + section { border-top: 1px solid #b5ccae; }
@@ -239,20 +238,19 @@
   flex: none;
   width: calc(var(--width) * var(--u));
   height: calc(var(--height) * var(--u));
-  background: url('../../assets/guide-business-approved.png') no-repeat;
-  background-size: calc(738 * var(--u)) calc(2132 * var(--u));
-  background-position: calc(var(--x) * var(--u)) calc(var(--y) * var(--u));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   mask-image: linear-gradient(to right, transparent, #000 5% 95%, transparent),
     linear-gradient(transparent, #000 6% 94%, transparent);
   mask-composite: intersect;
 }
-.business-art[data-art="house"] { --x: -321; --y: -426; --width: 411; --height: 306; margin-right: -8px; }
-.business-art[data-art="insurance"] { --x: -16; --y: -893; --width: 324; --height: 181; }
-.business-art[data-art="business"] { --x: -16; --y: -1076; --width: 324; --height: 173; }
-.business-art[data-art="other"] { --x: -16; --y: -1250; --width: 324; --height: 166; }
-.business-art[data-art="private"] { --x: -356; --y: -1430; --width: 366; --height: 240; }
+.business-art[data-art="house"] { background-image: url('../../assets/business-house.webp'); --width: 411; --height: 306; margin-right: -8px; }
+.business-art[data-art="insurance"] { background-image: url('../../assets/business-insurance.webp'); --width: 324; --height: 181; }
+.business-art[data-art="business"] { background-image: url('../../assets/business-business.webp'); --width: 324; --height: 173; }
+.business-art[data-art="other"] { background-image: url('../../assets/business-other.webp'); --width: 324; --height: 166; }
+.business-art[data-art="private"] { background-image: url('../../assets/business-private.webp'); --width: 366; --height: 240; }
 .business-art[data-art="books"] {
-  --x: -458; --y: -1796; --width: 276; --height: 254;
+  background-image: url('../../assets/business-books.webp'); --width: 276; --height: 254;
   margin-right: -8px;
   clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%, 0 59%, 16% 44%);
 }

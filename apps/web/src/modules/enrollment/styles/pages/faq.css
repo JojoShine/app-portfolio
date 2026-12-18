@@ -39,8 +39,7 @@
   bottom: 0;
   width: calc(524 * var(--faq-u));
   height: calc(353 * var(--faq-u));
-  background: url('../../assets/faq-approved.png') right calc(-79 * var(--faq-u)) no-repeat;
-  background-size: calc(967 * var(--faq-u)) calc(1627 * var(--faq-u));
+  background: artwork(enrollment-faq) center / 100% 100% no-repeat;
   mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(transparent, #000 9% 93%, transparent);
   mask-composite: intersect;
   content: '';

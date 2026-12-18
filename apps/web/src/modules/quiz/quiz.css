@@ -9,7 +9,7 @@
   color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); font-weight: 400;
 }
-.q-app::before { position: absolute; z-index: -1; inset: 0 0 auto; height: 400px; background: url('./assets/sky-city-background.webp') center -72px / 100% auto no-repeat; mask-image: linear-gradient(#000 60%, transparent); pointer-events: none; content: ''; }
+.q-app::before { position: absolute; z-index: -1; inset: 0 0 auto; height: 400px; background: artwork(quiz-sky-city-background) center -72px / 100% auto no-repeat; mask-image: linear-gradient(#000 60%, transparent); pointer-events: none; content: ''; }
 .q-app:has(.q-home-shell, .q-mine-shell)::before { height: 340px; background-position: center -136px; }
 .q-app * { box-sizing: border-box; }
 html:has(.q-app), body:has(.q-app), #root:has(.q-app) { min-width: 0; }
@@ -338,7 +338,7 @@ html:has(.q-app), body:has(.q-app), #root:has(.q-app) { min-width: 0; }
 .q-medal svg { width: 28px; height: 28px; }
 .q-medal-1 { color: #956300; }.q-medal-2 { color: #456d89; }.q-medal-3 { color: #a45127; }
 .q-avatar { display: block; flex-shrink: 0; width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; background-color: var(--soft); }
-.q-cartoon-avatar { background-image: url('./assets/avatars.webp'); background-size: 300% 300%; background-repeat: no-repeat; overflow: hidden; }
+.q-cartoon-avatar { background-position: var(--sprite-x) var(--sprite-y); background-image: url('./assets/avatars.webp'); background-size: 300% 300%; background-repeat: no-repeat; overflow: hidden; }
 .q-podium .q-avatar { width: 64px; height: 64px; border-width: 3px; }
 .q-podium .first .q-avatar { width: 80px; height: 80px; border-color: #fff5c6; }
 .q-podium h3 { font-size: var(--mobile-font-body); line-height: var(--mobile-leading-body); }

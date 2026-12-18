@@ -1,3 +1,4 @@
+import { imageBackground } from '../../shared/utils/image';
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import P from 'prop-types';
 import { CaretRight, ArrowUpRight } from '@phosphor-icons/react';
@@ -19,7 +20,7 @@ export function Membership() {
   const tab = Math.max(0, categories.indexOf(query.get('type')));
   return (
     <>
-      <div className="ad-bleed ad-membership-cover" style={{ '--class-photo': 'url(' + art('class') + ')' }}>
+      <div className="ad-bleed ad-membership-cover" style={imageBackground(art('class'))}>
         <h2>
           找到你的
           <br />

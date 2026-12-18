@@ -1,16 +1,17 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Button, Checkbox, Popup, Radio } from 'antd-mobile';
 import PropTypes from 'prop-types';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bag, Ticket, Gift, Heart, SquaresFour, Headset, Truck, ShieldCheck, MagnifyingGlass, User, CalendarCheck, Clock, Tag, Receipt, Check, MapPin, CaretLeft, CaretRight, CaretDown, Headphones, Notebook, Question, Coffee, Tote, Copy } from '@phosphor-icons/react';
-import { appConfig, resolveApiResourceUrl } from '../../../app/config/env';
-const assetUrl = name => `${appConfig.apiBaseUrl}/green-points/assets/${encodeURIComponent(name)}`;
+import { catalogSlotUrl } from '../../../shared/utils/image';
+const assetUrl = name => catalogSlotUrl('green-points', name);
 export function Art({
   name,
   src,
   className = ''
 }) {
-  return <img className={className} src={resolveApiResourceUrl(src) || assetUrl(name || 'cup')} alt="" />;
+  return <AppImage className={className} src={src || assetUrl(name || 'cup')} alt="" />;
 }
 Art.propTypes = {
   name: PropTypes.string,
@@ -18,7 +19,7 @@ Art.propTypes = {
   className: PropTypes.string
 };
 export function ProductArt({ product, className = '' }) {
-  return <img className={className} src={resolveApiResourceUrl(product.imageUrl) || assetUrl(product.image)} alt={product.name} />;
+  return <AppImage className={className} src={product.imageUrl || assetUrl(product.image)} alt={product.name} />;
 }
 ProductArt.propTypes = { product: PropTypes.object.isRequired, className: PropTypes.string };
 export function Icon({

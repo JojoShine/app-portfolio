@@ -1,11 +1,9 @@
+import AppImage from '../../../shared/components/AppImage';
 import PropTypes from 'prop-types';
 import { CaretLeft, CaretRight, CaretDown, ArrowRight, Flag, Clock, Check, X, BookOpen, User, Trophy, CalendarBlank, Lightbulb, Flask, Bank, ShieldCheck, CrownSimple, ClipboardText, Circle, Star, WarningCircle } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { eventStatus } from '../utils/format';
-import { resolveApiResourceUrl } from '../../../app/config/env';
-import trophyArt from '../assets/sky-trophy.webp';
-import explorerArt from '../assets/sky-explorer.webp';
-import participantArt from '../assets/sky-participant.webp';
+import { artworkUrl } from '../../../shared/utils/image';
 import bookArt from '../assets/sky-book.webp';
 import questionsIcon from '../assets/detail-icon-questions-approved.webp';
 import clockIcon from '../assets/detail-icon-clock-approved.webp';
@@ -16,6 +14,11 @@ import reviewTitle from '../assets/review-title-approved.webp';
 import scienceTitle from '../assets/science-title-approved.webp';
 import cultureTitle from '../assets/culture-title-approved.webp';
 import safetyTitle from '../assets/safety-title-approved.webp';
+
+const explorerArt = artworkUrl('quiz-sky-explorer');
+const participantArt = artworkUrl('quiz-sky-participant');
+const trophyArt = artworkUrl('quiz-sky-trophy');
+
 export function Icon({ name = 'flag' }) {
   const icons = { back: CaretLeft, chevron: CaretRight, down: CaretDown, arrow: ArrowRight, flag: Flag, clock: Clock, check: Check, close: X, book: BookOpen, user: User, trophy: Trophy, calendar: CalendarBlank, bulb: Lightbulb, science: Flask, culture: Bank, safety: ShieldCheck, crown: CrownSimple, clipboard: ClipboardText, circle: Circle, star: Star, notice: WarningCircle };
   const Component = icons[name] || Flag;
@@ -27,7 +30,7 @@ export function Header({ title, back = '/quiz', home = false }) {
 }
 Header.propTypes = { title: PropTypes.string.isRequired, back: PropTypes.string, home: PropTypes.bool };
 export function Art({ type = 'city', hero = false, source }) {
-  return source ? <img className={hero ? 'q-banner-art' : 'q-thumbnail'} src={resolveApiResourceUrl(source)} alt="" aria-hidden="true" loading={hero ? 'eager' : 'lazy'} data-theme={type} /> : null;
+  return source ? <AppImage className={hero ? 'q-banner-art' : 'q-thumbnail'} src={source} alt="" aria-hidden="true" loading={hero ? 'eager' : 'lazy'} data-theme={type} /> : null;
 }
 Art.propTypes = { type: PropTypes.string, hero: PropTypes.bool, source: PropTypes.string };
 export function BannerTitle({ title, variant = 'detail' }) {
@@ -37,7 +40,7 @@ export function BannerTitle({ title, variant = 'detail' }) {
     '传统文化趣味答题': cultureTitle,
     '安全知识小挑战': safetyTitle,
   }[title];
-  return <h2 className={artwork ? 'q-banner-lettering' : undefined}>{artwork ? <><span className="q-sr-only">{title}</span><img src={artwork} width={variant === 'ranking' ? 482 : variant === 'review' ? 510 : 516} height={variant === 'ranking' ? 100 : 120} alt="" aria-hidden="true" /></> : title}</h2>;
+  return <h2 className={artwork ? 'q-banner-lettering' : undefined}>{artwork ? <><span className="q-sr-only">{title}</span><AppImage src={artwork} width={variant === 'ranking' ? 482 : variant === 'review' ? 510 : 516} height={variant === 'ranking' ? 100 : 120} alt="" aria-hidden="true" /></> : title}</h2>;
 }
 BannerTitle.propTypes = { title: PropTypes.string.isRequired, variant: PropTypes.oneOf(['detail', 'ranking', 'review']) };
 export function Hero({ event, recommended = false }) {
@@ -51,15 +54,15 @@ Hero.propTypes = { event: PropTypes.object.isRequired, recommended: PropTypes.bo
 export function Facts({ event, participation = false }) {
   return <dl className="q-highlights">
     <div>
-      <dt><img src={questionsIcon} alt="" />题目数量</dt>
+      <dt><AppImage src={questionsIcon} alt="" />题目数量</dt>
       <dd><strong>{event.count}</strong>道题</dd>
     </div>
     <div>
-      <dt><img src={clockIcon} alt="" />答题时间</dt>
+      <dt><AppImage src={clockIcon} alt="" />答题时间</dt>
       <dd><strong>{event.minutes}</strong>分钟</dd>
     </div>
     <div>
-      <dt><img src={trophyIcon} alt="" />{participation ? '每人限答' : '活动满分'}</dt>
+      <dt><AppImage src={trophyIcon} alt="" />{participation ? '每人限答' : '活动满分'}</dt>
       <dd><strong>{participation ? 1 : 100}</strong>{participation ? '次' : '分'}</dd>
     </div>
   </dl>;
@@ -67,7 +70,7 @@ export function Facts({ event, participation = false }) {
 Facts.propTypes = { event: PropTypes.object.isRequired, participation: PropTypes.bool };
 export function Decoration({ kind = 'trophy', className = '' }) {
   const images = { trophy: trophyArt, clipboard: participantArt, review: bookArt, flask: bookArt, explanation: bookArt, explorer: explorerArt, participant: participantArt };
-  return <img className={`q-decoration ${className}`} src={images[kind]} alt="" aria-hidden="true" />;
+  return <AppImage className={`q-decoration ${className}`} src={images[kind]} alt="" aria-hidden="true" />;
 }
 Decoration.propTypes = { kind: PropTypes.oneOf(['trophy', 'clipboard', 'review', 'flask', 'explanation', 'explorer', 'participant']), className: PropTypes.string };
 export function Stats({ items }) {

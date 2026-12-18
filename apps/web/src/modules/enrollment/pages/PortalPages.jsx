@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -926,7 +927,7 @@ export const PublicQueryPage = () => {
             <div className="captcha-row">
               <Input value={captcha} onChange={(value) => setCaptcha(value.toUpperCase())} maxLength={4} />
               <button type="button" className={`captcha-code${captchaInfo.image ? ' captcha-code--image' : ''}`} onClick={refreshCaptcha} disabled={captchaLoading}>
-                {captchaInfo.image ? <img src={captchaInfo.image} alt="图形验证码" /> : (captchaLoading ? '加载中' : '重新加载')}
+                {captchaInfo.image ? <AppImage src={captchaInfo.image} alt="图形验证码" /> : (captchaLoading ? '加载中' : '重新加载')}
               </button>
               <button type="button" onClick={refreshCaptcha} disabled={captchaLoading}>换一张</button>
             </div>

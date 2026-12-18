@@ -77,7 +77,8 @@
 .hs-fixed>:is(strong,b) { flex: 1 }
 .hs-fixed>button:first-child:not(.hs-btn,.hs-outline) { padding: 0 10px }
 .hs-fixed>button:first-child>svg { font-size: var(--mobile-font-page); margin-right: 5px }
-.hs-pic { display: block; width: 72px; flex: none; aspect-ratio: 1; background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 12px }
+.hs-pic { display: block; width: 72px; flex: none; aspect-ratio: 1; object-fit: cover; border-radius: 12px }
+span.hs-pic { background-position: var(--sprite-x) var(--sprite-y); background-repeat: no-repeat }
 .hs-pic.account { background-image: url(./assets/account.webp); background-size: 300% 100% }
 .hs-pic.icon,.hs-pic.category { mix-blend-mode: multiply }
 .hs-pic.icons,.hs-pic.tools { background-size: 400% 400%; mix-blend-mode: multiply }
@@ -120,7 +121,7 @@
 .hs-message:after,.hs-detail li:before { content: ''; width: 8px; height: 8px; border-radius: 100%; background: var(--orange) }
 .hs-message:after { position: absolute; right: 0; top: 0; border: 1px solid white }
 .hs-header .hs-message:after { top: 6px }
-.hs-banner { position: relative; border-radius: 19px; box-shadow: inset 0 1px 0 #fffc,var(--surface); background: url(./assets/hero.webp) center top/100% 300%; aspect-ratio: 2.5; overflow: hidden; margin-bottom: 10px; color: #421f0b }
+.hs-banner { position: relative; border-radius: 19px; box-shadow: inset 0 1px 0 #fffc,var(--surface); background: artwork(home-service-hero) center top/100% 300%; aspect-ratio: 2.5; overflow: hidden; margin-bottom: 10px; color: #421f0b }
 .hs-search+.hs-banner { margin-top: 12px }
 .hs-banner.image-1 { background-position: center }
 .hs-banner.image-2 { background-position: center bottom }
@@ -238,7 +239,7 @@
   mask-image: linear-gradient(transparent 15%,#000 44%);
 }
 .hs-cover .hs-pic.cover {
-  inset: var(--nav-height) 0 0; transform: none; aspect-ratio: auto; border-radius: 0;
+  inset: var(--nav-height) 0 0; height: calc(100% - var(--nav-height)); transform: none; aspect-ratio: auto; border-radius: 0;
   /* 仅让背景融入导航区，保留人物头部的轮廓。 */
   mask-image: linear-gradient(transparent,#000 16%),
     radial-gradient(ellipse 6.5% 17% at 64% 14%,#000 76%,transparent);

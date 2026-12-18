@@ -22,7 +22,7 @@
   width: 100%;
   max-width: none;
   color: var(--cv-ink);
-  background: var(--cv-bg) url('../assets/paper.png') repeat;
+  background: var(--cv-bg) url('../assets/paper.webp') repeat;
   font-family: var(--cv-font-sans);
   line-height: 1.45;
   padding-bottom: env(safe-area-inset-bottom);

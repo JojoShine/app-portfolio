@@ -12,7 +12,7 @@
 .timeline-nav strong { font-size: var(--mobile-font-title); line-height: var(--mobile-leading-title); font-weight: var(--mobile-weight-semibold); }
 .timeline-context { margin: 0; padding: var(--mobile-space-8) var(--mobile-page-gutter) var(--mobile-space-2); min-height: 34px; background: #faf9f6; color: #526e79; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .timeline-hero { position: relative; isolation: isolate; padding: var(--mobile-space-4) var(--mobile-page-gutter) var(--mobile-space-16); }
-.timeline-hero::after { content: ''; position: absolute; z-index: -1; width: min(37%, 150px); height: 104px; right: 0; bottom: 4px; background: url('../../assets/prefill-books.png') right center / contain no-repeat; }
+.timeline-hero::after { content: ''; position: absolute; z-index: -1; width: min(37%, 150px); height: 104px; right: 0; bottom: 4px; background: url('../../assets/prefill-books.webp') right center / contain no-repeat; }
 .timeline-hero h1 { margin: 0 0 var(--mobile-space-8); color: #0c3540; font: 700 var(--mobile-font-page)/var(--mobile-leading-page) "Songti SC", "STSong", "SimSun", serif; letter-spacing: -.03em; }
 .timeline-progress { display: flex; gap: var(--mobile-space-12); align-items: center; color: #516f6b; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
 .timeline-progress strong { color: var(--enroll-primary); }

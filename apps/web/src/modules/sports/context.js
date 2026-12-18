@@ -1,10 +1,10 @@
 import { createContext, useContext } from 'react';
 import { Toast } from 'antd-mobile';
-import { catalogImageUrl } from '../../app/config/env';
+import { catalogImageUrl } from '../../shared/utils/image';
 export const Sport = createContext(null);
 export const useSport = () => useContext(Sport);
 export const tell = (content) => Toast.show({ content, duration: 1750 });
-const files = import.meta.glob('./assets/*.webp', { eager: true, import: 'default' });
+const files = import.meta.glob('./assets/{i[0-7],logo,roof,stripe,stripe-light}.webp', { eager: true, import: 'default' });
 export const src = (name) => files['./assets/' + name + '.webp'] ?? catalogImageUrl('sports', name);
 export async function share(path) {
   const url = new URL(location.href);

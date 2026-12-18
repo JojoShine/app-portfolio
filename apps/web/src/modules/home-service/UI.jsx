@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
@@ -15,7 +16,7 @@ import {
   Star,
   User,
 } from '@phosphor-icons/react';
-import { appConfig } from '../../app/config/env';
+import { catalogSlotUrl } from '../../shared/utils/image';
 import { duration, root, toast, useHome } from './model';
 
 export function Header({ title, action, large, home }) {
@@ -75,16 +76,13 @@ export function Nav() {
 }
 
 export function Pic({ kind = 'worker', id, className = '' }) {
-  let style;
-  if (kind === 'tools' || kind === 'icons') {
-    const pos = (i) => (100 * i) / 3 + '%';
-    style = { backgroundPosition: pos(id % 4) + ' ' + pos(Math.floor(id / 4)) };
-  } else if (kind === 'account') {
-    style = { backgroundPosition: id * 50 + '% center' };
-  } else {
-    style = { backgroundImage: 'url(' + appConfig.apiBaseUrl + root + '/assets/' + kind + '-' + id + ')' };
+  const classes = 'hs-pic ' + kind + ' ' + className;
+  if (kind === 'tools' || kind === 'icons' || kind === 'account') {
+    const column = kind === 'account' ? id * 50 : (id % 4) * 100 / 3;
+    const row = kind === 'account' ? 50 : Math.floor(id / 4) * 100 / 3;
+    return <span aria-hidden="true" className={classes} style={{ '--sprite-x': column + '%', '--sprite-y': row + '%' }} />;
   }
-  return <span aria-hidden="true" className={'hs-pic ' + kind + ' ' + className} style={style} />;
+  return <AppImage className={classes} src={catalogSlotUrl('home-service', kind + '-' + id)} alt="" />;
 }
 Pic.propTypes = { kind: P.string, id: P.number.isRequired, className: P.string };
 

@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState } from 'react';
 import P from 'prop-types';
 import {
@@ -144,7 +145,7 @@ function Extras() {
       <Row
         label={
           <span className="line">
-            <img src={pic('rice')} alt="" />
+            <AppImage src={pic('rice')} alt="" />
             白米饭
           </span>
         }
@@ -159,7 +160,7 @@ function Extras() {
       />
       <div className="spread">
         <div className="line">
-          <img src={pic('soup')} alt="" />
+          <AppImage src={pic('soup')} alt="" />
           <div>
             紫菜蛋汤<small>加购 ¥2 / 份</small>
           </div>
@@ -185,7 +186,7 @@ function SetDetail({ index }) {
   const meal = sets[index];
   return (
     <>
-      <img className="xf-cover" src={pic(meal.items[0])} alt={meal.title} />
+      <AppImage className="xf-cover" src={pic(meal.items[0])} alt={meal.title} />
       <div className="spread">
         <h2>{meal.title}</h2>
         <strong className="price">¥{meal.price}</strong>
@@ -291,7 +292,7 @@ export function CareDialog() {
     <>
       {!off && (
         <>
-          <img className="xf-cover" src={pic('meal')} alt="" />
+          <AppImage className="xf-cover" src={pic('meal')} alt="" />
           {['放大文字和按钮，减少操作步骤', '分步选餐，可朗读菜单和取餐号', '保留已选菜品和补贴信息'].map(
             (t) => (
               <p className="line" key={t}>
@@ -348,7 +349,7 @@ export function Home() {
     open(
       '菜品详情',
       <>
-        <img className="xf-cover" src={pic(k)} alt={name} />
+        <AppImage className="xf-cover" src={pic(k)} alt={name} />
         <div className="spread">
           <h2>{name}</h2>
           <em>{cat ? '素菜' : '荤菜'}</em>
@@ -377,7 +378,7 @@ export function Home() {
   );
   const list = sets.map((m, i) => (
     <button key={m.title} className="xf-card package" onClick={() => open('套餐详情', <SetDetail index={i} />)}>
-      <img src={pic(m.items[0])} alt="" />
+      <AppImage src={pic(m.items[0])} alt="" />
       <div>
         <div className="spread">
           <strong>{m.title}</strong>
@@ -394,7 +395,7 @@ export function Home() {
   return (
     <div className="xf-home">
       <div className="spread">
-        <img className="brand" src={pic('brand')} alt="幸福食堂" />
+        <AppImage className="brand" src={pic('brand')} alt="幸福食堂" />
         <button
           className="xf-outline"
           onClick={() => open(s.care ? '切回普通模式？' : '开启关怀模式', <CareDialog />, s.care)}
@@ -492,7 +493,7 @@ export function Home() {
                   return (
                     <article key={k} className={selected ? 'chosen' : ''}>
                       <button className="photo" aria-label={dishes[k][0] + '详情'} onClick={() => detail(k)}>
-                        <img src={pic(k)} alt="" />
+                        <AppImage src={pic(k)} alt="" />
                       </button>
                       <button className="spread" aria-pressed={selected} onClick={() => choose(k)}>
                         {dishes[k][0]}
@@ -521,7 +522,7 @@ export function Home() {
                   const k = d.items[i];
                   return k ? (
                     <button key={k} aria-label={'移除' + dishes[k][0]} onClick={() => choose(k)}>
-                      <img src={pic(k)} alt="" />
+                      <AppImage src={pic(k)} alt="" />
                       <MinusCircle weight="fill" />
                     </button>
                   ) : (
@@ -622,7 +623,7 @@ export function CareSteps() {
               );
           }}
         >
-          <img src={pic(k)} alt="" />
+          <AppImage src={pic(k)} alt="" />
           <div>
             <strong>{dishes[k][0]}</strong>
             <small>{dishes[k][2]}</small>
@@ -693,7 +694,7 @@ export function Cart() {
           <>
             <div className="tray">
               {d.items.map((k) => (
-                <img key={k} src={pic(k)} alt={dishes[k][0]} />
+                <AppImage key={k} src={pic(k)} alt={dishes[k][0]} />
               ))}
             </div>
             <Row label="荤菜">{dishes[d.items[0]][0]}</Row>
@@ -722,7 +723,7 @@ export function Cart() {
       <div className="line">
         {['soup', 'extra'].map((k, i) => (
           <section className="xf-card addon" key={k}>
-            <img src={pic(i ? 'rice' : 'soup')} alt="" />
+            <AppImage src={pic(i ? 'rice' : 'soup')} alt="" />
             <strong>{i ? '白米饭' : '紫菜蛋汤'}</strong>
             <div className="spread">
               <b className="red">¥{2 - i}</b>

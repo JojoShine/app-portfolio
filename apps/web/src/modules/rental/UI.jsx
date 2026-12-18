@@ -1,7 +1,8 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useEffect, useRef, useState } from 'react';
 import { CaretLeft, CaretRight, Check, CheckCircle, X, Heart, ImageSquare } from '@phosphor-icons/react';
-import { appConfig } from '../../app/config/env';
+import { catalogSlotUrl } from '../../shared/utils/image';
 import { art, useRental } from './context';
 import favorite from './assets/favorite.svg';
 import historyIcon from './assets/history.svg';
@@ -78,7 +79,7 @@ export function Shortcut({ to, icon, children }) {
   const profile = view === 'me';
   return (
     <button className="rt-shortcut" onClick={() => go(to)}>
-      {profile ? <LineIcon {...profileIcons[icon]} /> : <img src={shortcutIcons[icon]} alt="" />}
+      {profile ? <LineIcon {...profileIcons[icon]} /> : <AppImage src={shortcutIcons[icon]} alt="" />}
       {children}
     </button>
   );
@@ -317,7 +318,7 @@ Panel.propTypes = { title: P.node, right: P.node, children: P.node };
 export function Hint({ icon, title, children, big = false }) {
   return (
     <section className={big ? 'rt-result' : 'rt-hint'}>
-      <img alt="" src={art(icon)} />
+      <AppImage alt="" src={art(icon)} />
       <div>
         <h2>{title}</h2>
         <p>{children}</p>
@@ -331,16 +332,14 @@ export function Empty({ children }) {
 }
 Empty.propTypes = { children: P.node };
 export function Photo({ home, index = 0 }) {
-  const [fail, setFail] = useState(false);
-  const url = appConfig.apiBaseUrl + '/rental/assets/room-' + home.id + (index + 1);
-  useEffect(() => setFail(false), [url]);
-  return fail ? (
-    <span className="rt-photo-error">
-      <ImageSquare />
-      暂无图片
-    </span>
-  ) : (
-    <img className="rt-photo" alt={home.name + home.album[index]} src={url} onError={() => setFail(true)} />
+  const url = catalogSlotUrl('rental', 'room-' + home.id + (index + 1));
+  return (
+    <AppImage
+      className="rt-photo"
+      alt={home.name + home.album[index]}
+      src={url}
+      fallback={<span className="rt-photo-error"><ImageSquare />暂无图片</span>}
+    />
   );
 }
 Photo.propTypes = { home: P.object, index: P.number };

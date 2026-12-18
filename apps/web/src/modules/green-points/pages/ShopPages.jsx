@@ -1,7 +1,6 @@
+import AppImage from '../../../shared/components/AppImage';
+import { artworkUrl } from '../../../shared/utils/image';
 import { useEffect, useState } from 'react';
-import homeLifestyleBanner from '../assets/home-editorial-approved.webp';
-import themeMedia from '../assets/theme-media-approved.webp';
-import themeCity from '../assets/theme-city-approved.webp';
 import { Checkbox } from 'antd-mobile';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Art, ProductArt, Arrow, Header, Icon, ProductCard, ProductFilters, Tabs, Empty, Rules, Rows, FixedActions } from '../components/UI';
@@ -9,6 +8,11 @@ import { CheckInCalendar, CheckInIllustration } from '../components/MemberIcons'
 import { useMallContext, dateText } from '../components/MallContext';
 import { checkInSummary, redemptionIssue } from '../utils/rules';
 import { toggleFavorite, recordView } from '../services/collection.service';
+
+const homeLifestyleBanner = artworkUrl('green-points-home-editorial');
+const themeCity = artworkUrl('green-points-theme-city');
+const themeMedia = artworkUrl('green-points-theme-media');
+
 export function HomePage() {
   const {
     data
@@ -35,7 +39,7 @@ export function HomePage() {
 <nav className="gp-balance-actions" aria-label="积分与券包"><Link to="/green-points/points">积分明细<Arrow /></Link><Link to="/green-points/coupons?tab=wallet">我的券包<Arrow /></Link></nav>
 </section>
 <nav className="gp-shortcuts gp-category-shortcuts">{[['bag', '生活好物'], ['ticket', '电子权益'], ['cup', '餐饮美食'], ['gift', '文创周边']].map(([icon, label]) => <Link key={label} to={`/green-points/products?category=${label}`}><span className="gp-shortcut-icon"><Icon name={icon} /></span><span>{label}</span></Link>)}</nav>
-<Link to="/green-points/products" className="gp-editorial-banner"><img src={homeLifestyleBanner} alt="保温杯、银色耳机与帆布袋精选好物" /><div><h2>好物上新<br />积分来换</h2><p>精选日用好物</p><b>立即逛逛 <Arrow direction="forward" /></b></div></Link>
+<Link to="/green-points/products" className="gp-editorial-banner"><AppImage src={homeLifestyleBanner} alt="保温杯、银色耳机与帆布袋精选好物" loading="eager" /><div><h2>好物上新<br />积分来换</h2><p>精选日用好物</p><b>立即逛逛 <Arrow direction="forward" /></b></div></Link>
 <div className="gp-section-heading"><h2>领券再兑换</h2><Link to="/green-points/coupons">领券中心<Arrow /></Link></div>
 <div className="gp-mini-coupons">{data.coupons.slice(0,2).map(c => <Link to="/green-points/coupons" key={c.id}><div><strong>{c.amount}<small>积分</small></strong><p>满{c.minimum}积分可用</p></div><span className="gp-mini-claim">领取<Arrow /></span></Link>)}</div>
 <div className="gp-section-heading">
@@ -51,7 +55,7 @@ export function HomePage() {
 </Link>)}</div>
 <section className="gp-low-section" aria-label="小积分大满足"><div className="gp-section-heading"><h2>小积分 · 大满足</h2><Link to="/green-points/products?max=300">300积分以内<Arrow /></Link></div>
 <div className="gp-low-points">{data.products.filter(p => ['coffee', 'tea', 'bakery'].includes(p.id)).map(p => <Link to={`/green-points/products/${p.id}`} key={p.id}><ProductArt product={p} /><h3>{p.name}</h3><strong>{p.price}<small> 积分</small></strong></Link>)}</div></section>
-<div className="gp-topic-grid"><Link to="/green-points/products?category=影音会员"><img src={themeMedia} alt="" /><h3>影音阅读时光</h3><p>把空闲留给热爱</p><b>去发现<Arrow direction="forward" /></b></Link><Link to="/green-points/products?category=出行休闲"><img src={themeCity} alt="" /><h3>周末城市漫游</h3><p>发现身边好去处</p><b>去逛逛<Arrow direction="forward" /></b></Link></div>
+<div className="gp-topic-grid"><Link to="/green-points/products?category=影音会员"><AppImage src={themeMedia} alt="" /><h3>影音阅读时光</h3><p>把空闲留给热爱</p><b>去发现<Arrow direction="forward" /></b></Link><Link to="/green-points/products?category=出行休闲"><AppImage src={themeCity} alt="" /><h3>周末城市漫游</h3><p>发现身边好去处</p><b>去逛逛<Arrow direction="forward" /></b></Link></div>
 <div className="gp-section-heading">
 <h2>为你精选</h2>
 <Checkbox className="gp-redeem-filter" checked={only} onChange={setOnly}>只看可兑换</Checkbox>

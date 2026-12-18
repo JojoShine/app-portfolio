@@ -31,7 +31,7 @@
 .gov-hero--public {
   min-height: 198px !important;
   padding: 65px var(--mobile-space-24) var(--mobile-space-24);
-  background: var(--enroll-hero-blue) url('../../assets/reference/hero-public-art.png') right center / auto 100% no-repeat;
+  background: var(--enroll-hero-blue) artwork(enrollment-hero-public-art) right center / auto 100% no-repeat;
 }
 .gov-hero--public .gov-hero__copy { width: 58%; }
 .gov-hero--public h1 { margin-bottom: var(--mobile-space-12); font-size: var(--mobile-font-hero); line-height: var(--mobile-leading-hero); }
@@ -64,7 +64,7 @@
   display: block;
   width: auto;
   height: auto;
-  background: url('../../assets/reference/hero-public-art.png') right center / auto 100% no-repeat;
+  background: artwork(enrollment-hero-public-art) right center / auto 100% no-repeat;
   border: 0;
   border-radius: 0;
   content: '';
@@ -84,7 +84,7 @@
   inset: 0 0 0 36%;
   z-index: 1;
   display: block;
-  background: url('../../assets/reference/hero-public-art.png') center / cover no-repeat;
+  background: artwork(enrollment-hero-public-art) center / cover no-repeat;
   content: '';
   -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 16%, #000 34%);
   mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 16%, #000 34%);
@@ -98,7 +98,7 @@
 .public-query-page > .gov-hero--public {
   min-height: 198px;
   padding: 65px var(--mobile-space-24) var(--mobile-space-24);
-  background: var(--enroll-hero-blue) url('../../assets/reference/hero-public-art.png') right center / auto 100% no-repeat;
+  background: var(--enroll-hero-blue) artwork(enrollment-hero-public-art) right center / auto 100% no-repeat;
 }
 .public-query-page > .gov-hero--public .gov-hero__copy { width: 58%; }
 .public-query-page > .gov-hero--public h1 { margin-bottom: var(--mobile-space-12); font-size: var(--mobile-font-hero); line-height: var(--mobile-leading-hero); }
@@ -117,7 +117,7 @@
   display: block;
   width: auto;
   height: auto;
-  background: url('../../assets/reference/hero-public-art.png') right center / auto 100% no-repeat;
+  background: artwork(enrollment-hero-public-art) right center / auto 100% no-repeat;
   border: 0;
   border-radius: 0;
   content: '';

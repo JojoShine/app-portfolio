@@ -1,9 +1,11 @@
+import { artworkUrl } from '../../../shared/utils/image';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { loadMap } from '../../../shared/capabilities/amap';
 import { demoAreas } from '../domain/district';
-import chaoyang from '../assets/district-chaoyang.png';
-import qinghe from '../assets/district-qinghe.png';
+
+const chaoyang = artworkUrl('enrollment-district-chaoyang');
+const qinghe = artworkUrl('enrollment-district-qinghe');
 
 const streets = { 'demo-chaoyang': chaoyang, 'demo-qinghe': qinghe };
 

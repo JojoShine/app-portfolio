@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useRef, useState } from 'react';
 import {
@@ -54,7 +55,7 @@ function HomeHeader() {
         }}
       >
         <div className="brand line">
-          <img src={src('logo')} alt="动场" />
+          <AppImage src={src('logo')} alt="动场" />
           <button
             onClick={() =>
               notice(
@@ -79,7 +80,7 @@ function HomeHeader() {
         </div>
         {slide === 0 ? (
           <button className="featured" onClick={() => go('v')}>
-            <img src={src('banner')} alt="下班了，上场吧！立即订场" />
+            <AppImage src={src('banner')} alt="下班了，上场吧！立即订场" loading="eager" />
           </button>
         ) : slide === 1 ? (
           <Promo
@@ -112,7 +113,7 @@ function HomeHeader() {
       <div className="icons">
         {Object.entries(sections).map(([key, label], i) => (
           <button key={key} onClick={() => go(key)}>
-            <img src={src('i' + i)} alt="" />
+            <AppImage src={src('i' + i)} alt="" />
             {label}
           </button>
         ))}
@@ -380,7 +381,7 @@ export function Discover({ homeTab, setTab }) {
         <div className="tiles">
           {list.map((x) => (
             <button className="card" key={x.id} onClick={() => go('info/' + x.id)}>
-              <img src={src(x.photo)} alt="" />
+              <AppImage src={src(x.photo)} alt="" />
               <strong>{x.name}</strong>
               <small className="spread">
                 {x.teacher} · {x.steps.length} 节课 <em className="green">免费</em>
@@ -634,7 +635,7 @@ function ReviewRow({ name, avatar, rate, text, tags, photo }) {
     <div className="review-row">
       <div className="line">
         {avatar ? (
-          <img className="avatar" src={src(avatar)} alt="" />
+          <AppImage className="avatar" src={src(avatar)} alt="" />
         ) : (
           <UserCircle size={36} className="muted" />
         )}
@@ -649,7 +650,7 @@ function ReviewRow({ name, avatar, rate, text, tags, photo }) {
       {tags?.map((tag) => (
         <em key={tag}>{tag}</em>
       ))}
-      {photo && <img className="thumb" src={photo} alt="评价" />}
+      {photo && <AppImage className="thumb" src={photo} alt="评价" />}
     </div>
   );
 }
@@ -737,7 +738,7 @@ export function Info() {
           ) : (
             <div className="spread">
               <span>
-                <img className="avatar" src={src('a0')} alt="" /> 阿杰 · 社群理事人
+                <AppImage className="avatar" src={src('a0')} alt="" /> 阿杰 · 社群理事人
               </span>
               <Faces count={4} />
             </div>
@@ -759,7 +760,7 @@ export function Info() {
           {coach && <h3 className="stroke">可约课程</h3>}
           {coach && (
             <div className="line">
-              <img className="thumb" src={src('l' + [0, 2, 3][x.v])} alt="" />
+              <AppImage className="thumb" src={src('l' + [0, 2, 3][x.v])} alt="" />
               <strong className="grow">
                 {x.sport}一对一私教<small>60 分钟 · 含场地</small>
               </strong>
@@ -781,7 +782,7 @@ export function Info() {
             <>
               <hr />
               <div className="line">
-                <img className="avatar" src={src(x.host ? 'user' : 'a0')} alt="" />
+                <AppImage className="avatar" src={src(x.host ? 'user' : 'a0')} alt="" />
                 <div>
                   <b>{x.host ? state.profile.name : '阿杰'}</b>
                   <small>球局发起人</small>
@@ -866,7 +867,7 @@ export function Info() {
       {lesson && (
         <section className="card">
           <div className="line">
-            <img className="avatar" alt="" src={src(['t0', 'a5', 't1', 't2'][x.id[1]])} />
+            <AppImage className="avatar" alt="" src={src(['t0', 'a5', 't1', 't2'][x.id[1]])} />
             <div className="grow">
               <h3>{x.teacher}</h3>
               <small>{x.sport} · 课程教练</small>

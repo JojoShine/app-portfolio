@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/check-assets.mjs",
     "lint": "eslint . && pnpm check:mobile-design",
     "check:mobile-design": "node --test test/mobile-design-standards.test.js",
     "preview": "vite preview"

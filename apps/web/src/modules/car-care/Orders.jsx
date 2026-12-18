@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useEffect, useState, useRef } from 'react';
 import { MagnifyingGlass, Star, NavigationArrow, WechatLogo, Wallet, CreditCard } from '@phosphor-icons/react';
 import { useAuto, pic, say } from './context';
@@ -574,8 +575,8 @@ function Work() {
         </p>
         <div className="photos">
           {[j.img, ['clean', 'filter', 'water', 'wheel'][k]].map((img) => (
-            <button key={img} onClick={() => open('施工照片', <img className="preview" src={pic(img)} />)}>
-              <img src={pic(img)} />
+            <button key={img} onClick={() => open('施工照片', <AppImage className="preview" src={pic(img)} alt="照片预览" loading="eager" />)}>
+              <AppImage src={pic(img)} alt="施工照片" />
             </button>
           ))}
         </div>
@@ -789,8 +790,8 @@ function Work() {
         <h3>施工照片</h3>
         <div className="photos">
           {[...photos.map(pic), ...(o.photos || [])].map((url, i) => (
-            <button key={i} onClick={() => open('查看照片', <img className="preview" src={url} />)}>
-              <img src={url} />
+            <button key={i} onClick={() => open('查看照片', <AppImage className="preview" src={url} alt="照片预览" loading="eager" />)}>
+              <AppImage src={url} alt="照片预览" />
             </button>
           ))}
         </div>
@@ -1016,8 +1017,8 @@ function Feedback() {
                 <p>{existing.text}</p>
                 <div className="photos">
                   {existing.images?.map((url) => (
-                    <button key={url} onClick={() => open('照片', <img className="preview" src={url} />)}>
-                      <img src={url} />
+                    <button key={url} onClick={() => open('照片', <AppImage className="preview" src={url} alt="照片预览" loading="eager" />)}>
+                      <AppImage src={url} alt="照片预览" />
                     </button>
                   ))}
                 </div>

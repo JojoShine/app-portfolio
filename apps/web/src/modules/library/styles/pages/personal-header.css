@@ -7,6 +7,6 @@
 }
 .library-app .lib-page .lib-personal-page-hero::after {
   height: 100%;
-  background: url('../../assets/personal-subpage-header.png') right 75% / cover no-repeat;
+  background: artwork(library-personal-subpage-header) right 75% / cover no-repeat;
   mask-image: linear-gradient(transparent 26%, #000 66% 80%, transparent);
 }

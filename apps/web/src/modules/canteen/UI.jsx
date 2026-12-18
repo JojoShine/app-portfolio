@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import P from 'prop-types';
 import { useRef, useEffect } from 'react';
 import {
@@ -112,7 +113,7 @@ Switch.propTypes = { label: P.node, checked: P.bool, change: P.func };
 export function Banner({ art = 'meal', tag, children, sub }) {
   return (
     <div className="xf-banner">
-      <img src={pic(art)} alt="" />
+      <AppImage src={pic(art)} alt="" />
       <div>
         <b className="red">{tag}</b>
         <h1>{children}</h1>
@@ -180,7 +181,7 @@ export function Meal({ order }) {
   const { s } = useFood();
   return (
     <div className="xf-meal">
-      <img src={pic(order.items[0])} alt="" />
+      <AppImage src={pic(order.items[0])} alt="" />
       <div>
         <strong>
           {s.care && order.set < 0 ? '自选配餐' : title(order)} <span className="meal-qty">× {order.qty}</span>
@@ -220,7 +221,7 @@ export function DishStrip({ items }) {
   return (
     <div className="xf-strip">
       {items.map((k) => (
-        <img key={k} src={pic(k)} alt={dishes[k][0]} />
+        <AppImage key={k} src={pic(k)} alt={dishes[k][0]} />
       ))}
     </div>
   );

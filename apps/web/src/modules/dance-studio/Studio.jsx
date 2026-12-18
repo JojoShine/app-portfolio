@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState } from 'react';
 import P from 'prop-types';
 import {
@@ -63,7 +64,7 @@ function ClassRow({ lesson: b, mode }) {
   const row = (
     <button className="ad-class" onClick={details}>
       <CourseTime item={b} dated={mode === 'coach'} />
-      {list && <img className="ad-course-photo" src={art(course.image)} alt="" />}
+      {list && <AppImage className="ad-course-photo" src={art(course.image)} alt="" />}
       <div className="ad-class-info">
         {list && <small>{course.style}</small>}
         <b>{course.title}</b>
@@ -98,7 +99,7 @@ export function Home() {
   return (
     <>
       <button className="ad-bleed ad-cover" onClick={() => go('film')}>
-        <img src={art('studio')} alt="" />
+        <AppImage src={art('studio')} alt="" loading="eager" />
         <span>
           <Play weight="fill" />
           舞房短片
@@ -127,7 +128,7 @@ export function Home() {
         {coaches.map((coach, i) => (
           <button key={coach.name} onClick={() => go('coach/' + i)}>
             <span className="ad-portrait">
-              <img src={art(coach.img)} alt="" />
+              <AppImage src={art(coach.img)} alt="" />
               <span className="ad-between">
                 <b>{coach.name}</b>
                 <ArrowUpRight weight="bold" />
@@ -162,7 +163,7 @@ export function Home() {
         <Heading title="场地租赁" action="查看空闲场地" onClick={() => go('rent')} />
         <p>跳舞，也在这里相遇。</p>
         <button onClick={() => go('rent')}>
-          <img src={art('roomA')} loading="lazy" alt="查看舞房与租赁时段" />
+          <AppImage src={art('roomA')} loading="lazy" alt="查看舞房与租赁时段" />
         </button>
       </section>
       <footer className="ad-signature ad-bleed">
@@ -228,8 +229,8 @@ export function Studio() {
         <p>从{venue.park}南门进入，右转到 2 栋。</p>
         <p>乘电梯至 5 楼，右转即到 501 室。</p>
         <div>
-          <img src={art('door')} alt="演示园区 2 栋入口" />
-          <img src={art('lobby')} alt="舞蹈工作室前台" />
+          <AppImage src={art('door')} alt="演示园区 2 栋入口" />
+          <AppImage src={art('lobby')} alt="舞蹈工作室前台" />
         </div>
       </section>
       <Actions>
@@ -281,7 +282,7 @@ export function Schedule() {
               ? filters[3].map((s, i) =>
                   i ? (
                     <span key={s} className="ad-inline">
-                      <img className="ad-avatar" src={art(coaches[i - 1].img)} alt="" />
+                      <AppImage className="ad-avatar" src={art(coaches[i - 1].img)} alt="" />
                       {s} {coaches[i - 1].title}私教
                     </span>
                   ) : (
@@ -308,7 +309,7 @@ export function Schedule() {
             return (
               <div className="ad-lesson" key={c.name}>
                 <button onClick={() => go('lesson/' + i)}>
-                  <img src={art(c.img)} alt={c.name} />
+                  <AppImage src={art(c.img)} alt={c.name} />
                 </button>
                 <div>
                   <button onClick={() => go('lesson/' + i)}>
@@ -368,7 +369,7 @@ export function Coaches() {
           !style || c.styles.includes(styles[style]) ? (
             <button className="ad-coach" key={i} onClick={() => go('coach/' + i)}>
               <div className="ad-portrait">
-                <img src={art(c.img)} alt="" />
+                <AppImage src={art(c.img)} alt="" />
                 <span className="ad-between">
                   <b>{c.name}</b>
                   <span className="ad-inline">查看主页 <ArrowUpRight weight="bold" /></span>
@@ -386,7 +387,7 @@ export function Coaches() {
     c = coaches[i];
   return (
     <>
-      <img className="ad-bleed ad-coach-photo" src={art(c.img)} alt={c.name} />
+      <AppImage className="ad-bleed ad-coach-photo" src={art(c.img)} alt={c.name} />
       <div className="ad-between ad-coach-title">
         <h1>{c.name}</h1>
         <b>{c.styles.join(' · ')}</b>
@@ -408,7 +409,7 @@ export function Lesson() {
     c = coaches[id];
   return (
     <>
-      <img className="ad-bleed ad-lesson-photo" src={art(id === '0' ? 'lesson' : 'kiki')} alt={c.name} />
+      <AppImage className="ad-bleed ad-lesson-photo" src={art(id === '0' ? 'lesson' : 'kiki')} alt={c.name} />
       <Heading
         title={c.title + '私教'}
         action={
@@ -467,7 +468,7 @@ export function Course() {
   const count = capacity(b, r);
   return (
     <>
-      <img className="ad-bleed ad-coach-photo" src={art(c.image)} alt={c.title} />
+      <AppImage className="ad-bleed ad-coach-photo" src={art(c.image)} alt={c.title} />
       <Heading
         title={c.title}
         action={
@@ -484,7 +485,7 @@ export function Course() {
       <Row icon={MapPin} label="A 教室" />
       <Row icon={User} label="教练" onClick={() => go('coach/' + c.coach)}>
         <span className="ad-inline">
-          <img src={art(coach.img)} className="ad-avatar" alt="" />
+          <AppImage src={art(coach.img)} className="ad-avatar" alt="" />
           {coach.name}
         </span>
       </Row>

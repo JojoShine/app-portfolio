@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useState } from 'react';
 import { Toast } from 'antd-mobile';
 import { AudioFill, ClockCircleOutline, ContentOutline, RightOutline } from 'antd-mobile-icons';
@@ -6,7 +7,7 @@ import { readAllMessages, readMessage } from '../services/library.service';
 import { PersonalPageHeader, PageState } from '../components/LibraryLayout';
 import LibraryDialog from '../components/LibraryDialog';
 import { formatLibraryMessageTime } from '../utils/format';
-import seatIcon from '../assets/service-seat-icon.png';
+import seatIcon from '../assets/service-seat-icon.webp';
 
 
 const icons = { reservation: ContentOutline, loan: ClockCircleOutline, event: AudioFill };
@@ -48,7 +49,7 @@ export default function MessagesPage() {
       const Icon = icons[item.type] || ContentOutline;
       return <button key={item.id} className={!item.readAt ? 'is-unread' : ''} disabled={busy || Boolean(opening)} onClick={() => open(item)}>
         {!item.readAt && <i className="lib-message-bookmark" aria-label="未读" />}
-        <span className="lib-message-icon" aria-hidden="true">{item.type === 'seat' ? <img src={seatIcon} alt="" /> : <Icon />}</span>
+        <span className="lib-message-icon" aria-hidden="true">{item.type === 'seat' ? <AppImage src={seatIcon} alt="" /> : <Icon />}</span>
         <span className="lib-message-copy"><span className="lib-message-row-heading"><h2>{item.title}</h2><time dateTime={item.createdAt}>{formatLibraryMessageTime(item.createdAt)}</time></span><p>{item.content}</p></span>
         <RightOutline className="lib-message-chevron" />
       </button>;

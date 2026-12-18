@@ -41,8 +41,7 @@
   bottom: 0;
   width: calc(485 * var(--district-u));
   height: calc(282 * var(--district-u));
-  background: url('../../assets/district-approved.png') right calc(-92 * var(--district-u)) no-repeat;
-  background-size: calc(914 * var(--district-u)) calc(1721 * var(--district-u));
+  background: artwork(enrollment-district) center / 100% 100% no-repeat;
   mask-image: linear-gradient(to right, transparent, #000 9%), linear-gradient(transparent, #000 10% 94%, transparent);
   mask-composite: intersect;
   pointer-events: none;

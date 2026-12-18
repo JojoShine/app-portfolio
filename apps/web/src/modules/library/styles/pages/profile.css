@@ -24,7 +24,7 @@
   height: 278px;
   min-height: 0;
   grid-template-columns: 16% minmax(0,1fr);
-  background: #f5eddf var(--profile-card-art, none) center / 100% 100% no-repeat;
+  background: #f5eddf artwork(library-profile-reader-card) center / 100% 100% no-repeat;
   border: 0;
   border-radius: 10px;
   box-shadow: 0 2px 4px #43301e0a, 0 6px 12px -6px #43301e33;
@@ -66,7 +66,7 @@
 .lib-reader-code > strong { display: block; margin-top: 4px; color: #302b25; font-family: "Geist Mono", "SFMono-Regular", monospace; font-size: 17px; letter-spacing: .08em; }
 .lib-dialog-reader-code { overflow-x: hidden; }
 .lib-dialog-reader-code .lib-dialog-paper { overflow: hidden; }
-.lib-dialog-reader-code .lib-dialog-paper::after { position: absolute; z-index: -1; right: 0; bottom: 54px; left: 0; height: 190px; pointer-events: none; background: url('../../assets/library-ink-landscape.png') center bottom / 100% auto no-repeat; opacity: .16; mix-blend-mode: multiply; mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 28%, #000 58%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 28%, #000 58%, transparent 100%); content: ""; }
+.lib-dialog-reader-code .lib-dialog-paper::after { position: absolute; z-index: -1; right: 0; bottom: 54px; left: 0; height: 190px; pointer-events: none; background: artwork(library-ink-landscape) center bottom / 100% auto no-repeat; opacity: .16; mix-blend-mode: multiply; mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 28%, #000 58%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.5) 28%, #000 58%, transparent 100%); content: ""; }
 .lib-dialog-reader-code .lib-reader-code, .lib-dialog-reader-code footer { position: relative; z-index: 1; }
 .lib-profile-counts { margin: var(--mobile-space-16) 0 var(--mobile-space-4); padding: var(--mobile-space-16) 0; background: transparent; border: 0; border-radius: 0; border-bottom: 1px solid var(--lib-edge); }
 .lib-profile-counts > span { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 4px 5px; }
@@ -108,7 +108,7 @@
   display: block;
   aspect-ratio: 3;
   margin-bottom: var(--mobile-space-24);
-  background: url('../../assets/library-ink-landscape.png') center / cover;
+  background: artwork(library-ink-landscape) center / cover;
   mask-image: linear-gradient(transparent, #000 40% 76%, transparent);
   mix-blend-mode: multiply;
 }

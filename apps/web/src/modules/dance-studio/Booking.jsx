@@ -1,3 +1,5 @@
+import AppImage from '../../shared/components/AppImage';
+import { imageBackground } from '../../shared/utils/image';
 import { useState } from 'react';
 import {
   Check,
@@ -71,7 +73,7 @@ export function Rent() {
       {rooms.map((r, i) => (
         <div className="ad-room-card" key={r.name}>
           <button onClick={() => go('room/' + i)}>
-            <img src={art(r.img)} alt={r.name} />
+            <AppImage src={art(r.img)} alt={r.name} />
           </button>
           <div className="ad-between">
             <button onClick={() => go('room/' + i)}>
@@ -98,7 +100,7 @@ export function Room() {
   return (
     <>
       <button className="ad-bleed ad-gallery" onClick={() => set((index + 1) % photos.length)}>
-        <img src={art(photos[index])} alt={['教室', '前台', '入口', '课堂'][index]} />
+        <AppImage src={art(photos[index])} alt={['教室', '前台', '入口', '课堂'][index]} />
         <span>{index + 1}/4</span>
       </button>
       <Heading
@@ -170,7 +172,7 @@ export function Slots() {
     <>
       {!rent && (
         <div className="ad-summary">
-          <img src={art(c.img)} alt="" />
+          <AppImage src={art(c.img)} alt="" />
           <div>
             <h2>{c.name}</h2>
             <b>{c.title}私教</b>
@@ -481,7 +483,7 @@ export function Reservations() {
           }
         >
           <div className="ad-line">
-            <img src={art(picture(r))} alt="" />
+            <AppImage src={art(picture(r))} alt="" />
             <div>
               <b>{rent ? rooms[r.room].name : title(r)}</b>
               <p>{dateText(r.date)}</p>
@@ -534,7 +536,7 @@ export function Record() {
       )}
       {rent ? (
         <>
-          <img className="ad-room-photo" src={art(picture(b))} alt="" />
+          <AppImage className="ad-room-photo" src={art(picture(b))} alt="" />
           <Heading title={rooms[b.room].name} action={<span className="ad-badge" data-active={active(b)}>{b.status}</span>} />
           <Row icon={CalendarBlank} label={dateText(b.date)} />
           <Row icon={Clock} label={range(b)} />
@@ -544,7 +546,7 @@ export function Record() {
         </>
       ) : attended && !done ? (
         <>
-          <img className="ad-room-photo" src={art(picture(b))} alt="" />
+          <AppImage className="ad-room-photo" src={art(picture(b))} alt="" />
           <Heading title={title(b)} action={<span className="ad-badge ad-inline"><CheckCircle weight="fill" />已签到</span>} />
           <Row label="课程时间">
             {md(b.date)} {range(b)}
@@ -687,10 +689,10 @@ export function Scan() {
   const { item, act, go } = useDance();
   return (
     <div className="ad-bleed ad-scanner">
-      <div className="ad-checkin" style={{ backgroundImage: 'url(' + art('lobby') + ')' }}>
+      <div className="ad-checkin image-background" style={imageBackground(art('lobby'))}>
         <div>
           <b>{venue.name}</b>
-          <img src={checkinDemo} alt="模拟签到码" />
+          <AppImage src={checkinDemo} alt="模拟签到码" />
           到店签到 · 演示
         </div>
       </div>
@@ -724,7 +726,7 @@ export function Orders() {
                 <StudioMark />
               </span>
             ) : (
-              <img src={art(picture(b))} alt="" />
+              <AppImage src={art(picture(b))} alt="" />
             )}
             <div>
               <h3>{title(b)}</h3>
@@ -787,7 +789,7 @@ export function Order() {
         </div>
         {rent ? (
           <>
-            <img className="ad-room-photo" src={art(picture(b))} alt="" />
+            <AppImage className="ad-room-photo" src={art(picture(b))} alt="" />
             <Heading title={rooms[b.room].name} />
             <Row icon={CalendarBlank} label={dateText(b.date)} />
             <Row icon={Clock} label={range(b)} />

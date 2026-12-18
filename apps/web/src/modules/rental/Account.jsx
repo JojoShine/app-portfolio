@@ -1,3 +1,4 @@
+import AppImage from '../../shared/components/AppImage';
 import { useState } from 'react';
 import P from 'prop-types';
 import { CalendarPlus, CaretRight, Phone } from '@phosphor-icons/react';
@@ -238,7 +239,7 @@ export function Me() {
       <div className="rt-profile">
         <div className="rt-between">
           <span className="rt-avatar">
-            <img src={art('house')} alt="" />
+            <AppImage src={art('house')} alt="" />
           </span>
           <div>
             <h1>林晓</h1>
@@ -386,7 +387,7 @@ export function Messages() {
           }}
         >
           <div className="rt-between">
-            <img alt="" src={art(m.icon)} />
+            <AppImage alt="" src={art(m.icon)} />
             <h3>{m.title}</h3>
             <small>{stamp(m.time)}</small>
           </div>

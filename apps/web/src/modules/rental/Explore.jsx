@@ -1,3 +1,5 @@
+import AppImage from '../../shared/components/AppImage';
+import { artworkUrl } from '../../shared/utils/image';
 import { useEffect, useState, useRef } from 'react';
 import P from 'prop-types';
 import {
@@ -187,7 +189,7 @@ export function Home() {
                 </span>
               </>
             ) : (
-              <img src={art('hero')} alt="在海安，安个家。精选好房，随时约看" />
+              <AppImage src={artworkUrl('rental-hero')} alt="在海安，安个家。精选好房，随时约看" loading="eager" />
             )}
           </button>
         </Swipe>
@@ -200,7 +202,7 @@ export function Home() {
       <div className="rt-types">
         {types.map((type, i) => (
           <button key={type} onClick={() => visit(type)}>
-            <img src={art(['whole', 'shared', 'flat'][i])} alt={type} />
+            <AppImage src={art(['whole', 'shared', 'flat'][i])} alt={type} />
           </button>
         ))}
       </div>
@@ -335,7 +337,7 @@ export function City() {
         <Empty>暂未开通该城市</Empty>
       )}
       <div className="rt-hint">
-        <img alt="" src={art('house')} />
+        <AppImage alt="" src={art('house')} />
         <div>
           <h3>海安租房</h3>
           <p>整租、合租、公寓都可以在这里找。</p>

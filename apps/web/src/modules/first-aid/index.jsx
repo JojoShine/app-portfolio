@@ -182,7 +182,7 @@ function Directory({ show, query, setQuery }) {
                 <h3>
                   <button aria-expanded={!collapsed}
                     onClick={() => setClosed(collapsed ? closed.filter((s) => s !== name) : [...closed, name])}>
-                    <i style={{ backgroundPositionY: i * 25 + '%' }} />
+                    <i style={{ '--sprite-y': i * 25 + '%' }} />
                     {name}{collapsed ? <CaretDown /> : <CaretUp />}
                   </button>
                 </h3>

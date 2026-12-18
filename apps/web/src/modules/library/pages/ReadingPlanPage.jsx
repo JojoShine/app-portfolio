@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useState } from 'react';
 import { Toast } from 'antd-mobile';
 import { ContentOutline, RightOutline } from 'antd-mobile-icons';
@@ -39,7 +40,7 @@ export default function ReadingPlanPage() {
     {data && <>
       <section className="lib-goal">
         <div><h2>今年读完 <em>{data.annualGoal}</em> 本</h2><p>已读 <strong>{data.finished}</strong> 本</p></div>
-        <div className="lib-bookshelf" role="img" aria-label={`年度目标 ${data.annualGoal} 本，已读 ${data.finished} 本`} style={{ gridTemplateColumns: `repeat(${Math.max(1, data.annualGoal)}, minmax(0, 1fr))` }}>{Array.from({ length: Math.max(0, data.annualGoal) }, (_, index) => <img key={index} src={readingSpine} alt="" aria-hidden="true" className={index < data.finished ? 'is-read' : 'is-unread'} />)}</div>
+        <div className="lib-bookshelf" role="img" aria-label={`年度目标 ${data.annualGoal} 本，已读 ${data.finished} 本`} style={{ gridTemplateColumns: `repeat(${Math.max(1, data.annualGoal)}, minmax(0, 1fr))` }}>{Array.from({ length: Math.max(0, data.annualGoal) }, (_, index) => <AppImage key={index} src={readingSpine} alt="" aria-hidden="true" className={index < data.finished ? 'is-read' : 'is-unread'} />)}</div>
         <footer>
           <span>连续阅读<b>{data.streak}<small>天</small></b></span>
           <span>本月已读<b>{data.monthly}<small>本</small></b></span>

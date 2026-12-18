@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SearchBar, Toast } from 'antd-mobile';
@@ -14,7 +15,7 @@ import {
   resolveApplicationAddress,
 } from '../../../app/registry/applications';
 import PageState from '../../../shared/components/PageState';
-import workshopIllustration from '../assets/app-market-workshop-pixel.png';
+import workshopIllustration from '../assets/app-market-workshop-pixel.webp';
 import { appService, categoryService } from '../services';
 
 const ALL_CATEGORIES = 'all';
@@ -113,7 +114,7 @@ const CatalogPage = () => {
             <p>这里收录工作中真正落地的产品。打开体验，也可以直接分享。</p>
             <button type="button" onClick={() => document.getElementById('app-library')?.scrollIntoView({ behavior: 'smooth' })}>浏览应用 <RightOutline /></button>
           </div>
-          <img src={workshopIllustration} alt="像素风数字应用工作间" />
+          <AppImage src={workshopIllustration} alt="像素风数字应用工作间" loading="eager" />
           <div className="pixel-hero__stats" aria-label="应用概况">
             <span><strong>{catalog.applications.length || 0}</strong>作品</span>
             <span><strong>{availableCount}</strong>可体验</span>

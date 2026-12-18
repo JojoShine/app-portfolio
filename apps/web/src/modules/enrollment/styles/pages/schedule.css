@@ -38,8 +38,8 @@
   gap: var(--mobile-space-8);
 }
 .schedule-hero::after, .schedule-school-art {
-  background: url('../../assets/schedule-approved.png') no-repeat;
-  background-size: calc(913 * var(--art-unit)) calc(1723 * var(--art-unit));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   pointer-events: none;
 }
 .schedule-hero::after {
@@ -49,7 +49,7 @@
   bottom: 0;
   width: calc(494 * var(--art-unit));
   height: calc(322 * var(--art-unit));
-  background-position: right calc(-82 * var(--art-unit));
+  background-image: artwork(enrollment-schedule);
   mask-image: linear-gradient(to right, transparent, #000 12%), linear-gradient(transparent, #000 9% 88%, transparent);
   mask-composite: intersect;
 }
@@ -88,7 +88,7 @@
   padding: var(--mobile-card-padding);
   background:
     linear-gradient(140deg, #f8f6e9, rgb(233 244 236 / 92%) 48%, rgb(220 238 230 / 56%)),
-    url('../../assets/school-notice-foliage.png') right -14px bottom -12px / 52% auto no-repeat,
+    url('../../assets/school-notice-foliage.webp') right -14px bottom -12px / 52% auto no-repeat,
     #edf3ea;
 }
 .schedule-card header, .schedule-schools-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--mobile-space-8); }
@@ -133,13 +133,12 @@
   flex: none;
   width: calc(284 * var(--art-unit));
   height: calc(150 * var(--art-unit));
-  background-position: calc(-44 * var(--art-unit)) calc(var(--art-y) * var(--art-unit));
   mask-image: linear-gradient(to right, transparent, #000 5% 95%, transparent), linear-gradient(transparent, #000 8% 93%, transparent);
   mask-composite: intersect;
 }
-.schedule-school-art--urban { --art-y: -1070; }
-.schedule-school-art--non_urban { --art-y: -1236; }
-.schedule-school-art--private { --art-y: -1400; }
+.schedule-school-art--urban { background-image: url('../../assets/school-urban.webp'); }
+.schedule-school-art--non_urban { background-image: url('../../assets/school-non_urban.webp'); }
+.schedule-school-art--private { background-image: url('../../assets/school-private.webp'); }
 .schedule-page .schedule-hint { display: flex; align-items: center; gap: var(--mobile-space-8); margin: var(--mobile-space-16) var(--mobile-space-4) 0; color: #395b60; font-size: var(--mobile-font-secondary); }
 .schedule-hint svg { flex: none; font-size: var(--mobile-font-title); color: var(--enroll-primary); }
 .schedule-page .schedule-message { padding: var(--mobile-space-32) 0; text-align: center; color: #476566; }

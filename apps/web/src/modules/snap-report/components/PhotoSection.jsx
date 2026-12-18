@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { ActionSheet, ImageViewer } from 'antd-mobile';
@@ -11,7 +12,7 @@ export default function PhotoSection({ photos, add, remove, retry, disabled, err
     <input ref={album} hidden type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple onChange={selected} disabled={disabled} />
     <input ref={camera} hidden type="file" accept="image/*" capture="environment" onChange={selected} disabled={disabled} />
     {photos.length ? <div className="snap-photo-grid">{photos.map((photo, index) => <div className="snap-photo" key={photo.key}>
-      <button type="button" className="snap-photo-preview" aria-label={`预览第${index + 1}张照片`} onClick={() => ImageViewer.Multi.show({ images: photos.map((item) => item.url), defaultIndex: index })}><img src={photo.url} alt={`问题现场照片${index + 1}`} /></button>
+      <button type="button" className="snap-photo-preview" aria-label={`预览第${index + 1}张照片`} onClick={() => ImageViewer.Multi.show({ images: photos.map((item) => item.url), defaultIndex: index })}><AppImage src={photo.url} alt={`问题现场照片${index + 1}`} /></button>
       <button type="button" className="snap-photo-remove" aria-label={`删除第${index + 1}张照片`} disabled={disabled} onClick={() => remove(photo.key)}><SnapIcon name="close" size={16} /></button>
       {photo.status === 'uploading' && <span className="snap-photo-state">上传中…</span>}
       {photo.status === 'failed' && <button type="button" className="snap-photo-state" onClick={() => retry(photo)} disabled={disabled}>上传失败 · 重试</button>}

@@ -19,7 +19,7 @@ test('首页保留朱砂快捷图标，行楷题字带有可读的馆名', () =>
   assert.match(css, /\.library-app \.lib-home \.lib-quick button svg\s*\{[^}]*color:\s*var\(--lib-red\)/s);
   assert.match(layout, /home-wordmark\.webp/);
   assert.match(layout, /<strong><LibraryWordmark \/><\/strong>/);
-  assert.match(layout, /<img src=\{wordmark\} alt="书香海安"/);
+  assert.match(layout, /<AppImage src=\{wordmark\} alt="书香海安"/);
 });
 
 test('首页提醒卡保留连续边框，与快捷区之间不重复画线', () => {
@@ -43,7 +43,7 @@ test('首页按今日一书、海安共读、近期活动的顺序通栏展示�
 
 test('海安共读使用水墨横幅，文字可换行且独立于背景', () => {
   const tabs = readFileSync(new URL('../src/modules/library/hooks/tabData.js', import.meta.url), 'utf8');
-  for (const source of [assets, tabs]) assert.match(source, /home-community-ink\.webp/);
+  for (const source of [assets, tabs]) assert.match(source, /artworkUrl\('library-home-community-ink'\)/);
   assert.match(home, /lib-community-visual[\s\S]*\/library\/reading-plan[\s\S]*fallback="homeCommunity"[\s\S]*海安共读[\s\S]*在书中，遇见同频的你/);
   assert.match(css, /\.lib-community-visual\s*\{[^}]*min-height:[^}]*overflow:\s*hidden/s);
   assert.doesNotMatch(css, /\.lib-community-visual\s*\{[^}]*(?:box-shadow|(?<!-)height):/s);

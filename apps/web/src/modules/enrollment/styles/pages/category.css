@@ -93,7 +93,7 @@
   right: 0;
   width: 252px;
   height: 78px;
-  background: url('../../assets/reference/hero-category-art.png') right top / auto 78px no-repeat;
+  background: artwork(enrollment-hero-category-art) right top / auto 78px no-repeat;
   opacity: 1;
   content: '';
 }
@@ -140,7 +140,7 @@
   bottom: 0;
   width: 100%;
   height: auto;
-  background: url('../../assets/reference/hero-category-complete.png') right bottom / auto 125% no-repeat;
+  background: artwork(enrollment-hero-category-complete) right bottom / auto 125% no-repeat;
   mask-image: linear-gradient(to right, transparent 20%, #000 65%), linear-gradient(to bottom, #000 45%, transparent 92%);
   mask-composite: intersect;
 }

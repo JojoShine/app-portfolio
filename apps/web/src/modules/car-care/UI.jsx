@@ -1,3 +1,5 @@
+import AppImage from '../../shared/components/AppImage';
+import { imageBackground } from '../../shared/utils/image';
 import P from 'prop-types';
 import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
@@ -121,7 +123,7 @@ export function Thumb({ img, name, sub, right, onClick, selected }) {
   const T = onClick ? 'button' : 'div';
   return (
     <T className="ac-thumb" onClick={onClick} aria-pressed={selected}>
-      <img src={pic(img)} data-image={img} alt="" />
+      <AppImage src={pic(img)} data-image={img} alt="" />
       <div>
         <strong>{name}</strong>
         {sub && <small>{sub}</small>}
@@ -163,7 +165,7 @@ export function Product({ data, onClick, compact = false }) {
 Product.propTypes = { data: P.object, onClick: P.func, compact: P.bool };
 export function Hero({ img, title, sub }) {
   return (
-    <div className="ac-hero" style={{ backgroundImage: 'url(' + pic(img) + ')' }}>
+    <div className="ac-hero image-background" style={imageBackground(pic(img))}>
       <h1>{title}</h1>
       <span>{sub}</span>
     </div>
@@ -178,7 +180,7 @@ export function Banner({ tag, title, sub }) {
         <h1>{title}</h1>
         <small>{sub}</small>
       </div>
-      <img src={pic('car')} alt="" />
+      <AppImage src={pic('car')} alt="" />
     </div>
   );
 }
@@ -219,7 +221,7 @@ export function Code({ value }) {
   }, [value]);
   return (
     <div className="ac-code">
-      {src && <img src={src} alt="模拟核销码" />}
+      {src && <AppImage src={src} alt="模拟核销码" />}
       <h1>{value}</h1>
     </div>
   );
@@ -280,8 +282,8 @@ export function Upload({ change, label = '添加图片' }) {
     <div className="ac-upload">
       {images.map((src, i) => (
         <div key={i}>
-          <button onClick={() => open('照片预览', <img className="preview" src={src} />)}>
-            <img src={src} alt="预览" />
+          <button onClick={() => open('照片预览', <AppImage className="preview" src={src} alt="照片预览" loading="eager" />)}>
+            <AppImage src={src} alt="预览" />
           </button>
           <button
             aria-label="移除"

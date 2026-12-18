@@ -389,7 +389,7 @@
 .edit-page--paper {
   position: relative; isolation: isolate;
   --enroll-background: #fafbf9;
-  --enroll-form-canvas: linear-gradient(rgb(250 251 249 / 86%), rgb(250 251 249 / 86%)), url('../../assets/form-paper-cool.png');
+  --enroll-form-canvas: linear-gradient(rgb(250 251 249 / 86%), rgb(250 251 249 / 86%)), url('../../assets/form-paper-cool.webp');
   --enroll-primary: #145558; --adm-color-primary: #145558;
   --enroll-text: #12343e; --enroll-muted: #708493;
   --enroll-line: #dce5e6; --enroll-surface: #fffefc;
@@ -403,7 +403,7 @@
 }
 .edit-page--paper::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: url('../../assets/prefill-books.png') right 42px / 220px auto no-repeat;
+  background: url('../../assets/prefill-books.webp') right 42px / 220px auto no-repeat;
   opacity: .42;
 }
 .student-edit-nav { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 34px; padding: env(safe-area-inset-top) var(--mobile-space-16) 0; }
@@ -538,7 +538,7 @@ html:has(.edit-page--paper) { scrollbar-width: none; }
 }
 :is(.edit-page, .review-page, .application-list-shell) .student-edit-heading::after {
   content: ''; position: absolute; inset: auto 0 0 auto; z-index: -1; width: min(36%, 154px); height: 100%;
-  background: url('../../assets/prefill-books.png') right center / contain no-repeat;
+  background: url('../../assets/prefill-books.webp') right center / contain no-repeat;
   mask-image: linear-gradient(transparent, #000 15% 78%, transparent); opacity: .82;
 }
 :is(.edit-page, .review-page, .application-list-shell) .student-edit-heading p { max-width: 67%; color: var(--enroll-muted); }

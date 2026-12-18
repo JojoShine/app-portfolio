@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import { useMemo, useState } from 'react';
 import { Popup, Radio, Toast } from 'antd-mobile';
 import { Buildings as BranchIcon, Stack as FloorIcon, Desktop as DeviceIcon, Wheelchair as AccessibleIcon, ArrowRight } from '@phosphor-icons/react';
@@ -10,7 +11,7 @@ import { SeatDatePicker, SeatTimePicker } from '../components/SeatDateTimePicker
 import seatPlant from '../assets/seat-plant-approved.webp';
 
 function Plant() {
-  return <img className="lib-seat-plant" src={seatPlant} alt="" aria-hidden="true" />;
+  return <AppImage className="lib-seat-plant" src={seatPlant} alt="" aria-hidden="true" />;
 }
 
 const haianDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());

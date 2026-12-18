@@ -37,16 +37,16 @@ npm run db:seed:policy-match
 `npm run db:seed` 初始化全部模块；也可用 `node prisma/seed.js enrollment coupon` 选择多个模块。脚本按模块使用事务，仅创建缺失记录，重复执行不会重置库存、借阅状态、用户修改或删除已有记录。应用目录由 system 单独维护，业务模块互不依赖。
 
 - 招生：2026 年学校、报名窗口、学区、咨询信息、房产学位及五类加密部门演示资料。演示家长 `test-parent-001`，学生证件号 `320701201901012318`；仅为联调数据，真实账号没有演示部门回退。迁移加密数据时须保留 `ENROLLMENT_DATA_KEY` 配置。
-- 图书馆：馆藏、馆区、座位、活动、业务图片及 `test-parent-001` 的演示借阅资料，由模块 seed 一次完成初始化。纸张纹理、山水背景和固定页头不上传 OSS。
+- 图书馆：馆藏、馆区、座位、活动、业务图片及 `test-parent-001` 的演示借阅资料，由模块 seed 一次完成初始化。纸张纹理随前端发布，山水背景和固定页头由 artwork 初始化。
 - 消费券：四类明确标记演示的活动、各 100 张初始库存和虚构门店，核销操作员 `demo-coupon-operator`；用户通过正常领取流程获得券，不预造核销凭证。
 - 随手拍：仅在 `demo-snap-report` 身份下创建一条虚构记录，供列表和详情演示。照片关系为空，不伪造上传文件或 AI 识别；完整提交链路需自行上传真实可用图片。
-- 通用答题：初始化活动、题目、演示排行和活动配图；成功插画、回顾插画、默认头像图集随前端发布。
-- 积分商城：初始化商品、活动、优惠券配置及业务图片；积分卡背景和固定生活方式横幅随前端发布。
-- 雀喜自助麻将、橙邻到家、消费券通用场景、租房服务的配图可用 `node prisma/seed.js mahjong home-service city-coupon rental` 单独初始化。若部署指定了 `SEED_MODULES`，需包含这四个模块。固定横幅、默认头像、导航和工具图标、地图与券面装饰随前端发布。
+- 通用答题：初始化活动、题目、演示排行和活动配图；小型图标和默认头像图集随前端发布。
+- 积分商城：初始化商品、活动、优惠券配置及业务图片；积分卡纹理随前端发布，生活方式横幅由 artwork 初始化。
+- 雀喜自助麻将、橙邻到家、消费券通用场景、租房服务的配图可用 `node prisma/seed.js mahjong home-service city-coupon rental` 单独初始化。若部署指定了 `SEED_MODULES`，需包含这四个模块。默认头像、导航和工具图标随前端发布。
 
 ### 更换业务配图
 
-将新的 WebP 图片以私有权限上传到对应应用的 `<app>/catalog/` 目录，文件名使用英文字母、数字、短横线或下划线，扩展名为 `.webp`。使用新文件名，避免覆盖其他条目共用的默认图。按 `app` 和 `slot` 更新 `catalog_images` 的 `object_key` 和 `updated_at`。对象路径例如 `mahjong/catalog/room-11-v2.webp`。重复初始化保留已有配置。图片接口的浏览器缓存时间为 5 分钟。
+将可公开展示的 WebP 图片以对象级公共读权限（`public-read`）上传到对应应用的 `<app>/catalog/` 目录，文件名使用英文字母、数字、短横线或下划线，扩展名为 `.webp`。使用新文件名，避免覆盖其他条目共用的默认图。按 `app` 和 `slot` 更新 `catalog_images` 的 `object_key` 和 `updated_at`。对象路径例如 `mahjong/catalog/room-11-v2.webp`。重复初始化保留已有配置。前端打开应用时通过 `GET /api/display-images/:app` 获取最新配图绑定，直接请求 OSS 永久地址。旧配图接口保留给旧版客户端和画布导出。
 
 | 应用 | 配图位置 |
 | --- | --- |
@@ -59,13 +59,10 @@ npm run db:seed:policy-match
 
 ### 资源归属
 
-- 前端 `src/modules/<模块>/assets`：页面风格、背景、纹理、插画和默认图标等设计资源，不依赖数据库或 OSS 初始化。
-- 后端 `prisma/seed/assets/<模块>`：商品图、图书封面、场馆照片、活动图等业务原件。只有模块 `seedAssets` 清单中的文件会上传；`seedData` 将对象路径或资源 ID 绑定到业务记录。初始化不再读取前端源码。
-- 同一图像同时用于业务数据和固定装饰时，两端各保留对应用途原件，两者发布与读取链路独立。积分商城现用商品、活动图由 OSS 提供，卡片纹理和固定装饰随前端发布；旧版未引用图片已清理。
-- 图书馆旧的页面硬编码业务图原件归档在后端资源目录的 `unused` 子目录，不上传、不绑定到不相符的业务记录。
-- 用户上传材料由统一文件接口保存与鉴权，不由 seed 伪造。
-- 洗车养护、幸福食堂、动场、宠物生活服务和舞房预约的业务图由 `prisma/seed/catalog-images.js` 登记。先发布后端并完成初始化，再发布前端。若生产环境限定了 `SEED_MODULES`，需包含 `car-care,canteen,sports,pet-service,dance-studio`。已有表结构的环境可在 API 目录执行 `node prisma/seed.js car-care canteen sports pet-service dance-studio` 补齐图片。
-- 本次分类调整不删除既有数据库资源记录或 OSS 对象；旧装饰对象不再由新代码使用，也不会被新初始化上传。
+- 前端只保留图标、标识、纹理、小装饰、占位图和急救手册离线插图。优先使用 SVG 或压缩 WebP，避免用整页设计稿裁切显示。图标和小装饰建议控制在 30 KB 以内。构建检查 SVG 不超过 10 KB、位图不超过 100 KB、整个 dist 不超过 15 MB。智慧社区暂不做单图检查。
+- Bucket 保持私有，只有已核对的展示图对象可匿名读取。用户文件始终使用私有 ACL，禁止开启公共写入。大幅背景、横幅和场景图统一在 `prisma/seed/catalog-images.js` 的 `artwork` 列表登记，使用压缩后的 WebP 初始化。前端 JS 调用 `artworkUrl('名称')`，CSS 使用 `artwork(名称)`，均生成不带签名的 OSS 永久地址。
+- `prisma/seed/assets` 仅保存初始化所需的压缩资源，不会进入前端构建。只为公开展示的图片绑定配图接口。用户上传材料仍由鉴权文件接口提供。
+- 先发布后端、初始化图片，再发布前端。已有环境可在 API 目录执行 `node prisma/seed.js artwork library city-coupon car-care canteen dance-studio sports pet-service`，限定 `SEED_MODULES` 时也需包含这些模块。压缩版本使用新的对象键，只更新仍指向旧默认图片的绑定，保留人工换图和旧 OSS 对象。
 
 演示数据仅用于开发或演示部署。内存隔离幂等检查：`node --test test/seed.test.js`，不会写入开发数据库。
 
@@ -100,7 +97,7 @@ Content-Type: application/json
 
 OSS 默认关闭。完整初始化图书馆、积分商城、答题及使用上传接口，需要设置 `FILE_STORAGE_ENABLED=true`，并配置 `OSS_REGION`、`OSS_BUCKET`、`OSS_ACCESS_KEY_ID`、`OSS_ACCESS_KEY_SECRET`。可选 `OSS_ENDPOINT` 必须使用 HTTPS；临时凭证另填 `OSS_STS_TOKEN`，过期前需更新配置并重启。
 
-Bucket 需提前创建并设为私有；程序只检查，不创建 Bucket 或修改其 ACL。RAM 权限应限定到该 Bucket：检查 ACL、读取/检查对象、写入和删除对象。所有文件仍经后端接口读取；用户材料沿用原有鉴权，不返回公开地址。初始化先检查对象是否存在，仅补缺失文件，不覆盖已存在对象；数据使用模块事务，资源失败不写入该模块数据。
+Bucket 需提前创建并设为私有；程序只检查，不创建 Bucket 或修改其 ACL。RAM 权限应限定到该 Bucket：检查 ACL、读取/检查对象、写入和删除对象。公开展示图通过 OSS 永久地址读取，Bucket 的“阻止公共访问”开关需要允许对象级公共读。只给审核过的展示图设置公共读 ACL。用户上传文件保持私有，通过后端鉴权后读取。初始化先检查对象是否存在，仅补缺失文件，不覆盖已存在对象；数据使用模块事务，资源失败不写入该模块数据。
 
 ### Docker 新环境部署
 
@@ -136,7 +133,7 @@ node prisma/seed.js library quiz
 
 ### 从既有 MinIO 迁入 OSS
 
-先备份数据库，并将既有 MinIO **全部仍被数据引用的对象一次性复制**到私有 OSS Bucket，保持完整对象键不变，核对数量、内容和私有权限后切换配置。seed 只能恢复随代码发布的资源，不能恢复用户已上传材料。当前改动不删除旧容器、卷或对象，切换验证前请保留备份。
+先备份数据库，并将既有 MinIO **全部仍被数据引用的对象一次性复制**到私有 OSS Bucket，保持完整对象键不变，核对数量、内容、用户文件私有权限和展示图公共读权限后切换配置。seed 只能恢复随代码发布的资源，不能恢复用户已上传材料。当前改动不删除旧容器、卷或对象，切换验证前请保留备份。
 
 此后迁移应用环境，只要继续使用同一个 OSS Bucket，迁移数据库并保留对象键及 `ENROLLMENT_DATA_KEY` 即可，无需迁移对象存储服务；更换 Bucket 则仍需复制文件。没有 OSS 凭证时，单元/接口测试仅验证适配边界，不代表真实云端权限和网络已验证。
 

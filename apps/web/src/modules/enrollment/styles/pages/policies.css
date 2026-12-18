@@ -42,8 +42,7 @@
   transform: translateY(-50%);
   width: calc(460 * var(--policy-art-unit));
   height: calc(390 * var(--policy-art-unit));
-  background: url('../../assets/policies-approved.png') right calc(-74 * var(--policy-art-unit)) no-repeat;
-  background-size: calc(913 * var(--policy-art-unit)) calc(1722 * var(--policy-art-unit));
+  background: artwork(enrollment-policies) center / 100% 100% no-repeat;
   mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(transparent, #000 8% 92%, transparent);
   mask-composite: intersect;
   pointer-events: none;

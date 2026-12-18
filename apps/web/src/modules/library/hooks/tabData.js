@@ -1,10 +1,11 @@
-import { appConfig } from '../../../app/config/env';
+import { artworkUrl, libraryImageUrl } from '../../../shared/utils/image';
 import { getBooks, getEvents, getHome, getLoans, getProfile } from '../services/library.service';
-import readerCard from '../assets/profile-reader-card.png';
-import homeCommunity from '../assets/home-community-ink.webp';
+
+const homeCommunity = artworkUrl('library-home-community-ink');
+const readerCard = artworkUrl('library-profile-reader-card');
 
 export const getDefaultCatalog = () => getBooks({ sort: 'relevance' });
-const cover = (book) => book?.coverUrl && appConfig.apiBaseUrl + book.coverUrl;
+const cover = (book) => book?.coverUrl && libraryImageUrl(book.coverUrl);
 
 // Each reader's tab layout owns its entries. Detail pages and searches don't reuse them.
 export function createTabData(hasReader) {

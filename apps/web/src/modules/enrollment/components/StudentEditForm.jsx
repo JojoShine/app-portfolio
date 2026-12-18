@@ -1,3 +1,4 @@
+import AppImage from '../../../shared/components/AppImage';
 import PropTypes from 'prop-types';
 import { CameraOutline, CloseOutline, PictureOutline } from 'antd-mobile-icons';
 import { useMaterialFiles } from '../hooks/useMaterialFiles';
@@ -39,7 +40,7 @@ export const StudentEditForm = ({ values, originalValues, departmentFields, stag
     <section className="student-edit-photo" aria-labelledby="student-photo-label" aria-busy={photoBusy}>
       <span id="student-photo-label">学生证件照 <em aria-hidden="true">*</em></span>
       {photos.length > 0 ? <div className="student-edit-photo__preview">
-        {photo ? <img src={photo.url} alt="学生证件照" /> : <span role="status">{error || '正在加载证件照…'}</span>}
+        {photo ? <AppImage src={photo.url} alt="学生证件照" /> : <span role="status">{error || '正在加载证件照…'}</span>}
         <button type="button" className="student-edit-photo__remove" aria-label="删除学生证件照" disabled={photoBusy} onClick={onPhotoRemove}><CloseOutline /></button>
       </div> : <div className="student-edit-photo__empty">
         <div><CameraOutline /><span>上传证件照</span></div>

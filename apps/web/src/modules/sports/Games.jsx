@@ -1,8 +1,10 @@
+import AppImage from '../../shared/components/AppImage';
 import { useEffect, useState } from 'react';
 import { Check, Minus, Plus, CaretRight, PaperPlaneTilt, ShieldCheck } from '@phosphor-icons/react';
 import { Top, Foot, Card, Tabs, CheckBox, Strip, Promo, Faces, Result, Price } from './UI';
 import { useSport, src, share, tell } from './context';
 import { items, venues, uid, when, schedule, createOrder, money, clock } from './model';
+import { appConfig } from '../../app/config/env';
 const players = ['阿杰', '小满', '大林', '小宇', '陈欣', '阿哲'];
 export function Host() {
   const { view, state, go, params, save, choose, notice } = useSport();
@@ -275,7 +277,8 @@ export function Manage() {
     canvas.height = 1150;
     const c = canvas.getContext('2d'),
       img = new Image();
-    img.src = src(x.cover);
+    // 画布导出需要同源像素，封面展示仍直连 OSS。
+    img.src = appConfig.apiBaseUrl + '/sports/assets/image-' + encodeURIComponent(x.cover);
     try {
       await img.decode();
     } catch {
@@ -322,7 +325,7 @@ export function Manage() {
           .map((r, i) => (
             <section className="card" key={r.name}>
               <div className="line">
-                <img className="avatar" src={src('a' + i)} alt="" />
+                <AppImage className="avatar" src={src('a' + i)} alt="" />
                 <strong>{r.name}</strong> 初级 · 示例球友
               </div>
               <p>我能准时到场，期待一起运动！</p>
@@ -593,7 +596,7 @@ export function Chat() {
           <h3>全部成员（{members.length}）</h3>
           {members.map((m, i) => (
             <div className="row line" key={i}>
-              <img className="avatar" src={src('a' + (i % 6))} alt="" />
+              <AppImage className="avatar" src={src('a' + (i % 6))} alt="" />
               {m}
               {!i && <em>发起人</em>}
             </div>
@@ -665,7 +668,7 @@ export function Chat() {
               <h3>本场照片</h3>
               <div className="line">
                 {[x.photo, 'club', venues[x.v].photo].map((p) => (
-                  <img className="thumb grow" key={p} src={src(p)} alt="球局回顾" />
+                  <AppImage className="thumb grow" key={p} src={src(p)} alt="球局回顾" />
                 ))}
               </div>
             </section>
@@ -692,7 +695,7 @@ export function Chat() {
       <small className="chat-hint">模拟会话 · 消息只保存在本机</small>
       <section className="thread" aria-label="消息记录" aria-live="polite">
         <div className="message">
-          <img className="avatar" src={src(group ? 'a0' : x.photo)} alt="" />
+          <AppImage className="avatar" src={src(group ? 'a0' : x.photo)} alt="" />
           <div>
             <small>{group ? '阿杰 · 发起人' : x.name}</small>
             <div className="bubble">
@@ -705,7 +708,7 @@ export function Chat() {
           .map((m) => (
             <div className="message mine" key={m.key}>
               <div className="bubble">{m.text}</div>
-              <img className="avatar" src={src('user')} alt="我" />
+              <AppImage className="avatar" src={src('user')} alt="我" />
             </div>
           ))}
       </section>

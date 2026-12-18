@@ -39,10 +39,9 @@ html:has(.enrollment-home) { scrollbar-width: none; }
   right: 0;
   width: 100%;
   height: calc(245 * var(--home-u));
-  background-image: url('../../assets/home-approved.png');
   background-repeat: no-repeat;
-  background-size: calc(899 * var(--home-u)) calc(1750 * var(--home-u));
-  background-position: calc(-70 * var(--home-u)) calc(-156 * var(--home-u));
+  background-size: 100% 100%;
+  background-image: artwork(enrollment-home-campus);
   /* Fade the campus into the paper before the next panel in the artwork. */
   mask-image:
     linear-gradient(transparent, #000 10% 79%, transparent),
@@ -70,9 +69,8 @@ html:has(.enrollment-home) { scrollbar-width: none; }
 .home-reference-art, .stage-entry__art {
   display: block;
   flex: none;
-  background-image: url('../../assets/home-approved.png');
   background-repeat: no-repeat;
-  background-size: calc(899 * var(--home-u)) calc(1750 * var(--home-u));
+  background-size: 100% 100%;
 }
 .stage-entry__art {
   width: calc(210 * var(--home-u));
@@ -80,9 +78,9 @@ html:has(.enrollment-home) { scrollbar-width: none; }
   mask-image: linear-gradient(transparent, #000 6% 95%, transparent), linear-gradient(to right, transparent, #000 6% 94%, transparent);
   mask-composite: intersect;
 }
-.stage-entry__art--kindergarten { background-position: calc(-118 * var(--home-u)) calc(-490 * var(--home-u)); }
-.stage-entry__art--primary { background-position: calc(-118 * var(--home-u)) calc(-619 * var(--home-u)); }
-.stage-entry__art--middle { background-position: calc(-118 * var(--home-u)) calc(-745 * var(--home-u)); }
+.stage-entry__art--kindergarten { background-image: url('../../assets/home-kindergarten.webp'); }
+.stage-entry__art--primary { background-image: url('../../assets/home-primary.webp'); }
+.stage-entry__art--middle { background-image: url('../../assets/home-middle.webp'); }
 .stage-entry__copy { flex: 1; min-width: 0; }
 .stage-entry strong, .stage-entry small { display: block; }
 .stage-entry strong { font-size: var(--mobile-font-title); font-weight: var(--mobile-weight-semibold); line-height: var(--mobile-leading-title); }
@@ -117,20 +115,20 @@ html:has(.enrollment-home) { scrollbar-width: none; }
 .home-service-icon--empty {
   width: calc(144 * var(--home-u));
   height: calc(144 * var(--home-u));
-  background-position: calc(-218 * var(--home-u)) calc(-995 * var(--home-u));
+  background-image: url('../../assets/home-empty.webp');
   mask-image: radial-gradient(ellipse closest-side, #000 84%, transparent 119%);
 }
-.home-service-icon--schedule { background-position: calc(-188 * var(--home-u)) calc(-1258 * var(--home-u)); }
-.home-service-icon--policies { background-position: calc(-417 * var(--home-u)) calc(-1258 * var(--home-u)); }
-.home-service-icon--faq { background-position: calc(-649 * var(--home-u)) calc(-1258 * var(--home-u)); }
-.home-service-icon--district { background-position: calc(-188 * var(--home-u)) calc(-1392 * var(--home-u)); }
-.home-service-icon--property-degree { background-position: calc(-417 * var(--home-u)) calc(-1392 * var(--home-u)); }
-.home-service-icon--guide { background-position: calc(-649 * var(--home-u)) calc(-1392 * var(--home-u)); }
+.home-service-icon--schedule { background-image: url('../../assets/home-schedule.webp'); }
+.home-service-icon--policies { background-image: url('../../assets/home-policies.webp'); }
+.home-service-icon--faq { background-image: url('../../assets/home-faq.webp'); }
+.home-service-icon--district { background-image: url('../../assets/home-district.webp'); }
+.home-service-icon--property-degree { background-image: url('../../assets/home-property-degree.webp'); }
+.home-service-icon--guide { background-image: url('../../assets/home-guide.webp'); }
 .enrollment-home .service-entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--mobile-space-12); padding: var(--mobile-space-12) var(--mobile-space-4); background: var(--enroll-surface); border-radius: var(--enroll-radius-14); }
 .service-entry-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--mobile-space-4); min-height: calc(102 * var(--home-u)); padding: 0; border: 0; border-radius: 8px; background: none; }
 .enrollment-home .service-entry-grid strong { font-size: var(--mobile-font-body); font-weight: var(--mobile-weight-regular); line-height: var(--mobile-leading-body); }
 .enrollment-home__contact { display: flex; align-items: center; gap: var(--mobile-space-12); width: 100%; min-height: calc(114 * var(--home-u)); margin-top: var(--mobile-space-12); padding: var(--mobile-card-padding); border: 0; border-radius: var(--enroll-radius-14); text-align: left; background: var(--enroll-pale); }
-.home-service-icon--phone { width: calc(80 * var(--home-u)); height: calc(80 * var(--home-u)); border-radius: calc(22 * var(--home-u)); background-position: calc(-129 * var(--home-u)) calc(-1563 * var(--home-u)); }
+.home-service-icon--phone { width: calc(80 * var(--home-u)); height: calc(80 * var(--home-u)); border-radius: calc(22 * var(--home-u)); background-image: url('../../assets/home-phone.webp'); }
 .enrollment-home__contact-copy { flex: 1; min-width: 0; }
 .enrollment-home__contact-copy strong { display: block; font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); font-weight: var(--mobile-weight-medium); }
 .enrollment-home__contact-copy small { display: block; margin-top: var(--mobile-space-4); color: var(--enroll-muted); font-size: var(--mobile-font-secondary); line-height: var(--mobile-leading-secondary); }
