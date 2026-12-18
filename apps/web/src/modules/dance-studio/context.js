@@ -1,8 +1,9 @@
 import { createContext, useContext } from 'react';
 import { Toast } from 'antd-mobile';
+import { catalogImageUrl } from '../../app/config/env';
 export const Dance = createContext(null);
 export const useDance = () => useContext(Dance);
-export const art = (name) => new URL(`./assets/${name}.webp`, import.meta.url).href;
+export const art = (name) => catalogImageUrl('dance-studio', name);
 export const notify = (content) => Toast.show({ content, duration: 1800 });
 export async function copy(text) {
   try {

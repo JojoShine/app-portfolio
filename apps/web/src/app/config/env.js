@@ -13,3 +13,6 @@ export const appConfig = Object.freeze({
 export const resolveApiResourceUrl = (url) => url?.startsWith('/api/')
   ? `${appConfig.apiBaseUrl}${url.slice(4)}`
   : url;
+
+export const catalogImageUrl = (app, name) =>
+  `${appConfig.apiBaseUrl}/${app}/assets/image-${encodeURIComponent(name)}`;

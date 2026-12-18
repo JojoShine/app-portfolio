@@ -29,6 +29,7 @@ export function Photo({ id, size, round = false, alt = '' }) {
       className={'paw-img' + (round ? ' round' : '')}
       alt={alt}
       style={size ? { width: size, height: size } : undefined}
+      data-image={id}
       src={src(id)}
     />
   );

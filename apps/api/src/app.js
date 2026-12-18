@@ -65,7 +65,11 @@ app.use('/api/green-points', require('./modules/green-points').routes);
 app.use('/api/quiz', require('./modules/quiz').routes);
 app.use('/api/mahjong', require('./modules/mahjong').routes);
 app.use('/api/home-service', require('./modules/home-service').routes);
-app.get('/api/rental/assets/:slot', require('./common/utils/catalogImage')('rental'));
+const catalogImage = require('./common/utils/catalogImage');
+app.get('/api/rental/assets/:slot', catalogImage('rental'));
+for (const name of ['car-care', 'canteen', 'sports', 'pet-service', 'dance-studio']) {
+  app.get('/api/' + name + '/assets/:slot', catalogImage(name, /^image-[a-zA-Z0-9-]{1,40}$/));
+}
 
 // 404 处理
 app.use((req, res, next) => next(new NotFoundError()));

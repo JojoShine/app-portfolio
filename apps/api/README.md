@@ -64,6 +64,7 @@ npm run db:seed:policy-match
 - 同一图像同时用于业务数据和固定装饰时，两端各保留对应用途原件，两者发布与读取链路独立。积分商城现用商品、活动图由 OSS 提供，卡片纹理和固定装饰随前端发布；旧版未引用图片已清理。
 - 图书馆旧的页面硬编码业务图原件归档在后端资源目录的 `unused` 子目录，不上传、不绑定到不相符的业务记录。
 - 用户上传材料由统一文件接口保存与鉴权，不由 seed 伪造。
+- 洗车养护、幸福食堂、动场、宠物生活服务和舞房预约的业务图由 `prisma/seed/catalog-images.js` 登记。先发布后端并完成初始化，再发布前端。若生产环境限定了 `SEED_MODULES`，需包含 `car-care,canteen,sports,pet-service,dance-studio`。已有表结构的环境可在 API 目录执行 `node prisma/seed.js car-care canteen sports pet-service dance-studio` 补齐图片。
 - 本次分类调整不删除既有数据库资源记录或 OSS 对象；旧装饰对象不再由新代码使用，也不会被新初始化上传。
 
 演示数据仅用于开发或演示部署。内存隔离幂等检查：`node --test test/seed.test.js`，不会写入开发数据库。

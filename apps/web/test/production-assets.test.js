@@ -10,6 +10,7 @@ test('生产环境资源遵循应用 API 前缀，不改写外部或已加前缀
   const module = await import('data:text/javascript;base64,' + Buffer.from(source.replaceAll('import.meta.env', JSON.stringify(productionEnv))).toString('base64'));
   assert.equal(module.appConfig.routerBaseName, '/app-portfolio');
   assert.equal(module.appConfig.useMockApi, false);
+  assert.equal(module.catalogImageUrl('car-care', 'oil'), '/app-portfolio/api/car-care/assets/image-oil');
   assert.equal(typeof module.resolveApiResourceUrl, 'function');
   for (const [input, expected] of [
     ['/api/quiz/assets/city', '/app-portfolio/api/quiz/assets/city'],
@@ -19,4 +20,11 @@ test('生产环境资源遵循应用 API 前缀，不改写外部或已加前缀
     ['https://example.com/cup.png', 'https://example.com/cup.png'],
     [undefined, undefined],
   ]) assert.equal(module.resolveApiResourceUrl(input), expected);
+});
+
+test('洗车和宠物服务的缩略图样式不依赖开发目录或构建后的文件名', async () => {
+  for (const name of ['car-care', 'pet-service']) {
+    const css = await readFile(new URL('../src/modules/' + name + '/style.css', import.meta.url), 'utf8');
+    assert.equal(css.match(/\[src\s*[*^$]?=[^\]]+\]/g), null, name);
+  }
 });

@@ -121,7 +121,7 @@ export function Thumb({ img, name, sub, right, onClick, selected }) {
   const T = onClick ? 'button' : 'div';
   return (
     <T className="ac-thumb" onClick={onClick} aria-pressed={selected}>
-      <img src={pic(img)} alt="" />
+      <img src={pic(img)} data-image={img} alt="" />
       <div>
         <strong>{name}</strong>
         {sub && <small>{sub}</small>}

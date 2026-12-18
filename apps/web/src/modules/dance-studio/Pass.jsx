@@ -3,7 +3,7 @@ import P from 'prop-types';
 import { CaretRight, ArrowUpRight } from '@phosphor-icons/react';
 import { StudioMark, Row, Actions, Tabs } from './Shared';
 import { balance, expiry, cardIssue, cardScope, plans, orderCard, today, venue } from './model';
-import { useDance } from './context';
+import { art, useDance } from './context';
 
 const terms = (p) =>
   (p.uses === null ? '不限次' : p.uses + ' 次') +
@@ -19,7 +19,7 @@ export function Membership() {
   const tab = Math.max(0, categories.indexOf(query.get('type')));
   return (
     <>
-      <div className="ad-bleed ad-membership-cover">
+      <div className="ad-bleed ad-membership-cover" style={{ '--class-photo': 'url(' + art('class') + ')' }}>
         <h2>
           找到你的
           <br />

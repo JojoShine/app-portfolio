@@ -257,8 +257,7 @@ body:has(.ac dialog[open]) {
     width: clamp(60px, 22%, 82px);
     aspect-ratio: 1.19;
   }
-  & .ac-thumb > img[src*='/car-'],
-  & .ac-thumb > img[src*='/car.'] {
+  & .ac-thumb > img[data-image='car'] {
     object-fit: contain;
     aspect-ratio: 1.48;
   }
@@ -1400,7 +1399,7 @@ body:has(.ac dialog[open]) {
   & .ac-row + .ac-row:has(.money) {
     border-top-style: dashed;
   }
-  & .ac-thumb > img[src*='worker'] {
+  & .ac-thumb > img[data-image='worker'] {
     width: 50px;
     aspect-ratio: 1;
     border-radius: 50%;

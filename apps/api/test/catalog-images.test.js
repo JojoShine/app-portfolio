@@ -74,3 +74,27 @@ test('三个应用能展示已初始化的业务图，业务接口仍要求认�
     assert.equal(Buffer.from(await res.arrayBuffer()).toString('ascii', 8, 12), 'WEBP');
   }
 });
+
+test('五个应用的业务图片可按名称读取，前端装饰资源未公开', async t => {
+  const images = {
+    'car-care': ['oil', 'blue-bay', 'worker'],
+    canteen: ['beef', 'store'],
+    sports: ['t0', 'event-poster'],
+    'pet-service': ['12', 'bath'],
+    'dance-studio': ['roomA', 'class'],
+  };
+  await runSeeds(db, Object.keys(images), { assetStore: require('../test-support/storage')(t) });
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  t.after(() => server.close());
+  for (const [module, names] of Object.entries(images)) {
+    const base = 'http://127.0.0.1:' + server.address().port + '/api/' + module + '/assets/image-';
+    for (const name of names) {
+      const res = await fetch(base + name);
+      assert.equal(res.status, 200, module + '/' + name);
+      assert.equal(res.headers.get('content-type'), 'image/webp');
+      assert.equal(Buffer.from(await res.arrayBuffer()).toString('ascii', 8, 12), 'WEBP');
+    }
+    assert.equal((await fetch(base + 'brand')).status, 404);
+  }
+});

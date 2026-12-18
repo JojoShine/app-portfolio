@@ -50,3 +50,34 @@ exports.homeService = () => {
   }
   return imageSeed('home-service', images);
 };
+
+// 前端演示中的业务配图使用稳定名称，装饰素材不在上传清单中。
+function namedImages(app, names) {
+  return imageSeed(app, names.map(name => ['image-' + name, name]));
+}
+
+exports.carCare = () => namedImages('car-care', [
+  'blue-bay', 'blue', 'clean', 'cloth', 'filter', 'green', 'inside', 'oil', 'pair',
+  'polish', 'scratch', 'store', 'tech', 'tire', 'wash', 'water', 'wheel', 'wipe',
+  'worker',
+]);
+exports.canteen = () => namedImages('canteen', [
+  'beef', 'chicken', 'egg', 'fish', 'greens', 'meal', 'pork', 'potato', 'rice',
+  'soup', 'store', 'tofu',
+]);
+exports.sports = () => namedImages('sports', [
+  'a0', 'a1', 'a2', 'a3', 'a4', 'a5', 'banner', 'bird', 'c0',
+  'club-poster', 'club', 'coach', 'coupon-poster', 'e0', 'event-poster', 'g0', 'g1', 'g2',
+  'g3', 'girl', 'hall', 'l0', 'l1', 'l2', 'l3', 'match', 'park',
+  'run', 't0', 't1', 't2', 'user', 'v0', 'v1', 'v2', 'v3',
+]);
+exports.petService = () => namedImages('pet-service', [
+  '10', '12', '13', '14', '15', '20', '21', '22', '23',
+  '24', '25', '30', '31', '32', '33', '34', '35', '40',
+  '41', '42', '43', '44', '45', '50', '51', '52', '53',
+  '54', '55', 'bath', 'washed',
+]);
+exports.danceStudio = () => namedImages('dance-studio', [
+  'class', 'door', 'kiki', 'lesson', 'lin', 'lobby', 'poster', 'roomA', 'roomB',
+  'studio', 'team',
+]);

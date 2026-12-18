@@ -13,6 +13,11 @@ const modules = {
   'home-service': () => require('./seed/catalog-images').homeService(),
   'city-coupon': () => require('./seed/catalog-images').cityCoupon(),
   rental: () => require('./seed/catalog-images').rental(),
+  'car-care': () => require('./seed/catalog-images').carCare(),
+  canteen: () => require('./seed/catalog-images').canteen(),
+  sports: () => require('./seed/catalog-images').sports(),
+  'pet-service': () => require('./seed/catalog-images').petService(),
+  'dance-studio': () => require('./seed/catalog-images').danceStudio(),
 };
 
 function selectModules(args = []) {
