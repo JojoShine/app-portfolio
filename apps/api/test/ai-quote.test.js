@@ -71,3 +71,24 @@ test('采购硬件缺少的单价留空，客户快照保留设备单位并剔�
   assert.ok(!saved.plan && !saved.hardware && !saved.lines[0].halfDays);
   assert.throws(() => snapshot({ ...data, lines:[{ ...device, unit:'' }] }));
 });
+
+test('空软件范围独立复核，混合询价保留设备，纯采购不添加功能', async t => {
+  const env = require('../src/config/env');
+  const original = env.AI_QUOTE_DEEPSEEK_API_KEY;
+  t.after(() => { env.AI_QUOTE_DEEPSEEK_API_KEY = original; });
+  env.AI_QUOTE_DEEPSEEK_API_KEY = 'offline-test';
+  const { analyze } = require('../src/modules/ai-quote/deepseek');
+  const hardware = [{ name:'扫码枪', unit:'把', quantity:'2', yuan:'260' }];
+  const first = { name:'门店', client:'', exclude:'', features:[], hardware, question:'', options:[] };
+  const features = ['顾客预约洗车', '门店核销预约'];
+  const replies = [first, { features }, first, { features:[] }, { ...first, features }];
+  t.mock.method(global, 'fetch', async () => Response.json({
+    choices:[{ finish_reason:'stop', message:{ content:JSON.stringify(replies.shift()) } }],
+  }));
+  const mixed = await analyze({ text:'顾客预约洗车，门店核销预约。采购2把扫码枪，每把260元。' });
+  assert.equal(mixed.scope, features.join('\n'));
+  assert.deepEqual(mixed.hardware, hardware);
+  assert.equal((await analyze({ text:'只采购扫码枪' })).scope, '');
+  assert.equal((await analyze({ text:'洗车预约和扫码枪' })).scope, mixed.scope);
+  assert.equal(replies.length, 0);
+});
