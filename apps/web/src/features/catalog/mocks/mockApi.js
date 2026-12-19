@@ -12,6 +12,7 @@ const categories = [
 ];
 
 const applications = [
+  { id: '168', name: 'AI智能报价', description: '语音整理需求、核对明细并导出或分享版本报价单', icon: 'Microphone', path: '/ai-quote', status: 'active', categoryId: '008', sort: -14 },
   { id: '166', name: '洗车养护', description: '附近门店比价、养车预约、排队与取车服务', icon: 'CarProfile', path: '/car-care', status: 'active', categoryId: '009', sort: -12 },
   { id: '165', name: '幸福食堂', description: '社区食堂配餐、预约取餐、配送与助老补贴服务', icon: 'BowlFood', path: '/canteen', status: 'active', categoryId: '009', sort: -11 },
   { id: '164', name: '动场', description: '海安运动场馆预订、约球、私教与赛事报名', icon: 'Basketball', path: '/sports', status: 'active', categoryId: '009', sort: -10 },

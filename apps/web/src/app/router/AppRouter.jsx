@@ -50,30 +50,34 @@ const DemoNotice = () => {
   const sports = useMatch('/sports/*');
   const canteen = useMatch('/canteen/*');
   const carCare = useMatch('/car-care/*');
+  const quote = useMatch('/ai-quote/*');
+  if (quote) return null;
   if (carCare || canteen || sports || petService || dance || rental || community || enrollment || coupon || cityCoupon || library || greenPoints || quiz || policyMatch || mahjong || homeService) return null;
   return <div className="public-demo-notice" role="note">公共演示 · 测试账号数据共享，请勿提交真实信息或敏感材料</div>;
 };
 
 const ApplicationRoutes = () => {
   // 静态手册不读取用户数据，演示服务不可用时也能直接查询。
-  const handbook = !!useMatch('/first-aid/*');
+  const handbook = useMatch('/first-aid/*');
+  const quoteShare = useMatch('/ai-quote/share');
+  const anonymous = !!(handbook || quoteShare);
   const [sessionReady, setSessionReady] = useState(!appConfig.useMockApi && !appConfig.publicDemo);
   const [sessionError, setSessionError] = useState('');
 
   useEffect(() => {
-    if (handbook || sessionReady) return;
+    if (anonymous || sessionReady) return;
     const session = appConfig.publicDemo ? identityCapability.ensureLocalSession() : identityCapability.ensureDevelopmentUser();
     session.catch(error => { setSessionError(error.message); })
       .finally(() => setSessionReady(true));
-  }, [handbook, sessionReady]);
+  }, [anonymous, sessionReady]);
 
-  if (!handbook && !sessionReady) return <ApplicationShell><RouteLoading /></ApplicationShell>;
-  if (!handbook && sessionError) return <ApplicationShell><ErrorBlock title={appConfig.publicDemo ? '演示登录暂不可用' : '本地登录暂不可用'} description={sessionError} /><button type="button" onClick={() => window.location.reload()}>重新尝试</button></ApplicationShell>;
+  if (!anonymous && !sessionReady) return <ApplicationShell><RouteLoading /></ApplicationShell>;
+  if (!anonymous && sessionError) return <ApplicationShell><ErrorBlock title={appConfig.publicDemo ? '演示登录暂不可用' : '本地登录暂不可用'} description={sessionError} /><button type="button" onClick={() => window.location.reload()}>重新尝试</button></ApplicationShell>;
 
   return <>
     <ScrollToTop />
     <ApplicationShell>
-      {!handbook && appConfig.publicDemo && <DemoNotice />}
+      {!anonymous && appConfig.publicDemo && <DemoNotice />}
       <Suspense fallback={<RouteLoading />}>
         <Routes>
           <Route path="/" element={<CatalogPage />} />

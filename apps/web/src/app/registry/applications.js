@@ -38,6 +38,16 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'ai-quote', path: '/ai-quote', overviewPath: '/showcase/ai-quote',
+    load: () => import('../../modules/ai-quote'),
+    profile: {
+      logo: 'Microphone', name: 'AI智能报价', tagline: '说出客户需求，核对每一笔报价',
+      businessIntroduction: '支持语音、文字与文档录入，按价目表核算服务明细，生成可分享的报价单。',
+      problemStatement: '由 DeepSeek 整理需求与改价指令，确认后保存版本。请勿提交敏感资料。',
+      features: ['语音转写与多轮追问', '按项核价与版本对比', '长图、PDF 和 Excel 导出', '访问码分享与客户反馈'],
+    },
+  },
+  {
     id: 'car-care', path: '/car-care', overviewPath: '/showcase/car-care',
     load: () => import('../../modules/car-care'),
     profile: {

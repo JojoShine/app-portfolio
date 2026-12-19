@@ -1,0 +1,34 @@
+/// 报价的不可变版本
+model QuoteVersion {
+  project    String    @db.Uuid
+  version    Int
+  owner      String    @db.VarChar(64)
+  snapshot   Json
+  reason     String    @db.VarChar(160)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  archivedAt DateTime? @db.Timestamptz(3)
+  shares     QuoteShare[]
+
+  @@id([project, version])
+  @@index([owner, createdAt])
+  @@map("quote_versions")
+}
+
+/// 绑定单个版本的受控分享
+model QuoteShare {
+  id          String       @id @default(uuid()) @db.Uuid
+  project     String       @db.Uuid
+  version     Int
+  quote       QuoteVersion @relation(fields: [project, version], references: [project, version], onDelete: Cascade)
+  protected   Boolean
+  download    Boolean
+  feedback    Boolean
+  expiresAt   DateTime     @db.Timestamptz(3)
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  disabledAt  DateTime?    @db.Timestamptz(3)
+  confirmedAt DateTime?    @db.Timestamptz(3)
+  events      Json[]       @default([])
+
+  @@index([project, version])
+  @@map("quote_shares")
+}
