@@ -20,7 +20,9 @@ import { useTour } from './context';
 import { photo, places } from './model';
 
 export function Pic({ id, cls = '', eager = false }) {
-  return <AppImage className={cls} src={artworkUrl('tour-' + photo(id))} alt="" loading={eager ? 'eager' : 'lazy'} />;
+  const key = photo(id);
+  const src = artworkUrl(key.startsWith('food-') ? key : 'tour-' + key);
+  return <AppImage className={cls} src={src} alt="" loading={eager ? 'eager' : 'lazy'} />;
 }
 Pic.propTypes = { id: P.string.isRequired, cls: P.string, eager: P.bool };
 

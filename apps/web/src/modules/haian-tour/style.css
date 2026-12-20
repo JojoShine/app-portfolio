@@ -36,17 +36,36 @@ html:has(.ht),.ht * {scrollbar-width:none}
 .ht.morning[data-page=home] {--base:#f2f8f7}
 .ht-sky {
  margin-inline:calc(-1 * var(--pad));position:relative;isolation:isolate;
- aspect-ratio:414/423;overflow:hidden;
+ aspect-ratio:414/402;overflow:hidden;
+}
+.ht-sky::before {
+ content:'';position:absolute;inset:0;z-index:-2;mask-image:linear-gradient(#000 80%,transparent);
  background:radial-gradient(ellipse 45% 23% at 43% 43%,#ffcaa5,transparent 82%),linear-gradient(#e4eeef,#fae8e0 38%,#ccd9d8 68%,#e5f2f2 90%);
 }
-.noon .ht-sky {background:linear-gradient(115deg,#faf2df,transparent 56%),linear-gradient(#fdf4dd,#fff9d9 39%,#ecd799 65%,#fff1ce 96%)}
-.night .ht-sky {background:linear-gradient(#0b0c10 15%,#041530 40%,#261509 67%,#0e0e12 96%)}
-.ht-landscape {position:absolute;inset:0;z-index:-1;animation:ht-fade .38s ease-out}
+.noon .ht-sky::before {background:linear-gradient(115deg,#faf2df,transparent 56%),linear-gradient(#fdf4dd,#fff9d9 39%,#ecd799 65%,#fff1ce 96%)}
+.night .ht-sky::before {background:linear-gradient(#0b0c10 15%,#041530 40%,#261509 67%,#0e0e12 96%)}
+.ht-banner {position:absolute;inset:0;user-select:none}
+.ht-banner .adm-swiper {--height:100%}
+.ht-banner-dots {position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;color:var(--a)}
+.ht-banner-dots button {display:grid;place-items:center;width:24px;height:24px}
+.ht-banner-dots button::before {content:'';width:5px;height:5px;border-radius:3px;background:currentColor;opacity:.32}
+.ht-banner-dots button[aria-current=true]::before {width:17px;opacity:1}
+.ht-landscape {position:absolute;inset:0;pointer-events:none;animation:ht-fade .38s ease-out}
 @keyframes ht-fade {from {opacity:.5} to {opacity:1}}
 .ht-landscape img {position:absolute;top:34.75%;width:100%;left:0;mask-image:linear-gradient(transparent,#000 17% 81%,transparent)}
+.ht-landscape:has(img:only-child) {mask-image:linear-gradient(transparent 19%,#0004 32%,#000 45% 61%,transparent 81%)}
+.ht-landscape img:only-child,.ht-landscape[data-scene=museum] img:first-child {
+ top:52%;transform:translateY(-50%);height:auto;mask-image:linear-gradient(transparent,#000 32% 60%,transparent 94%);
+}
 .ht-landscape img+img {left:auto;top:51.06%;right:0;width:65.22%;mask-image:linear-gradient(transparent,#000 40% 88%,transparent),linear-gradient(90deg,transparent,#000 28%);mask-composite:intersect}
 .noon .ht-landscape img+img {width:56.28%}
-.ht-brand {position:absolute;inset:9.7% 5% auto;display:flex;align-items:center}
+.ht-landscape[data-scene=museum] img:first-child {
+ filter:blur(2px);opacity:.46;mask-image:linear-gradient(transparent 13%,#000 41% 56%,transparent 84%);
+}
+.ht-landscape[data-scene=museum] img+img {
+ top:33%;right:6%;width:55%;mask-image:url('./pottery.svg'),linear-gradient(#000 90%,transparent);mask-size:100% 100%;
+}
+.ht-brand {position:absolute;inset:clamp(16px,4.6%,20px) 5% auto;display:flex;align-items:center}
 .ht-brand h1 {font-size:var(--mobile-font-hero);letter-spacing:.014em;line-height:1.1}
 .ht-brand>span {writing-mode:vertical-rl;color:#b7442d;border:1px solid currentColor;line-height:1.25;border-radius:3px;font-family:var(--song);font-size:var(--mobile-font-caption);transform:scale(.86);margin-left:5px}
 .night .ht-brand>span {color:#f9855f}
@@ -55,17 +74,29 @@ html:has(.ht),.ht * {scrollbar-width:none}
 .ht-brand button+button:before {content:'';height:13px;width:1px;background:currentColor;opacity:.32;margin-left:-11px;margin-right:7px}
 .ht-brand svg {width:18px}
 .ht-brand button+button svg {width:12px}
-.ht-phase {position:absolute;inset:18.6% 0 auto;height:23%;color:var(--a)}
-.ht-phase>svg {position:absolute;inset:0;width:100%;height:63%;opacity:.76}
-.ht-phase button {display:flex;flex-direction:column;align-items:center;gap:3px;position:absolute;left:18.5%;top:calc(43% - 29.5px);transform:translateX(-50%);min-width:68px;color:var(--ink)}
-.ht-phase button:nth-of-type(2) {left:50%;top:calc(30.5% - 29.5px)}
-.ht-phase button:nth-of-type(3) {left:81.5%}
-.ht-phase i {width:9px;height:9px;border-radius:50%;background:var(--base);border:1.4px solid var(--a)}
-.ht-phase button[aria-pressed=true] {color:var(--a);font-weight:650}
-.ht-phase button[aria-pressed=true] svg {color:#b76806;filter:drop-shadow(0 0 7px #ffb630)}
-.ht-phase button[aria-pressed=true] i {background:#ffb338;border:2px solid white;box-shadow:0 0 0 2px #ffc85c99,0 0 12px 3px #ffba42}
-.night .ht-phase button[aria-pressed=true] svg {color:#ffde96}
-.ht-story {text-align:left;position:absolute;inset:auto 5% 5.8%;letter-spacing:.035em}
+.ht-phase {position:absolute;display:flex;inset:max(61px,15%) 0 auto;height:23%;color:var(--a)}
+.ht-phase>svg {position:absolute;inset:0;width:100%;height:63%;opacity:.76;pointer-events:none}
+.ht-phase button {position:static;flex:1;color:var(--ink)}
+/* 时段文字固定在弧线下，日月沿同一条二次曲线移动。 */
+.ht-phase button span,.ht-orbit {
+ position:absolute;left:calc(100% * var(--x));top:calc(63% * (1 - 2 * var(--x) * (1 - var(--x))));
+}
+.ht-phase button span {transform:translateX(-50%);margin-top:8px;text-shadow:0 0 6px var(--base),0 0 3px var(--base)}
+.ht-phase button[aria-pressed=true] span {color:var(--a);font-weight:650}
+.ht-orbit {
+ width:9px;height:9px;transform:translate(-50%,-50%);pointer-events:none;
+ border-radius:50%;background:#ffa928;border:2px solid white;box-shadow:0 0 0 2px #ffc85c88,0 0 12px 3px #ffba42;
+}
+.ht-orbit svg {
+ position:absolute;left:50%;bottom:7px;transform:translateX(-50%);width:25px;height:25px;
+ color:#da790e;filter:drop-shadow(0 0 6px #ffbb27b3)
+}
+.night .ht-orbit svg {color:#ffde96}
+@media(prefers-reduced-motion:no-preference){
+ .ht-orbit {transition:left .6s ease,top .6s ease}
+}
+.ht-story {display:block;width:100%;height:100%;text-align:left;letter-spacing:.035em}
+.ht-story-copy {position:absolute;inset:auto 5% max(26px,6.5%);padding-right:44px}
 .ht-story b {display:block;font-family:var(--song);font-size:var(--mobile-font-display);font-weight:900;line-height:1.32;margin:6px 0 2px}
 .ht-story em {padding:2px 10px;letter-spacing:.1em;color:var(--ink);background:#fff9;border-color:#fffc}
 .ht-story i {position:absolute;right:0;bottom:0;display:grid;place-items:center;border-radius:50%;width:40px;height:40px;background:#fffa;color:var(--a);box-shadow:0 5px 16px #34312212;border:1px solid #fffe}
@@ -73,7 +104,7 @@ html:has(.ht),.ht * {scrollbar-width:none}
 .night .ht-story i {background:#18130b55;border-color:var(--a)}
 .night .ht-story {text-shadow:0 2px 6px #000}
 .ht-shortcuts {position:relative;display:flex;margin:0 calc(1.7% - var(--pad));padding-bottom:14px;border-bottom:1px solid var(--hair)}
-.ht-shortcuts img {position:absolute;width:100%;top:0;mask-image:linear-gradient(transparent,#000 13% 94%,transparent),linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-composite:intersect;pointer-events:none}
+.ht-shortcuts img {position:absolute;width:100%;top:0;mask:radial-gradient(ellipse 50% 51%,#000 75%,transparent) 0 0 / 20% 100% repeat-x;pointer-events:none}
 .ht-shortcuts button {flex:1;font-weight:400;padding-top:15%;white-space:nowrap;position:relative}
 .ht-shortcuts+.ht-title {margin-top:10px}
 .ht-grid,.ht-gifts>div:last-child {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
@@ -84,14 +115,14 @@ html:has(.ht),.ht * {scrollbar-width:none}
 .ht-grid>button :is(b,small) {margin-inline:10px;word-break:keep-all}
 .ht-grid b,.ht-gifts b {display:block;font-size:var(--mobile-font-body);margin-top:8px}
 .ht-grid small {font-size:var(--mobile-font-secondary);margin-top:3px}
+.ht-distance-note {font:400 var(--mobile-font-caption)/1.5 system-ui;color:var(--muted)}
+.ht-store-location {display:grid;line-height:1.45;gap:2px}
+.ht-store-location strong {color:var(--a);font-variant-numeric:tabular-nums}
 .ht-stores img {box-shadow:0 3px 9px #33230e16}
 .ht-stores em {position:absolute;top:8px;left:8px;background:#1a1819c9;color:white;padding:2px 9px;border:1px solid #fff5}
 .ht-stores svg {width:14px;height:14px}
 .ht-stores>div>div {display:flex;align-items:center;justify-content:space-between;font-size:var(--mobile-font-caption);color:var(--muted);margin-top:8px}
 .ht-stores>div>div button {background:var(--soft);border-radius:25px;width:auto;padding:5px 9px;color:var(--a);border:1px solid var(--rule);white-space:nowrap}
-.ht-gifts {position:relative;isolation:isolate;margin:26px calc(-1 * var(--pad));padding:19px var(--pad);overflow:hidden}
-.ht-gifts>img {position:absolute;inset:0;width:100%;height:100%;opacity:.22;z-index:-1;mask-image:linear-gradient(115deg,transparent,#000)}
-.ht-gifts .ht-title {margin-top:0}
 .ht-gifts>div:last-child {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ht-gifts button img {width:100%;aspect-ratio:1.15;border-radius:12px}
 .ht-route {display:block;text-align:left;width:100%;aspect-ratio:2;min-height:158px;isolation:isolate;position:relative;overflow:hidden;border-radius:16px;padding:20px;font-size:var(--mobile-font-caption);background:#142237}
@@ -133,8 +164,9 @@ html:has(.ht),.ht * {scrollbar-width:none}
 }
 .ht.night::before {opacity:.032}
 .ht[data-page=home]::before {
- top:100px;opacity:.085;
- mask:url('./ripples.svg') center top / 100% auto repeat-y;
+ top:var(--top);opacity:.085;
+ background:linear-gradient(transparent min(92vw,442px),var(--a) min(128vw,614px));
+ mask:url('./ripples.svg') center 100px / 100% auto repeat-y;
 }
 .ht::after {
  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(55px + var(--bottom));
@@ -163,6 +195,12 @@ html:has(.ht),.ht * {scrollbar-width:none}
 .ht-feature b {display:block;font-family:var(--song);font-weight:900;font-size:var(--mobile-font-page);margin:6px 0 2px}
 .ht-feature em {background:#1e242890;color:#fff;border-color:#fff7;padding:3px 8px}
 .ht-feature+.ht-feature {margin-top:16px}
+.ht-shop-banner {aspect-ratio:2.6;min-height:126px;padding:15px 17px}
+.ht-shop-banner:before {background:linear-gradient(12deg,#0c111be6,#0c111b55 58%,transparent)}
+.ht-shop-banner b {font-size:var(--mobile-font-section);letter-spacing:.02em}
+.ht-specialties .ht-row img {aspect-ratio:1.13}
+.ht-specialties .ht-row small {line-height:1.6;margin-top:4px;text-wrap:pretty}
+.ht .ht-shop-tip {border-left:2px solid var(--rule);padding-left:12px;margin:18px 4px;line-height:1.75}
 /* 同组操作共用一层底色，纹理和远景留在组间。 */
 .ht-card,.ht-grid>button,.ht-menu,.ht>.ht-actions,
 .ht-timeline:not(:empty),.ht-cal,.ht-steps,section.ht-copy {
@@ -207,6 +245,8 @@ html:has(.ht),.ht * {scrollbar-width:none}
 .ht-actions button+button {position:relative}
 .ht-actions button+button:before {content:'';position:absolute;left:-4px;inset-block:22%;width:1px;background:var(--hair)}
 .ht-actions svg {color:var(--a);width:25px;height:25px}
+.ht-bar>.ht-actions {flex:1;margin:0}
+.ht-bar>.ht-actions button {gap:4px;padding:0;min-height:46px;font-size:var(--mobile-font-caption);white-space:nowrap}
 .ht-counter {display:flex;align-items:center;gap:13px;font-weight:600}
 .ht-counter button {background:var(--soft);color:var(--a);border-radius:50%;width:32px;height:32px}
 .ht-counter svg {width:16px}
@@ -224,10 +264,10 @@ html:has(.ht),.ht * {scrollbar-width:none}
 .ht-check svg {color:var(--a);width:19px}
 @media(max-width:375px){
  .ht-story b {font-size:var(--mobile-font-hero)}
- .ht-story {bottom:3%}
+ .ht-landscape[data-scene=museum] img+img {top:38%;width:46%;right:9%}
  .ht-brand h1 {font-size:var(--mobile-font-page)}
  .ht-brand button {height:29px}
- .ht-phase button {gap:1px;margin-top:2px}
+ .ht-phase button span {margin-top:6px}
  .ht-shortcuts button,.ht-grid small {font-size:var(--mobile-font-caption)}
  .ht-grid b {font-size:var(--mobile-font-secondary)}
  .ht-row {gap:8px}
@@ -255,6 +295,16 @@ html:has(.ht),.ht * {scrollbar-width:none}
 .ht-code small {color:#5c676b;letter-spacing:.02em}
 .ht-stars button {color:#f6b53b;padding:7px}
 .ht-stars svg {width:25px;height:25px}
+.ht[data-page=checkin] .ht-stars {display:flex;margin-left:-7px;gap:5px}
+.ht[data-page=checkin] textarea {
+ margin:8px 0 14px;resize:none;border-radius:17px;line-height:1.7;caret-color:var(--a);
+ scroll-margin-bottom:calc(90px + var(--bottom))
+}
+.ht[data-page=checkin] textarea::placeholder {color:var(--muted);opacity:.78}
+.ht[data-page=checkin] textarea:focus {border-color:var(--a);box-shadow:0 0 0 3px var(--hair)}
+.ht[data-page=checkin]>.ht-row {padding-block:12px}
+.ht[data-page=checkin] .ht-row i {width:32px;height:32px;border-radius:10px}
+.ht[data-page=checkin] .ht-val {color:var(--muted);font-size:var(--mobile-font-secondary)}
 .ht-map-wrap {position:relative}
 .ht-map {--water:#85cce4;--street:#c6e2d9;position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1.42;margin:14px 0;background:#fff}
 .night .ht-map {--water:#145481;--street:#21394d;background:#0a2337}

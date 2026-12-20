@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   CalendarPlus,
+  Footprints,
   MapPin,
   Heart,
   MagnifyingGlass,
@@ -13,8 +14,9 @@ import {
   Storefront,
 } from '@phosphor-icons/react';
 import { useTour, tell } from './context';
-import { places, sights, shops, routes, periods, search } from './model';
+import { places, sights, shops, shopDistance, shopGuides, shopsByTime, shopsForPhase, routes, periods, search } from './model';
 import { Header, MoreLink, Pic, Title, SearchLink, Bar, Row, Rows, Choices, Hint, Actions, Feature, Grid } from './UI';
+import RouteGuide from './RouteGuide';
 
 const listInfo = {
   spots: ['景点门票', ['推荐', '免费开放', '园林', '文博'], '查看我的票夹', 'wallet'],
@@ -117,11 +119,12 @@ export function Find() {
 }
 
 export function Explore() {
-  const { page, go } = useTour();
+  const { page, go, s } = useTour();
   const [title, filters, label, to] = listInfo[page],
     [tab, set] = useState(0),
     [day, date] = useState(2);
   const spotItems = [sights.slice(0, 4), ['museum', 'newm'], ['park'], ['museum', 'newm', 'han', 'church', 'plan']][tab];
+  const shopItems = tab ? shopsForPhase(tab - 1) : shopsByTime(s.phase);
   const events = day === 2;
   return (
     <>
@@ -154,12 +157,12 @@ export function Explore() {
       )}
       {page === 'shops' && (
         <>
-          <Feature short id={tab ? shops[tab - 1] : 'cafe'} title={!tab ? '在书页间喝杯咖啡' : undefined} />
-          <Title link={['地图找小店', () => go('map', { tab: 1 })]}>本地风味</Title>
-          {(tab ? [shops[tab - 1]] : shops).map(id => (
-            <Row key={id} id={id} sub={places[id][1]} value={places[id][3]} act={() => go(id)} />
+          <Feature short id={shopItems[0]} />
+          <Title link={['地图找小店', () => go('map', { tab: 1, shopPhase: tab ? tab - 1 : s.phase })]}>本地风味</Title>
+          {shopItems.map(id => (
+            <Row key={id} id={id} sub={shopDistance(id) + ' · ' + places[id][1]} act={() => go(id)} />
           ))}
-          <Hint>营业时段为探索推荐，请以到店信息为准。</Hint>
+          <Hint>距离为示例，推荐时段仅供参考，营业时间请以门店为准。</Hint>
         </>
       )}
       {page === 'events' && (
@@ -242,26 +245,22 @@ const articles = {
 export function Detail() {
   const { page: id, s, go, save } = useTour(),
     [late, set] = useState(0);
-  const [name, addr, desc] = places[id];
-  const isShop = shops.includes(id),
+  const [name, addr, desc, , , tip] = places[id];
+  const guide = shopGuides[id],
     isGoods = ['rice', 'sauce', 'scarf'].includes(id);
   const nav = () => go('planRoute', { id }),
     add = () => go('choose', { id });
   const favorite = [s.saved.includes(id) ? '已收藏' : '收藏', () => save(id)];
-  const actions = (
-    <Actions
-      items={[
-        [<MapPin key="pin" />, '地图位置', nav],
-        [<CalendarPlus key="add" />, '加入行程', add],
-        [<Heart key="like" weight={s.saved.includes(id) ? 'fill' : 'regular'} />, ...favorite],
-      ]}
-    />
-  );
+  const actions = [
+    [<MapPin key="pin" />, '地图位置', nav],
+    [<CalendarPlus key="add" />, '加入行程', add],
+    [<Heart key="like" weight={s.saved.includes(id) ? 'fill' : 'regular'} />, ...favorite],
+  ];
   const banner = (
     <Feature
       id={id}
       pic={id === 'park' ? 'garden' : id === 'sauce' ? 'gift' : undefined}
-      sub={isShop ? addr : desc}
+      sub={desc}
       act={() => go('gallery', { id })}
     />
   );
@@ -287,15 +286,7 @@ export function Detail() {
       <>
         <Header>{name}</Header>
         <Feature id={id} sub={addr} short act={() => go('map')} />
-        <Title link={['地图示意', () => go('map')]}>沿途看点</Title>
-        <div className="ht-timeline">
-          {routes[id].map((key, i) => (
-            <div key={key}>
-              <small>第 0{i + 1} 站</small>
-              <Row title={places[key][0]} sub={places[key][1]} act={() => go(key)} />
-            </div>
-          ))}
-        </div>
+        <RouteGuide />
         <Hint>请留意场馆开放时间，跨镇游览请预留交通时间。</Hint>
         {id === 'culture' && <Row title="五站漫游指南" act={() => go('read')} />}
         <MoreLink onClick={() => go('routes')}>浏览更多线路</MoreLink>
@@ -307,7 +298,7 @@ export function Detail() {
       <>
         <Header>景点详情</Header>
         {banner}
-        {actions}
+        <Actions items={actions} />
         <Title>入园门票</Title>
         <div className="ht-card">
           <Row title="成人票" sub="预约日期当天有效 · 未核销可申请退票" value="¥40 / 人" act={() => go('date')} />
@@ -427,23 +418,28 @@ export function Detail() {
         />
       </>
     );
-  if (isShop)
+  if (guide)
     return (
       <>
         <Header>{name}</Header>
-        {banner}
-        {actions}
+        <div className="ht-feature ht-shop-banner">
+          <Pic id={guide.cover} eager />
+          <span>
+            <b>{desc}</b>
+            {addr} · 示例距离 {shopDistance(id)}
+          </span>
+        </div>
         <Title>进店试试</Title>
-        <Row id={id === 'cafe' ? 'coffee' : id} title={desc} sub="招牌与图片仅作探店参考" />
-        <p>
-          {id === 'cafe'
-            ? '找一本想读的书，选个靠窗的位置，给自己留一段慢下来的时间。'
-            : id === 'cake'
-              ? '从一块烧饼的酥香开始，趁热掰开，看层层起酥。'
-              : '和朋友约一桌炭火烧烤，聊完一天的旅行。'}
-        </p>
+        <section className="ht-card ht-specialties">
+          {guide.dishes.map(([pic, dish, note]) => (
+            <Row key={dish} id={pic} title={dish} sub={note} />
+          ))}
+        </section>
+        <p className="ht-shop-tip">{tip}</p>
         <MoreLink onClick={() => go('shops')}>浏览更多小店</MoreLink>
-        <Bar alt={['到店打卡', () => go('checkin', { id })]} main={['去这里', nav]} />
+        <footer className="ht-bar" aria-label="小店操作">
+          <Actions items={[...actions, [<Footprints key="foot" />, '到店打卡', () => go('checkin', { id })]]} />
+        </footer>
       </>
     );
   return (

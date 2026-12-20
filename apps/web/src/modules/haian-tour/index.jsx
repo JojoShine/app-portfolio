@@ -8,7 +8,7 @@ import P from 'prop-types';
 import { useLocation, useNavigate } from 'react-router-dom';
 import useSessionStore from '../../shared/auth/sessionStore';
 import { Tour, tell } from './context';
-import { initial, phases, places, toggle, expireOrders } from './model';
+import { initial, tourClock, phases, places, toggle, expireOrders } from './model';
 import { Explore, Find, Detail, Guide } from './Explore';
 import Home from './Home';
 import { Pic } from './UI';
@@ -79,13 +79,29 @@ export default function TourApp() {
 }
 function Session({ user }) {
   const store = 'haian-tour:v1:' + user;
+  const [clock, setClock] = useState(tourClock);
   const [s, set] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem(store)) || initial();
+      const saved = JSON.parse(localStorage.getItem(store));
+      return saved ? { ...saved, phase: clock.phase } : initial();
     } catch {
       return initial();
     }
   });
+  useEffect(() => {
+    function sync() {
+      const next = tourClock();
+      setClock(next);
+      // 手动预览保留到下一个时段，避免每分钟刷新时打断浏览。
+      if (next.phase !== clock.phase) set(prev => ({ ...prev, phase: next.phase }));
+    }
+    const timer = setTimeout(sync, 60000 - (Date.now() % 60000));
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [clock]);
   useEffect(() => {
     const deadline = Math.min(...s.orders.filter(o => o.status === '待支付').map(o => o.expires));
     if (!Number.isFinite(deadline)) return;
@@ -119,7 +135,7 @@ function Session({ user }) {
   }
   const Screen = Object.hasOwn(places, page) ? Detail : Object.hasOwn(pages, page) ? pages[page] : Home;
   return (
-    <Tour.Provider value={{ s, update, page, args, go, back, save }}>
+    <Tour.Provider value={{ s, clock, update, page, args, go, back, save }}>
       <div className={'ht ' + phases[s.phase]} data-page={page}>
         {page !== 'home' && (
           <>

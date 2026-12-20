@@ -1,0 +1,46 @@
+.ht-guide {
+ --grove:#cae5d2;--river:#9ad4d7;--lane:#fffef4;--trail:#b3552b;--glass:#547a79;
+ position:relative;overflow:hidden;border-radius:18px;background:#eaf2df;color:var(--a);
+ border:1px solid var(--hair);margin-bottom:16px;
+}
+.noon .ht-guide {--grove:#e4e7b9;--river:#a8d7ce;--lane:#fff9e8;--glass:#82654c;background:#f8edcf}
+.night .ht-guide {
+ --grove:#24453e;--river:#2c6873;--lane:#354b54;--trail:#ffcb70;--glass:#ffcd6d;background:#1d323d;
+}
+.ht-guide::before {
+ content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:url('./paper.svg');opacity:.1;mix-blend-mode:multiply;
+}
+.ht-guide .ht-riverside {position:absolute;inset:0;width:100%;height:100%}
+.ht-guide-stop {position:absolute;transform:translate(-50%,-50%);z-index:2}
+.ht .ht-guide-place {
+ position:relative;isolation:isolate;
+ display:flex;align-items:center;gap:5px;white-space:nowrap;
+ background:var(--base);border:1px solid var(--rule);border-radius:18px;
+ color:var(--ink);font-weight:600;line-height:1.2;padding:3px 9px 3px 3px;
+ box-shadow:0 2px 4px #49300716;
+}
+.ht .ht-guide-place svg {
+ position:absolute;bottom:90%;left:50%;transform:translateX(-50%);
+ width:30cqw;height:auto;overflow:visible;z-index:-1;pointer-events:all;
+}
+.ht-guide-place span {
+ background:var(--a);color:var(--base);border-radius:50%;height:21px;width:21px;
+ display:grid;place-items:center;font-weight:700;
+}
+.ht-guide-progress {display:flex;align-items:center;gap:4px;font-size:var(--mobile-font-caption);color:var(--muted);margin-right:auto}
+.ht-guide-progress svg {width:16px;height:16px;color:var(--a)}
+.ht-stop-heading {display:flex;align-items:center;gap:10px}
+.ht .ht-route-stamp {display:grid;place-items:center;color:var(--a);width:44px;height:44px}
+.ht .ht-route-stamp:disabled {--stamp-edge:#fff9e7;color:#168361;opacity:1;cursor:default;align-content:center}
+.ht-route-stamp span {
+ margin-top:-3px;white-space:nowrap;font-size:var(--mobile-font-caption);font-weight:800;line-height:1.2;
+ -webkit-text-stroke:3px var(--stamp-edge);paint-order:stroke fill;transform:rotate(-5deg);
+}
+.ht-stop-heading .ht-route-stamp {margin-block:-6px}
+.ht .ht-route-stamp svg {width:32px;height:32px;filter:drop-shadow(0 1px 1px #30251430)}
+.ht-guide-stop .ht-route-stamp:disabled svg {width:44px;height:44px}
+.ht-guide-stop .ht-route-stamp {
+ position:absolute;top:calc(50% - 15.5cqw);left:calc(50% - 16.5cqw);transform:translate(-50%,-50%);
+}
+.ht-guide-stop:nth-of-type(even) .ht-route-stamp {left:calc(50% + 16.5cqw)}

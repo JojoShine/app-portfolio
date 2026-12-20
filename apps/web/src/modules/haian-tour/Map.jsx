@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MapPin, MapPinLine, Train, CheckCircle, MagnifyingGlass } from '@phosphor-icons/react';
 import { useTour } from './context';
-import { places, shops, sights, ended, done } from './model';
+import { places, shops, shopsByTime, sights, ended, done } from './model';
 import { Header, MoreLink, Bar, Row, Choices, Hint, Dock, Title } from './UI';
 
 function StreetMap() {
@@ -68,7 +68,7 @@ export default function MapView() {
   if (page === 'map') {
     const keys = [
       ['newm', 'han', ...sights.filter(key => !['newm', 'han'].includes(key))],
-      shops,
+      shopsByTime(args.shopPhase ?? s.phase),
       ['event', 'market', 'lesson'],
       [...new Set(s.trip?.days.flat().map(v => v[0]) || [])],
     ][tab];

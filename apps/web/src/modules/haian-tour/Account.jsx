@@ -25,7 +25,7 @@ import {
   ChatCircle,
 } from '@phosphor-icons/react';
 import { useTour, tell } from './context';
-import { periods, places, toggle, sights, routes, shops } from './model';
+import { periods, places, toggle, sights, routes, shops, shopsForPhase } from './model';
 import { Pic, Header, MoreLink, Title, Row, Rows, Grid, Feature, Dock, Actions, Bar, Hint, Choices } from './UI';
 
 export function Account() {
@@ -151,7 +151,10 @@ export function Account() {
     );
   if (page === 'foot' || page === 'stamps') {
     const foot = page === 'foot',
-      list = foot ? s.foot : Object.keys(s.notes);
+      list = foot ? s.foot : Object.keys(s.notes),
+      next = foot
+        ? shopsForPhase(s.phase).filter(id => !s.foot.some(entry => entry.id === id)).slice(0, 2)
+        : ['lesson', 'arch'];
     return (
       <>
         <Header>{foot ? '我的足迹' : '研学印记'}</Header>
@@ -164,16 +167,23 @@ export function Account() {
         )}
         {list.map(v => {
           const key = foot ? v.id : v;
+          const note = foot ? v.note : s.notes[key];
+          const sub = !foot ? '我的研学记录' : v.rating ? '★'.repeat(v.rating)
+            : new Date(v.checkedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short' }) + ' 打卡';
           return (
             <div className="ht-card" key={key}>
-              <Row id={key} sub={foot ? '★'.repeat(v.rating) : '我的研学记录'} act={() => go(key)} />
-              <p>{foot ? v.note : s.notes[key]}</p>
+              <Row id={key} sub={sub} act={() => go(key)} />
+              {note && <p>{note}</p>}
             </div>
           );
         })}
         {!list.length && <p>还没有{foot ? '打卡足迹' : '研学印记'}，去逛逛吧。</p>}
-        <Title>下一站去哪里？</Title>
-        <Grid items={foot ? ['bbq', 'park'] : ['lesson', 'arch']} />
+        {next.length > 0 && (
+          <>
+            <Title>下一站去哪里？</Title>
+            <Grid items={next} />
+          </>
+        )}
         <Bar
           alt={foot ? ['继续探店', nav('shops')] : ['研学手册', nav('study')]}
           main={args.oid ? ['去评价', () => go('rate', { oid: args.oid })] : ['回到我的行程', nav('trip')]}
@@ -314,10 +324,10 @@ export function Journal() {
         aria-label="记录内容"
         value={note}
         maxLength={400}
-        placeholder={help ? '描述遇到的问题…' : '写下这次的小发现…'}
+        placeholder={help ? '描述遇到的问题…' : shop ? '记下喜欢的菜，或这家店的小发现…' : '写下这次的小发现…'}
         onChange={e => set(e.target.value)}
       />
-      {shop && <Row title="确认地点" sub={places[id][1]} icon={<MapPin />} act={() => go('planRoute', { id })} />}
+      {shop && <Row title="确认地点" value={places[id][1]} icon={<MapPin />} act={() => go('planRoute', { id })} />}
       <Hint>{help ? '演示反馈只保存在本机，不会发送给商家或客服。' : '仅保存在本机，只有自己可见。'}</Hint>
       {help && (
         <MoreLink onClick={() => go('feedback')}>查看反馈记录</MoreLink>
