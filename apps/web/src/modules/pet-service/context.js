@@ -4,8 +4,7 @@ import { catalogImageUrl } from '../../shared/utils/image';
 export const Paw = createContext(null);
 export const usePaw = () => useContext(Paw);
 export const tell = (content) => Toast.show({ content, duration: 1800 });
-const photoFiles = import.meta.glob('./assets/{shampoo,waiting}.webp', { eager: true, import: 'default' });
-export const src = (id) => photoFiles['./assets/' + id + '.webp'] ?? catalogImageUrl('pet-service', id);
+export const src = (id) => catalogImageUrl('pet-service', id);
 
 export function useSwipe(count, set) {
   const start = useRef(null);

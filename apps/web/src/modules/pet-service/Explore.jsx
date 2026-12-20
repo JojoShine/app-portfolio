@@ -67,6 +67,72 @@ function Mark({ index }) {
   );
 }
 
+function BathMark({ dog }) {
+  return (
+    <svg
+      className="paw-bath"
+      viewBox="0 0 110 88"
+      stroke="#254f3d"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <g fill="#fff" stroke="#8cb7a8" strokeWidth="1.2">
+        <circle cx="14" cy="32" r="4" />
+        <circle cx="22" cy="19" r="2.4" />
+        <circle cx="87" cy="14" r="5.5" />
+        <circle cx="97" cy="26" r="2.5" />
+      </g>
+      <path fill="#fff" d="M15 55q-5-9 5-11 1-9 13-4h44q9-6 12 5 11-2 7 11Z" />
+      {dog ? (
+        <>
+          <path fill="#efb76b" d="M29 36Q26 17 54 20Q80 16 80 37Q85 56 55 57Q23 57 29 36Z" />
+          <path fill="#fff8e6" stroke="none" d="M51 24h7l2 13q12 4 8 14H41q-4-10 8-14Z" />
+          <path
+            fill="#bd7846"
+            d="M36 20Q27 14 21 34Q20 46 29 42Q35 38 36 20ZM73 20Q81 14 88 34Q89 46 80 42Q74 38 73 20Z"
+          />
+          <ellipse cx="55" cy="40" rx="3" ry="2" fill="#254f3d" />
+        </>
+      ) : (
+        <>
+          <path
+            fill="#fffcf3"
+            d="M29 38Q25 27 29 16Q31 10 45 22Q55 20 64 22Q79 9 80 17L80 36Q88 57 55 57Q20 57 29 38Z"
+          />
+          <path
+            fill="#e4ae74"
+            stroke="none"
+            d="M30 32Q28 23 31 16Q33 14 44 24L50 23Q45 34 30 32M62 23L65 23Q77 12 79 18L79 33Q67 31 62 23"
+          />
+        </>
+      )}
+      <path
+        fill="#fff"
+        stroke="#90b5ac"
+        strokeWidth="1.3"
+        d="M41 25Q36 17 44 16Q41 7 51 9Q58 3 63 14Q72 15 69 23Q66 27 59 24Q54 30 47 25Z"
+      />
+      <path fill="none" strokeWidth="2.3" d="M38 37q4 5 8 0M62 37q4 5 8 0M50 43q2 4 5 0q2 4 5 0" />
+      <path d="m53 41 2 2 2-2Z" />
+      <path stroke="#efad91" strokeWidth="4" d="M37 43h4m27 0h4" />
+      <path fill="#84c5a8" d="M15 56Q19 79 34 79H75Q90 79 94 56Z" />
+      <path fill="none" stroke="#d2efda" strokeWidth="3" d="M23 64q3 8 10 9" />
+      <rect x="12" y="53" width="85" height="8" rx="4" fill="#def2d8" />
+      <path fill="#fffcf3" d="M33 56q-1-8 7-8t7 8c0 8-14 7-14 0M63 56q-1-8 7-8t7 8c0 8-14 7-14 0" />
+      <path strokeWidth="1.2" d="M38 58v3m4-3v3m26-3v3m4-3v3" />
+      <path
+        fill="#ffce67"
+        stroke="#895e2b"
+        strokeWidth="1.5"
+        d="M81 68q4-4 8-2q-4-11 6-10q6 0 5 6l4 2-5 2q-1 11-14 10q-9 0-10-10Z"
+      />
+      <circle cx="97" cy="61" r=".8" />
+    </svg>
+  );
+}
+
 export function Home() {
   const { pet, choosePet, go, state, open } = usePaw();
   const [slide, set] = useState(0);
@@ -146,15 +212,14 @@ export function Home() {
           </button>
         </div>
         <button
-          className="paw-banner row"
+          className="paw-banner"
           onClick={() =>
             go(reminder ? 'calendar' : latest ? 'order/' + latest.id : 'list/groom', false, {
               day: reminder?.day,
             })
           }
         >
-          <AppImage src={src('shampoo')} alt="" />
-          <div className="grow">
+          <div>
             <h3>{reminder?.title || (latest ? '本次洗护已完成' : '该给' + pet.name + '洗澡啦')}</h3>
             <small>
               {reminder
@@ -163,8 +228,17 @@ export function Home() {
                   ? '查看' + pet.name + '的洗护报告'
                   : '定期洗护，毛发更柔顺'}
             </small>
+            <span className="primary compact">
+              {reminder || latest ? '去查看' : '去预约'}
+              <Icon name="next" size={13} />
+            </span>
           </div>
-          <span className="primary compact">{reminder || latest ? '去查看' : '去预约'}</span>
+          <svg className="paw-waves" viewBox="0 0 220 108" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#d4ecd9" d="M0 108C86 98 55 23 136 24Q197 25 220 0V108Z" />
+            <path fill="#b7dfcc" d="M56 108C99 70 171 102 220 66V108Z" />
+            <path fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" d="M65 84q7-4 14-3m103 13q8-3 14-7" />
+          </svg>
+          <BathMark dog={pet.species === '狗'} />
         </button>
         <div className="paw-shortcuts">
           {services.map((s, i) => (
@@ -558,6 +632,7 @@ export function Detail() {
   );
 }
 Mark.propTypes = { index: P.number };
+BathMark.propTypes = { dog: P.bool.isRequired };
 Rate.propTypes = { offer: P.object, sort: P.string };
 Journey.propTypes = { fields: P.object, change: P.func };
 RouteMap.propTypes = { walk: P.bool };

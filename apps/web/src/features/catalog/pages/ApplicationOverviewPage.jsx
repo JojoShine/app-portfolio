@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Toast } from 'antd-mobile';
-import { FirstAidKit, House, Key, MusicNotes, PawPrint, Basketball, BowlFood, CarProfile, Microphone } from '@phosphor-icons/react';
+import { FirstAidKit, House, Key, MusicNotes, PawPrint, Basketball, BowlFood, CarProfile, Compass, ForkKnife, Microphone } from '@phosphor-icons/react';
 import {
   CheckShieldOutline,
   ContentOutline,
@@ -24,6 +24,8 @@ const LOGOS = {
   Basketball,
   BowlFood,
   CarProfile,
+  Compass,
+  ForkKnife,
   Microphone,
   PawPrint,
   BookOpen: FileOutline,

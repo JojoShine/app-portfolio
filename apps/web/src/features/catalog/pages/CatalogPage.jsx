@@ -2,7 +2,7 @@ import AppImage from '../../../shared/components/AppImage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SearchBar, Toast } from 'antd-mobile';
-import { FirstAidKit, House, Key, MusicNotes, PawPrint, Basketball, BowlFood, CarProfile, Microphone } from '@phosphor-icons/react';
+import { FirstAidKit, House, Key, MusicNotes, PawPrint, Basketball, BowlFood, CarProfile, Compass, ForkKnife, Microphone } from '@phosphor-icons/react';
 import {
   AppOutline, AppstoreOutline, BankcardOutline, CheckShieldOutline, CollectMoneyOutline,
   ContentOutline, CouponOutline, EnvironmentOutline, FileOutline, FillinOutline, MoreOutline,
@@ -26,6 +26,8 @@ const ICON_COMPONENTS = {
   Basketball,
   BowlFood,
   CarProfile,
+  Compass,
+  ForkKnife,
   Microphone,
   PawPrint,
   BookOpen: FileOutline, Briefcase: ShopbagOutline, Building2: BankcardOutline,

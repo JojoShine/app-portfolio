@@ -38,6 +38,26 @@ export const resolveApplicationAddress = (applicationPath, {
  */
 export const applicationModules = Object.freeze([
   {
+    id: 'haian-food', path: '/haian-food', overviewPath: '/showcase/haian-food',
+    load: () => import('../../modules/haian-food'),
+    profile: {
+      logo: 'ForkKnife', name: '海安美食', tagline: '从第一笼早茶到街巷夜宵',
+      businessIntroduction: '跟着口碑榜和探店手记找好店，挑选到店套餐，体验买券、核销和评价。',
+      problemStatement: '本机演示，商户、价格与地图为示例，无法用于实际消费、导航或核销。请勿提交个人信息。',
+      features: ['风味榜单与地图找店', '街巷探店与手记发布', '到店团购与售后', '商家验券和核销记录'],
+    },
+  },
+  {
+    id: 'haian-tour', path: '/haian-tour', overviewPath: '/showcase/haian-tour',
+    load: () => import('../../modules/haian-tour'),
+    profile: {
+      logo: 'Compass', name: '乐游海安', tagline: '从水乡晨雾到灯火长街',
+      businessIntroduction: '跟着日月轨迹，发现海安的水乡、园林、非遗和街巷小店，安排自己的旅行。',
+      problemStatement: '本机演示，配图、地图、票价和预约均为示例，无法用于真实导航、交易或入园。请勿填写真实个人信息。',
+      features: ['三时段城市漫游', '景点购票与研学报名', '小店打卡与特产选购', '行程规划与旅行印记'],
+    },
+  },
+  {
     id: 'ai-quote', path: '/ai-quote', overviewPath: '/showcase/ai-quote',
     load: () => import('../../modules/ai-quote'),
     profile: {

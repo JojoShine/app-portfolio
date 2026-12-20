@@ -10,6 +10,8 @@ const categoryRows = [
 ];
 
 const appRows = [
+  ['171', '海安美食', '街巷探店、美食榜单、地图找店与到店团购', 'ForkKnife', '/haian-food', 'active', '009', -14],
+  ['170', '乐游海安', '水乡漫游、景区门票、非遗研学与行程规划', 'Compass', '/haian-tour', 'active', '009', -13],
   ['168', 'AI智能报价', '语音整理需求、核对明细并导出或分享版本报价单', 'Microphone', '/ai-quote', 'active', '008', -12],
   ['166', '洗车养护', '附近门店比价、养车预约、排队与取车服务', 'CarProfile', '/car-care', 'active', '009', -10],
   ['165', '幸福食堂', '社区食堂配餐、预约取餐、配送与助老补贴服务', 'BowlFood', '/canteen', 'active', '009', -9],
@@ -28,7 +30,7 @@ const appRows = [
   ['125', '消费券-专项场景', '覆盖消费券发放、领取、查看与核销的全流程服务', 'Coupon', '/coupon', 'active', '002', 4],
   ['116', '招生报名', '幼儿园入学、幼升小和小升初报名服务', 'GraduationCap', '/enrollment', 'active', '004', 5],
   ['155', '政策智能匹配', '根据个人与企业情况智能匹配可申报政策', 'Zap', '/policy-match', 'active', '008', 7],
-].sort((left, right) => left[7] - right[7]).map((row, index) => [...row.slice(0, 7), index - 11]);
+].sort((left, right) => left[7] - right[7]).map((row, index) => [...row.slice(0, 7), index - 13]);
 
 async function seedSystem(prisma) {
   for (const [id, name, sort] of categoryRows) {

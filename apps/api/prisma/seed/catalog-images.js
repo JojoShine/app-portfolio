@@ -96,6 +96,23 @@ exports.danceStudio = () => namedImages('dance-studio', [
 ]);
 
 exports.artwork = () => namedImages('artwork', [
+  'food-author', 'food-bao', 'food-barbecue', 'food-beef',
+  'food-bread', 'food-bun', 'food-cake', 'food-camera',
+  'food-chef', 'food-coffee', 'food-cup', 'food-dessert',
+  'food-dining', 'food-dumpling', 'food-fish', 'food-grill',
+  'food-hero', 'food-lady', 'food-lobster', 'food-map',
+  'food-meal', 'food-noodle', 'food-oyster', 'food-pin',
+  'food-pork', 'food-portrait', 'food-roast', 'food-soup',
+  'food-steam', 'food-steamers', 'food-street', 'food-tea',
+  'food-ticket', 'food-wonton', 'food-bowl', 'food-cook',
+  'tour-bbq', 'tour-cafe', 'tour-cake', 'tour-child',
+  'tour-coffee', 'tour-culture', 'tour-fish', 'tour-garden',
+  'tour-gift', 'tour-han', 'tour-lesson', 'tour-market',
+  'tour-morning', 'tour-morning-detail', 'tour-morning-icons', 'tour-museum',
+  'tour-newm', 'tour-night', 'tour-night-detail', 'tour-night-icons',
+  'tour-noon', 'tour-noon-detail', 'tour-noon-icons', 'tour-old',
+  'tour-park', 'tour-past', 'tour-rice', 'tour-sauce',
+  'tour-scarf', 'tour-water',
   'city-coupon-envelope', 'city-coupon-etchings', 'city-coupon-hero',
   'city-coupon-wallet-gift', 'coupon-activity-footer', 'coupon-activity-hero-paper',
   'coupon-detail-banner', 'coupon-detail-footer', 'coupon-home-activity-matched',

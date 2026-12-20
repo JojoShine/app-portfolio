@@ -51,7 +51,9 @@ const DemoNotice = () => {
   const canteen = useMatch('/canteen/*');
   const carCare = useMatch('/car-care/*');
   const quote = useMatch('/ai-quote/*');
-  if (quote) return null;
+  const tour = useMatch('/haian-tour/*');
+  const food = useMatch('/haian-food/*');
+  if (quote || tour || food) return null;
   if (carCare || canteen || sports || petService || dance || rental || community || enrollment || coupon || cityCoupon || library || greenPoints || quiz || policyMatch || mahjong || homeService) return null;
   return <div className="public-demo-notice" role="note">公共演示 · 测试账号数据共享，请勿提交真实信息或敏感材料</div>;
 };

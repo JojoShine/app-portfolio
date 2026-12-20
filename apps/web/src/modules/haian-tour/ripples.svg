@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 540" fill="none" stroke="#000" stroke-width=".8">
+  <defs>
+    <g id="current">
+      <path d="M-16 18 C86 8 110 112 246 73 S401 -2 466 14"/>
+      <path d="M-16 24 C78 11 112 118 245 77 S401 10 466 22"/>
+      <path d="M-16 31 C75 14 114 124 246 82 S402 23 466 30"/>
+      <path d="M-16 39 C75 18 118 132 247 88 S396 39 466 39"/>
+      <path d="M-16 50 C78 24 124 143 250 95 S393 54 466 50"/>
+      <path d="M-16 64 C86 31 122 156 254 104 S385 74 466 63"/>
+    </g>
+  </defs>
+  <use href="#current" transform="translate(0 50)" opacity=".65"/>
+  <use href="#current" transform="translate(440 280) scale(-1 1.5)"/>
+  <use href="#current" transform="translate(0 324) scale(1 1.25)" opacity=".5"/>
+</svg>

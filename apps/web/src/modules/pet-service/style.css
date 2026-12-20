@@ -97,10 +97,13 @@ body:has(.paw-app dialog[open]){overflow:hidden}
 .paw-home .paw-paper{gap:10px;padding-inline:12px}
 .paw-home .paw-paper>.between{padding:0 4px}
 .paw-home .link{font-size:var(--mobile-font-caption);gap:4px}
-.paw-app .paw-banner{background:#eaf4c3;border-radius:14px;min-height:78px;padding:5px 13px 5px 3px}
-.paw-app .paw-banner img{width:23%;mask-image:radial-gradient(ellipse,#000 54%,transparent 75%)}
-.paw-app .paw-banner small{color:#4a573e}
-.paw-app .paw-banner .compact{min-height:31px;font-size:var(--mobile-font-caption)}
+.paw-app .paw-banner{display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;min-height:106px;padding:0 5%;border-radius:16px;background:#eaf5e6}
+.paw-banner>div{padding-block:12px}
+.paw-app .paw-banner h3{color:#164933;font-size:var(--mobile-font-title)}
+.paw-app .paw-banner small{margin-top:2px;color:#506954}
+.paw-app .paw-banner .compact{min-height:26px;margin-top:9px;padding:4px 9px 4px 13px;gap:3px;font-size:var(--mobile-font-caption)}
+.paw-app .paw-waves{position:absolute;inset:0 0 0 auto;width:60%;height:100%;z-index:-1}
+.paw-app .paw-bath{width:38%;max-width:125px;transform:rotate(-4deg)}
 .paw-app .paw-shortcuts,.paw-app .paw-steps{display:flex;align-items:flex-start}
 .paw-app .paw-shortcuts{padding-block:9px 12px;margin-inline:-4px}
 .paw-app .paw-shortcuts button,.paw-app .paw-steps>*{display:flex;flex:1;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:var(--mobile-font-secondary)}
