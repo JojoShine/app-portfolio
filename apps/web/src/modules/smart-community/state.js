@@ -2,7 +2,7 @@ export const estates = ['云栖花园', '湖畔雅苑', '花语庭', '春和里'
 export const initial = {
   estate: estates[0],
   homes: { 云栖花园: '3栋1单元802室', 湖畔雅苑: '6栋2单元501室' },
-  favorites: ['door', 'invite', 'bills', 'repair'],
+  favorites: ['invite', 'bills', 'repair', 'cars'],
   name: '林先生',
   phone: '138****5628',
   areas: {},
@@ -77,4 +77,17 @@ export function updateHome(state, changes, global = {}) {
 export function visitorStatus(v, time = Date.now()) {
   if (v.revoked) return '已撤销';
   return new Date(v.date + 'T' + v.end).getTime() <= time ? '已过期' : '待使用';
+}
+
+export const shortcuts = [...initial.favorites, 'house', 'parcel', 'contact'];
+
+export function homeServices(favorites) {
+  const items = [...new Set([...favorites, ...shortcuts])].filter((key) => key !== 'services');
+  return [...items.slice(0, 7), 'services'];
+}
+
+export function houseFields(state, name) {
+  const address = state.homes[name] || '';
+  const building = address.replace(/\d+室$/, '');
+  return { building, room: address.slice(building.length, -1), role: state.roles[name] || '业主' };
 }

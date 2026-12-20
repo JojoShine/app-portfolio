@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowsLeftRight, Gear, Headset, Chats, CheckCircle, CaretRight, Plus } from '@phosphor-icons/react';
-import { estates } from './state';
+import { estates, houseFields } from './state';
 import { art, background, useCommunity, toast, mask, phonePattern } from './model';
-import { Header, Estate, Row, Grid, Inbox, Prompt, Tabs, Empty, Choice } from './Shared';
+import { Header, Estate, Row, Grid, Inbox, Prompt, Tabs, Empty, EstateList } from './Shared';
 
 export function Me() {
-  const { unread, state, room, estate, go, open } = useCommunity();
+  const { unread, state, room, estate, go, open, chooseEstate } = useCommunity();
   const count = unread.length;
   return (
     <>
@@ -51,7 +51,7 @@ export function Me() {
             </>
           }
         >
-          <button className="y-chip" onClick={() => go('switch')}>
+          <button className="y-chip" aria-haspopup="dialog" onClick={chooseEstate}>
             切换小区 <ArrowsLeftRight />
           </button>
         </Row>
@@ -85,19 +85,27 @@ export function Me() {
 }
 
 export function HouseForm() {
-  const { state, save, estate, room, building, go, open } = useCommunity();
+  const { state, save, estate, go, open, close } = useCommunity();
   const [query] = useSearchParams();
   const [name, setName] = useState(estates.find((x) => x === query.get('estate')) || estate);
-  const [role, setRole] = useState(state.roles[name] || '业主');
+  const { building, room, role: savedRole } = houseFields(state, name);
+  const [role, setRole] = useState(savedRole);
   const [step, setStep] = useState(0);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState(null);
+  function chooseEstate(next) {
+    if (next !== name) {
+      setName(next);
+      setRole(houseFields(state, next).role);
+    }
+    close();
+  }
   function submit(e) {
     e.preventDefault();
     const fields = Object.fromEntries(new FormData(e.currentTarget));
     if (!fields.name.trim() || !fields.building.trim() || !fields.room.trim()) return toast('请填写完整信息');
     if (!sent || fields.code !== '123456') return toast('请获取并输入正确的演示验证码');
-    setForm({ name: fields.name, phone: mask(fields.phone), room: fields.building + fields.room + '室' });
+    setForm({ name: fields.name, phone: mask(fields.phone), room: fields.building.trim() + fields.room + '室' });
     setStep(1);
   }
   function approve() {
@@ -124,7 +132,10 @@ export function HouseForm() {
               房屋信息
             </h3>
             <Row icon="estateIcon" label="小区名称">
-              <Choice label="小区名称" value={name} options={estates} onChange={setName} />
+              <button type="button" className="y-choice" aria-haspopup="dialog" aria-label={'小区名称，' + name}
+                onClick={() => open('选择小区', <EstateList names={estates} value={name} onChange={chooseEstate} />)}>
+                {name}<CaretRight />
+              </button>
             </Row>
             <Row icon="unitIcon" label="楼栋单元">
               <label>
@@ -133,11 +144,10 @@ export function HouseForm() {
                   name="building"
                   aria-label="楼栋单元"
                   required
-                  defaultValue={name === estate ? building : ''}
+                  defaultValue={building}
                   placeholder="如 3栋1单元"
                   maxLength={12}
                 />
-                <CaretRight />
               </label>
             </Row>
             <Row icon="roomIcon" label="房号">
@@ -147,13 +157,12 @@ export function HouseForm() {
                   aria-label="房号"
                   name="room"
                   required
-                  defaultValue={name === estate ? room.slice(building.length, -1) : ''}
+                  defaultValue={room}
                   placeholder="如 802"
                   inputMode="numeric"
                   pattern="[0-9]{1,6}"
                 />
                 <span>室</span>
-                <CaretRight />
               </label>
             </Row>
           </section>

@@ -1,5 +1,5 @@
 import P from 'prop-types';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CaretLeft, CaretRight, CaretDown, Check, MagnifyingGlass, Bell, Camera, Tray, X } from '@phosphor-icons/react';
 import { useCommunity, art, labels, toast } from './model';
@@ -33,10 +33,45 @@ export function Header({ title, action, scene = 'view', children, mode = '' }) {
 }
 Header.propTypes = { title: P.string, action: P.node, scene: P.string, children: P.node, mode: P.string };
 
-export function Estate() {
-  const { estate, go } = useCommunity();
+export function EstateList({ names, value, onChange }) {
+  const { state } = useCommunity();
   return (
-    <button className="y-inline" onClick={() => go('switch')}>
+    <div className="y-estates">
+      {names.map((name) => (
+        <button key={name} type="button" aria-pressed={name === value} onClick={() => onChange(name)}>
+          <img src={art('house')} alt="" />
+          <span><b>{name}</b><small>{state.homes[name] || '未认证'}</small></span>
+          {name === value && <Check weight="bold" />}
+        </button>
+      ))}
+    </div>
+  );
+}
+EstateList.propTypes = { names: P.array.isRequired, value: P.string.isRequired, onChange: P.func.isRequired };
+
+export function EstatePicker() {
+  const { estate, state, go, save, close } = useCommunity();
+  function select(name) {
+    if (estate !== name) {
+      if (!save({}, { estate: name })) return;
+      toast('已切换至' + name);
+    }
+    close();
+  }
+  return (
+    <>
+      <EstateList names={Object.keys(state.homes)} value={estate} onChange={select} />
+      <button type="button" className="y-outline" onClick={() => go('switch')}>
+        <MagnifyingGlass /> 查找或加入其他小区
+      </button>
+    </>
+  );
+}
+
+export function Estate() {
+  const { estate, chooseEstate } = useCommunity();
+  return (
+    <button type="button" className="y-inline y-switch-estate" aria-haspopup="dialog" onClick={chooseEstate}>
       {estate}
       <CaretDown className="y-caret" weight="bold" aria-hidden="true" />
     </button>
@@ -98,11 +133,18 @@ export function Tabs({ items, value, onChange, mode = '' }) {
 }
 Tabs.propTypes = { items: P.array.isRequired, value: P.string, onChange: P.func, mode: P.string };
 export function Search({ placeholder, value, onChange }) {
+  const field = useRef();
   return (
-    <label className="y-search">
+    <div className="y-search">
       <MagnifyingGlass size={20} />
-      <input type="search" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
-    </label>
+      <input ref={field} type="search" aria-label={placeholder} placeholder={placeholder}
+        value={value} onChange={(e) => onChange(e.target.value)} />
+      {value && (
+        <button type="button" aria-label="清空搜索" onClick={() => { onChange(''); field.current.focus(); }}>
+          <X weight="bold" />
+        </button>
+      )}
+    </div>
   );
 }
 Search.propTypes = { placeholder: P.string, value: P.string, onChange: P.func };

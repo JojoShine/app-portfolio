@@ -23,17 +23,11 @@ import {
 import PlateKeyboard from './PlateKeyboard';
 import { VisitDatePicker, VisitTimePicker } from './VisitSchedule';
 import { Header, Estate, Row, Empty, Prompt } from './Shared';
-import { useCommunity, art, background, now, date, mask, phonePattern, toast, share } from './model';
+import { useCommunity, art, background, useUnlock, date, mask, phonePattern, toast, share } from './model';
 
 export function Door() {
   const { go, data, gates, save } = useCommunity();
-  const [opened, setOpened] = useState(false);
-  function unlock() {
-    if (save({ history: [{ gate: data.gate, time: now() }, ...data.history] })) {
-      setOpened(true);
-      toast('模拟开门成功，未操作真实门禁');
-    }
-  }
+  const { opened, unlock } = useUnlock();
   return (
     <>
       <Header
@@ -44,7 +38,7 @@ export function Door() {
       >
         <Estate />
       </Header>
-      <button className="y-unlock" onClick={unlock}>
+      <button className="y-unlock" disabled={opened} aria-live="polite" onClick={unlock}>
         <LockOpen size={52} weight="bold" />
         {opened ? '模拟已开门' : '点击开门'}
       </button>
@@ -56,10 +50,7 @@ export function Door() {
             key={v}
             className={'y-row y-select-gate ' + (data.gate === v ? 'active' : '')}
             aria-pressed={data.gate === v}
-            onClick={() => {
-              save({ gate: v });
-              setOpened(false);
-            }}
+            onClick={() => save({ gate: v })}
           >
             <img src={art(i === 2 ? 'building' : 'gate')} alt="" />
             {v}
@@ -91,10 +82,10 @@ export function History() {
 }
 export function Invite() {
   const { estate, room, data, save, go, gates, open } = useCommunity();
-  const [visitDate, setVisitDate] = useState(() => date(4));
+  const [visitDate, setVisitDate] = useState(() => date(new Date().getHours() >= 18 ? 1 : 0));
   const [times, setTimes] = useState(['09:00', '18:00']);
   const [year, month, day] = visitDate.split('-');
-  const [count, setCount] = useState(2);
+  const [count, setCount] = useState(1);
   const [drive, setDrive] = useState(false);
   const [plate, setPlate] = useState('');
   const [range, setRange] = useState([gates[0], gates[2]]);
@@ -145,11 +136,11 @@ export function Invite() {
         </Row>
         <Row icon={<Users />} label="来访人数">
           <div className="y-step">
-            <button type="button" disabled={count === 1} onClick={() => setCount(count - 1)}>
+            <button type="button" aria-label="减少人数" disabled={count === 1} onClick={() => setCount(count - 1)}>
               −
             </button>
             {count}
-            <button type="button" disabled={count === 10} onClick={() => setCount(count + 1)}>
+            <button type="button" aria-label="增加人数" disabled={count === 10} onClick={() => setCount(count + 1)}>
               ＋
             </button>
           </div>
@@ -215,7 +206,7 @@ export function Visits() {
       <Header title="邀请记录" />
       <section className="y-card">
         {data.visits.map((v) => (
-          <Row key={v.id} label={v.name + '等' + v.count + '人'} onClick={() => go('pass/' + v.id)}>
+          <Row key={v.id} label={v.name + ' · ' + v.count + '人'} onClick={() => go('pass/' + v.id)}>
             <small className="y-meta">{v.date} · {visitorStatus(v)}</small>
           </Row>
         ))}
@@ -244,7 +235,7 @@ export function Pass() {
   const valid = visitorStatus(v) === '待使用';
   const lines = [
     estate + ' · 访客通行证',
-    v.name + '等' + v.count + '人',
+    v.name + ' · ' + v.count + '人',
     v.date + ' ' + v.start + '–' + v.end,
     v.range.join('、'),
     '示意码 · 不可通行',

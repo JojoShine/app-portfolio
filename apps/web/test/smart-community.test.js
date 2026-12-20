@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { acceptsPlateKey, plateCode, validPlate } from '../src/modules/smart-community/plate.js';
-import { initial, currentHome, updateHome, visitorStatus } from '../src/modules/smart-community/state.js';
+import { initial, currentHome, updateHome, visitorStatus, homeServices, houseFields } from '../src/modules/smart-community/state.js';
 
 test('发布页忽略旧版示例草稿，保留用户编辑过的草稿及其他本机数据', () => {
   assert.equal(currentHome(initial).data.draft, null);
@@ -71,4 +71,21 @@ test('燃油与新能源车牌按位置校验省份、字母及后续号码', ()
 test('车牌粘贴和重复登记检查忽略分隔符、空格和字母大小写', () => {
   assert.equal(plateCode(' 苏a·6k826 '), plateCode('苏A6K826'));
   assert.equal(plateCode('浙b-d12345'), '浙BD12345');
+});
+
+test('首页优先显示常用服务，去重补齐八格并保留全部服务入口', () => {
+  assert.deepEqual(homeServices(initial.favorites), ['invite', 'bills', 'repair', 'cars', 'house', 'parcel', 'contact', 'services']);
+  const selected = ['parcel', 'contact', 'events', 'invite'];
+  const result = homeServices(selected);
+  assert.deepEqual(result.slice(0, 4), selected);
+  assert.equal(result.length, 8);
+  assert.equal(new Set(result).size, 8);
+  assert.equal(result.at(-1), 'services');
+  assert.deepEqual(homeServices(['services', 'sale']).slice(0, 2), ['sale', 'invite']);
+});
+
+test('认证切换到已绑定房屋时回填该房屋信息，未绑定的小区不带出之前的房号和身份', () => {
+  const state = { ...initial, roles: { 湖畔雅苑: '家属' } };
+  assert.deepEqual(houseFields(state, '湖畔雅苑'), { building: '6栋2单元', room: '501', role: '家属' });
+  assert.deepEqual(houseFields(state, '花语庭'), { building: '', room: '', role: '业主' });
 });

@@ -8,15 +8,15 @@ import {
   ArrowUpRight,
   Plus,
   MapPin,
-  Check,
+  NavigationArrow,
+  LockOpen,
   NotePencil,
   ThumbsUp,
   ChatCircle,
-  NavigationArrow,
 } from '@phosphor-icons/react';
-import { Header, Inbox, Estate, Grid, Search, Empty, Row, ChoiceList } from './Shared';
-import { initial, estates } from './state';
-import { art, background, events, labels, groups, shortcuts, useCommunity, postsFor, toast } from './model';
+import { Header, Inbox, Estate, EstateList, Grid, Search, Empty, Row, ChoiceList } from './Shared';
+import { estates, homeServices, shortcuts } from './state';
+import { art, background, events, labels, groups, useUnlock, useCommunity, postsFor, toast } from './model';
 
 function pendingTasks({ paid, repairs }) {
   const tasks = [];
@@ -76,6 +76,9 @@ export function Home() {
   const { state, data, save, go, open, gates } = useCommunity();
   const [index, setIndex] = useState(0);
   const event = events[index];
+  const { opened, unlock } = useUnlock();
+  const hour = new Date().getHours();
+  const greeting = hour < 6 ? '夜深了' : hour < 11 ? '早上好' : hour < 14 ? '中午好' : hour < 18 ? '下午好' : '晚上好';
   const tasks = pendingTasks(data);
 
   return (
@@ -89,20 +92,25 @@ export function Home() {
             26° 晴 <Inbox />
           </div>
         </div>
-        <h1>早安，{state.name}</h1>
+        <h1>{greeting}，{state.name}</h1>
         <div className="y-inline">
-          <button className="y-pill" onClick={() => go('door')}>
-            <LockKey weight="fill" />
-            一键开门
+          <button className="y-pill" disabled={opened} aria-live="polite" onClick={unlock}>
+            {opened ? <LockOpen weight="fill" /> : <LockKey weight="fill" />}
+            {opened ? '已模拟开门' : '一键开门'}
             <CaretDoubleRight />
           </button>
           <button
             className="y-chip"
+            aria-label={'选择门禁，当前' + data.gate}
             aria-haspopup="dialog"
             onClick={() =>
               open(
                 '选择门禁',
-                <ChoiceList options={gates} value={data.gate} onChange={(gate) => save({ gate })} />
+                <>
+                  <ChoiceList options={gates} value={data.gate} onChange={(gate) => save({ gate })} />
+                  <Row label="门禁管理" icon="door" onClick={() => go('door')} />
+                  <Row label="通行记录" icon="history" onClick={() => go('history')} />
+                </>
               )
             }
           >
@@ -112,7 +120,7 @@ export function Home() {
         </div>
       </header>
       <section className="y-card y-quick">
-        <Grid items={shortcuts} />
+        <Grid items={homeServices(state.favorites)} />
         <button className="y-notice" onClick={() => go('notices')}>
           <img src={art('megaphone')} alt="" />
           <b>公告</b>
@@ -222,25 +230,59 @@ export function Home() {
     </div>
   );
 }
-export function Services() {
-  const { state, save, go } = useCommunity();
-  const [query, setQuery] = useState('');
-  const [editing, setEditing] = useState(false);
-  const [favorites, setFavorites] = useState(state.favorites);
-  const found = Object.keys(labels).filter(
-    (k) => labels[k].includes(query.trim()) || ('在线报修'.includes(query.trim()) && k === 'repair')
-  );
+const services = [...new Set([...shortcuts, 'door', ...groups.flatMap((group) => group[2])])];
+
+function FavoriteEditor() {
+  const { state, save, close } = useCommunity();
+  const [favorites, setFavorites] = useState(state.favorites.filter((k) => services.includes(k)));
   function toggle(k) {
     if (favorites.includes(k)) setFavorites(favorites.filter((x) => x !== k));
     else if (favorites.length < 4) setFavorites([...favorites, k]);
-    else toast('最多选择 4 项，请先移除一项');
   }
+  function finish() {
+    if (!save({}, { favorites })) return;
+    close();
+    toast('首页常用服务已更新');
+  }
+  return (
+    <div className="y-favorite-editor">
+      <p>已选 {favorites.length} / 4 · {favorites.length === 4 ? '先移除一项，再添加新服务' : '按选择顺序在首页优先展示'}</p>
+      <div className="y-grid">
+        {services.map((k) => {
+          const order = favorites.indexOf(k);
+          return (
+            <button
+              key={k}
+              aria-pressed={order >= 0}
+              disabled={order < 0 && favorites.length >= 4}
+              onClick={() => toggle(k)}
+            >
+              <img src={art(k === 'bill' ? 'bills' : k)} alt="" />
+              <span>{labels[k]}</span>
+              {order >= 0 && <i aria-hidden="true">{order + 1}</i>}
+            </button>
+          );
+        })}
+      </div>
+      <button className="y-primary" disabled={!favorites.length} onClick={finish}>保存到首页</button>
+    </div>
+  );
+}
+
+export function Services() {
+  const { state, open, go } = useCommunity();
+  const [query, setQuery] = useState('');
+  const found = Object.keys(labels).filter((k) =>
+    labels[k].includes(query.trim()) ||
+    (k === 'repair' && '在线报修'.includes(query.trim())) ||
+    (k === 'door' && '一键开门'.includes(query.trim()))
+  );
   return (
     <>
       <Header title="全部服务" scene="serviceSky" action={<Inbox />} mode="main">
         <Search placeholder="搜索社区服务" value={query} onChange={setQuery} />
       </Header>
-      {query ? (
+      {query.trim() ? (
         <section className="y-card">
           {found.map((k) => (
             <Row key={k} label={labels[k]} onClick={() => go(k)} />
@@ -251,30 +293,13 @@ export function Services() {
         <>
           <section className="y-card y-service">
             <div className="y-between">
-              <h3>常用服务</h3>
-              <button
-                className="y-inline y-link"
-                onClick={() => {
-                  if (editing && (!favorites.length || !save({}, { favorites }))) return toast('请至少保留一项');
-                  setEditing(!editing);
-                }}
-              >
-                <NotePencil />
-                {editing ? '完成' : '编辑'}
+              <h3>首页常用</h3>
+              <button className="y-inline y-link" aria-haspopup="dialog"
+                onClick={() => open('编辑常用服务', <FavoriteEditor />)}>
+                <NotePencil /> 编辑
               </button>
             </div>
-            <Grid items={favorites} onChoose={editing ? toggle : undefined} />
-            {editing && (
-              <>
-                <small>点选上方服务移除，或从下方添加</small>
-                <Grid
-                  items={[...new Set([...initial.favorites, ...shortcuts, ...groups.flatMap((g) => g[2])])].filter(
-                    (k) => !favorites.includes(k)
-                  )}
-                  onChoose={toggle}
-                />
-              </>
-            )}
+            <Grid items={state.favorites} />
           </section>
           {groups.map(([name, img, items]) => (
             <section className="y-card y-service" key={name}>
@@ -296,59 +321,46 @@ export function Switch() {
     <>
       <Header title="切换小区" scene="switchSky" mode="short" />
       <Search placeholder="输入小区名称" value={q} onChange={setQ} />
-      <div className="y-between y-location">
-        <b className="y-inline">
-          <MapPin weight="fill" />
-          南京市
-        </b>
-        <button
-          className="y-chip"
-          onClick={() => {
-            setQ('');
-            toast('演示定位已更新 · 南京市');
-          }}
-        >
-          <NavigationArrow />
-          重新定位
-        </button>
-      </div>
-      <h3>我的小区</h3>
-      {mine.map((k) => (
-        <button
-          className={'y-estate ' + (k === estate ? 'active' : '')}
-          key={k}
-          style={background('estate')}
-          onClick={() => {
-            if (save({}, { estate: k })) go('', true);
-          }}
-        >
-          <h2>{k}</h2>
-          <p>{state.homes[k]}</p>
-          <em>已认证</em>
-          {k === estate && <Check />}
-        </button>
-      ))}
-      {!mine.length && <Empty>没有匹配的房屋</Empty>}
-      <h3>附近小区</h3>
-      <section className="y-card">
-        {nearby.map((k) => (
-          <Row
-            key={k}
-            icon={<MapPin />}
-            label={
-              <>
-                <b>{k}</b>
-                <small>{['560m', '820m', '1.2km'][estates.indexOf(k) - 2]}</small>
-              </>
-            }
-          >
-            <button className="y-pill" onClick={() => go('house?estate=' + k)}>
-              加入
+      {mine.length > 0 && (
+        <>
+          <h3 className="y-estate-heading">我的小区</h3>
+          <EstateList names={mine} value={estate} onChange={(name) => {
+            if (name === estate || save({}, { estate: name })) go('', true);
+          }} />
+        </>
+      )}
+      {nearby.length > 0 && (
+        <>
+          <div className="y-estate-heading">
+            <h3>附近小区</h3>
+            <button className="y-inline y-link" onClick={() => {
+              setQ('');
+              toast('演示定位已更新 · 南京市');
+            }}>
+              <NavigationArrow /> 南京市 · 重新定位
             </button>
-          </Row>
-        ))}
-        {!nearby.length && <Empty>没有更多小区</Empty>}
-      </section>
+          </div>
+          <section className="y-card">
+            {nearby.map((k) => (
+              <Row
+                key={k}
+                icon={<MapPin />}
+                label={
+                  <>
+                    <b>{k}</b>
+                    <small>{['560m', '820m', '1.2km'][estates.indexOf(k) - 2]}</small>
+                  </>
+                }
+              >
+                <button className="y-pill" onClick={() => go('house?estate=' + k)}>
+                  加入
+                </button>
+              </Row>
+            ))}
+          </section>
+        </>
+      )}
+      {!mine.length && !nearby.length && <Empty>没有匹配的小区，换个关键词试试</Empty>}
       <button className="y-note" onClick={() => go('contact?from=switch')}>
         找不到我的小区？ 联系物业
       </button>

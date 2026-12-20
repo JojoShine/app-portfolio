@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { Toast } from 'antd-mobile';
 
 export const root = '/smart-community';
@@ -27,7 +27,7 @@ export function formatDate(day) {
   return [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((v) => String(v).padStart(2, '0')).join('-');
 }
 export const labels = {
-  door: '一键开门',
+  door: '门禁管理',
   invite: '访客邀请',
   bills: '物业缴费',
   repair: '报事报修',
@@ -53,10 +53,28 @@ export const labels = {
   messages: '消息中心',
   repairs: '我的报修',
   registrations: '我的报名',
-  publish: '我的发布',
+  publish: '发布动态',
+  mine: '我的发布',
   visits: '访客记录',
 };
-export const shortcuts = ['invite', 'bills', 'repair', 'cars', 'house', 'parcel', 'contact', 'services'];
+export function useUnlock() {
+  const { data, homeId, save } = useCommunity();
+  const gateId = homeId + data.gate;
+  const [openedGate, setOpenedGate] = useState(null);
+  useEffect(() => {
+    if (!openedGate) return;
+    const timer = setTimeout(() => setOpenedGate(null), 2000);
+    return () => clearTimeout(timer);
+  }, [openedGate]);
+  function unlock() {
+    if (save({ history: [{ gate: data.gate, time: now() }, ...data.history] })) {
+      setOpenedGate(gateId);
+      toast(data.gate + '模拟开门成功，未操作真实门禁');
+    }
+  }
+  return { opened: openedGate === gateId, unlock };
+}
+
 export const groups = [
   ['智慧通行', 'accessStrip', ['history', 'pass', 'cars', 'switch']],
   ['物业服务', 'propertyStrip', ['bill', 'progress', 'feedback', 'contact']],

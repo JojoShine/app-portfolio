@@ -4,6 +4,7 @@ import { X } from '@phosphor-icons/react';
 import useSessionStore from '../../shared/auth/sessionStore';
 import { initial, currentHome, updateHome } from './state';
 import { Community, root, toast, art } from './model';
+import { EstatePicker } from './Shared';
 import { Home, Services, Switch, Todos } from './Home';
 import { Door, Invite, Pass, Cars, Visits, History } from './Access';
 import { Bills, Bill, Repair, Progress, Contact, Feedback, Repairs } from './Property';
@@ -138,9 +139,10 @@ export default function SmartCommunity() {
       'center'
     );
   }
+  const chooseEstate = () => open('切换小区', <EstatePicker />);
   const showNav = nav.some(([path]) => path === tab);
   return (
-    <Community.Provider value={{ ...home, state, gates, save, open, close, confirm, go, tab }}>
+    <Community.Provider value={{ ...home, state, gates, save, open, close, confirm, go, tab, chooseEstate }}>
       <div className={'yq ' + (showNav ? 'y-tabbed' : '')}>
         <Routes>
           {Object.entries(pages).map(([path, Page]) => (
@@ -149,9 +151,9 @@ export default function SmartCommunity() {
           <Route path="*" element={<Navigate replace to={root} />} />
         </Routes>
         {showNav && (
-          <nav className="y-nav">
+          <nav className="y-nav" aria-label="社区导航">
             {nav.map(([path, name, icon, active]) => (
-              <button key={path} className={tab === path ? 'active' : ''} onClick={() => go(path, true)}>
+              <button key={path} aria-current={tab === path ? 'page' : undefined} className={tab === path ? 'active' : ''} onClick={() => go(path, true)}>
                 <img src={art(tab === path ? active : icon)} alt="" />
                 {name}
               </button>

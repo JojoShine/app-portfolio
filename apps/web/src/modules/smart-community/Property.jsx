@@ -151,11 +151,11 @@ export function Bill() {
 const types = ['水电维修', '门窗维修', '公共设施', '其他'];
 const icons = ['water', 'window', 'park', 'repairOther'];
 export function Repair() {
-  const { estate, room, go, data, save, state, open } = useCommunity();
+  const { estate, room, go, data, save, state, open, chooseEstate } = useCommunity();
   const [appointment, setAppointment] = useState(() => ({ day: date(1), slot: '14:00–16:00' }));
   const [, month, day] = appointment.day.split('-');
   const [type, setType] = useState(0);
-  const [images, setImages] = useState(['pipe']);
+  const [images, setImages] = useState([]);
   function submit(e) {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget));
@@ -188,7 +188,7 @@ export function Repair() {
         }
       />
       <div className="y-card">
-        <Row icon="repairHome" label={estate + ' ' + room} onClick={() => go('switch')} />
+        <Row icon="repairHome" label={estate + ' ' + room} onClick={chooseEstate} />
       </div>
       <section className="y-card">
         <h3>报修类型</h3>
@@ -202,7 +202,6 @@ export function Repair() {
           required
           maxLength={500}
           placeholder="请描述故障位置和具体问题"
-          defaultValue="厨房水槽下方水管漏水，麻烦安排师傅上门检查。"
         />
         <Pictures images={images} onChange={setImages} />
       </section>
@@ -504,13 +503,13 @@ export function Feedback() {
           required
           maxLength={500}
           placeholder="请填写您的意见或建议"
-          defaultValue="希望在小区南门附近增加宠物便袋箱。"
+          aria-label="反馈内容"
         />
         <Pictures images={images} onChange={setImages} />
       </section>
       <section className="y-card">
         <Row icon={<MapPin />} label="事发地点">
-          <input name="location" defaultValue="南门广场" required maxLength={32} />
+          <input name="location" aria-label="事发地点" placeholder="如南门广场" required maxLength={32} />
         </Row>
         <Row
           icon={<ShieldCheck />}
