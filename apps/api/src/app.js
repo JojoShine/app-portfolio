@@ -9,9 +9,8 @@ const response = require('./common/response');
 const {NotFoundError} = require('./common/utils/error');
 
 const system = require('./system');
-const enrollment = require('./modules/enrollment');
-const coupon = require('./modules/coupon');
-const library = require('./modules/library');
+const applicationRoutes = require('./modules');
+const { applications } = require('../../../packages/catalog/catalog.json');
 
 const app = express();
 
@@ -56,21 +55,20 @@ app.use('/api/auth', system.auth.routes);
 app.use('/api/users', system.user.routes);
 app.use('/api/files', system.file.routes);
 app.use('/api/app', system.app.routes);
-app.use('/api/enrollment', enrollment.routes);
-app.use('/api/coupon', coupon.routes);
-app.use('/api/city-coupon', require('./modules/city-coupon').routes);
-app.use('/api/library', library.routes);
-app.use('/api/policy-match', require('./modules/policy-match').routes);
-app.use('/api/ai-quote', require('./modules/ai-quote').routes);
-app.use('/api/green-points', require('./modules/green-points').routes);
-app.use('/api/quiz', require('./modules/quiz').routes);
-app.use('/api/mahjong', require('./modules/mahjong').routes);
-app.use('/api/home-service', require('./modules/home-service').routes);
+for (const [appId, routes] of Object.entries(applicationRoutes)) {
+  app.use(`/api/${appId}`, (req, res, next) => {
+    req.applicationId = appId;
+    next();
+  }, routes);
+}
 app.get('/api/display-images/:app', require('./common/utils/displayImages').displayImages);
 const catalogImage = require('./common/utils/catalogImage');
-app.get('/api/rental/assets/:slot', catalogImage('rental'));
-for (const name of ['car-care', 'canteen', 'sports', 'pet-service', 'dance-studio', 'artwork']) {
-  app.get('/api/' + name + '/assets/:slot', catalogImage(name, /^image-[a-zA-Z0-9-]{1,40}$/));
+const namedSlot = /^image-[a-zA-Z0-9-]{1,40}$/;
+app.get('/api/artwork/assets/:slot', catalogImage('artwork', namedSlot));
+for (const { id, displayImages } of applications) {
+  // 已有业务路由可自行提供配图接口，保持原有校验与鉴权顺序。
+  if (applicationRoutes[id] || !['named', 'slots'].includes(displayImages)) continue;
+  app.get(`/api/${id}/assets/:slot`, catalogImage(id, displayImages === 'named' ? namedSlot : undefined));
 }
 
 // 404 处理

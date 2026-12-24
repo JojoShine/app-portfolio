@@ -6,7 +6,7 @@
 
 ## 目前可体验的应用
 
-目前已提供 **4 个可体验的应用**，可从应用市场首页进入，也可在本地启动后点击下方入口。
+应用清单见[共享目录](packages/catalog/catalog.json)，以下为部分示例。新增应用请参照[接入指南](docs/app-onboarding.md)、[前端会话约定](apps/web/README.md#会话与公开入口)和[后端身份接入](apps/api/README.md#身份接入)。
 
 | 应用 | 可体验内容 | 本地体验入口 |
 | --- | --- | --- |
@@ -17,7 +17,7 @@
 
 ### 快速体验
 
-默认启用 Mock 演示模式，只启动前端即可体验以上应用，无需先启动数据库或后端：
+默认启用 Mock 模式。只启动前端即可查看目录、体验消费券专项场景和本地应用。需要服务端数据的应用还要启动 API 并配置开发身份，见[后端说明](apps/api/README.md)。
 
 ```bash
 pnpm install
@@ -35,7 +35,7 @@ app-portfolio/
 ├── apps/
 │   ├── web/          # 前端 H5 应用（React + Vite + antd-mobile）
 │   └── api/          # 后端 API 服务（Express + Prisma + PostgreSQL）
-├── packages/         # 跨应用复用的共享包（预留）
+├── packages/         # 平台共享的应用目录
 ├── compose.yaml      # API 部署及可选的本地 PostgreSQL
 └── apps/api/Dockerfile  # API 服务 Docker 镜像
 ```

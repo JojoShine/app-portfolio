@@ -1,40 +1,16 @@
 import { useMemo } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Toast } from 'antd-mobile';
-import { FirstAidKit, House, Key, MusicNotes, PawPrint, Basketball, BowlFood, CarProfile, Compass, ForkKnife, Microphone } from '@phosphor-icons/react';
 import {
   CheckShieldOutline,
-  ContentOutline,
-  CouponOutline,
-  FileOutline,
-  FillinOutline,
   LeftOutline,
   LinkOutline,
   RightOutline,
-  ShopbagOutline,
 } from 'antd-mobile-icons';
 import { appConfig } from '../../../app/config/env';
+import { resolveApplicationIcon } from '../../../app/registry/applicationIcons';
 import { applicationModules, resolveApplicationAddress } from '../../../app/registry/applications';
 import './application-overview.css';
-
-const LOGOS = {
-  FirstAidKit,
-  Key,
-  MusicNotes,
-  Basketball,
-  BowlFood,
-  CarProfile,
-  Compass,
-  ForkKnife,
-  Microphone,
-  PawPrint,
-  BookOpen: FileOutline,
-  Content: ContentOutline,
-  Coupon: CouponOutline,
-  GraduationCap: FillinOutline,
-  Home: House,
-  Shopbag: ShopbagOutline,
-};
 
 const ApplicationOverviewPage = () => {
   const navigate = useNavigate();
@@ -52,7 +28,7 @@ const ApplicationOverviewPage = () => {
   if (!application) return <Navigate to="/" replace />;
 
   const { profile } = application;
-  const Logo = LOGOS[profile.logo] || CheckShieldOutline;
+  const Logo = resolveApplicationIcon(profile.logo, CheckShieldOutline);
   const copyAddress = async () => {
     try {
       await navigator.clipboard.writeText(address.copyUrl);

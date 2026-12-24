@@ -8,7 +8,7 @@ const requireAuth = (req, res, next) => {
       throw new UnauthorizedError('Bearer access token is required');
     }
 
-    req.user = authService.verifyAccessToken(token);
+    req.user = authService.verifyAccessToken(token, req.applicationId);
     next();
   } catch (error) {
     next(error);

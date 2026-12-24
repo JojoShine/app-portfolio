@@ -1,9 +1,9 @@
+import catalog from '../../../../../packages/catalog/catalog.json' with { type: 'json' };
 import { appConfig } from '../../app/config/env.js';
 
 const oss = 'https://tbtparent-app-portfolio.oss-cn-hangzhou.aliyuncs.com';
 const slots = new Map();
-const imageApps = ['car-care', 'canteen', 'sports', 'pet-service', 'dance-studio', 'rental',
-  'mahjong', 'city-coupon', 'home-service', 'quiz', 'green-points'];
+const imageApps = catalog.applications.filter(app => app.displayImages).map(app => app.id);
 
 // 只读取当前应用的图片绑定，运营换图后无需重新打包。旧版 API 没有清单时沿用原配图接口。
 export async function loadDisplayImages(app) {

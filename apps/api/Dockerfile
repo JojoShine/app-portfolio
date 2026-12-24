@@ -7,6 +7,7 @@ FROM base AS build
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/api/package.json apps/api/package.json
 RUN pnpm install --frozen-lockfile --filter @app-portfolio/api
+COPY packages/catalog packages/catalog
 COPY apps/api apps/api
 # 客户端在目标 Linux 环境生成；不连接数据库，也不把任何部署密钥写入镜像。
 RUN cd apps/api && DATABASE_URL=postgresql://build:build@localhost:5432/build pnpm prisma:generate

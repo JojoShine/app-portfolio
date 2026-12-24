@@ -64,3 +64,4 @@ docs/
 docs/*
 !docs/library/
 !docs/library/**
+!docs/app-onboarding.md

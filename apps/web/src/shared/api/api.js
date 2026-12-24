@@ -20,13 +20,17 @@ const api = axios.create({
 const networkAdapter = axios.getAdapter(api.defaults.adapter);
 
 api.interceptors.request.use((config) => {
-  const accessToken = useSessionStore.getState().accessToken;
+  const { accessToken, revision } = useSessionStore.getState();
+  config.sessionRevision = revision;
   if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
   return config;
-});
+}, undefined, { synchronous: true });
 
 api.interceptors.response.use(
   (response) => {
+    if (response.config?.sessionRevision !== useSessionStore.getState().revision) {
+      throw new ApiClientError('登录身份已切换');
+    }
     const payload = response.data;
     if (payload === null || typeof payload !== 'object' || Array.isArray(payload) || payload instanceof Blob) {
       return payload;
@@ -40,24 +44,24 @@ api.interceptors.response.use(
     return payload.data;
   },
   async (error) => {
-    if (error.response?.status === 401) {
-      const store = useSessionStore.getState();
-      const config = error.config;
-      const canRetry = config && !config.sessionRetried && !config.demoRetried;
-      const failedAuthorization = config?.headers?.Authorization;
-      if (failedAuthorization && store.accessToken && failedAuthorization !== `Bearer ${store.accessToken}`) {
-        // 较早请求的401不能清掉并发请求刚恢复的新会话。
-        if (canRetry) { config.sessionRetried = true; return api(config); }
-      } else {
-        const user = store.user;
-        store.clearSession();
-        if (canRetry && !config.url?.startsWith('/auth/')
-          && (appConfig.publicDemo || (import.meta.env.DEV && appConfig.useMockApi))) {
-          config.sessionRetried = true;
-          if (appConfig.publicDemo) await ensurePublicDemoSession();
-          else await ensureDevelopmentSession(user);
-          return api(config);
+    const config = error.config;
+    const store = useSessionStore.getState();
+    // 仅允许同一身份续签后重试，切换账号时不能重放旧请求。
+    if (error.response?.status === 401 && config && config.sessionRevision === store.revision
+      && !config.url?.startsWith('/auth/')) {
+      const canRetry = !config.sessionRetried && !config.demoRetried;
+      const stale = store.accessToken && config.headers?.Authorization !== `Bearer ${store.accessToken}`;
+      if (store.source === 'host') {
+        store.setAccessToken(null, 'host');
+      } else if (canRetry && (stale || appConfig.publicDemo || (import.meta.env.DEV && (appConfig.useMockApi || store.source === 'development')))) {
+        config.sessionRetried = true;
+        if (!stale) {
+          if (appConfig.publicDemo) await ensurePublicDemoSession(true);
+          else await ensureDevelopmentSession(store.user);
         }
+        if (store.revision === useSessionStore.getState().revision) return api(config);
+      } else if (canRetry && !stale) {
+        store.clearSession();
       }
     }
     const payload = error.response?.data;
@@ -82,12 +86,16 @@ export const configureApiAdapter = (adapter) => {
 export default api;
 
 let demoSessionRequest;
-export const ensurePublicDemoSession = async () => {
+export const ensurePublicDemoSession = async (renew = false) => {
   if (!appConfig.publicDemo) return;
-  if (useSessionStore.getState().accessToken) return;
+  const store = useSessionStore.getState();
+  if (store.source === 'host' || (store.accessToken && !renew)) return;
   if (!demoSessionRequest) {
     demoSessionRequest = api.post('/auth/demo-token', {}, {networkOnly:true})
-      .then(session => useSessionStore.getState().setAccessToken(session.accessToken))
+      .then(session => {
+        if (store.revision !== useSessionStore.getState().revision) throw new ApiClientError('登录身份已切换');
+        store.setAccessToken(session.accessToken, 'demo', store.user);
+      })
       .finally(() => { demoSessionRequest = null; });
   }
   return demoSessionRequest;
@@ -96,14 +104,13 @@ export const ensurePublicDemoSession = async () => {
 let developmentSessionRequest;
 const ensureDevelopmentSession = (user) => {
   if (!developmentSessionRequest) {
-    developmentSessionRequest = api.post('/auth/development-token', {
-      userId: user?.id || 'test-parent-001',
-      displayName: user?.displayName || '测试家长',
-      roles: user?.roles || ['parent'],
-      schoolIds: user?.schoolIds || [],
-    }, { networkOnly: true }).then((session) => {
-      useSessionStore.getState().setAccessToken(session.accessToken);
-      if (user) useSessionStore.getState().setUser(user);
+    const store = useSessionStore.getState();
+    const credentials = user ? {
+      userId: user.id, displayName: user.displayName, roles: user.roles, schoolIds: user.schoolIds || [],
+    } : appConfig.developmentUser?.credentials;
+    developmentSessionRequest = api.post('/auth/development-token', credentials, { networkOnly: true }).then((session) => {
+      if (store.revision !== useSessionStore.getState().revision) throw new ApiClientError('登录身份已切换');
+      store.setAccessToken(session.accessToken, 'development', user);
     }).finally(() => { developmentSessionRequest = null; });
   }
   return developmentSessionRequest;

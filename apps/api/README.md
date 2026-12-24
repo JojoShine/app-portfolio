@@ -77,7 +77,22 @@ npm run db:seed:policy-match
 
 ## 身份接入
 
-API 接受带有 `sub`、`roles`、正确 issuer 和 audience 的 JWT access token。本地联调可在 `.env` 显式开启 `ENABLE_DEV_AUTH`，然后请求：
+宿主签发的 JWT 需要 `type: "access"`、非空字符串 `sub` 及正确的 issuer 和 audience。客户端通过 Bearer 发送，`GET /api/auth/me` 返回平台身份。公共演示保留原有固定体验账号，演示数据可能共享。
+
+在 [模块注册表](src/modules/index.js) 中按共享目录的应用 ID 注册 Express 路由。平台挂载到 `/api/<id>` 并指定权限范围。模块使用 `requireAuth` 取得 `req.user`，有角色限制的操作再使用 `requireRole`，记录归属等业务检查由各自模块负责。应用 ID 取自服务端注册项，客户端不能用请求头指定。
+
+宿主可以在签发的凭证中增加可选字段 `appRoles`，例如以下声明只在招生应用授予审核员角色，在专项消费券应用授予商户角色。
+
+```json
+{
+  "roles": [],
+  "appRoles": { "enrollment": ["reviewer"], "coupon": ["merchant"] }
+}
+```
+
+提供 `appRoles` 时，业务路由只读取对应应用的角色，未列出的应用角色为空。平台系统接口仍只读取 `roles`。省略 `appRoles` 的旧凭证继续使用原有全局角色。角色为空的已登录用户仍可访问仅要求登录的接口。
+
+本地联调可在 `.env` 显式开启 `ENABLE_DEV_AUTH`，然后请求：
 
 ```http
 POST /api/auth/development-token

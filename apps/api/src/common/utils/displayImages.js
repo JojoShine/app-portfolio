@@ -2,8 +2,9 @@ const db = require('../../config/database');
 const response = require('../response');
 const { NotFoundError } = require('./error');
 
-const catalogs = ['car-care', 'canteen', 'sports', 'pet-service', 'dance-studio',
-  'rental', 'mahjong', 'city-coupon', 'home-service', 'artwork'];
+const { applications } = require('../../../../../packages/catalog/catalog.json');
+const catalogs = applications.filter(app => ['named', 'slots'].includes(app.displayImages)).map(app => app.id);
+catalogs.push('artwork');
 const standalone = ['quiz', 'green-points', 'library'];
 
 function isDisplayImage(key) {

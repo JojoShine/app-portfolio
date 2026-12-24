@@ -10,7 +10,9 @@ test('生产环境资源遵循应用 API 前缀，不改写外部或已加前缀
   const asUrl = text => 'data:text/javascript;base64,' + Buffer.from(text).toString('base64');
   const config = asUrl(source.replaceAll('import.meta.env', JSON.stringify(productionEnv)));
   const image = await readFile(new URL('../src/shared/utils/image.js', import.meta.url), 'utf8');
-  const module = await import(asUrl(image.replace('../../app/config/env.js', config)));
+  const catalog = new URL('../../../packages/catalog/catalog.json', import.meta.url).href;
+  const module = await import(asUrl(image.replace('../../app/config/env.js', config)
+    .replace('../../../../../packages/catalog/catalog.json', catalog)));
   const { appConfig } = await import(config);
   assert.equal(appConfig.routerBaseName, '/app-portfolio');
   assert.equal(appConfig.useMockApi, false);

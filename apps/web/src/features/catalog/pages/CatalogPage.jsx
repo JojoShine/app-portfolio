@@ -2,13 +2,11 @@ import AppImage from '../../../shared/components/AppImage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SearchBar, Toast } from 'antd-mobile';
-import { FirstAidKit, House, Key, MusicNotes, PawPrint, Basketball, BowlFood, CarProfile, Compass, ForkKnife, Microphone } from '@phosphor-icons/react';
 import {
-  AppOutline, AppstoreOutline, BankcardOutline, CheckShieldOutline, CollectMoneyOutline,
-  ContentOutline, CouponOutline, EnvironmentOutline, FileOutline, FillinOutline, MoreOutline,
-  PayCircleOutline, RightOutline, SendOutline, ShopbagOutline, TeamOutline, UnorderedListOutline,
+  AppstoreOutline, MoreOutline, RightOutline, SendOutline, UnorderedListOutline,
 } from 'antd-mobile-icons';
 import { appConfig } from '../../../app/config/env';
+import { resolveApplicationIcon } from '../../../app/registry/applicationIcons';
 import {
   applicationByPath,
   registeredApplicationPaths,
@@ -19,23 +17,6 @@ import workshopIllustration from '../assets/app-market-workshop-pixel.webp';
 import { appService, categoryService } from '../services';
 
 const ALL_CATEGORIES = 'all';
-const ICON_COMPONENTS = {
-  FirstAidKit,
-  Key,
-  MusicNotes,
-  Basketball,
-  BowlFood,
-  CarProfile,
-  Compass,
-  ForkKnife,
-  Microphone,
-  PawPrint,
-  BookOpen: FileOutline, Briefcase: ShopbagOutline, Building2: BankcardOutline,
-  DollarSign: CollectMoneyOutline, Content: ContentOutline, Coupon: CouponOutline,
-  Fillin: FillinOutline, GraduationCap: FillinOutline, Home: House,
-  MapPin: EnvironmentOutline, Shield: CheckShieldOutline, Shopbag: ShopbagOutline,
-  Send: SendOutline, Team: TeamOutline, Users: TeamOutline, Zap: PayCircleOutline,
-};
 
 const CatalogPage = () => {
   const navigate = useNavigate();
@@ -98,7 +79,7 @@ const CatalogPage = () => {
   };
 
   const renderIcon = (application) => {
-    const IconComponent = ICON_COMPONENTS[application.icon] || AppOutline;
+    const IconComponent = resolveApplicationIcon(application.icon);
     return <IconComponent aria-hidden="true" />;
   };
 

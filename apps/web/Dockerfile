@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/web/package.json apps/web/package.json
 RUN pnpm install --frozen-lockfile --filter @app-portfolio/web
+COPY packages/catalog packages/catalog
 COPY apps/web apps/web
 RUN pnpm --filter @app-portfolio/web build
 
